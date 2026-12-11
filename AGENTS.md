@@ -1,0 +1,74 @@
+# AGENTS.md
+
+`INDEX.json` is the source of truth for this repository's map. `INDEX.md` and `INDEX.ar.md` are generated from it by `python3 docs/build_index.py`; never hand-edit them.
+
+This repo builds short vertical films (1080x1920, 15-60 s) and refuses to ship one that does not measure up to a source video that already worked. Read this file top to bottom before touching anything.
+
+## 1. What a film is
+
+One idea, one line, one source. A film is built from a measured reference video: the shape is reused, the content is ours. An invented premise, or a source the library has never measured, is refused by `build/plan.py`.
+
+## 2. The flow, in order. Do not reorder it.
+
+| # | stage | command | passes when |
+|---|---|---|---|
+| 1 | measure the source | `python3 build/deconstruct.py --mp4 <ref>.mp4 --id <id> --scaffold-spec build/specs/<film>.spec.json --film <film>` | `profiles/<id>.json` exists with `views`, `views_measured`, `length_s` |
+| 2 | plan | `python3 build/plan.py --film <film> --idea "..." --hook "..." --source-video <id> --source-views <n> --source-structure "..." --cite <skill>/L<n>,...` | `build/plans/<film>.plan.json` names a measured source and the rule ids it used |
+| 3 | author the spec | write `build/specs/<film>.spec.json` (see `skills/scene-description/SKILL.md`) | every shot has every number; nothing left to improvise |
+| 4 | check the spec | `python3 build/spec_check.py --spec build/specs/<film>.spec.json --profile profiles/<id>.json --script build/<film>.py` | 0 errors |
+| 5 | render | `python3 build/<film>.py --lang ar` | `out/<film>_ar.mp4` exists |
+| 6 | audit motion | `python3 build/motion_qa.py out/<film>.mp4 --strip` | 0 knee/slip/roll/asymmetry/stall errors, and you looked at the strip |
+| 7 | gate | `python3 gate.py out/<film>.mp4 --source build/<film>.py --plan build/plans/<film>.plan.json` | exit 0, not `REFUSED` |
+| 8 | score | `python3 build/score.py --profile profiles/<id>.json --film out/<film>.mp4 --captions <n> --payoff <s> --end-card-text "..."` | the scorecard, read out loud |
+| 9 | density | `python3 build/density_check.py` | edge density and palette at or above the source baseline; bright-run reported |
+| 10 | package | `skills/marketing-and-distribution/SKILL.md` | title, thumbnail frame, description, tags, each citing a teardown |
+
+A check that cannot run is not a pass. If a gate has no baseline or no input, it returns a refusal that says what it could not measure.
+
+## 3. Mandatory defaults
+
+These are inherited, not decided per film. They live in the kit and the rules, not in prose:
+
+- The figure is one filled silhouette: `cmplib.solid_figure()`. `BULK = 1.35` in `stick()`. A contact shadow under the feet. Tapered limbs, one outline around the mass, arms keeping their own edge. A thicker capsule is still a capsule: do not raise BULK to make a body read.
+- The set is three planes, not one wall: back, mid, ground, each able to hold or move alone.
+- Type is one family, two weights (Noto Sans Arabic). Floors live in `skills/gate_rules.src.json`.
+- The bright-run measure is the figure measure. `char_scale` is not: it latches onto HUD type. Do not quote `char_scale` as evidence about a figure.
+
+Thresholds are not copied here, because a copy drifts. The authority is `skills/gate_rules.src.json`, compiled into `skills/rules.json`; `gate.py` and `build/plan.py` read only the compiled file and refuse to run when a rule they need is missing. Read the value there, not from a doc.
+
+## 4. Who owns what
+
+| stage | owner file |
+|---|---|
+| measure the source | `skills/video-deconstruction/SKILL.md`, `build/deconstruct.py` |
+| the bar | `skills/studio-standard/SKILL.md` |
+| idea, hook, beats, captions | `skills/story-and-hook/SKILL.md` |
+| where the premise comes from | `skills/creative-script/SKILL.md` |
+| the shot spec | `skills/scene-description/SKILL.md` |
+| the frame, the cast, the set, the camera, the light | `skills/drawing-and-colour`, `character-design`, `production-design`, `cinematography`, `lighting`, `colour-and-grade` |
+| motion | `skills/movement-and-animation/SKILL.md` |
+| the code path | `skills/render-pipeline/SKILL.md`, `build/studio.py`, `build/cmplib.py` |
+| the cut and the sound | `skills/edit-and-rhythm`, `skills/sound-and-music`, `skills/voice-and-captions-sync`, `skills/audio-synthesis-foley` |
+| the verdict | `skills/qa-gate/SKILL.md`, `gate.py`, `build/density_check.py`, `build/score.py` |
+| the packaging | `skills/marketing-and-distribution/SKILL.md` |
+| the crew | `agents/README.md`, `workflows/studio-pipeline/PIPELINE.md`, `workflows/studio-pipeline/GATES.md` |
+
+One artifact, one owner. Two writers on one file is the most expensive mistake in this repo.
+
+## 5. What a change must not break
+
+- **Never lower a rule to let a film through.** If a rule is wrong for a lane, change the rule, write down why in `skills/CHANGELOG.md`, and let it show in the library digest.
+- **After any change inside `skills/`:** `python3 skills/build_rules.py` then `python3 skills/build_manifest.py`. CI runs `build_manifest.py --check` and fails on a stale manifest.
+- **After anything that changes a count:** `python3 build/make_stats.py` (it writes `site/stats.json` and the README block; `--check` fails CI on drift).
+- **After adding, renaming or removing a skill, workflow, script or doc:** update `INDEX.json`, then `python3 docs/build_index.py`.
+- **Never edit generated files by hand:** `skills/rules.json`, `skills/MANIFEST.md`, `INDEX.md`, `INDEX.ar.md`, the README stats block, `site/stats.json`.
+- **Nothing publishes.** No upload, no post, no message to a client without the owner's word.
+- **No number without a measurement**, and no claim of "matches" before the measurement exists.
+
+## 6. When something fails
+
+Read the refusal, not the summary. `gate.py` names the check and the file it failed against. `build/motion_qa.py` names the joint. `build/density_check.py` names the axis. The gap between our films and their sources is measured in `skills/art-direction/GAP-STUDY.md`; the current guarantee is the top entry of `skills/CHANGELOG.md`.
+
+## 7. Where the rest is
+
+`INDEX.json` is the full list: every entry with what it does, its inputs, its outputs, when to use it and when not, and which one wins where two overlap. `INDEX.md` is the same map for a person, in English; `INDEX.ar.md` in Arabic. `AGENT_PLAYBOOK.md` is the engineering memory behind the rules.

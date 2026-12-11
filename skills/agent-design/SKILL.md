@@ -1,0 +1,78 @@
+---
+name: agent-design
+description: Design the production crew as agents: who owns what artifact, in what order, with what input and output format, and how the work is checked between steps. Load it when setting up a pipeline, a series, or any film big enough to split across agents. It is the DAG and the handoff contracts, not the craft.
+---
+
+# Agent design
+
+A production that is split across agents fails at the seams, not in the craft. So design the seams: one owner per artifact, one format per artifact, and a check at each handoff.
+
+Contributes to studio-standard: the crew table, and gate G5's evidence trail.
+
+## 1. One artifact, one owner
+
+Every file in the film has exactly one agent that writes it and everyone else reads it. Two writers on one file is the most expensive mistake in a pipeline.
+
+| Artifact | Owner | Format | Consumers |
+|---|---|---|---|
+| brief.md | story-and-hook | the one line, audience, promise | everyone |
+| script.md | story-and-hook | beat table: t, caption, picture job, sound cue | production-design, edit |
+| cast.md | character-design | shapes, expressions, drawing functions | movement, production |
+| stage.md | production-design | named states, prop list, scale | cinematography, render |
+| shots.md | cinematography | the six-layer table | lighting, movement, edit |
+| timeline.json | render-pipeline | machine-readable: shots, cues, captions | render, audio, qa |
+| mix.wav | sound-and-music | stems plus a level log | render, qa |
+| film.mp4 | render-pipeline | 1080x1920, 30fps | qa, the client |
+| qa.md | qa-gate | gate results with evidence | the client |
+
+## 2. The DAG
+
+```
+idea -> brief -> script -> cast + stage -> shots -> timeline -> frames -> mix -> mux -> qa -> deliver
+```
+
+Rules:
+
+- **A node starts only when its input artifact exists and is final.** Re-planning a finished node is how a pipeline loses a day.
+- **Parallel where independent**: cast and stage can run together; frames and mix can run together because both read the same timeline.
+- **One integration point**: the timeline. Everything downstream reads it, nothing downstream invents its own copy of a time.
+
+## 3. Handoff contracts
+
+A handoff is a file plus a one-line summary. Never a conversation. Each handoff states:
+
+1. What was produced (path).
+2. What the receiver must not change.
+3. What is uncertain.
+4. What the receiver owes back.
+
+The last one is the one everybody forgets, and it is the one that makes a pipeline feel like a team.
+
+## 4. Verification between agents
+
+- The receiver verifies the input against its own needs before starting, and reports a mismatch immediately rather than improvising a fix.
+- **A report of "done" is not evidence.** Evidence is the artifact plus a measurement: a frame, a timestamp, a level, a count.
+- Every agent reports failures with the frame or timestamp, never with an adjective.
+- If an agent cannot do its job, it says so in one line with what it tried. Silence is the only unacceptable output.
+
+## 5. Bounded retries
+
+- One fix round per gate. Fix everything found in one pass, then check once more.
+- After the second check, anything bigger than a level or a frame goes to the client as a stated limitation, not a silent rewrite.
+- Never re-render a whole film to fix one shot. The frame function is deterministic; render the shot.
+
+## 6. Scaling to a series
+
+For a series, the agents stay and the inputs change:
+
+- The **standard and the crew are fixed**; the idea, script and cast vary per episode.
+- Keep `episodes.md`: number, one line, hook type, mechanism, echo line, runtime. It is the series' memory and it is how you avoid shipping the same film five times.
+- Reuse the drawing functions and the stage kit across episodes; never reuse the story.
+
+## 7. Your check
+
+- Every artifact has one owner, one path, one format.
+- The DAG has no cycles and no orphan inputs.
+- Each handoff has a stated "what you owe back".
+- Every agent's report contains a measurement, not an opinion.
+- Retries are bounded and the client hears about anything unresolved.

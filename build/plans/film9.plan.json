@@ -1,0 +1,61 @@
+{
+ "film": "film9",
+ "source_video": {
+  "id": "fCuHLv8N8LM",
+  "views": "1096842",
+  "structure": "33.12s wordless split-screen comparison, 0 cuts, water rising, two panels, payoff question at 28.7s",
+  "in_our_teardowns": true
+ },
+ "what_is_ours": "Our own room, our own two characters and our own obstacle: a man carrying a leaking bucket while the water rises around him, against a man who keeps dialling a dead phone. Nothing is drawn from the source except the two-panel comparison shape.",
+ "idea": "Two figures in one flooded room with one exit: one works the problem, one waits for rescue. The film never says which is right; the water says it.",
+ "hook": "WHICH ONE ARE YOU?",
+ "cited": [
+  "story-and-hook/L5",
+  "story-and-hook/L2",
+  "edit-and-rhythm/L3",
+  "edit-and-rhythm/L9"
+ ],
+ "cited_rules": [
+  {
+   "id": "story-and-hook/L5",
+   "skill": "story-and-hook",
+   "discipline": "script",
+   "text": "Sales lane: open with the challenge in three words as the first caption (\"Sell me this pen.\" at 0.7 s of 27.6 s, also the title). Show a failing answer first (features: \"It's an amazing pen, for professionals\") and the winning answer last (create the need: \"Write your name down on that napkin\", final seconds). The viewer learns the rule by seeing the failure and the win side by side, never by being told it.",
+   "source": "p9O7gTVIf6Q",
+   "views": "43M views"
+  },
+  {
+   "id": "story-and-hook/L2",
+   "skill": "story-and-hook",
+   "discipline": "suspense",
+   "text": "Hold the outcome of the story until the last 10% of the length. The viewer gets the setup (score), the odd detail (guessing a pattern), the feeling (biggest idiot in the world) and only then the reframing. Never state the moral before the story has been told.",
+   "source": "8TRNiaYDchM",
+   "views": "40M views"
+  },
+  {
+   "id": "edit-and-rhythm/L3",
+   "skill": "edit-and-rhythm",
+   "discipline": "directing",
+   "text": "Cut on every change of speaker: 17 cuts in 27.6 s (one about every 1.5 s), each cut to the face of whoever is about to speak, so the viewer always sees the reaction of the person being sold to. Never hold one face for more than about 4 s (longest gap between cuts here is 4.4 s at 9.2 to 13.6 s).",
+   "source": "p9O7gTVIf6Q",
+   "views": "43M views"
+  },
+  {
+   "id": "edit-and-rhythm/L9",
+   "skill": "edit-and-rhythm",
+   "discipline": "edit",
+   "text": "Wordless animation: 34 visual changes in 15.9 s, but only four of them are scene changes (0.97, 3.89, 6.49, 7.09 s, diffs of 61 to 92); the other thirty are character movement against a static background, diffs of 12 to 18. The rhythm comes from movement, not from cutting, so the film never feels fast even though something changes every 0.45 s.",
+   "source": "nh37LqGWfwU",
+   "views": "28M views"
+  }
+ ],
+ "library": {
+  "path": "skills/rules.json",
+  "rules_sha256": "7bf78089628f83a0b0c213c79f6045eb4893211d33539661f28254a31da6721a",
+  "rules_file_sha256": "5780b8d384e4854009e212edf50c6598e71e9f4fc2cb7cc00c4ad1b14dd01bc8",
+  "version": "2026-12-11.12",
+  "generated_at": "2026-12-11 17:14:23",
+  "rule_count": 160
+ },
+ "created_at": "2026-12-11 17:42:07"
+}

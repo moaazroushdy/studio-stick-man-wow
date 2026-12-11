@@ -1,0 +1,370 @@
+{
+ "version": "2026-12-12.1",
+ "note": "Authored threshold rules for gate.py. Edit here, then run skills/build_rules.py to regenerate skills/rules.json. gate.py refuses to run if a rule it needs is missing from rules.json.",
+ "rules": [
+  {
+   "id": "gate.length_s",
+   "value": [
+    15,
+    60
+   ],
+   "unit": "s",
+   "skill": "story-and-hook",
+   "why": "One idea per film fits in 15-60s. Shorter and there is no room for a setup and a payoff; longer and the one idea is padded."
+  },
+  {
+   "id": "gate.min_height_px",
+   "value": 1280,
+   "unit": "px",
+   "skill": "studio-standard",
+   "why": "Phone-native vertical means at least 720x1280 before upload, so the platform does not upscale a soft file."
+  },
+  {
+   "id": "gate.hook_motion_s",
+   "value": 0.5,
+   "unit": "s",
+   "skill": "story-and-hook",
+   "why": "A muted scroller decides in the first half second. The picture has to move before that."
+  },
+  {
+   "id": "gate.hook_caption_s",
+   "value": 0.8,
+   "unit": "s",
+   "skill": "studio-standard",
+   "why": "First caption inside the opening beat, so a muted viewer gets words almost immediately."
+  },
+  {
+   "id": "gate.max_still_s",
+   "value": 3.0,
+   "unit": "s",
+   "skill": "edit-and-rhythm",
+   "why": "A held still picture reads as a stall, not a beat. Three seconds is the longest a short can sit on one image without a change of state. DEFINITION CHANGED 11 Dec 2026: \"still\" used to mean whole-frame mean pixel difference under 1.0, which on a dark frame with a small moving subject reads a working panel as frozen (measured: 4.4% of the picture moving every frame while the mean sat at 0.26-1.78). It now means moving area under 0.5% of the picture. The 3.0 s window is unchanged. The check prints the moving area inside the longest still window on every run so a film that scrapes over 0.5% is visible as scraping."
+  },
+  {
+   "id": "gate.max_gap_s",
+   "value": 7.0,
+   "unit": "s",
+   "skill": "edit-and-rhythm",
+   "why": "Something on screen must change state at least every seven seconds, even inside a single shot."
+  },
+  {
+   "id": "gate.max_caption_dwell_s",
+   "value": 3.0,
+   "unit": "s",
+   "skill": "studio-standard",
+   "why": "A caption held past three seconds is a still page, not a subtitle."
+  },
+  {
+   "id": "gate.caption_max_chars",
+   "value": 32,
+   "unit": "chars",
+   "skill": "studio-standard",
+   "why": "One line on a 1080-wide frame at readable size. Longer wraps and eats the safe area."
+  },
+  {
+   "id": "gate.poster_ink_pct",
+   "value": 10.0,
+   "unit": "% of frame",
+   "skill": "studio-standard",
+   "why": "Frame 0 is the feed thumbnail. Under ten percent of the frame carrying content means an empty stage."
+  },
+  {
+   "id": "gate.safe_bottom_pct",
+   "value": 15.0,
+   "unit": "% of height",
+   "skill": "studio-standard",
+   "why": "Platform UI (caption, buttons, progress) covers the bottom of the frame. Captions must sit above it."
+  },
+  {
+   "id": "gate.min_subject_contrast",
+   "value": 1.5,
+   "unit": "ratio",
+   "skill": "lighting",
+   "why": "The subject has to separate from the stage. Below 1.5:1 on a phone in daylight it reads as one flat shape."
+  },
+  {
+   "id": "gate.min_text_contrast",
+   "value": 4.5,
+   "unit": "ratio",
+   "skill": "studio-standard",
+   "why": "WCAG AA for text. On-screen words must be readable at arm's length in daylight."
+  },
+  {
+   "id": "gate.lufs",
+   "value": [
+    -16.0,
+    -12.0
+   ],
+   "unit": "LUFS",
+   "skill": "sound-and-music",
+   "why": "The band platforms normalise to. Quieter gets turned up with the noise; louder gets turned down and squashed."
+  },
+  {
+   "id": "gate.peak_dbfs",
+   "value": -0.3,
+   "unit": "dBFS",
+   "skill": "sound-and-music",
+   "why": "Headroom so lossy encoding does not clip the peak."
+  },
+  {
+   "id": "gate.clipped_share_max",
+   "value": 0.001,
+   "unit": "share of samples",
+   "skill": "sound-and-music",
+   "why": "Any real clipping is audible as crackle on phone speakers."
+  },
+  {
+   "id": "gate.accent_ratio",
+   "value": 3.0,
+   "unit": "x median flux",
+   "skill": "sound-and-music",
+   "why": "An accent counts as heard when spectral flux near the change is three times the film's own median, not an absolute level."
+  },
+  {
+   "id": "gate.accent_share",
+   "value": 0.7,
+   "unit": "share of changes",
+   "skill": "sound-and-music",
+   "why": "At least seven in ten picture changes must land with a sound, or the edit reads as silent film with a soundtrack over it."
+  },
+  {
+   "id": "gate.letterbox_max_bar_pct",
+   "value": 35.0,
+   "unit": "% of height",
+   "skill": "qa-gate",
+   "why": "Padded landscape inside a vertical frame is a letterbox. Over a third of the height in black bars is a defect, not a style."
+  },
+  {
+   "id": "gate.freeze_s",
+   "value": 2.5,
+   "unit": "s",
+   "skill": "qa-gate",
+   "why": "ffmpeg freezedetect duration. A whole-frame freeze longer than this is a render fault."
+  },
+  {
+   "id": "gate.plan_requires_source",
+   "value": true,
+   "unit": "bool",
+   "skill": "story-and-hook",
+   "why": "The user's standing rule: a film starts from a named, proven video with its view count and reuses that video's idea structure. The rules library says how to build; it does not say what to say. A plan with no source video, or with a source we have not measured ourselves, is refused: a new video earns its place by being torn down first (teardowns/ + addlesson.py), which is cheap next to a film nobody wanted."
+  },
+  {
+   "id": "gate.details_law_fields",
+   "value": [
+    "environmental_pressure",
+    "micro_action",
+    "motif"
+   ],
+   "unit": "plan fields",
+   "skill": "cinematography",
+   "why": "A principal shot with none of the three reads as a diagram. The plan names which of the three the film carries before any asset is built."
+  },
+  {
+   "id": "gate.ar_ai_tells_file",
+   "value": "skills/creative-script/references/ar-ai-tells.src.json",
+   "unit": "path",
+   "skill": "creative-script",
+   "why": "An Arabic channel that sounds machine-written loses before the picture is judged. Every on-screen Arabic string is scanned against this list."
+  },
+  {
+   "id": "gate.listen_md_required",
+   "value": true,
+   "unit": "bool",
+   "skill": "sound-and-music",
+   "why": "A film with sound is not finished until someone listened to it at three timestamps and wrote down what was heard. The gate refuses a film with audio and no LISTEN.md."
+  },
+  {
+   "id": "gate.rolling_min_rotation_deg",
+   "value": 12.0,
+   "unit": "deg",
+   "skill": "movement-and-animation",
+   "why": "A surface that does not turn about its own axis reads as sliding, however much it moves. Measured by angular cross-correlation of the texture about the object's centre between two sampled frames; below this floor the object is dragged, not rolled."
+  },
+  {
+   "id": "gate.rolling_rate_tolerance_pct",
+   "value": 45.0,
+   "unit": "%",
+   "skill": "movement-and-animation",
+   "why": "Rolling without slipping means one full turn per circumference of travel. Measured rotation must agree with travel/radius within this tolerance, or the object is spinning in place or sliding. Set wide because the measurement is coarse on a small prop, never narrow to let a film pass."
+  },
+  {
+   "id": "gate.pose_tolerance",
+   "value": {
+    "head_frac": 0.06,
+    "centroid_up": 0.06,
+    "spread": 0.18,
+    "leg_split_frac": 0.15
+   },
+   "unit": "abs",
+   "skill": "character-design",
+   "why": "Where a film replicates a measured source, the principal body pose is measured on the source frames and on the replica by the same code: head-centre height, centroid height, figure spread, and the share of the leg region where two separate legs are visible. The old metric measured the tilt of a blob that included the arms, so a crouch passed. leg_split_frac is the one that separates a folded stance from a braced one."
+  },
+  {
+   "id": "gate.knee_min_clearance_px",
+   "value": 24.0,
+   "unit": "px",
+   "skill": "movement-and-animation",
+   "why": "A knee closer than 24 px to the ground reads as kneeling. That is the exact defect the user rejected on 11 Dec: 'the man is sitting down pushing'."
+  },
+  {
+   "id": "gate.push_hip_min_px",
+   "value": 120.0,
+   "unit": "px",
+   "skill": "movement-and-animation",
+   "why": "Hip height while pushing, raised from 115 to the user's 120-128 band on 11 Dec so the brace reads as a straight diagonal rather than a kneel."
+  },
+  {
+   "id": "gate.trailing_leg_ext",
+   "value": [
+    0.9,
+    0.95
+   ],
+   "unit": "fraction of reach",
+   "skill": "movement-and-animation",
+   "why": "The trailing leg drives out behind the pusher at 90 to 95 percent of full reach: braced, not tucked."
+  },
+  {
+   "id": "gate.trailing_knee_clearance_px",
+   "value": 36.0,
+   "unit": "px",
+   "skill": "movement-and-animation",
+   "why": "Clearance under the trailing knee, raised from 35 to the user's 36 px floor on 11 Dec."
+  },
+  {
+   "id": "gate.foot_slip_max_px",
+   "value": 6.0,
+   "unit": "px",
+   "skill": "movement-and-animation",
+   "why": "A planted stance foot travels backward at exactly the scroll rate. More than 6 px of slip between samples is the foot skating, which motion_qa reports as a defect."
+  },
+  {
+   "id": "gate.stone_rot_min_deg",
+   "value": 360.0,
+   "unit": "deg",
+   "skill": "movement-and-animation",
+   "why": "Cumulative rotation of the stone during the rolling phase, measured from the builder's own prop rotation. Below one full turn the eye reads a dragged ball, which is what the user saw at 14:27. The look bar he set is 1000 deg; this is the floor the gate refuses below."
+  },
+  {
+   "id": "gate.stone_rot_rate_deg_s",
+   "value": [
+    75.0,
+    110.0
+   ],
+   "unit": "deg/s",
+   "skill": "movement-and-animation",
+   "why": "Rate the stone must turn at while rolling, in every 3 s sub-window of the rolling phase. Below 75 the eye reads a heavy drag, above 110 it reads a wheel spun by hand. Set by the user on 11 Dec."
+  },
+  {
+   "id": "gate.stone_turns_min",
+   "value": 2.5,
+   "unit": "turns",
+   "skill": "movement-and-animation",
+   "why": "At least two and a half full turns between day 46 and day 100, easing to a clean stop exactly at 20 s."
+  },
+  {
+   "id": "gate.roll_window_s",
+   "value": 3.0,
+   "unit": "s",
+   "skill": "qa-gate",
+   "why": "Temporal properties are measured in sub-windows of this length across the whole span. A check that samples one window certifies only that window: the stone froze for the last five seconds and the single-window check passed it."
+  },
+  {
+   "id": "gate.roll_window_dead_deg",
+   "value": 15.0,
+   "unit": "deg",
+   "skill": "qa-gate",
+   "why": "A 3 s window of the rolling phase that turns less than this is dead, whatever the cumulative total says."
+  },
+  {
+   "id": "gate.walk_step_span_px",
+   "value": 84.0,
+   "unit": "px",
+   "skill": "movement-and-animation",
+   "why": "Step span the walk needs between day 75 and day 98, with clear alternating legs and opposite arm swing, settling at day 100."
+  },
+  {
+   "id": "gate.source_top_panel_blur",
+   "value": 1.3,
+   "unit": "grey levels per frame at 30 fps",
+   "skill": "qa-gate",
+   "why": "The source's own top-panel motion rate, measured off its frames with a 3x3 blur before differencing (0.649 at 60 fps, doubled to 30 fps). This replaces the invented 0.75 floor: a check that says '0.44 of the source' is traceable, a check that says 'under 0.75' is a number nobody can defend."
+  },
+  {
+   "id": "gate.source_first_motion_s",
+   "value": 0.23,
+   "unit": "s",
+   "skill": "qa-gate",
+   "why": "The source's own first-motion time, same definitions. Our film is reported as a ratio to it rather than against a cap we chose."
+  },
+  {
+   "id": "gate.source_longest_still_s",
+   "value": 0.21,
+   "unit": "s",
+   "skill": "qa-gate",
+   "why": "The source's own longest still stretch, same definitions: it never holds a frame for a fifth of a second. Our 3.0 s cap was generous by comparison and is replaced by this as the reference."
+  },
+  {
+   "id": "gate.motion_ratio_min",
+   "value": 1.0,
+   "unit": "ratio of the source",
+   "skill": "qa-gate",
+   "why": "Acceptance is the source's own rate, not a fraction of it: the gate reports our top-panel rate as a fraction of the source's and passes at parity. Set this way on the user's instruction of 11 Dec after the invented 0.75 floor cost a day."
+  },
+  {
+   "id": "gate.min_roll_deg_per_3s",
+   "value": 45.0,
+   "unit": "deg/3s",
+   "skill": "movement-and-animation",
+   "why": "Every 3-second sliding window inside a rolling phase must visibly rotate (above 45 deg), so a prop cannot creep for five seconds and still pass a whole-roll total. From his studioV3 archive, 11 Dec."
+  },
+  {
+   "id": "gate.max_panel_still_s",
+   "value": 2.0,
+   "unit": "s",
+   "skill": "edit-and-rhythm",
+   "why": "In continuous stacked-panel comparisons, neither panel may stall silently while the other moves. From his studioV3 archive, 11 Dec."
+  },
+  {
+   "id": "gate.min_source_motion_ratio",
+   "value": 0.5,
+   "unit": "ratio",
+   "skill": "studio-standard",
+   "why": "WARNING LINE ONLY, not the acceptance rule. His archive sets 0.50 of the source's motion energy as the floor; the user said at 15:49 on 11 Dec that a check which flatters us is worse than no check and that he wants the film at or near 1.0 of the source. gate.motion_ratio_min = 1.0 remains the active line; this key is reported as a warning so the number is visible without loosening the gate."
+  },
+  {
+   "id": "gate.comparison_min_length_s",
+   "value": 10,
+   "why": "A comparison film replicates a source, and the sources in this lane run 14 to 33 s. This floor is a LOOSENING, from 15 s to 10 s, and it is taken because the lane's sources are shorter, not because the films are better. Say it that way whenever the number is quoted. It applies only to the comparison lane, and only when the source's length is on file in profiles/<id>.json: the gate reads the length from the profile and fails when it is absent, so a film can no longer pass this check by declaring its own source length in the plan.",
+   "skill": "qa-gate",
+   "kind": "threshold"
+  },
+  {
+   "id": "gate.comparison_length_tolerance_s",
+   "value": 0.6,
+   "why": "How far a comparison film's runtime may sit from the source's measured length, read from profiles/<id>.json. The film is a replication, so the runtime is a parity question, not a preference. A plan's own source_video.length_s is documentation: the gate fails the film when it disagrees with the profile by more than 0.1 s.",
+   "skill": "qa-gate",
+   "kind": "threshold"
+  },
+  {
+   "id": "gate.comparison_state_change_tolerance",
+   "value": 1,
+   "why": "Tolerance on the 0-cut change-point check in the comparison lane. That check is a SELF-CONSISTENCY check, not a parity check: it compares the picture's measured change points to the number of state_changes the plan declares, and the source's own change points have not been measured for any of films 10 to 12, whose profiles carry calibrated_motion: null because no frames of those sources were captured. It catches a film that drifts from its own claim. It cannot catch a claim that is wrong about the source, and it must be named that way wherever its result is reported.",
+   "skill": "qa-gate",
+   "kind": "threshold"
+  },
+  {
+   "id": "gate.max_gravel_radius_px",
+   "value": 6.0,
+   "unit": "px",
+   "skill": "depth-texture-3d",
+   "why": "Keep scrolling micro-gravel particles <= 6px radius (<= 12px diameter) over brushed ground so floor textures look cinematic rather than giant flat dots."
+  },
+  {
+   "id": "gate.max_vo_speed_ratio",
+   "value": 1.08,
+   "unit": "x",
+   "skill": "voice-and-captions-sync",
+   "why": "Never speed up spoken voiceover past 1.08x to force fit a visual beat."
+  }
+ ]
+}

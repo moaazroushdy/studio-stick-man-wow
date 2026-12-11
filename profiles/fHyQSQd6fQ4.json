@@ -1,0 +1,72 @@
+{
+ "id": "fHyQSQd6fQ4",
+ "title": "Mindset Is Everything #motivation #mindset #selfimprovement",
+ "views": 20543478,
+ "views_note": "rounded from the teardown capture 2026-12-10; re-read on the page before citing",
+ "measured_from": "teardowns/fHyQSQd6fQ4/data.json + sheets 3 + sheet0 read 2026-12-11 11:59 Cairo",
+ "profile": {
+  "length_s": 13.3,
+  "native": "480x854",
+  "hard_cuts": 0,
+  "cut_interval_s": 13.32,
+  "cut_times_first20": [],
+  "median_motion": 2.69,
+  "biggest_late_changes": [
+   [
+    7.75,
+    10.8,
+    58.2
+   ],
+   [
+    7.83,
+    10.7,
+    58.8
+   ],
+   [
+    8.55,
+    9.6,
+    64.3
+   ]
+  ],
+  "audio_rms_mean": 0.159,
+  "silent_share": 0.04,
+  "panels": {
+   "count": 1,
+   "layout": "single scene",
+   "same_stage": true
+  },
+  "shared_counter": {
+   "present": false
+  },
+  "captions": {
+   "lines": 1,
+   "position": "top, persistent for the whole film",
+   "text": "POV: To Achieve Something Big, You Must Cut The Noise and FOCUS On Your Mindset."
+  },
+  "first_frame": {
+   "content": "illustrated classroom, warm sepia, a hand with a pencil in the foreground, top line and UNSTOPPABLE label already on screen",
+   "text_on_frame_0": true
+  },
+  "payoff_s": 7.75,
+  "payoff_pct": 58.2,
+  "payoff_note": "the state change (the burst) lands inside the last third; the biggest frame change measured at 58.2% is a scene emphasis change, not the payoff line",
+  "end_card": {
+   "present": false,
+   "text": null
+  },
+  "sheets": [
+   "teardowns/fHyQSQd6fQ4/sheet0.jpg",
+   "teardowns/fHyQSQd6fQ4/sheet1.jpg",
+   "teardowns/fHyQSQd6fQ4/sheet2.jpg"
+  ],
+  "on_screen_text": [
+   "persistent top line (POV ... FOCUS On Your Mindset.)",
+   "bottom label UNSTOPPABLE"
+  ],
+  "visual_style": {
+   "medium": "hand-drawn illustration, warm sepia palette, single room",
+   "foreground": "a hand and pencil",
+   "turn": "a small white burst over the head at the change of state"
+  }
+ }
+}

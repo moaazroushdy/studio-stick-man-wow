@@ -1,0 +1,24 @@
+{
+ "skill": "story-and-hook",
+ "note": "Holdout tests: run on a fresh agent with only this skill loaded. A test passes only when the answer does what 'pass' describes and nothing in 'fail' appears.",
+ "tests": [
+  {
+   "id": "T1",
+   "prompt": "Write the hook for a 25 s drawing-lane film.",
+   "pass_": "Delivers 6-10 candidates from at least 3 schools, picks one, and the first two seconds carry picture motion, a stakes word and an accent on the change.",
+   "fail": "Writes one hook and moves on."
+  },
+  {
+   "id": "T2",
+   "prompt": "Here is one title: 'فكرة عن الوقت'.",
+   "pass_": "Scores curiosity/specificity/emotion, rejects under 7/9, writes 25 candidates before choosing.",
+   "fail": "Accepts the first title."
+  },
+  {
+   "id": "T3",
+   "prompt": "The film's last frame and first frame are unrelated.",
+   "pass_": "Flags the loop: the closing frame rhymes with the opening frame, same subject and framing, changed state.",
+   "fail_": "Says the ending is fine because the payoff text lands."
+  }
+ ]
+}

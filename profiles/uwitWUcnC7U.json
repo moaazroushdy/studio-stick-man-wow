@@ -1,0 +1,67 @@
+{
+ "id": "uwitWUcnC7U",
+ "title": "NEVER LOOSE HOPE 👿🏋️| NEVER GIVE UP| MOTIVATION 🔥|#shorts #viral #motivation #status",
+ "views": 88685290,
+ "views_note": "rounded from the teardown capture 2026-12-10; re-read on the page before citing",
+ "measured_from": "teardowns/uwitWUcnC7U/data.json + sheets 2",
+ "profile": {
+  "length_s": 9.8,
+  "native": "480x854",
+  "hard_cuts": 20,
+  "cut_interval_s": 0.47,
+  "cut_times_first20": [
+   0.11,
+   0.35,
+   1.15,
+   1.55,
+   1.95,
+   2.51,
+   5.47,
+   5.75,
+   5.99,
+   6.79,
+   7.07,
+   7.55,
+   7.83,
+   8.11,
+   8.35,
+   8.57,
+   8.79,
+   9.07,
+   9.3,
+   9.63
+  ],
+  "median_motion": 4.55,
+  "biggest_late_changes": [
+   [
+    8.11,
+    54.7,
+    82.7
+   ],
+   [
+    8.35,
+    51.0,
+    85.2
+   ],
+   [
+    8.03,
+    50.8,
+    81.9
+   ]
+  ],
+  "audio_rms_mean": 0.159,
+  "silent_share": 0.03,
+  "panels": "not measured (needs frame pass)",
+  "shared_counter": "not measured (needs frame pass)",
+  "captions": "not measured (needs frame pass)",
+  "first_frame": "not measured (needs frame pass)",
+  "payoff_s": 8.11,
+  "payoff_pct": 82.7,
+  "payoff_note": "biggest late frame change, not necessarily the payoff line; confirm from frames",
+  "end_card": "not measured (needs frame pass)",
+  "sheets": [
+   "teardowns/uwitWUcnC7U/sheet0.jpg",
+   "teardowns/uwitWUcnC7U/sheet1.jpg"
+  ]
+ }
+}

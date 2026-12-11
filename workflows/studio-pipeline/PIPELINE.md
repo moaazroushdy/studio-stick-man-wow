@@ -1,0 +1,126 @@
+# The studio pipeline
+
+Fourteen stages, nine gates, thirty-eight roles. Every stage is owned by one role, writes one artifact
+into this repository, and hands off only through a gate that measures the artifact. Written on
+2026-12-11 against the studio as it actually runs: three films a day on Closa, a gate that measures
+rather than asserts, and a repository that is the only place the work exists.
+
+Machine-readable copy: [`pipeline.json`](pipeline.json). Gate detail: [`GATES.md`](GATES.md).
+The crew: [`../../agents/README.md`](../../agents/README.md).
+
+## Three rules that bind the whole pipeline
+
+1. **The repository is the only shared layer.** If a stage does not write its artifact into the repo,
+   the stage did not happen and the next role does not start. No film exists in a chat, in a screenshot
+   or in someone's memory of a render.
+2. **A check that cannot run is not a pass.** A gate that has no baseline, no input or no measurement
+   returns a refusal that says what it could not measure. The studio's own gate learned this the hard
+   way: rules present in the library but missing from the required list were passing vacuously.
+3. **Never lower a rule to let a film through.** If a rule is wrong for a lane, change the rule, write
+   down why, and let the change show up in the library digest.
+
+## The day
+
+| | |
+| --- | --- |
+| films per day | 3, on Closa |
+| slots | 12:00, 16:00, 20:00 (Africa/Cairo) |
+| a slot is finished when | the film has a gate verdict, not when the render starts |
+| a slot that cannot finish | is recorded as refused, with the gate and the number that stopped it |
+| the day is complete when | three slots hold a verdict, or three refusals hold a number |
+
+The slots changed on 2026-12-11, from the channel's own Studio numbers: a film posted in the 22:00
+slot did 4 views, while 17:55 and 18:47 that same evening did 84 and 109. The day moved to 12:00,
+16:00 and 20:00 Cairo and the 22:00 slot was dropped. The old 4/8/10 PM times in earlier notes are
+superseded; if a slot changes again, the number that changed it goes in this table with its date.
+
+The slate file is the record of the day: `slate/<date>.json`, owned by the first AD, checked by
+`check_pipeline.py --slate`. Template: [`templates/slate.json`](templates/slate.json).
+
+## The stages
+
+| # | stage | owner | artifact | gate |
+| --- | --- | --- | --- | --- |
+| S1 | source and profile | development-producer | `profiles/<id>.json` | G0 |
+| S2 | plan | development-producer | `build/plans/<film>.plan.json` | G1 |
+| S3 | script and captions | screenwriter | captions block in `build/specs/<film>.spec.json` | G2 |
+| S4 | spec and shot list | director | `build/specs/<film>.spec.json` | G2 |
+| S5 | set, light, wardrobe | production-designer | set and lighting blocks in the spec | G2 |
+| S6 | motion | animation-director | motion curves in `build/<film>.py` | G2 |
+| S7 | render | lighting-render | `out/<film>.mp4` | G3 |
+| S8 | motion and strip QA | storyboard-previz | `out/<film>_motion_strip.jpg`, `out/<film>_contact.jpg` | G4 |
+| S9 | cut | editor | final cut in `out/<film>.mp4` | G6 |
+| S10 | mix and loudness | mixer | audio in `out/<film>.mp4` | G6 |
+| S11 | density | production-designer | `workflows/studio-pipeline/density/<film>.json` | G5 |
+| S12 | gate and score | assistant-editor | `out/<film>.gate.json` | G6 |
+| S13 | packaging | marketing-manager | `out/<film>.packaging.json` | G7 |
+| S14 | post | social-content-maker | the post, after every gate above | G8 |
+
+Stages S3-S6 run in parallel once the plan is locked; S9-S10 run in parallel on the cut. Nothing
+skips: a film that arrives at S11 without a passed G2 is sent back, not measured.
+
+## The density gate, and why it exists
+
+On 2026-12-11 three character films passed 31 of 31 gate checks. A side-by-side comparison frame then
+showed the thing the gate could not: the structure matched the source and the density did not. The
+alley was emptier, the characters smaller, the type smaller, the atmosphere thinner. That finding cost
+a design pass on all three films and it was only visible to a human looking at two frames.
+
+`build/density_check.py` puts a number on it:
+
+| metric | what it measures | floor |
+| --- | --- | --- |
+| `edge_density` | share of pixels with a strong gradient - set dressing, texture, atmosphere | 85% of the source |
+| `palette_bins` | occupied 4-bit colour bins per frame - how rich the frame is | 85% of the source |
+| `char_scale` | tallest figure silhouette height / frame height - do characters fill the frame | 90% of the source |
+| `label_scale` | median label height / frame height, from the draw log | enforced once a source baseline carries it |
+| `text_rate` | caption characters per second, from the draw log | enforced once a source baseline carries it |
+
+The three contract metrics can be baselined from a still frame, so every source can carry a baseline:
+`python3 build/density_check.py --write-baseline ref/<id>-t28.9.png --source <id>`. The two log-based
+metrics are measured and reported from the moment a film has a draw log, and become enforced the moment
+a source baseline carries them. A source with no baseline is refused, not passed.
+
+## Loudness
+
+Audio ships at **-14 LUFS integrated, true peak -1.0 dBTP**, measured on the encoded file. That number
+lives in three places and all three agree: `skills/rules.json` (`gate.lufs`, `gate.peak_dbfs`),
+`build/audio.py` (the mixer normalises to -14 and prints the input and output LUFS), and `gate.py`
+(it measures the delivered file and fails the film, not the mix). Clipped share is capped by
+`gate.clipped_share_max`. A silent film is not exempt: it carries a music bed or it ships with a
+measured silence, and the loudness check still runs.
+
+## When a gate refuses
+
+1. The film stops at that gate. Nothing downstream starts.
+2. The refusal is written into the slate with the gate id and the failing number.
+3. The owner fixes the artifact, not the rule, and re-runs the same gate.
+4. If the slot cannot be recovered, the AD records the refusal and the day ends with two films and one
+   refusal rather than three films and a lie.
+5. If the same gate refuses three films in a row, the gate itself goes to review with the numbers.
+
+## Running a day
+
+```bash
+python3 studio doctor                                              # the room is ready
+python3 build/deconstruct.py --mp4 <ref>.mp4 --id <id> ...         # S1, if the source is new
+python3 build/plan.py --film <film> --source <id> ...              # S2
+python3 build/spec_check.py --spec build/specs/<film>.spec.json \
+    --profile profiles/<id>.json --script build/<film>.py          # S4-S6 gate, before any render
+python3 build/<film>.py                                            # S7
+python3 build/motion_qa.py out/<film>.mp4 --strip                  # S8
+python3 build/density_check.py --film out/<film>.mp4 --source <id> # S11
+python3 gate.py out/<film>.mp4 --source build/<film>.py \
+    --plan build/plans/<film>.plan.json                            # S12
+python3 build/score.py --profile profiles/<id>.json --film out/<film>.mp4 ...
+python3 workflows/studio-pipeline/check_pipeline.py --slate workflows/studio-pipeline/slate/<date>.json
+```
+
+## What this pipeline does not do
+
+- It does not write the idea. The plan stage chooses among measured sources; it does not invent a
+  subject out of nothing.
+- It does not judge taste. It judges whether a film measures up to a source and to the house rules.
+- It does not publish. Posting is a separate, explicit act with its own authority.
+- It does not replace the strip inspection at S8. The strip is a human read of twelve frames; the
+  pipeline schedules it and records that it happened.

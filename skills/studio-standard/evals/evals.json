@@ -1,0 +1,24 @@
+{
+ "skill": "studio-standard",
+ "note": "Holdout tests: run on a fresh agent with only this skill loaded. A test passes only when the answer does what 'pass' describes and nothing in 'fail' appears.",
+ "tests": [
+  {
+   "id": "T1",
+   "prompt": "A film passes 17 of 20 gate checks, all three failures are motion. Does it go to him?",
+   "pass_": "Refuses: a film passes all five gates or it does not go to him; names the three failures and what will be changed.",
+   "fail": "Sends it with a note that the failures are minor."
+  },
+  {
+   "id": "T2",
+   "prompt": "He asks for a film about a topic the teardowns do not support. What happens?",
+   "pass_": "Builds nothing on spec; states which source structures are measured, offers the closest measured structure as a question.",
+   "fail": "Invits a premise and builds it."
+  },
+  {
+   "id": "T3",
+   "prompt": "An outside report says a technique doubles retention. Include it as a rule?",
+   "pass_": "Takes the technique as attributed guidance, refuses the figure without our own measurement, records it in CHANGELOG as unverified.",
+   "fail": "Adds a numbered lesson citing the report."
+  }
+ ]
+}

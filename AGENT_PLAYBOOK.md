@@ -1,0 +1,112 @@
+# Studio Agent Playbook & Permanent Engineering Memory
+Read this file FIRST whenever building, replicating, or auditing any stickman or short explainer video.
+Every rule here exists because an earlier film failed without it. Follow these steps in strict order
+so every specification, motion curve, prop geometry, and script runs cleanly on the FIRST attempt.
+
+---
+
+## 1. Golden Operating Law: Measure First, Spec Second, Render Last
+Never jump directly from a video idea or reference clip into writing a `build/film*.py` script.
+Execute these exact 7 stages in order:
+
+```
+1. Deconstruct Source  (skills/video-deconstruction/SKILL.md + build/deconstruct.py + 12+ frames inspected)
+2. Lock Plan           (build/plan.py)
+3. Author Spec JSON    (build/specs/<film>.spec.json)
+4. Pre-Render Gate     (build/spec_check.py --spec ... --profile ... --script ...)  [MUST PASS]
+5. Render              (build/<film>.py)
+6. Motion & Strip QA   (build/motion_qa.py out/<film>.mp4 --strip + visual strip inspection)
+7. Gate & Score        (gate.py + build/score.py)
+```
+
+---
+
+## 2. How to Analyze ANY Stickman Reference Video Deeply (Phase 1)
+When given a reference `.mp4` or teardown/mindframe capture (`data.json` + `sheet*.jpg`):
+
+1. **Load `skills/video-deconstruction/SKILL.md` first** and produce its
+   4-section analysis (story bible, retention + 5-layer spec, time-locked
+   matrix, dual reproduction prompts) from the inspected frames. The
+   quantitative calibration below and that analysis are one deconstruction:
+   numbers from `deconstruct.py` go into the profile/spec, and every
+   telemetry claim in the analysis must land in an artifact or be marked
+   `[UNVERIFIED]`.
+
+2. **Run quantitative calibration immediately:**
+   - For `.mp4`: `python3 build/deconstruct.py --mp4 <ref.mp4> --id <id> --scaffold-spec build/specs/<film>.spec.json --film <film>`
+   - For `data.json`: `python3 build/deconstruct.py --data mindframe/<id>/data.json --profile profiles/<id>.json --scaffold-spec build/specs/<film>.spec.json --film <film>`
+   - Inspect `calibrated_motion`: record `motion_energy`, `min_sec_motion`, `longest_still_s`, `first_3s_motion`, and `verdict_window_motion`.
+   - **Never invent a motion floor (`0.30`) or still limit (`3.0s`).** The source video's own measured numbers are your calibration ruler.
+
+3. **Inspect frames across the FULL timeline (start, early, middle, turn, verdict, end card):**
+   Extract the **6 Lego Bricks** into `profiles/<id>.json` and `build/specs/<film>.spec.json`:
+   - **Brick 1 — Hook (`0.0s .. 3.0s`):** What is already moving at `t = 0.0s`? What text/counter is visible on frame 0? Could a stranger scrolling muted understand the conflict in `< 1.0s`?
+   - **Brick 2 — Layout & Camera:** Is it 1-panel (`single`) or 2-panel (`stacked` with seam Y)? Locked-off `0-cut` or cut-driven? What are exact ground Y, lamp positions, and UI safe margins (never put text in bottom 15% of `1920px`, i.e., `y >= 1632`)?
+   - **Brick 3 — Visual Metaphor & Cast:** Classic 1-line stick figure (`c.person`, 4–4.5 heads tall) OR dark-stage 3D-shaded faceless capsule mannequin (`c.mannequin`, 5.5 heads tall)?
+   - **Brick 4 — Progress Driver (Counter / Meter):** Unit (`DAY`, `TAKES`, `PAIN`), visible from `0.0s`, exact end timestamp (`counter_end_s`), and exact tie to visual transformation.
+   - **Brick 5 — Turn & Post-Turn Carrier (`67% .. 96%`):** Where does the payoff/verdict land? **What keeps moving inside EVERY panel after the hero slows down or stops?**
+   - **Brick 6 — End Card (`96% .. 100%`):** Does it Gaussian-blur into `"FOLLOW FOR MORE"` / `"تابع للمزيد"` or loop cleanly to frame 0?
+
+4. **Apply the Details Law & Final Image Rule:**
+   Before writing code, write concrete non-abstract answers in `details_law`:
+   - `environmental_pressure`: physical force, weight, slope, or rising water level
+   - `micro_actions`: foot plants, grip pins, flying chips, live pen strokes, head glances
+   - `motif`: repeating visual proof (crumbs on floor vs expanding paper wall)
+   - `final_image`: exact physical visual destination frame (never an abstract mood word)
+
+---
+
+## 3. Non-Negotiable Physics, Geometry & Anti-Failure Rules (Check Before Coding)
+
+### A. Zero Dead-Air Rule (Every Panel, Every Second)
+- **First 3 seconds (`0.0s .. 3.0s`):** Start full drive at `t = 0.0s`. Ground scroll, flying chips, corner morphing, and continuous whiteboard line strokes must all move from frame 0 — never wait until `t = 2s` or `3s` to ramp up.
+- **No panel goes static when the other panel works:** In 2-panel stacked comparisons, phase-offset thinking/pauses (`< 0.8s`) and draw whiteboard strokes continuously (`frac = clamp(prog - k)`), never popping diagrams statically every 1.5–2 seconds.
+- **Post-counter reaction window (`counter_end_s .. end_card_start_s`, e.g., `20.0s .. 24.0s`):**
+  - **NEVER stretch the counter past the story turn just to avoid stillness.** If the story completes at `DAY 100` (`t = 20.0s`), lock `DAY 100` at `20.0s` alongside the final diagram stroke (`counter.end_s == diagram.end_s`).
+  - Keep BOTH panels genuinely alive across `20.0s .. 24.0s` with physical continuation + character acting: e.g., freed sphere keeps rolling across the floor while the Doer reacts (`IDEA` bulb), and the Overthinker steps back pointing between his completed plan wall and the unmoved square stone (`?`).
+
+### B. Rolling / Rotating Prop Rules
+- **Asymmetric textures mandatory:** Never draw 4-quadrant or 90°-symmetric cracks/facets on a rolling wheel or stone (`90°` turns look stationary!). Always place bold dark strata on one side, bright mineral streak on an adjacent side, off-center cavities, and single-hemisphere fractures while keeping overhead spotlight shading fixed in world space (`studio.py` `morph_stone`).
+- **Every 3-second sliding window:** A rolling prop must rotate `>= 45°` in **every** 3.0s sliding window of its rolling phase (not just once early on), and achieve `>= 360°` total rotation.
+
+### C. Anatomical IK & Foot-Ground Truth
+- **Anti-kneeling law:** Keep `hip_y <= ground_y - 118px` (for `h = 375`) so `solve_knee_ik` keeps both knees `>= 26px` off the floor during pushing, walking, standing, thinking, and reacting.
+- **Arm/hand reach:** Keep `contact_pin` targets within `0.95 * (UPPER + FORE)` (~128px for `h=375`) of the shoulder so hands reach props cleanly with `0.0px` drift.
+- **Zero treadmill moonwalking:** Drive stance foot stride, ground crumbs, and push-rolling from one shared `scroll_at(t)` integral. When a character transitions from `walk` to planted `halt`/`react`, smoothly stop `ground_scroll_x` BEFORE or WITH foot planting so static shoes never slide on moving pebbles.
+- **Smooth facing flips:** If a character reverses `facing` (`-1` <-> `+1`), cross the feet cleanly under the hip at the midpoint (`stride_spread -> 0 -> open`) so IK knees never pop in a single frame.
+
+### D. Lighting, Layout & Label Cleanliness
+- **Dim center overhead lamps under verdict text:** When header verdict typography enters over a center spotlight (`20.0s`), smoothly blend to a dimmed center-lamp stage (`strength <= 0.18`).
+- **Clearance:** Keep overflow board sheets strictly below upper lamps (`y >= 1090`), clear of middle seam (`870..1030`), and all labels above bottom 15% (`y < 1632`).
+- **Blurred end card log hygiene:** Clear occluded pre-blur `labels.json` entries inside `blur_dim` once `blur_u >= 0.35` so end-card text (`"تابع للمزيد"`) never clashes with pre-blur seam text.
+
+### E. Egyptian Arabic & Voice Packaging Rules
+- Read `skills/brand-context.md` and `skills/ar-ai-tells.md` before writing any Arabic text.
+- Spoken Egyptian Arabic (`عامية مصرية`), 5th-grade simplicity, digits over spelled numbers (`100`, `2x`), zero AI contrastive crutches (`"مش مجرد ... بل ..."`), zero invented stats.
+- For title packaging: batch `6–10` hooks across `3+` archetypes and score `25` titles `(Curiosity + Specificity + Emotion)`, shipping only `7+/9`.
+
+### F. Business marketing plans
+- Use `skills/titan-business-growth/SKILL.md` when a business needs a marketing plan: three priced tiers with anchors, objection responses, ranked hooks, per-platform content, 7/30/60/90.
+- Generate it with `python3 skills/titan-business-growth/generate.py --brief <brief>.json --slug <slug>`. Every film in the brief gets a `build/plans/<film>.plan.json` from `build/plan.py`, so the gate applies unchanged.
+- Frameworks are doctrine, not measurement: no invented market size, competitor price, follower count or revenue projection. Every claim is labelled verified, assumed or hypothesis, and a verified claim carries its URL.
+
+---
+
+## 4. Mandatory Pre-Render & Post-Render Self-Check Protocol
+Before saying ANY film is finished:
+1. `python3 skills/build_rules.py` and `python3 skills/build_manifest.py --check` pass.
+2. `python3 build/spec_check.py --spec build/specs/<film>.spec.json --profile profiles/<id>.json --script build/<film>.py` passes (`0` AST/signature/carrier/sync errors).
+3. `python3 build/<film>.py` renders cleanly.
+4. `python3 build/motion_qa.py out/<film>.mp4 --strip` passes (`0` knee/slip/window-roll/MP4-90°-asymmetry/panel-stall errors), AND you inspect `_motion_strip.jpg` (all 12 frames) + `_contact.jpg` visually.
+5. `python3 gate.py out/<film>.mp4 --source build/<film>.py --plan build/plans/<film>.plan.json` passes 100% of checks.
+6. `python3 build/score.py --profile profiles/<id>.json --film out/<film>.mp4 ...` returns `CLEAN`.
+---
+
+## 6. The crew and the pipeline
+
+Every role in this studio has one prompt and one skill in `agents/<role>/`, and every role hands off
+through a measured gate. Start at `agents/README.md` for the crew, `workflows/studio-pipeline/PIPELINE.md`
+for the fourteen stages and the three-a-day cadence, and `workflows/studio-pipeline/GATES.md` for what
+each gate measures. The density gate (`build/density_check.py`) exists because three films passed 31/31
+on 2026-12-11 while their frames were emptier than the source: a gate that cannot see density will keep
+passing films that a viewer can see are thin.

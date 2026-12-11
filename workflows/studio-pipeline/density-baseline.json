@@ -1,0 +1,44 @@
+{
+  "sources": {
+    "fCuHLv8N8LM": {
+      "measured_from": "ref/fCuHLv8N8LM-t28.9.png",
+      "measured_at": "2026-12-11",
+      "note": "source frame at 28.9s from ref/fCuHLv8N8LM-t28.9.png",
+      "metrics": {
+        "edge_density": 0.1445,
+        "palette_bins": 346,
+        "char_scale": 0.7958
+      }
+    },
+    "MBghiGJ6Gso": {
+      "measured_from": "ref/MBghiGJ6Gso-frame.png",
+      "measured_at": "2026-12-11",
+      "note": "source frame at 43.0 s captured from the live watch page, cropped to the picture area. char_scale here reads 0.9896 because the frame carries the source's own large DAY 365 type and the counters, and the silhouette measure takes the tallest dark-to-light blob as a figure: treat that one number as contaminated, not as a figure measurement.",
+      "metrics": {
+        "edge_density": 0.126,
+        "palette_bins": 224,
+        "char_scale": 0.9896
+      }
+    },
+    "EmFCKBm33CU": {
+      "measured_from": "ref/EmFCKBm33CU-frame.png",
+      "measured_at": "2026-12-11",
+      "note": "source frame at 11.2 s captured from the live watch page, cropped to the picture area. Two stacked panels, so a figure spans most of the frame height; char_scale 1.0 is a real measurement of that.",
+      "metrics": {
+        "edge_density": 0.2804,
+        "palette_bins": 594,
+        "char_scale": 1.0
+      }
+    },
+    "/home/hatch/workspace/research/refs/EmFCKBm33CU.mp4": {
+      "measured_from": "/tmp/f9compare/deliver/src_6.png",
+      "measured_at": "2026-12-11",
+      "note": "single source frame; replace with a 6-frame baseline when the video is available",
+      "metrics": {
+        "edge_density": 0.187,
+        "palette_bins": 524,
+        "char_scale": 0.9146
+      }
+    }
+  }
+}

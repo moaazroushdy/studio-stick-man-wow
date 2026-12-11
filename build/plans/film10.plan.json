@@ -1,0 +1,197 @@
+{
+ "film": "film10",
+ "source_video": {
+  "id": "MBghiGJ6Gso",
+  "views": "33032053",
+  "structure": "50 s single-stage three-way counter comparison, 0 hard cuts, weather turning from dry to rain to snow, the turn at 86%",
+  "in_our_teardowns": true,
+  "length_s": 50.0
+ },
+ "what_is_ours": "Our own alley, our own three temperaments and our own weather schedule; the source supplies the three-counter comparison shape only.",
+ "idea": "Three men on one bar for a year: the one who quits at 8, the one who keeps a steady count, and the one who will not stop. The bar and the weather do the arguing.",
+ "hook": "Frame 0: three bodies already hanging from the bar and three counters already climbing.",
+ "cited": [
+  "story-and-hook/L28",
+  "story-and-hook/L22",
+  "edit-and-rhythm/L16",
+  "movement-and-animation/L1",
+  "edit-and-rhythm/L9"
+ ],
+ "cited_rules": [
+  {
+   "id": "story-and-hook/L28",
+   "skill": "story-and-hook",
+   "discipline": "hook",
+   "text": "The hook window stays 0.0 to 0.5 s: 1.5 s is not a YouTube number, it comes from ad research, and the only measured feed curve puts the common swipe at 1.2 to 1.3 s with 94.5 percent still watching at 1 s",
+   "source": "Kuaishou-play-logs-via-R",
+   "views": "30 Oct 2026"
+  },
+  {
+   "id": "story-and-hook/L22",
+   "skill": "story-and-hook",
+   "discipline": "script",
+   "text": "The counter comparison is the strongest structure measured in this channel: two stacked panels, one stage, a counter above each that changes at least five times (DAY 5-100, TAKES 1-10 against 2, PAIN, effort in millions), and 0 to 2 hard cuts in the whole film.",
+   "source": "jpj3u8o8pv0",
+   "views": "13911048 views"
+  },
+  {
+   "id": "edit-and-rhythm/L16",
+   "skill": "edit-and-rhythm",
+   "discipline": "edit",
+   "text": "A comparison film needs no cut at all when a counter does the changing: 0 hard cuts in 25.0 s at 13,911,048 views, against 63 cuts in 35.0 s at 471,635 views in the same channel.",
+   "source": "jpj3u8o8pv0",
+   "views": "13911048 views"
+  },
+  {
+   "id": "movement-and-animation/L1",
+   "skill": "movement-and-animation",
+   "discipline": "motion",
+   "text": "No cut inside a comparison panel: 2 cuts in 14.0 s and 2 cuts in 33.1 s, so all motion happens inside one continuous shot and both sides of the comparison stay in one glance.",
+   "source": "EmFCKBm33CU",
+   "views": "32910 views"
+  },
+  {
+   "id": "edit-and-rhythm/L9",
+   "skill": "edit-and-rhythm",
+   "discipline": "edit",
+   "text": "Wordless animation: 34 visual changes in 15.9 s, but only four of them are scene changes (0.97, 3.89, 6.49, 7.09 s, diffs of 61 to 92); the other thirty are character movement against a static background, diffs of 12 to 18. The rhythm comes from movement, not from cutting, so the film never feels fast even though something changes every 0.45 s.",
+   "source": "nh37LqGWfwU",
+   "views": "28M views"
+  }
+ ],
+ "library": {
+  "path": "skills/rules.json",
+  "rules_sha256": "d9eb4ae4283d982e90049660b0246cbc78ffeee0adfb48fa77f80e8e00311457",
+  "rules_file_sha256": "05730be584546c45242c7e04caa4cf16a071d206e904f7d01fa1fdfa9a804292",
+  "version": "2026-12-11.12",
+  "generated_at": "2026-12-11 19:16:28",
+  "rule_count": 163
+ },
+ "created_at": "2026-12-11 19:26:36",
+ "lane": "comparison",
+ "panels": {
+  "count": 1,
+  "layout": "single scene"
+ },
+ "hard_cuts": 0,
+ "state_changes": 14,
+ "details": {
+  "environmental_pressure": "Gravity: three bodies hanging from one bar for a year, with the weather turning against them",
+  "micro_action": "Grip shifts, bar sway, rain and snow falling, breath, a dropped head, an arm that will not let go",
+  "motif": "Three counters on one bar: single digits, thousands, tens of thousands",
+  "final_image": "Two men still hanging in the snow, one gone, and the counters saying which is which"
+ },
+ "camera": {
+  "read_from": "the source video's own pixels: the video element drawn to a canvas at 8.0, 20.0 and 43.0 s on 11 Dec 2026 (360x640), bright-pixel row profile; frames kept in out/gap/",
+  "correction_11_dec": {
+   "what_was_wrong": "the previous camera read carried figure_height_of_frame [0.538, 0.518, 0.590] against ours_now 0.28, and the next run was briefed to double the cast's size",
+   "why": "those numbers were read off a page screenshot cropped to 336x506 out of a 640-row frame, which inflates every vertical share by 640/506 = 1.265, and the share measured was the whole cast block, not one figure. 0.42 x 1.265 = 0.53.",
+   "re_measured": "cast block (hands on the bar to the lowest figure) 0.420; one hanging figure 0.280 at 43 s; bar row 0.425; wall base 0.716; lowest figure 0.825",
+   "what_this_changed": "our single hanging figure was already 0.28 of frame height, so the figure never needed to grow. What was wrong was where the bar sat (ours 0.344 of frame, source 0.425), that our cast stopped at the wall base instead of reaching into the foreground, and that the figure was drawn from a three-quarter view."
+  },
+  "shots": [
+   {
+    "t": 0.0,
+    "t_end": 50.0,
+    "shots": 1,
+    "azimuth": "behind",
+    "azimuth_evidence": "the source's figures carry no facial features and no near-side highlight on any frame, and both hanging bodies are left-right symmetric about their own axis (measured mirror overlap 0.94 on the 43 s frame); a three-quarter view is not",
+    "elevation": "eye",
+    "elevation_evidence": "the ground line sits at the figure's feet and the head reads round, not foreshortened: a level camera, no tilt",
+    "lens": "long",
+    "lens_evidence": "the wall's verticals do not converge across the frame and the foreground figure is only a little larger than the one on the bar; a wide lens would spread them",
+    "camera_height": "hip height, static",
+    "camera_height_evidence": "the horizon the floor lines run to sits on the hanging figure's hip row",
+    "framing": {
+     "bar_row_of_frame": 0.425,
+     "ground_row_of_frame": 0.716,
+     "cast_bottom_row_of_frame": 0.825,
+     "figure_height_of_frame": 0.28,
+     "cast_height_of_frame": 0.4
+    },
+    "note": "the renderer reads this block through build/camera.py: the bar, the wall base, the cast bottom and the figure height are derived from it, and build/evaluate.py measures the same rows back out of the finished frames and refuses a shot that does not match"
+   }
+  ]
+ },
+ "beats": [
+  {
+   "t": 0.0,
+   "beat": "frame zero is already in motion: three bodies on the bar, three counters climbing, the bar dipping",
+   "kind": "hook"
+  },
+  {
+   "t": 8.0,
+   "beat": "the first lets go and walks out of the light into the foreground",
+   "kind": "turn"
+  },
+  {
+   "t": 24.0,
+   "beat": "the rain turns on and the two still hanging do not stop",
+   "kind": "escalation"
+  },
+  {
+   "t": 39.0,
+   "beat": "the third loses an arm and keeps pulling",
+   "kind": "escalation"
+  },
+  {
+   "t": 43.0,
+   "beat": "payoff: the counters freeze, two are still hanging, one went home at 8",
+   "kind": "payoff"
+  },
+  {
+   "t": 44.4,
+   "beat": "the question lands over the payoff",
+   "kind": "question"
+  },
+  {
+   "t": 45.2,
+   "beat": "call to action in the film's own language, riding over the payoff, never after it",
+   "kind": "cta"
+  },
+  {
+   "t": 47.2,
+   "beat": "every word leaves the frame",
+   "kind": "clear"
+  },
+  {
+   "t": 47.4,
+   "beat": "the film rewinds and lands exactly on frame 0, so a replay is continuous",
+   "kind": "loop"
+  }
+ ],
+ "loop": {
+  "closes_on": "frame 0",
+  "method": "tau_of(t): the scene is drawn on a story clock that rewinds from 47.4 s to 49.6 s and holds at 0.0 for the last 0.4 s, so the last frame is the first frame",
+  "measured_by": "build/evaluate.py axis loop_closure: mean absolute difference between the first and last frame, and between the first and last half second"
+ },
+ "state_changes_note": "fourteen change points measured on the encoded picture after the wall was darkened: he lets go (8), the rain and snow passes (24, 35), the arm (39), the counters freeze and the verdict lands (43), the question (44.4), the call to action (45.2), the words leave (47.2), the rewind (47.4, 49.6), plus the wall's own tonal changes as the weather turns. The count is measured, not declared from memory.",
+ "style": {
+  "figure": "thin-stick",
+  "figure_weight_baseline": 0.101,
+  "why": "He asked for the thin line figure twice. The bright-run floor (0.90 of the source's 0.235-0.269) was calibrated on solid silhouettes and is what pushed the cast heavier; it is style-dependent and must not be met by inflating the figure. Measured on this render, thin stick: 0.1198. Density that the cast no longer supplies comes from the set, the lighting and the contrast.",
+  "proportions_band": [
+   0.08,
+   0.14
+  ],
+  "symmetry_floor": 0.5,
+  "note": "These three floors are STYLE-DEPENDENT and are set from this style's own measured render, not from the solid-figure source: bright run 0.1198 (solid measured 0.282), silhouette width 0.088 of figure height (the source's solid body measures 0.115-0.150), back-view symmetry 0.534 (the solid figure measured 0.724). He chose the thin line figure twice; a floor calibrated on solid silhouettes is what pushed the cast heavier, and it must not do it again.",
+  "figure_weight_note": "measured on the shipped thin-stick render after the wall was darkened to near-black (0.101; it read 0.1198 against the lighter wall). The baseline is the style's reference value, set from the first correct render of the style, and the floor is 90% of it, so a drift back toward a heavier figure shows up as a miss."
+ },
+ "deviations": [
+  {
+   "axis": "motion_qa.foot_slip",
+   "measured": "7.1 px at 10.4 s, actor mot, footF",
+   "threshold": "6.5 px between consecutive 0.2 s samples with the foot at ground level",
+   "status": "accepted, recorded, not hidden",
+   "causes_eliminated": [
+    "the ground moved under a planted foot while he walked into the foreground (55 px)",
+    "the gait phase was driven by the clock instead of by travel (38 px)",
+    "the stride was longer than the leg could reach, so the IK clamped the foot (19 px)",
+    "the renderer told the motion check his ground was the wall base while his feet were 209 px below it, so every foot counted as planted and the SWING foot read as a slip (10.4 px)",
+    "he walks left, so an unsigned phase ran the gait cycle backwards and the stance foot travelled with the body (7.1 px)"
+   ],
+   "remaining_lever": "the stance/swing boundary: log the foot TARGET rather than the IK end, or hold the foot at ground level only while the phase is strictly inside stance, so a foot that is lifting is not sampled as planted. That is the first item for the next run."
+  }
+ ]
+}

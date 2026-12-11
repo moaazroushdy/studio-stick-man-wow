@@ -1,0 +1,32 @@
+---
+name: frame-layout
+description: Place everything that is not the scene - counters, labels, verdict, call to action - on measured rules instead of on whoever draws it. Load it when a film's type is small, when two pieces of text collide, when the HUD crowds the cast, or before adding a call to action. It does not choose the words; story-and-hook owns the words and typography owns the faces.
+---
+# Frame layout
+Type is the part of the frame the viewer reads before the picture. It has two jobs and they fight: be big enough to read at phone size, and leave the cast its own space. The resolution is a layout, not a smaller font.
+
+## 1. The bands
+A comparison film has four bands, top to bottom: the counters, the cast, the verdict, the call to action. The cast's band is fixed by the plan's camera block (see camera-angles), so the layout's job is to fit the words into what is left.
+
+## 2. The rules
+- **One band, one grid.** Every element in a band belongs to the same grid, and the grid's column widths are computed, never eyeballed.
+- **A gutter is a floor.** Two text boxes on one band keep at least 0.02 of frame width between them. Closer than that reads as one word.
+- **Fit the text to its column, in this order:** shrink the label first, then the numeral, and never below the type floor. A numeral is the reason the frame exists; a label can lose a few points.
+- **Three 6-digit counters cannot sit side by side at the label floor.** MOTIVATION at a 52 px font measures 366 px, so three of them are 1098 px across a 1080 px frame before any gutter. Stack them: one counter a row, name on the left, number right-aligned, unit under the name. The stacked layout gives each row the full width, which is what lets the label reach 1/48 and the numeral 1/18 at the same time.
+- **The verdict and the call to action get the bottom band,** under the cast, and never over a face or a hand that is doing the work.
+
+## 3. The call to action
+- It is in the film's own language. An Arabic film asks for follow, subscribe and like in Arabic; an English film in English. No dual-language card, no mixing.
+- It rides over the payoff beat, not after it: a CTA that lands after the story has ended costs the loop.
+- It leaves the frame before the closing frame, so the closing frame can still match frame zero. If the CTA is the last thing on screen, the film cannot loop, and the loop is worth more than the extra second of CTA.
+
+## 4. The check
+`build/evaluate.py` axis `layout_collision` reads the render's draw log frame by frame and reports every pair of text boxes on the same band that overlap or come closer than the gutter. Any collision is a miss; the film does not ship with text drawn over text. `type_scale` sits beside it: the median label height must reach 1/48 of frame height, which is the floor that makes a three-column layout impossible in the first place.
+
+## 5. What the source does
+Measured on MBghiGJ6Gso at 43.0 s (video element pixels, 360x640): label row 0.207-0.212 of frame height, numeral row 0.225-0.262, unit row 0.28-0.30, columns centred at 0.21, 0.50 and 0.79 of frame width. Its own type is small - numerals about 0.037 of frame height, labels about 0.016 - and it gets away with three columns because it pays for them with tiny labels. Our house floors are larger, which is a deliberate choice for phone legibility, and it is exactly why our layout cannot be a copy of theirs.
+
+## Lessons from teardowns
+- [layout] Three 6-digit counters cannot sit side by side at the label floor: MOTIVATION at a 52 px font measures 366 px, three of them are 1098 px across a 1080 px frame, so the layout has to stack before the type can grow (source: MBghiGJ6Gso, 33032053 views)
+- [layout] The source's own numerals are about 0.037 of frame height and its labels about 0.016: it fits three columns by paying for them with small type, which is the trade a house with bigger floors cannot make (source: MBghiGJ6Gso, 33032053 views)
+- [layout] A call to action that lands after the story ends breaks the loop: it rides over the payoff and leaves before the closing frame, so the closing frame can still be frame zero (source: MBghiGJ6Gso, 33032053 views)

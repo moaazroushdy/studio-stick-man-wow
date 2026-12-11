@@ -1,0 +1,94 @@
+---
+name: render-pipeline
+description: Build the film file: deterministic frames from a single timeline, Arabic-correct captions, audio mux, encode and delivery specs. Load it when writing or fixing the build code, when the render is slow, or when a frame does not match the plan. It owns the code path from timeline.json to film.mp4.
+---
+
+# Render pipeline
+
+The picture is a function of time. Any frame renders alone, in any order, and the same timeline always produces the same file. Everything else is built around that property.
+
+Contributes to studio-standard: gate G5, factors D1-D4, T1-T7.
+
+## 1. What this machine can do
+
+No GPU, one core, ~2GB RAM. That rules out model-generated video and rules in:
+
+- **Python + Pillow** for frames. PIL 12 with libraqm renders Arabic correctly (shaping and RTL). numpy for anything numeric.
+- **ffmpeg 8** for encode, audio mix, loudness normalisation, contact sheets.
+- **Noto Sans Arabic** (Black/Bold/Regular) for type. One family, two weights.
+
+A 30-second 1080x1920 film at 30fps is 900 frames; PIL draws them in well under a minute if the scenes are vector-ish.
+
+## 2. The frame function
+
+```python
+def frame(t: float) -> Image.Image:
+    # pure function of t: no wall clock, no unseeded random, no state from the last frame
+    img = base()
+    for layer in layers_at(t):
+        layer.draw(img, t)
+    return img
+```
+
+Rules:
+
+- No `time.time()`, no `random.random()` without a seed derived from `t`.
+- Every element's position is a function of `t`, not of a delta applied last frame. That is what makes it deterministic and re-renderable.
+- One `ease()` helper, used everywhere: cubic in/out, out-back, in-cubic. No linear travel.
+- Draw order is the layer list. Painter's algorithm, explicit.
+
+## 3. The timeline
+
+One JSON drives everything:
+
+```json
+{
+  "duration": 32.0, "fps": 30, "size": [1080, 1920],
+  "shots": [{"id": "hook", "t0": 0.0, "t1": 2.4, "camera": {"from": [1.0, 0, 0], "to": [1.08, -20, -10]}}],
+  "captions": [{"t0": 0.3, "t1": 2.2, "text": "حدث واحد بايظ", "em": "بايظ"}],
+  "cues": [{"t": 0.85, "id": "clank", "gain": -8}],
+  "music": {"id": "bgm-x", "gain": -20}
+}
+```
+
+The captions and the cues are read by the picture, the audio mix and the QA checks. Nothing is timed twice by hand.
+
+## 4. Captions, in Arabic
+
+- Draw with `ImageDraw.text(..., direction="rtl", language="ar", features=["kern","liga"])` and a Noto Sans Arabic weight.
+- One semantic line at a time; wrap on meaning, never on character count.
+- Size: 58-72px at 1080 wide for a two-line caption; 42px is the floor, not the target.
+- Backing: a solid plate or a strong scrim, so contrast is measurable and stable over any picture.
+- Emphasis: one word in the accent colour, chosen in the script, never randomly.
+- Keep captions out of the bottom 300px only if platform UI needs it; in a vertical explainer the caption band at y=1450-1650 is safe and readable.
+
+## 5. Encode and mux
+
+```bash
+ffmpeg -y -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r 30 -i - \
+  -i mix.wav \
+  -c:v libx264 -preset medium -crf 19 -pix_fmt yuv420p -movflags +faststart \
+  -c:a aac -b:a 192k -shortest out/film.mp4
+```
+
+- Frames piped as raw video: no PNG sequence on disk, no disk churn.
+- Audio normalised in the mix step, not here: two-pass `loudnorm` to -14 LUFS, true peak -1.5.
+- Grain, if any, added in ffmpeg (`noise=alls=6:allf=t`), never drawn per frame.
+- `-shortest` so picture and sound end together; verify with ffprobe afterwards.
+
+## 6. Review artifacts
+
+- `out/contact.jpg`: every 0.5s tiled into one sheet, plus the first 12 frames at 0.1s for the hook.
+- Frame hashes for determinism: render frame 240 twice, compare.
+- A `build.log` with duration, frame count, encode time, and the loudnorm numbers.
+
+## 7. Your check
+
+- Same timeline renders identical frames (hash check).
+- No black frame, no frozen tail (blackdetect, freezedetect).
+- Arabic shapes correctly: no disconnected letters, no reversed punctuation.
+- Caption contrast measured on the encoded frame, ≥4.5:1.
+- Duration matches the timeline within one frame; audio and video end together.
+- File plays on a phone: H.264, yuv420p, faststart, 1080x1920.
+
+Hands film.mp4, contact.jpg and the build log to qa-gate.

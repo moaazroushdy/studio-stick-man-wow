@@ -1,0 +1,5 @@
+numpy>=1.24
+Pillow>=10.0
+# optional: Arabic shaping when the system does not build Pillow with raqm
+# arabic-reshaper>=3.0
+# python-bidi>=0.4

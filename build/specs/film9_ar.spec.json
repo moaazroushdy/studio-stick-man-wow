@@ -1,0 +1,109 @@
+{
+ "canvas": [
+  1080,
+  1920
+ ],
+ "captions": [],
+ "counter": {
+  "end_s": 13.0,
+  "present": true,
+  "range": [
+   0,
+   13
+  ],
+  "unit": "metre",
+  "visible_from_s": 0.0
+ },
+ "details_law": {
+  "environmental_pressure": "Desert drag: a wheelless gold-loaded wooden cart hauled by rope over stony ground; the bottom cart is dead weight until wheels go under it.",
+  "final_image": "Top cart still crawling at 8 metres with the Boss shouting from his gold pile; bottom cart rolling free at 13 metres under BOSS RIDES / LEADER PULLS.",
+  "micro_actions": "Rope grip shifts, planted-heel drag steps, the middle worker buckling at 6s, the Leader's hands lifting the cart rim, wheels sliding under one by one, the lightbulb glow pulsing.",
+  "motif": "The metre counter above each cart and the stones scrolling under both carts \u2014 the same ground, two speeds."
+ },
+ "duration_s": 14.0,
+ "end_card": {
+  "blur_dim": false,
+  "present": false,
+  "start_s": 14.0,
+  "text_ar": ""
+ },
+ "film": "film9_ar",
+ "fps": 30,
+ "hard_cuts": 2,
+ "motion_carriers": [
+  {
+   "carrier": "three grey workers dragging the wheelless gold cart, rope taut, ground scrolling, boulder rolling, Boss shouting",
+   "panel": "top",
+   "t0": 0.0,
+   "t1": 10.0
+  },
+  {
+   "carrier": "workers still dragging at 8 metres, Boss shouting MOVE IT, boulder rolling on, ground scrolling",
+   "panel": "top",
+   "t0": 10.0,
+   "t1": 14.0
+  },
+  {
+   "carrier": "Leader pulling in front, lightbulb flash at 3s, crew lifting the cart and sliding three wheels under, ground scrolling",
+   "panel": "bottom",
+   "t0": 0.0,
+   "t1": 10.0
+  },
+  {
+   "carrier": "all four marching as the wheeled cart rolls past to 13 metres, wheels turning, ground scrolling",
+   "panel": "bottom",
+   "t0": 10.0,
+   "t1": 14.0
+  }
+ ],
+ "panels": {
+  "count": 2,
+  "layout": "stacked",
+  "regions": [
+   "top",
+   "bottom"
+  ]
+ },
+ "rolling_props": [
+  {
+   "asymmetric_marks": true,
+   "expected_total_deg": 1180.0,
+   "id": "boulder",
+   "min_deg_per_3s": 210.0,
+   "roll_end_s": 14.0,
+   "roll_start_s": 0.0
+  }
+ ],
+ "sound_cues": [
+  {
+   "kind": "opening_foley",
+   "note": "footsteps + rope strain as the crews start",
+   "t": 0.2
+  },
+  {
+   "kind": "lightbulb_ding",
+   "note": "ding syncs with the bulb flash over the Leader",
+   "t": 3.0
+  },
+  {
+   "kind": "wheel_slide",
+   "note": "wooden creak as wheels slide under the bottom cart",
+   "t": 6.0
+  },
+  {
+   "kind": "payoff_hit",
+   "note": "hit syncs with BOSS RIDES / LEADER PULLS",
+   "t": 10.0
+  }
+ ],
+ "source_video": {
+  "id": "mindframe-EmFCKBm33CU",
+  "structure": "counter comparison: two stacked desert panels, a metres counter above each, the turn at 3s when the leader stops to think, verdicts at 71%",
+  "views": 323054
+ },
+ "verdict": {
+  "end_s": 13.0,
+  "lamp_dimmed": true,
+  "start_s": 10.0
+ }
+}

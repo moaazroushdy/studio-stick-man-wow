@@ -1,0 +1,65 @@
+---
+name: creative-script
+description: Idea generation and line writing. Every film starts from a named, proven video with its view count and reuses that video's idea structure - the same turn, the same payoff shape - sharpened rather than replaced, then written in Egyptian Arabic that lands in one line. Load it before a premise exists.
+---
+# Creative script: the idea, then the line
+The rules library says how to build a film. It does not say what to say. This skill is where the saying is decided, and its first law comes from the user himself: **no invented premises.**
+## 1. The source law
+A film starts from a named video we measured: an id, a view count, and the structure we are taking from it. Not "inspired by". Not a theme. The turn and the payoff shape are copied, the surface is ours.
+- The plan file names `source_video: {id, views, structure}` before a script exists.
+- `build/plan.py` refuses a source we have not torn down, and `gate.py` refuses a plan with no source. That is deliberate: a new video earns its place by being torn down first.
+- If the user hands us a premise of his own, that premise wins and the plan says so plainly (`source_video: user`), rather than dressing an invented idea in a borrowed id.
+What a teardown gives us is the **shape**, not the subject:
+| Source (views) | The structure to reuse |
+| --- | --- |
+| ipxkqTZj6P8 (55M) | premise in the title, N attempts, absurd failure as the payoff |
+| nh37LqGWfwU (28M) | small figure against a bigger threat, impact frames, a twist at the end |
+| p9O7gTVIf6Q (43M) | the challenge in three words, a failing answer shown first, the winning answer last |
+| jWFAWvPGqt4 (27M) | numbered promise plus a refrain, the same two words opening each item |
+| uwitWUcnC7U (88M) | four words, the promise stated first, then delivered |
+| AgsHs9AnKvk (36M) | a puzzle named, attempts fail, the mechanism revealed at 85% |
+| fHyQSQd6fQ4 (20M) | one scene animated in place, the turn is a colour shift |
+| 8TRNiaYDchM (40M) | an incident with a number, an absurd detail, a one-line moral (needs a voice) |
+| Q0BOH_s9gSU (26M) | one sentence in two halves, the second half reframes the first (needs a voice) |
+| jVPR4mnGHiw (85M) | a contrast case with no single idea: craft only, not a structure to reuse |
+## 2. Sharpen the turn, do not change the idea
+Same shape, higher contrast. Five ways to sharpen, in order of yield:
+1. **Raise the stake in the last frame.** The payoff must change something visible (a door opens, a wall was never a wall), not confirm something.
+2. **Make the failed attempts different in kind, not degree.** Ladder, then catapult, then a knock: each failure teaches a different lesson, so the viewer cannot predict the next.
+3. **Cut the setup.** If the first 2 seconds explain, delete them and start inside the action.
+4. **One idea, one line.** If the film needs a sentence with "and" in it to describe, it has two ideas.
+5. **Let the last caption land the turn, not the summary.** The last line names what changed; it never repeats the premise.
+## 3. The one-line test
+Before anything is built, the idea must pass:
+- Can it be said in one line, with a turn in the second half? ("He tries three ways over the wall; the wall was a door.")
+- Does the payoff land at 83-95% of the length? (measured in all ten teardowns)
+- Would a muted viewer understand it from the pictures and six short captions?
+- Does the first frame already contain the promise or the threat?
+If any answer is no, the idea is not ready. Rewrite the idea, not the film.
+## 4. Writing the Arabic line
+Egyptian Arabic, spoken register, never formal. The caption is what a person would say out loud, not what a headline would print.
+- **Six words or fewer** per caption, one idea per caption, 1-3 seconds on screen.
+- **The turn word goes last.** Arabic reads right to left, so the emphasised word is the one the eye reaches at the end of the line; the accent colour sits on it.
+- **Verbs, not nouns.** "قام خبط" beats "الخبط" because the body does something.
+- **One dialect marker per line** ("عايز", "قام", "خبط", "ولا") tells the viewer this is Egyptian; two or more reads as costume.
+- **No moral stated early.** The viewer must not be told the lesson before the film has earned it (virality-and-algorithm/L1).
+- **Read it muted.** If the captions alone do not carry the story, the pictures are decoration.
+## 5. What this skill hands over
+1. The idea in one line, with its turn.
+2. The source video id, its views, and the structure taken.
+3. The caption list in order, each with its emphasised word.
+4. The shot list, written to scene-description's format.
+Then movement-and-animation owns how it moves, and the gate decides whether it is finished.
+## 6. Hook batching, 4 S's & 25-title scoring matrix (30M+ viral standard)
+1. **Triple Hook alignment (0-2s):** Visual hook + on-screen text + audio/VO must all communicate the exact same Subject + Stakes with Speed and Super Clarity (4 S's). Never write a clever line on an unrelated image.
+2. **Batch 6-10 hooks across 3+ archetypes:** Never pick the first hook written. Generate at least 6 hooks across distinct patterns (broken expectation, consequence first, snapback reversal, live counter) and keep the clearest muted winner.
+3. **25-Title Scoring Matrix:** Draft 25 titles, score each 0-3 on `(Curiosity + Specificity + Emotion)`. Ship ONLY a title scoring `7+/9`.
+## 7. Seven-sweep polish, Egyptian AI-tell purge & zero-invention
+- Read `skills/brand-context.md` and `skills/ar-ai-tells.md` before finalizing any Arabic line.
+- Run seven fast sweeps on the script: `Clarity -> Voice -> So What -> Prove It -> Specificity -> Emotion -> Zero Risk`.
+- **Zero invention:** Never invent statistics (`"99% of people"`). Write `[NEED: source]` until verified or delete the claim.
+- **Write backward:** Nail the exact final twist line (`IDEAS DON'T ROLL. MOTION DOES.`) and cut dead seconds right after payoff.
+
+## Lessons from teardowns
+- [script] Build every short backward from its visual payoff line, keep language at 5th-grade simplicity, and end immediately after payoff or loop into frame 0. (source: jpj3u8o8pv0, 13932201 views)
+- [script] Never state the lesson before demonstrating the contrast; pair a visible failing attempt against the winning answer and cut all filler setup. (source: p9O7gTVIf6Q, 43M views)

@@ -1,0 +1,56 @@
+---
+name: lighting
+description: Decide what is lit, from where, and how much, in every shot of a code-rendered or drawn film. Load it when a frame looks flat, muddy, or when the subject does not separate from the background. It owns key direction, contrast ratio, lit/unlit areas and the light change at the turn. It does not choose colours (colour-and-grade) or framing (cinematography).
+---
+# Lighting
+Light is how the viewer knows where to look, and what time of day it is, and whether something is wrong. In a drawn film you have no real light, so you invent it and then you hold it consistent.
+Contributes to studio-standard: gate G4, factors L1, L2, L6, L7.
+## 1. One key per scene, written down
+Every scene states: **key direction, key height, key softness, and what is left dark.**
+``
+scene 2 - the queue room
+key: upper left, 45 degrees, hard edge
+fill: none; background wall at 60% value
+dark: the floor under the pile, the space behind the belt
+``
+That note is not decoration. It is what stops shot 4 from being lit from the right when shots 1-3 were lit from the left, which is the single most common way a drawn film looks amateur.
+## 2. The separation rule
+The subject must differ from what is behind it by **value or hue**, at phone size, in motion.
+- Value first: a light subject on a mid background, or a dark subject on a light one. Aim for at least 25% value difference on the subject's silhouette.
+- Hue second: never two similar mid-tones touching.
+- Test: convert a frame to grayscale. If the subject merges into the background, the shot fails regardless of colour.
+## 3. Contrast ratios, by job
+| Job | Ratio (brightest : darkest in frame) | Feel |
+|---|---|---|
+| Explain, read, teach | 3:1 to 5:1 | clear, flat-ish, nothing hidden |
+| Turn, tension | 8:1 to 15:1 | hard, directional, part of the frame gone |
+| Payoff, relief | 4:1, warm key | open, readable |
+| Comedy beat | 5:1, soft key, no fill | bright and readable beats dramatic |
+The turn is where the light changes. A film that is lit the same way in the problem and in the payoff has thrown away a free signal.
+## 4. Practical light in a drawn film
+- **Rim or edge light** on the subject's key side is the cheapest way to separate it from a busy background.
+- **A pool of light** (a lit area on the floor or wall) creates geography without drawing a set.
+- **Darkness is a budget**: decide what is not lit, and let that be where the eye does not go.
+- **Never light everything evenly** unless the film's whole premise is flat clarity (a diagram film). Even then, one darker area gives the eye a rest.
+- **Glow and bloom are expensive in attention.** One glow per shot maximum, on the thing that matters.
+## 5. Consistency checks
+- Key direction identical across a scene's shots, unless a motivated source changes (a door opens, a screen turns on).
+- No shot is 20% brighter than its neighbours for no reason.
+- The grade never lifts blacks to grey in one shot and crushes them in the next (colour-and-grade owns the curve; lighting owns the intent).
+- Shadows fall in the same direction on the floor, on props and on the subject.
+## 6. Your check
+- Each scene has a written key note, and every shot obeys it.
+- Grayscale test: subject separates in every shot.
+- The turn has a visible light change; the payoff is readable.
+- No pure black (#000) and no pure white (#fff) in the image area: keep the floor at 4-251.
+- At phone size, the important thing is the brightest or the most contrasted thing in frame.
+Hands the lighting intent to colour-and-grade as a palette plus a curve, and to movement-and-animation as the direction shadows must follow.
+## 7. Volumetric spotlights on a dark stage
+Never fake a spotlight with opaque flat ellipses. Build a real lit stage (`build_lit_stage` in `studio.py`):
+- Hanging lamp hardware (cord + metallic hood + bright warm bulb) placed above the key action, clear of header text.
+- Soft Gaussian-blurred volumetric light cones with vertical alpha falloff descending onto the ground band.
+- Soft elliptical floor glow under each lamp + soft dark contact shadows directly beneath feet, tripod legs, and props.
+- **Center-lamp verdict dimming:** When header verdict typography enters over a center spotlight (`20.0s..24.0s`), smoothly blend to a dimmed center-lamp stage (`strength <= 0.18`) so the verdict text stands out cleanly without spotlight glare behind it.
+## Lessons from teardowns
+- [lighting] Render dark-stage spotlights as hanging bulb fixtures with soft Gaussian-blurred volumetric cones, vertical alpha falloff, floor glow pools, and grounded contact shadows rather than flat opaque ovals. (source: jpj3u8o8pv0, 13932201 views)
+- [lighting] Dim the center overhead spotlight fixture and volumetric cone smoothly when header verdict typography enters over that zone, keeping text contrast clean without changing other panel lamps. (source: jpj3u8o8pv0, 13932201 views)

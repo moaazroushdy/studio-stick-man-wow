@@ -1,0 +1,106 @@
+{
+ "film": "film7",
+ "source_video": {
+  "id": "jpj3u8o8pv0",
+  "views": 13932201,
+  "structure": "counter/visual structure replicated from jpj3u8o8pv0"
+ },
+ "fps": 30,
+ "duration_s": 25.0,
+ "canvas": [
+  1080,
+  1920
+ ],
+ "hard_cuts": 0,
+ "panels": {
+  "count": 2,
+  "layout": "stacked",
+  "regions": [
+   "top",
+   "bottom"
+  ]
+ },
+ "details_law": {
+  "environmental_pressure": "REPLACE: concrete weight/friction/level pressure",
+  "micro_actions": "REPLACE: grip shifts, steps, pen tracking, glances",
+  "motif": "REPLACE: recurring physical trace (crumbs/marks/bars)",
+  "final_image": "REPLACE: concrete closing physical destination frame"
+ },
+ "counter": {
+  "present": true,
+  "changes": 100,
+  "unit": "day",
+  "range": [
+   1,
+   100
+  ],
+  "visible_from_s": 0.0,
+  "progression_window_s": [
+   0.0,
+   20.0
+  ]
+ },
+ "verdict": {
+  "start_s": 20.0,
+  "end_s": 24.0,
+  "lamp_dimmed": true
+ },
+ "end_card": {
+  "present": true,
+  "start_s": 24.0,
+  "blur_dim": true,
+  "text_ar": "تابع للمزيد"
+ },
+ "rolling_props": [],
+ "motion_carriers": [
+  {
+   "panel": "top",
+   "t0": 0.0,
+   "t1": 20.0,
+   "carrier": "REPLACE: active top action + live progress"
+  },
+  {
+   "panel": "top",
+   "t0": 20.0,
+   "t1": 24.0,
+   "carrier": "REPLACE: top post-payoff reaction / prop continuation"
+  },
+  {
+   "panel": "top",
+   "t0": 24.0,
+   "t1": 25.0,
+   "carrier": "blur fade over moving carrier + end card"
+  },
+  {
+   "panel": "bottom",
+   "t0": 0.0,
+   "t1": 20.0,
+   "carrier": "REPLACE: active bottom action + live progress"
+  },
+  {
+   "panel": "bottom",
+   "t0": 20.0,
+   "t1": 24.0,
+   "carrier": "REPLACE: bottom post-payoff reaction / prop continuation"
+  },
+  {
+   "panel": "bottom",
+   "t0": 24.0,
+   "t1": 25.0,
+   "carrier": "blur fade over moving carrier + end card"
+  }
+ ],
+ "sound_cues": [
+  {
+   "t": 0.2,
+   "kind": "opening_foley",
+   "note": "sync with opening motion"
+  },
+  {
+   "t": 20.0,
+   "kind": "payoff_hit",
+   "note": "sync with turn/verdict"
+  }
+ ],
+ "captions": []
+}

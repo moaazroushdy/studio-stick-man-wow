@@ -1,0 +1,77 @@
+{
+ "film": "film11",
+ "spec_path": "build/specs/film11.spec.json",
+ "spec_sha256": "75707210c712e829c3d9ce2633b2570bd5e8791cc6731e644e2d51f40dd77cb6",
+ "script_path": "build/film11.py",
+ "script_sha256": "ab3bde253f1862c4e71487143c63b7050b4f5282c404dea98cfa7d1baef1e0be",
+ "profile_sha256": "a1237ebdbeaca171200eece258124be328cc1114b7ba19875f0ebbd1cae3e15c",
+ "passed": true,
+ "checks": [
+  {
+   "check": "duration in 10..60s (comparison lane)",
+   "pass": true,
+   "detail": "14.0s"
+  },
+  {
+   "check": "canvas 1080x1920",
+   "pass": true,
+   "detail": "[1080, 1920]"
+  },
+  {
+   "check": "Details Law & Final Image Rule",
+   "pass": true,
+   "detail": "all 4 concrete visual anchors present"
+  },
+  {
+   "check": "profile length parity",
+   "pass": true,
+   "detail": "spec=14.0s vs source=14.0s"
+  },
+  {
+   "check": "hard cuts parity",
+   "pass": true,
+   "detail": "spec=0 vs source=0"
+  },
+  {
+   "check": "panel layout parity",
+   "pass": true,
+   "detail": "spec=2/stacked vs source=2/stacked"
+  },
+  {
+   "check": "payoff timing parity",
+   "pass": true,
+   "detail": "spec=80.0% vs source=80.0%"
+  },
+  {
+   "check": "end card parity",
+   "pass": true,
+   "detail": "spec=False vs source=False"
+  },
+  {
+   "check": "per-panel continuous motion carriers",
+   "pass": true,
+   "detail": "100% coverage across ['top', 'bottom'] for 0..14.0s"
+  },
+  {
+   "check": "counter visible at t=0",
+   "pass": true,
+   "detail": "visible_from_s=0.0"
+  },
+  {
+   "check": "post-counter reaction carriers",
+   "pass": true,
+   "detail": "all panels carry motion across 11.4..14.0s"
+  },
+  {
+   "check": "center lamp dimmed under verdict",
+   "pass": true,
+   "detail": "verdict.lamp_dimmed must be true so top verdict text has crisp contrast"
+  },
+  {
+   "check": "script syntax & studio API signatures",
+   "pass": true,
+   "detail": "film11.py AST & kwargs clean"
+  }
+ ],
+ "checked_at": "2026-12-11 23:06:47"
+}

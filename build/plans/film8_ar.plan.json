@@ -1,0 +1,75 @@
+{
+ "film": "film8_ar",
+ "source_video": {
+  "id": "MBghiGJ6Gso",
+  "views": "33,024,038",
+  "structure": "counter comparison: three live rep counters under a DAY scoreboard, 0 hard cuts, day jumps 1/30/100/365, weather clear/rain/snow, verdict question at 96%, hard loop",
+  "in_our_teardowns": true
+ },
+ "what_is_ours": "Our own drawing on this studio rig: the same bar and day jumps, but our figures, our captions, our weather and our arm-loss staging; the source three-way counter structure is borrowed, none of its lines",
+ "idea": "Three men on one pull-up bar for 365 days: Motivation quits at rep 8, Discipline shows up every day, Obsession never stops even after losing an arm",
+ "hook": "DAY 1, three counters already ticking, three men mid-pull-up: the race is on before you can scroll",
+ "cited": [
+  "story-and-hook/L34",
+  "story-and-hook/L17",
+  "story-and-hook/L22",
+  "edit-and-rhythm/L16",
+  "movement-and-animation/L1"
+ ],
+ "cited_rules": [
+  {
+   "id": "story-and-hook/L34",
+   "skill": "story-and-hook",
+   "discipline": "script",
+   "text": "Three-way counter comparison on one pull-up bar: three named figures with live rep counters ending 8 / 16,458 / 66,359, day jumps DAY 1 / 30 / 100 / 365 behind black intertitle cards, 0 hard cuts in 50.0 s, motion 3.102 with first 3 s 4.892 and verdict window 3.729, longest still 1.2 s, weather clear then rain then snow, the extreme figure losing an arm by Day 365 and still pulling one-armed, ending on the hard-loop question WHICH ONE ARE YOU.",
+   "source": "MBghiGJ6Gso",
+   "views": "33024038 views"
+  },
+  {
+   "id": "story-and-hook/L17",
+   "skill": "story-and-hook",
+   "discipline": "script",
+   "text": "Comparison film: put both answers in one frame with a label and a counter per panel so the comparison needs no cut; 2 cuts in 14.0 s, verdicts at 75% and 93%, the question to the viewer at 97%.",
+   "source": "EmFCKBm33CU",
+   "views": "32910 views"
+  },
+  {
+   "id": "story-and-hook/L22",
+   "skill": "story-and-hook",
+   "discipline": "script",
+   "text": "The counter comparison is the strongest structure measured in this channel: two stacked panels, one stage, a counter above each that changes at least five times (DAY 5-100, TAKES 1-10 against 2, PAIN, effort in millions), and 0 to 2 hard cuts in the whole film.",
+   "source": "jpj3u8o8pv0",
+   "views": "13911048 views"
+  },
+  {
+   "id": "edit-and-rhythm/L16",
+   "skill": "edit-and-rhythm",
+   "discipline": "edit",
+   "text": "A comparison film needs no cut at all when a counter does the changing: 0 hard cuts in 25.0 s at 13,911,048 views, against 63 cuts in 35.0 s at 471,635 views in the same channel.",
+   "source": "jpj3u8o8pv0",
+   "views": "13911048 views"
+  },
+  {
+   "id": "movement-and-animation/L1",
+   "skill": "movement-and-animation",
+   "discipline": "motion",
+   "text": "No cut inside a comparison panel: 2 cuts in 14.0 s and 2 cuts in 33.1 s, so all motion happens inside one continuous shot and both sides of the comparison stay in one glance.",
+   "source": "EmFCKBm33CU",
+   "views": "32910 views"
+  }
+ ],
+ "library": {
+  "path": "/home/hatch/workspace/shorts-studio/skills/rules.json",
+  "rules_sha256": "740284351bd2184108c4d92efdd0999d4d2a8c9df58457b69112032b81253795",
+  "rules_file_sha256": "021734885656400cd1a908ac136a69a82c0fae6952e6004d42681aca005399ce",
+  "version": "2026-12-11.12",
+  "generated_at": "2026-12-11 17:00:24",
+  "rule_count": 205
+ },
+ "created_at": "2026-12-11 17:01:10",
+ "details": {
+  "environmental_pressure": "Gravity on the bar: every rep is bodyweight pulled up 90 px against it; rain at Day 100 and snow at Day 365 press on the same bar",
+  "micro_action": "Grip shifts on the bar, the bar swaying with each rep, Motivation dropping off and sitting cross-legged breathing, Discipline resting hands on hips, Obsession bleeding shoulder and the detached arm in the blood pool",
+  "motif": "Three live rep counters under the DAY scoreboard: 8 frozen while 16,458 and 66,359 keep climbing"
+ }
+}

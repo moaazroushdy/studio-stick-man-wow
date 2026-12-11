@@ -1,0 +1,48 @@
+---
+name: character-design
+description: Draw a cast that reads at phone size and acts with its whole body: proportions, silhouette, faces, expression range, one drawing family. Load it before animating any person, creature or mascot, and when a character looks generic, stiff or unreadable. It does not decide wardrobe (costume-and-wardrobe) or timing (movement-and-animation).
+---
+# Character design
+A character in a 30-second film has to be legible in one glance and expressive in one frame. Two properties, in that order.
+Contributes to studio-standard: gate G4, factors P3, P4, P10, M7.
+## 1. One drawing family
+Every character in the film is drawn by the same hand: same line weight, same corner treatment, same fill rule, same eye construction. If the operator is a clean vector stickman and the customer is a wobbly sketch, the film reads as assembled from two projects.
+Decide the family once:
+- **Line**: weight in px at the design plane (e.g. 6px at 1080 wide), slightly irregular or perfectly even, but one choice.
+- **Ends**: round caps, always, or square, always.
+- **Fill**: outline only, or flat fill inside the outline, never both across the cast.
+- **Head**: shape and how the face sits in it.
+## 2. Proportions that read
+For a stickman-family cast: **4 to 4.5 heads tall**, long single-line torso and limbs, small oval hands and feet. That proportion reads as an adult at any size. A 2.5-head chibi reads as a child or a mascot, which is a different film.
+At 1080 wide, the head is roughly 90-120px in a full-body shot. Anything under 40px tall for a character means the face is gone: do not write an expression beat for a character that small.
+## 3. Silhouette and staging
+- Each character has a dominant silhouette difference (shared with costume-and-wardrobe).
+- **Faces carry the beat.** Eyes plus brows plus mouth, three parts. A single worried face reused for the whole film is the most common way a drawn film feels dead.
+- Expressions needed for a 30s film: neutral, alert, alarmed, defeated, satisfied. Five is enough, if the brows and the mouth both change.
+- Body acts with the face: lean, shoulder direction, weight on one leg, hands doing something. A front-facing pictogram with a swapped mouth is not acting.
+## 4. Drawing order for a shot
+1. Block the pose as a stick skeleton: spine, shoulders, hips, limbs, head centre.
+2. Place contacts first: hands on the object, feet on the ground.
+3. Draw the outline over the skeleton, one line family.
+4. Add the face last, at the exact beat the expression changes.
+5. Check the silhouette filled black, at 40px.
+## 5. Reuse and continuity
+- Keep a cast sheet: one image with every character, neutral pose, labelled.
+- Reuse the same drawing code for the same character in every shot. Do not redraw the operator per scene, or the proportions will drift and the audience will feel it without naming it.
+- A character can be simplified further at small sizes, never elaborated.
+## 6. Your check
+- Silhouette test at 40px: distinguishable, black filled.
+- Expression test: five expressions exist and differ in brows and mouth, not only in a caption.
+- Contact test: hands touch what they hold; feet are planted.
+- Family test: every character has the same line weight and fill rule.
+- Proportion test: 4-4.5 heads tall, head 90-120px in a full shot.
+- The face is never covered by a caption.
+Hands the cast sheet and the drawing functions to movement-and-animation, and the pose set to production-design so props fit the hands.
+## 7. The faceless 3D-shaded capsule mannequin (comparison-lane standard)
+When a film uses the dark-stage comparison grammar (`jpj3u8o8pv0`, 13.9M views), do not draw thin 1-stroke lines or cartoon eyes/mouths:
+- **Faceless spherical head**, ~5.4-5.7 heads tall (`h ~ 370-380px`, `HEAD_R ~ 0.088*h`), no eyes or mouth; posture and spine angle carry 100% of the emotion.
+- **Capsule limbs & torso with directional shading**: dark outer outline, mid-grey shadow body, offset light-silver core + bright specular highlight toward the overhead spotlight, and darker tone on far limbs (`back leg -> back arm -> torso -> head -> front leg -> front arm`) for immediate 3D depth.
+- **Grounded oval shoes & rounded hands**: hands and feet are solved via 2-bone IK (`solve_ik`) so palms touch the stone/marker and soles stay flat on the floor with zero gap or air-floating.
+
+## Lessons from teardowns
+- [character] Use a faceless 3D-shaded capsule mannequin (dark outline, directional highlight, darker back limbs, oval shoes, IK-pinned hands) instead of thin 1-line cartoon stick figures for dark-stage comparison films. (source: jpj3u8o8pv0, 13932201 views)

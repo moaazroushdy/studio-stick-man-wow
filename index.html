@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230A0A0B'/><circle cx='50' cy='50' r='27' fill='%23FF4D1E'/></svg>">
+<title>The Studio: videos that hold to the last frame</title>
+<meta name="description" content="An open film-making system. You measure a video that already worked, build yours against those measurements, and a gate blocks the render while it misses.">
+<style>
+  :root{
+    --bg:#0A0A0B;
+    --panel:#111113;
+    --line:#212123;
+    --line2:#2C2C2F;
+    --ink:#F4F1EA;
+    --dim:#8E8A82;
+    --body:#C6C2B9;
+    --acc:#FF4D1E;
+    --ok:#5FD08A;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  html,body{max-width:100%}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+    font-size:18px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit}
+  .wrap{max-width:940px;margin:0 auto;padding:0 24px}
+
+  /* ---------- hero ---------- */
+  header{padding:56px 0 72px}
+  .brand{
+    font:600 11.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;
+    color:var(--dim);display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  }
+  .brand b{color:var(--ink);font-weight:600}
+  .dot{width:5px;height:5px;border-radius:50%;background:var(--acc);display:inline-block}
+  h1{
+    font-size:clamp(2.55rem,7.6vw,5rem);
+    line-height:1.0;letter-spacing:-.038em;font-weight:800;
+    margin:34px 0 0;max-width:15ch;
+  }
+  .lead{
+    font-size:clamp(1.25rem,2.8vw,1.75rem);line-height:1.3;
+    letter-spacing:-.018em;color:var(--ink);font-weight:600;
+    margin:22px 0 0;max-width:30ch;
+  }
+  .hero-body{color:var(--body);margin:24px 0 0;max-width:56ch;font-size:19px;line-height:1.55}
+  .hero-note{font:400 12.5px/1.6 var(--mono);color:var(--dim);margin:22px 0 0;letter-spacing:.02em}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin:34px 0 0}
+  .btn{
+    display:inline-block;padding:15px 24px;border-radius:10px;
+    font-weight:700;font-size:15.5px;text-decoration:none;border:1px solid transparent;
+  }
+  .btn-solid{background:var(--acc);color:#120500}
+  .btn-line{border-color:var(--line2);color:var(--ink)}
+  .btn:hover{filter:brightness(1.08)}
+
+  /* ---------- sections ---------- */
+  section{padding:76px 0;border-top:1px solid var(--line)}
+  .kicker{
+    font:600 11.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;
+    color:var(--dim);margin:0 0 22px;
+  }
+  .kicker span{color:var(--acc)}
+  h2{
+    font-size:clamp(1.75rem,4.6vw,2.9rem);line-height:1.06;
+    letter-spacing:-.028em;font-weight:800;max-width:22ch;
+  }
+  .say{color:var(--body);max-width:58ch;margin:22px 0 0;font-size:18.5px}
+  .say + .say{margin-top:14px}
+  .say strong{color:var(--ink);font-weight:600}
+  .pull{
+    margin:30px 0 0;padding:0 0 0 20px;border-left:2px solid var(--acc);
+    font-size:clamp(1.15rem,2.6vw,1.45rem);line-height:1.35;letter-spacing:-.01em;
+    font-weight:600;max-width:32ch;
+  }
+
+  /* ---------- mechanism ---------- */
+  .steps{margin:38px 0 0;display:grid;gap:2px}
+  .step{
+    display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 22px;
+    padding:26px 0;border-top:1px solid var(--line);
+  }
+  .step:first-child{border-top:none;padding-top:0}
+  .step .n{font:700 13px/1.9 var(--mono);color:var(--acc);letter-spacing:.06em}
+  .step h3{font-size:1.15rem;font-weight:700;letter-spacing:-.01em;margin:0 0 8px}
+  .step p{color:var(--body);max-width:54ch;margin:0;font-size:17px}
+  .step code{font-family:var(--mono);font-size:.86em;color:var(--ink)}
+
+  /* ---------- receipt ---------- */
+  .receipt{
+    margin:36px 0 0;background:var(--panel);border:1px solid var(--line);
+    border-radius:14px;overflow:hidden;max-width:100%;
+  }
+  .receipt-head{
+    display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    padding:15px 18px;border-bottom:1px solid var(--line);
+    font:600 12px/1.4 var(--mono);color:var(--dim);letter-spacing:.04em;
+  }
+  .receipt-head b{color:var(--ink);font-weight:600}
+  .row{
+    display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:6px 16px;
+    align-items:baseline;padding:13px 18px;border-top:1px solid #191919;
+    font-family:var(--mono);font-size:12.6px;line-height:1.5;
+  }
+  .row:first-of-type{border-top:none}
+  .row .st{font-weight:700;letter-spacing:.04em}
+  .row.pass .st{color:var(--ok)}
+  .row.fail .st{color:var(--acc)}
+  .row .what{color:var(--body)}
+  .row .val{color:var(--ink);text-align:right;max-width:52ch;overflow-wrap:anywhere}
+  .row.fail .val{color:#FFC9B8}
+  .verdict{
+    display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:baseline;
+    padding:18px;border-top:1px solid var(--line);background:#161011;
+    font-family:var(--mono);font-size:13.5px;letter-spacing:.04em;
+  }
+  .verdict b{color:var(--acc);font-size:15px;letter-spacing:.1em}
+  .cap{font:400 12px/1.5 var(--mono);color:var(--dim);margin:12px 0 0}
+
+  /* ---------- bars ---------- */
+  .bars{margin:40px 0 0;display:grid;gap:22px;max-width:640px}
+  .bar .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:9px}
+  .bar .who{font-size:15px;font-weight:600;letter-spacing:-.01em}
+  .bar .num{font:600 15px/1 var(--mono);color:var(--ink)}
+  .bar .track{height:14px;background:#1B1B1E;border:1px solid #2A2A2E;border-radius:7px;overflow:hidden}
+  .bar .fill{height:100%;border-radius:6px;background:#3A3A3F}
+  .bar.src .fill{background:var(--acc);width:100%}
+  .bar.ours .fill{background:#9C9588;width:0}
+  .bar .sub{font:400 12px/1.5 var(--mono);color:var(--dim);margin-top:8px}
+
+  /* ---------- commands ---------- */
+  .cmds{margin:34px 0 0;display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+  .cmd{min-width:0}
+  .cmd h3{font-size:1.05rem;font-weight:700;margin:0 0 4px}
+  .cmd .why{color:var(--body);font-size:15.5px;margin:0 0 12px;max-width:56ch}
+  pre{
+    background:#0F0F11;border:1px solid var(--line);border-radius:10px;
+    padding:15px 16px;overflow-x:auto;max-width:100%;
+    font:400 13px/1.7 var(--mono);color:#E8E4DC;
+  }
+  pre .c{color:#6F6B64}
+  pre .k{color:#FFB59F}
+  .order{
+    margin:34px 0 0;padding:18px 20px;border:1px solid var(--line);border-radius:10px;
+    font:400 12.5px/1.9 var(--mono);color:var(--body);overflow-x:auto;white-space:nowrap;
+  }
+  .order b{color:var(--acc);font-weight:600}
+
+  /* ---------- limits ---------- */
+  .limits{margin:36px 0 0;display:grid;grid-template-columns:minmax(0,1fr);gap:0;max-width:64ch}
+  .limit{padding:20px 0;border-top:1px solid var(--line)}
+  .limit:first-child{border-top:none;padding-top:0}
+  .limit b{display:block;font-size:1rem;letter-spacing:-.01em;margin-bottom:4px}
+  .limit p{color:var(--body);font-size:15.5px;margin:0}
+
+  footer{padding:56px 0 64px;border-top:1px solid var(--line)}
+  footer p{color:var(--dim);font-size:14px;max-width:58ch}
+  footer .sig{font:600 12px/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:14px}
+
+  @media (max-width:640px){
+    body{font-size:17px}
+    pre{white-space:pre-wrap;overflow-wrap:anywhere}
+    .order{white-space:normal;line-height:2.1}
+    .brand .tail{display:none}
+    .hero-body{font-size:17.5px}
+    .wrap{padding:0 20px}
+    header{padding:40px 0 56px}
+    section{padding:60px 0}
+    .row{grid-template-columns:52px 1fr;gap:3px 14px}
+    .row .val{grid-column:2;text-align:left;color:var(--dim)}
+    .row.fail .val{color:#FFC9B8}
+    .step{grid-template-columns:44px minmax(0,1fr);gap:0 14px}
+    .receipt-head{padding:14px 15px}
+    .row,.verdict{padding-left:15px;padding-right:15px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span><b>The Studio</b><span class="tail">an open film-making system &middot; python + ffmpeg</span></div>
+    <h1>Videos that hold to the last frame.</h1>
+    <p class="lead">Made by a process that refuses to hand you a bad one.</p>
+    <p class="hero-body">You measure a video that already worked. You build yours against those measurements. A gate blocks the render while it misses. So the film you post is the film that passed, not the film you hoped would.</p>
+    <div class="cta">
+      <a class="btn btn-solid" href="#proof">Watch it refuse a film</a>
+      <a class="btn btn-line" href="#start">Start today</a>
+    </div>
+    <p class="hero-note">Open source. Python and ffmpeg. No account, no API key, no GPU.</p>
+  </div>
+</header>
+
+<section id="problem">
+  <div class="wrap">
+    <p class="kicker"><span>01</span> &middot; The problem</p>
+    <h2>You are guessing.</h2>
+    <p class="say">You post. You wait. You get a number and no reason.</p>
+    <p class="say">The next video starts from zero, because nothing you learned last time got written down anywhere. So you guess again, with more confidence and the same information.</p>
+    <p class="pull">The algorithm never tells you which second lost them. It just stops showing the video.</p>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <p class="kicker"><span>02</span> &middot; How it works</p>
+    <h2>Measure it. Write it down. Build against it. Refuse it while it misses.</h2>
+
+    <div class="steps">
+      <div class="step">
+        <div class="n">01</div>
+        <div>
+          <h3>Measure a film that worked.</h3>
+          <p>Cut it into frames and count what actually happens: when the picture starts moving, how much of it moves each second, where the cuts land, when the payoff arrives, how loud it is. Those numbers become a profile, and the profile is the target.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="n">02</div>
+        <div>
+          <h3>Write the contract.</h3>
+          <p>Your film gets a plan. The plan cites the rules it obeys and the video it is measured against. No plan, no render.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="n">03</div>
+        <div>
+          <h3>Build the film as code.</h3>
+          <p>Every frame is drawn from the contract, so the picture is a function of time. Change one number, rebuild, and the whole film moves with it. No timeline to nudge by hand, nothing to fix frame by frame.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="n">04</div>
+        <div>
+          <h3>Refuse it while it misses.</h3>
+          <p>Before the first frame is drawn, a spec check refuses a plan with a dead gap or a call the renderer cannot run. After the render, the gate measures the encoded file itself and refuses it if it misses its source. You get the number that failed and the file it failed against.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="wrap">
+    <p class="kicker"><span>03</span> &middot; Proof</p>
+    <h2>The first thing a stricter gate did was refuse our own film.</h2>
+    <p class="say">We had already shipped it. Then we made the gate stricter and ran it on that film, unchanged.</p>
+
+    <div class="receipt">
+      <div class="receipt-head">
+        <span><b>gate.py</b> &middot; <span id="receipt-meta">reading site/stats.json</span></span>
+        <span><span id="receipt-count">&hellip;</span> checks &middot; read from <b>site/stats.json</b></span>
+      </div>
+      <div id="receipt-rows">
+        <div class="row"><span class="st">&hellip;</span><span class="what">reading the gate's own output</span><span class="val"></span></div>
+      </div>
+      <div class="verdict" id="receipt-verdict"><span>&hellip;</span><b>&hellip;</b></div>
+    </div>
+    <p class="cap">The gate's own output, every line of it, fetched from the file the gate wrote. The verdict is not an opinion: every failure carries the number that produced it, and every passing check carries the number it measured.</p>
+
+    <div class="bars">
+      <div class="bar src">
+        <div class="top"><span class="who">The source film</span><span class="num"><span data-stat="gate.motion.source_share" data-fmt="pct">%</span></span></div>
+        <div class="track"><div class="fill"></div></div>
+        <div class="sub">Overthinker vs Doer, <span data-stat="gate.source.views" data-fmt="int">&hellip;</span> views when it was measured</div>
+      </div>
+      <div class="bar ours">
+        <div class="top"><span class="who">Our replica of it</span><span class="num"><span data-stat="gate.motion.film_share" data-fmt="pct">%</span></span></div>
+        <div class="track"><div class="fill"></div></div>
+        <div class="sub">same function, same frame rate, both files</div>
+      </div>
+    </div>
+    <p class="say" style="margin-top:26px">That is the share of the picture that changes from one frame to the next, measured above each film's own grain floor so a clean render cannot win by being clean. <strong><span data-stat="gate.motion.ratio" data-fmt="num">0</span> against a line of 1.0.</strong></p>
+    <p class="say">We published a better ratio for this film earlier the same day. That number came from an average that grain inflates, and our render has no grain, so it flattered us. We withdrew it. The ratio above is the one the gate printed, and it is the honest one.</p>
+    <p class="say">Behind those checks sit <strong><span data-stat="rules.total" data-fmt="int">0</span> rules</strong>. <span data-stat="rules.thresholds" data-fmt="int">0</span> are thresholds a film has to clear. <span data-stat="rules.lessons" data-fmt="int">0</span> are lessons, and each one points at the video, the measurement or the failure that produced it.</p>
+  </div>
+</section>
+
+<section id="guarantee">
+  <div class="wrap">
+    <p class="kicker"><span>04</span> &middot; The guarantee</p>
+    <h2>It cannot quietly hand you a bad film.</h2>
+    <p class="say">Every check above blocks. None of them warn. The render does not start until the plan passes the spec check, and the film is not finished until the gate passes the encoded file. There is no flag that turns a failure into a pass.</p>
+    <p class="say">The thresholds live in one file. Change one and it is a diff you can see, in a library whose every hash is recorded and checked. A softer gate is possible. A quiet one is not.</p>
+    <p class="say">Worst case, you lose an afternoon to a refusal. You do not lose the post, the week of waiting for a number, or the confidence you had left.</p>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <p class="kicker"><span>05</span> &middot; Start</p>
+    <h2>Four steps. One source video.</h2>
+
+    <div class="cmds">
+      <div class="cmd">
+        <h3>1. Install</h3>
+        <p class="why">Python 3 and ffmpeg on your path. No GPU, no account, no API key.</p>
+        <pre>pip install numpy pillow
+ffmpeg -version   <span class="c"># must print a version</span></pre>
+      </div>
+      <div class="cmd">
+        <h3>2. Check the library</h3>
+        <p class="why">Every file is hashed. This recomputes all of them and exits non-zero on any difference, so you know the rules you are about to trust are the ones the README names.</p>
+        <pre>cd skills &amp;&amp; python3 build_manifest.py --check</pre>
+      </div>
+      <div class="cmd">
+        <h3>3. Measure a video that worked</h3>
+        <p class="why">Point it at any short you want to learn from. It writes a profile: motion per panel, cuts, payoff, loudness, palette.</p>
+        <pre>python3 build/deconstruct.py <span class="k">--mp4</span> your_source.mp4 \
+  <span class="k">--id</span> mysource <span class="k">--profile</span> profiles/mysource.json</pre>
+      </div>
+      <div class="cmd">
+        <h3>Then gate your film</h3>
+        <p class="why">When your film renders, this is the verdict. It reads the encoded mp4, not your intentions.</p>
+        <pre>python3 gate.py out/your_film.mp4 <span class="k">--source</span> build/your_film.py</pre>
+      </div>
+    </div>
+
+    <div class="order">deconstruct &rarr; <b>plan</b> &rarr; <b>spec_check</b> &rarr; render &rarr; <b>motion_qa</b> &rarr; <b>gate</b> &rarr; score</div>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="wrap">
+    <p class="kicker"><span>06</span> &middot; What it does not do</p>
+    <h2>Honest limits.</h2>
+    <div class="limits">
+      <div class="limit">
+        <b>It does not pick your idea.</b>
+        <p>It can tell you the hook lands at 0.4 s. It cannot tell you what to say.</p>
+      </div>
+      <div class="limit">
+        <b>It does not promise views.</b>
+        <p>It promises the film matches the measurements of a film that worked. Distribution is a separate job, and nobody can guarantee it.</p>
+      </div>
+      <div class="limit">
+        <b>It does not ship a music library.</b>
+        <p>A starter set of eight synthesised CC0 sounds ships so a fresh clone renders; the production library those films were mixed against stays out of the repo. Point <code>STUDIO_AUDIO_LIB</code> at your own and the mix is still measured.</p>
+      </div>
+      <div class="limit">
+        <b>It does not work first time.</b>
+        <p>The film above was ours and it got refused. Expect your first one to be refused too. That refusal is the product working.</p>
+      </div>
+      <div class="limit">
+        <b>It does not judge taste.</b>
+        <p>Motion, timing, contrast, layout, loudness and structure are measured. Whether it is any good is still yours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="sig">The Studio</p>
+    <p><span data-stat="rules.skills" data-fmt="int">0</span> skills, <span data-stat="rules.total" data-fmt="int">0</span> rules, and the measured profiles behind them. Python and ffmpeg. No GPU, no accounts, no API keys, no rendered video in the repo.</p>
+  </div>
+</footer>
+
+<script>
+/* Every number on this page comes from site/stats.json, written by build/make_stats.py
+   from the rule library and the gate's own JSON. Nothing here is typed by hand. */
+(function () {
+  function esc(s) {
+    return String(s).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; });
+  }
+  function get(o, path) {
+    return path.split(".").reduce(function (a, k) { return a == null ? a : a[k]; }, o);
+  }
+  function fmt(v, how) {
+    if (v == null) return null;
+    if (how === "int") return Number(v).toLocaleString("en-US");
+    if (how === "pct") return (Number(v) * 100).toFixed(1) + "%";
+    if (how === "num") return Number(v).toFixed(2);
+    return String(v);
+  }
+  function fill(s) {
+    document.querySelectorAll("[data-stat]").forEach(function (el) {
+      var v = fmt(get(s, el.getAttribute("data-stat")), el.getAttribute("data-fmt"));
+      if (v != null) el.textContent = v;
+    });
+    var g = s.gate;
+    if (!g) return;
+    var rows = document.getElementById("receipt-rows");
+    if (rows) {
+      rows.innerHTML = g.checks.map(function (c) {
+        return '<div class="row ' + (c.pass ? "pass" : "fail") + '">' +
+          '<span class="st">' + (c.pass ? "PASS" : "FAIL") + '</span>' +
+          '<span class="what">' + esc(c.check) + '</span>' +
+          '<span class="val">' + esc(c.detail || "") + '</span></div>';
+      }).join("");
+    }
+    var v = document.getElementById("receipt-verdict");
+    if (v) v.innerHTML = "<span>" + g.passed + " of " + g.total + " checks passed</span><b>" + esc(g.verdict) + "</b>";
+    var meta = document.getElementById("receipt-meta");
+    if (meta) meta.textContent = g.file + " \u00b7 " + g.duration_s + " s \u00b7 " + g.width + "\u00d7" + g.height;
+    var count = document.getElementById("receipt-count");
+    if (count) count.textContent = g.checks.length;
+    var ours = document.querySelector(".bar.ours .fill");
+    if (ours && g.motion && g.motion.ratio != null) ours.style.width = Math.min(100, g.motion.ratio * 100) + "%";
+  }
+  fetch("site/stats.json", { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(fill)
+    .catch(function () {
+      var rows = document.getElementById("receipt-rows");
+      if (rows) rows.innerHTML = '<div class="row"><span class="st">note</span><span class="what">site/stats.json did not load; run python3 build/make_stats.py</span><span class="val"></span></div>';
+    });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+---
+name: auto-reframe
+description: Reframe real footage to 9:16 by tracking the largest face with a smoothed window. Real footage only — code-rendered films are already 9:16 and never pass through this skill. Crop from the source and encode once; never re-encode through a lossy intermediate.
+---
+
+# Auto-reframe
+You reframe footage that already exists — a talking head, an interview, a panel cut — into a vertical frame. You do not touch code-rendered films: those are drawn at 1080×1920 and are already vertical. If the input is a studio render, stop and say so.
+
+## 1. When to use this skill
+- "Crop this interview to 9:16"
+- "Make a vertical cut of this real footage"
+- Reframing a panel or a clip cut from real video (e.g. a storyboard panel sequence cut from uploaded frames).
+Do NOT use it on `build/film*.py` output, on stills, or on anything the studio drew. Do NOT use it to "improve" a film that the gate already passed.
+
+## 2. The window rule
+- Compute the largest crop that fits inside the frame at the target ratio (9:16, 1:1, 4:5 by flag).
+- Track the **largest face** in frame — usually the speaker.
+- Smooth the window: new centre = old centre + 0.15 × (face centre − old centre) per frame. The window chases, it never jumps.
+- **No face detected → hold the frame centre.** Do not hunt, do not snap to the last face, do not drift.
+- Clamp the window inside the frame at all times; even crop dimensions (x264 requirement).
+
+## 3. Implementation (two passes, one encode)
+The reference implementation (AI-Youtube-Shorts-Generator, `local/clipper.py`) re-encodes through an OpenCV `mp4v` intermediate and then muxes the audio back — that is a lossy generation you do not need. Do this instead:
+1. **Pass 1 — track.** Sample the source (every 2nd–3rd frame is enough), detect faces, apply the §2 smoothing, and write a track file: `t, cx, cy` per sample.
+2. **Pass 2 — crop once.** Run a single ffmpeg pass with `crop` driven by the track (interpolate centres between samples), encoding once to libx264 with the original audio.
+- If no face is found in a stretch longer than 2 s, hold the last smoothed centre — do not re-centre on the frame middle mid-shot.
+
+## 4. What the reference got wrong (do not copy)
+- Its own skill doc says "no Haar cascades" while its local clipper uses a Haar cascade (`haarcascade_frontalface_default.xml`). Haar is a weak detector: it misses profile faces, mis-detects objects, and fails in low light. Treat Haar as a fallback only; prefer a modern detector when one is available, and always keep the §2 centre-hold as the safety net.
+- Its `mp4v` intermediate re-encode loses quality for nothing. See §3.
+- Its local clipper is CPU-bound OpenCV frame-by-frame; on long clips this is slow. Budget accordingly and say so before running.
+
+## 5. Failure modes — handle, don't paper over
+- **No face in the whole clip** — reframe centred, say so, and let the user judge; do not pretend tracking happened.
+- **Two faces, similar size** — track the larger; if they swap, the smoothing (§2) hides the swap. If the swap is visible, widen the window or hold centre.
+- **Fast camera movement** — the 0.15 smoothing lags a whip-pan; that lag is correct (a lagging window is watchable, a snapping window is not).
+- **Vertical video as input** — if the source is already 9:16, do nothing and say so.
+
+## 6. Done criteria
+1. The output is the target aspect ratio at the source frame rate, audio intact.
+2. The subject's face stays inside the frame for the whole clip (check the strip, not the code).
+3. No visible window jumps: the track file shows no centre step larger than the smoothing allows.
+
+## Lessons from teardowns
+- [auto-reframe] For a 9:16 reframe of real footage, track the largest face and smooth the window with factor 0.15; with no face detected, hold the frame centre; never let the window jump. (source: ai-shorts-gen, 2026-12-11)
+- [auto-reframe] Reframe by cropping from the source and encoding once; never re-encode through an intermediate lossy pass. (source: ai-shorts-gen, 2026-12-11)
+- [auto-reframe] Real footage only; code-rendered films are already 9:16 and never pass through reframe. (source: ai-shorts-gen, 2026-12-11)

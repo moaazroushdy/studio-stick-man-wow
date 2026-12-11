@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+<rect width="1080" height="1920" fill="#12100e"/>
+<rect x="0" y="0" width="1080" height="288" fill="#1b2a33"/>
+<text x="16" y="52" fill="#7d8b93" font-family="Helvetica,Arial,sans-serif" font-size="24" text-anchor="start" font-weight="normal">TOP RESERVE  0.00-0.15</text>
+<rect x="0" y="288" width="1080" height="480" fill="#1c2430"/>
+<text x="16" y="340" fill="#7d8b93" font-family="Helvetica,Arial,sans-serif" font-size="24" text-anchor="start" font-weight="normal">HEADLINE  0.15-0.40</text>
+<rect x="0" y="768" width="1080" height="480" fill="#1a1a24"/>
+<text x="16" y="820" fill="#7d8b93" font-family="Helvetica,Arial,sans-serif" font-size="24" text-anchor="start" font-weight="normal">SUBJECT  0.40-0.65</text>
+<rect x="0" y="1248" width="1080" height="288" fill="#221a1a"/>
+<text x="16" y="1300" fill="#7d8b93" font-family="Helvetica,Arial,sans-serif" font-size="24" text-anchor="start" font-weight="normal">LOWER THIRD  0.65-0.80</text>
+<rect x="0" y="1536" width="1080" height="384" fill="#2a1512"/>
+<text x="16" y="1588" fill="#7d8b93" font-family="Helvetica,Arial,sans-serif" font-size="24" text-anchor="start" font-weight="normal">DEAD  0.80-1.00</text>
+<line x1="0" y1="1536" x2="1080" y2="1536" stroke="#c0392b" stroke-width="3" opacity="1.0"/>
+<text x="16" y="1518" fill="#c0392b" font-family="Helvetica,Arial,sans-serif" font-size="24" text-anchor="start" font-weight="normal">0.80: nothing here but background</text>
+<line x1="0" y1="640" x2="1080" y2="640" stroke="#5d6b74" stroke-width="2" stroke-dasharray="14 10" opacity="1.0"/>
+<text x="1064" y="626" fill="#8fa1ab" font-family="Helvetica,Arial,sans-serif" font-size="22" text-anchor="end" font-weight="normal">thirds 640</text>
+<line x1="0" y1="1280" x2="1080" y2="1280" stroke="#5d6b74" stroke-width="2" stroke-dasharray="14 10" opacity="1.0"/>
+<text x="1064" y="1266" fill="#8fa1ab" font-family="Helvetica,Arial,sans-serif" font-size="22" text-anchor="end" font-weight="normal">thirds 1280</text>
+<line x1="360" y1="0" x2="360" y2="1920" stroke="#5d6b74" stroke-width="2" stroke-dasharray="14 10" opacity="1.0"/>
+<line x1="720" y1="0" x2="720" y2="1920" stroke="#5d6b74" stroke-width="2" stroke-dasharray="14 10" opacity="1.0"/>
+<line x1="0" y1="733" x2="1080" y2="733" stroke="#c9a227" stroke-width="2" stroke-dasharray="4 10" opacity="0.9"/>
+<text x="16" y="719" fill="#c9a227" font-family="Helvetica,Arial,sans-serif" font-size="22" text-anchor="start" font-weight="normal">phi 733</text>
+<line x1="0" y1="1187" x2="1080" y2="1187" stroke="#c9a227" stroke-width="2" stroke-dasharray="4 10" opacity="0.9"/>
+<text x="16" y="1173" fill="#c9a227" font-family="Helvetica,Arial,sans-serif" font-size="22" text-anchor="start" font-weight="normal">phi 1187</text>
+<line x1="413" y1="0" x2="413" y2="1920" stroke="#c9a227" stroke-width="2" stroke-dasharray="4 10" opacity="0.9"/>
+<line x1="667" y1="0" x2="667" y2="1920" stroke="#c9a227" stroke-width="2" stroke-dasharray="4 10" opacity="0.9"/>
+<rect x="120" y="288" width="660" height="960" fill="none" stroke="#39d98a" stroke-width="5"/>
+<text x="132" y="270" fill="#39d98a" font-family="Helvetica,Arial,sans-serif" font-size="25" text-anchor="start" font-weight="normal">cross-post safe  660x960 px   x 120-780   y 288-1248</text>
+<rect x="780" y="840" width="180" height="408" fill="#c0392b" opacity="0.28"/>
+<text x="870" y="906" fill="#f0b3ab" font-family="Helvetica,Arial,sans-serif" font-size="22" text-anchor="middle" font-weight="normal">button</text>
+<text x="870" y="934" fill="#f0b3ab" font-family="Helvetica,Arial,sans-serif" font-size="22" text-anchor="middle" font-weight="normal">rail</text>
+<circle cx="450" cy="768" r="16" fill="none" stroke="#39d98a" stroke-width="4"/>
+<line x1="416" y1="768" x2="484" y2="768" stroke="#39d98a" stroke-width="3" opacity="1.0"/>
+<line x1="450" y1="734" x2="450" y2="802" stroke="#39d98a" stroke-width="3" opacity="1.0"/>
+<text x="478" y="816" fill="#39d98a" font-family="Helvetica,Arial,sans-serif" font-size="23" text-anchor="start" font-weight="normal">usable centre (450,768) = (0.417, 0.400)</text>
+<circle cx="540.0" cy="960.0" r="14" fill="none" stroke="#9aa7ae" stroke-width="3" stroke-dasharray="6 6"/>
+<text x="564" y="1004" fill="#9aa7ae" font-family="Helvetica,Arial,sans-serif" font-size="22" text-anchor="start" font-weight="normal">geometric centre (540,960) is not the anchor</text>
+<circle cx="260" cy="462" r="11" fill="#c9a227"/>
+<text x="278" y="448" fill="#c9a227" font-family="Helvetica,Arial,sans-serif" font-size="22" text-anchor="start" font-weight="normal">armature 260,462</text>
+<circle cx="820" cy="462" r="11" fill="#c9a227"/>
+<text x="802" y="508" fill="#c9a227" font-family="Helvetica,Arial,sans-serif" font-size="22" text-anchor="end" font-weight="normal">element only, outside the text box</text>
+<circle cx="260" cy="1458" r="11" fill="#c0392b"/>
+<text x="278" y="1444" fill="#f0b3ab" font-family="Helvetica,Arial,sans-serif" font-size="22" text-anchor="start" font-weight="normal">armature 260,1458 - dead</text>
+<circle cx="820" cy="1458" r="11" fill="#c0392b"/>
+<text x="802" y="1504" fill="#f0b3ab" font-family="Helvetica,Arial,sans-serif" font-size="22" text-anchor="end" font-weight="normal">dead, under the caption bar</text>
+<line x1="0" y1="1280" x2="1080" y2="1280" stroke="#c0392b" stroke-width="4" opacity="1.0"/>
+<text x="1064" y="1322" fill="#f0b3ab" font-family="Helvetica,Arial,sans-serif" font-size="25" text-anchor="end" font-weight="normal">lower third 1280 = 32 px inside the caption bar</text>
+<text x="18" y="60" fill="#f4efe6" font-family="Helvetica,Arial,sans-serif" font-size="34" text-anchor="start" font-weight="bold">9:16 proportions - 1080x1920</text>
+<text x="18" y="96" fill="#9aa7ae" font-family="Helvetica,Arial,sans-serif" font-size="23" text-anchor="start" font-weight="normal">green = usable picture, amber = phi and armature, red = dead</text>
+<text x="18" y="1868" fill="#9aa7ae" font-family="Helvetica,Arial,sans-serif" font-size="23" text-anchor="start" font-weight="normal">type scale 1.25 from 40 px:  40 / 50 / 62.5 / 78 / 98 / 122 / 153 / 191</text>
+<text x="18" y="1900" fill="#9aa7ae" font-family="Helvetica,Arial,sans-serif" font-size="23" text-anchor="start" font-weight="normal">bands: top 0-0.15, headline 0.15-0.40, subject 0.40-0.65, lower third 0.65-0.80, dead 0.80-1.00</text>
+</svg>

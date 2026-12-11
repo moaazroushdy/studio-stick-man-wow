@@ -1,0 +1,9 @@
+{
+ "first_motion_s": 0.23,
+ "longest_still_s": 0.21,
+ "longest_still_at_s": 0.0,
+ "motion_energy": 0.986,
+ "stills_over_2s": [],
+ "source": "mindframe/jpj3u8o8pv0/data.json diff series, 180x320 grey, mean abs diff per frame",
+ "read_at": "2026-12-11 15:38 Cairo"
+}

@@ -1,0 +1,590 @@
+{
+ "id": "art-direction.proportions",
+ "version": "1.0",
+ "date": "2026-12-11",
+ "owner": "skills/art-direction/references/",
+ "status": "reference - measured rules, not taste. Not yet wired into evaluate.py; see 'wiring'.",
+ "frame": {
+  "w": 1080,
+  "h": 1920,
+  "aspect": "9:16",
+  "long_over_short": 1.7778,
+  "nearest_root_rectangle": {
+   "root3": 1.7321,
+   "gap": 0.0264,
+   "root4": 2.0,
+   "root4_gap": 0.1111,
+   "phi": 1.618,
+   "phi_gap": 0.0987
+  }
+ },
+ "units": {
+  "x": "fraction of frame width",
+  "y": "fraction of frame height",
+  "type": "pixel cap-height at 1080x1920",
+  "_px": "pixels"
+ },
+ "grid": {
+  "thirds": {
+   "x": [
+    0.3333,
+    0.6667
+   ],
+   "y": [
+    0.3333,
+    0.6667
+   ],
+   "x_px": [
+    360,
+    720
+   ],
+   "y_px": [
+    640,
+    1280
+   ]
+  },
+  "phi": {
+   "x": [
+    0.382,
+    0.618
+   ],
+   "y": [
+    0.382,
+    0.618
+   ],
+   "x_px": [
+    413,
+    667
+   ],
+   "y_px": [
+    733,
+    1187
+   ]
+  },
+  "harmonic_y": [
+   0.25,
+   0.3333,
+   0.382,
+   0.4,
+   0.5,
+   0.6,
+   0.618,
+   0.6667,
+   0.75
+  ],
+  "armature": {
+   "diagonals": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ]
+    ]
+   ],
+   "reciprocal_intersections": [
+    [
+     0.2404,
+     0.2404
+    ],
+    [
+     0.7596,
+     0.2404
+    ],
+    [
+     0.2404,
+     0.7596
+    ],
+    [
+     0.7596,
+     0.7596
+    ]
+   ],
+   "reciprocal_px": [
+    [
+     260,
+     462
+    ],
+    [
+     820,
+     1458
+    ],
+    [
+     260,
+     462
+    ],
+    [
+     820,
+     1458
+    ]
+   ]
+  }
+ },
+ "safe": {
+  "per_platform_px": {
+   "tiktok_infeed_ad": {
+    "top": 240,
+    "bottom": 660,
+    "left": 120,
+    "right": 120,
+    "right_rail": {
+     "from_y": 840,
+     "width": 180
+    }
+   },
+   "instagram_reels_ad": {
+    "top": 269,
+    "bottom": 672,
+    "left": 65,
+    "right": 65
+   },
+   "youtube_vertical_ad": {
+    "top": 288,
+    "bottom": 672,
+    "left": 48,
+    "right": 192
+   }
+  },
+  "cross_post_px": {
+   "x0": 120,
+   "y0": 288,
+   "x1": 780,
+   "y1": 1248,
+   "w": 660,
+   "h": 960
+  },
+  "cross_post": {
+   "x0": 0.1111,
+   "y0": 0.15,
+   "x1": 0.7222,
+   "y1": 0.65,
+   "w": 0.6111,
+   "h": 0.5
+  },
+  "rail": {
+   "from_y": 840,
+   "x0": 780,
+   "note": "below y 840 the right edge is x 780, not 888: TikTok's button column starts there"
+  },
+  "usable_centre": {
+   "x": 0.4167,
+   "y": 0.4,
+   "x_px": 450,
+   "y_px": 768
+  },
+  "usable_box_aspect": 0.6875,
+  "organic_floor_bottom": 0.15
+ },
+ "zones": {
+  "top_reserve": [
+   0,
+   0.15
+  ],
+  "headline": [
+   0.15,
+   0.4
+  ],
+  "subject": [
+   0.4,
+   0.65
+  ],
+  "lower_third": [
+   0.65,
+   0.8
+  ],
+  "dead": [
+   0.8,
+   1.0
+  ]
+ },
+ "type": {
+  "base_px": 40.0,
+  "ratio": 1.25,
+  "scale_px": [
+   40.0,
+   50.0,
+   62.5,
+   78.1,
+   97.7,
+   122.1,
+   152.6,
+   190.7
+  ],
+  "floors_px": {
+   "label": 40.0,
+   "numeral": 106.7,
+   "verdict": 137.1
+  },
+  "floors": {
+   "label": 0.0208,
+   "numeral": 0.0556,
+   "verdict": 0.0714
+  },
+  "snapped": {
+   "label": {
+    "step": 0,
+    "px": 40.0,
+    "over_floor": 0.0
+   },
+   "numeral": {
+    "step": 5,
+    "px": 122.1,
+    "over_floor": 0.1447
+   },
+   "verdict": {
+    "step": 6,
+    "px": 152.6,
+    "over_floor": 0.1127
+   }
+  },
+  "levels_max": 3,
+  "min_level_ratio": 1.5625,
+  "line_chars_max": 32,
+  "line_width_max": 0.6,
+  "lines_max": 2,
+  "dwell_s_min": 1.5
+ },
+ "colour": {
+  "shares": {
+   "ground": [
+    0.55,
+    0.7
+   ],
+   "secondary": [
+    0.25,
+    0.35
+   ],
+   "accent": [
+    0.05,
+    0.12
+   ]
+  },
+  "palette_max_colours": 4,
+  "contrast": {
+   "text": 4.5,
+   "large_text": 3.0,
+   "subject": 1.5
+  }
+ },
+ "hierarchy": {
+  "focal_max": 1,
+  "levels_max": 3,
+  "eye_path": [
+   "focal",
+   "figure",
+   "verdict",
+   "label"
+  ],
+  "edge_band_x": 0.08,
+  "edge_band_y": 0.1
+ },
+ "figure": {
+  "centroid_band": {
+   "x": [
+    0.25,
+    0.55
+   ],
+   "y": [
+    0.35,
+    0.65
+   ]
+  },
+  "usable_centre": [
+   0.4167,
+   0.4
+  ],
+  "source_measured_y": [
+   0.52,
+   0.59
+  ],
+  "note": "the safe box centres at (0.417,0.400) and the measured source cast sits at 0.52-0.59; both are inside the band, and 0.65 is the hard edge because that is where the caption bar starts",
+  "bright_run_min": 0.2,
+  "bright_run_source": [
+   0.24,
+   0.27
+  ]
+ },
+ "checks": [
+  {
+   "id": "art.grid.horizon",
+   "measure": "y of the bar, horizon or table line, as a fraction of height",
+   "pass": "abs(y-0.3333)<=0.02 or abs(y-0.3819)<=0.02",
+   "fail": "0.64<=y<=0.70 (the lower third lands under the platform caption bar)",
+   "sources": [
+    "expertphotography",
+    "fujifilm",
+    "shotstack",
+    "primores"
+   ]
+  },
+  {
+   "id": "art.grid.subject_x",
+   "measure": "x of the figure's centroid",
+   "pass": "0.28<=x<=0.50 (left third or left of centre)",
+   "warn": "0.60<=x<=0.72: the right third sits 60 px from the button rail",
+   "sources": [
+    "mmcvision",
+    "primores"
+   ]
+  },
+  {
+   "id": "art.type.on_scale",
+   "measure": "cap-height of every drawn string / 1920",
+   "pass": "within 2% of a step of type.scale_px and >= its floor",
+   "sources": [
+    "alistapart",
+    "xavierreye",
+    "mocmallen"
+   ]
+  },
+  {
+   "id": "art.type.levels",
+   "measure": "count of distinct cap-heights in one frame",
+   "pass": "<=3, and adjacent semantic levels differ by >=1.5625x",
+   "sources": [
+    "nngroup",
+    "xavierreye"
+   ]
+  },
+  {
+   "id": "art.type.safe",
+   "measure": "bounding box of every drawn string",
+   "pass": "inside x 0.111-0.722, y 0.15-0.65",
+   "sources": [
+    "shotstack",
+    "primores",
+    "asapmotion",
+    "axisaistudios"
+   ]
+  },
+  {
+   "id": "art.type.line",
+   "measure": "characters and width of one line",
+   "pass": "<=32 chars, width <=0.60 of frame width, <=2 lines",
+   "sources": [
+    "axisaistudios",
+    "asapmotion"
+   ]
+  },
+  {
+   "id": "art.colour.share",
+   "measure": "share of frame area per CIELAB cluster, k=4",
+   "pass": "ground 0.55-0.70, secondary 0.25-0.35, accent 0.05-0.12",
+   "sources": [
+    "designvocabulary",
+    "livingetc"
+   ]
+  },
+  {
+   "id": "art.colour.one_accent",
+   "measure": "clusters whose chroma is within 10% of the highest",
+   "pass": "exactly one, and it touches the element carrying the film's payload",
+   "sources": [
+    "designvocabulary",
+    "nngroup"
+   ]
+  },
+  {
+   "id": "art.hierarchy.focal",
+   "measure": "count of regions at maximum local contrast",
+   "pass": "1",
+   "sources": [
+    "nngroup",
+    "smashing"
+   ]
+  },
+  {
+   "id": "art.hierarchy.edge",
+   "measure": "bright area inside the outer 8% of width / 10% of height",
+   "pass": "<=0.02 of frame area, unless it is the declared focal",
+   "sources": [
+    "expertphotography",
+    "nngroup"
+   ]
+  },
+  {
+   "id": "art.figure.weight",
+   "measure": "longest continuous bright run through a figure / height",
+   "pass": ">=0.20 (sources measure 0.24-0.27)",
+   "sources": [
+    "gap-study"
+   ]
+  },
+  {
+   "id": "art.figure.centroid",
+   "measure": "silhouette centroid",
+   "pass": "x 0.25-0.55, y 0.35-0.65",
+   "sources": [
+    "shotstack",
+    "envato",
+    "film10-camera-read"
+   ]
+  }
+ ],
+ "wiring": {
+  "note": "The code owner adds these to skills/gate_rules.src.json and reads this file for the numbers; this reference does not change gate.py itself.",
+  "suggested_gate_ids": [
+   "gate.art_horizon_line",
+   "gate.art_type_on_scale",
+   "gate.art_type_safe_box",
+   "gate.art_palette_share",
+   "gate.art_focal_count",
+   "gate.art_figure_centroid"
+  ],
+  "evaluate_py": "new axis art_proportions, reading .checks[].pass and the numbers above; a miss follows the same rule as the other axes - accepted deviation with a rule id or exit 1",
+  "renderer": "build/cmplib.py label() and the film scripts take their sizes from .type.scale_px and their x from .safe.cross_post"
+ },
+ "sources": [
+  {
+   "id": "expertphotography",
+   "url": "https://expertphotography.com/golden-ratio-photography",
+   "title": "How to Use the Golden Ratio in Photography Composition",
+   "used_for": "phi grid 1:0.618:1, lines closer to the centre than thirds, bright objects at the edge pull the eye"
+  },
+  {
+   "id": "fujifilm",
+   "url": "https://www.fujifilm-x.com/en-us/stories/advanced-month-1-composition-2-golden-ratio/",
+   "title": "The Golden Ratio, FUJIFILM X Stories",
+   "used_for": "grid 1:1.61, straight edges and horizons along the lines, the spiral in eight orientations"
+  },
+  {
+   "id": "artincontext",
+   "url": "https://artincontext.org/golden-ratio-overlay/",
+   "title": "Golden Ratio Calculator and Overlay",
+   "used_for": "phi grid at 38.2% and 61.8%, phi = (1+sqrt5)/2"
+  },
+  {
+   "id": "gridmakerpro",
+   "url": "https://gridmakerpro.com/learn/dynamic-symmetry-complete-guide/",
+   "title": "Dynamic Symmetry: the complete guide to Hambidge's composition system",
+   "used_for": "root rectangles 1.414/1.732/2/2.236/1.618, diagonals plus reciprocals, the empirical evidence is mixed"
+  },
+  {
+   "id": "mmcvision",
+   "url": "https://mmcvision.com/composing-for-vertical-without-ruining-the-wide/",
+   "title": "Composing for Vertical Without Ruining the Wide",
+   "used_for": "thirds gets claustrophobic at 9:16, the centre is a trap, headroom becomes a void"
+  },
+  {
+   "id": "reelmind",
+   "url": "https://reelmind.ai/blog/short-side-cinematography-framing-techniques-for-vertical-video-formats",
+   "title": "Short Side Cinematography (vendor blog)",
+   "used_for": "thirds must be modified for 9:16; a subject on a vertical third leaves the rest unstable; rule of halves"
+  },
+  {
+   "id": "superdirector",
+   "url": "https://superdirector.app/learn/shot-composition",
+   "title": "Shot Composition for Short-Form Video",
+   "used_for": "Deakins on not using thirds consciously; composition is legibility in the first second"
+  },
+  {
+   "id": "alistapart",
+   "url": "https://alistapart.com/article/more-meaningful-typography/",
+   "title": "More Meaningful Typography, Tim Brown",
+   "used_for": "modular scale method, Bringhurst's definition, 1.618 worked example"
+  },
+  {
+   "id": "mocmallen",
+   "url": "https://www.mocmallen.com/blog/the-modular-scale-is-a-convention",
+   "title": "A Type Scale Is a Convention, Not a Law",
+   "used_for": "the classic scale is an approximate geometric series with exceptions; Bringhurst's actual instruction is to limit the number of sizes"
+  },
+  {
+   "id": "xavierreye",
+   "url": "https://xavierreye.com/en/tutos/composition-typographie",
+   "title": "Composition typographique",
+   "used_for": "ratio list 1.125/1.2/1.25/1.333/1.5/1.618/2, low ratio = subtle hierarchy, slides 1.333-1.5, contrast 4.5:1 and 3:1"
+  },
+  {
+   "id": "designvocabulary",
+   "url": "https://designvocabulary.com/en/entries/sixty-thirty-ten/",
+   "title": "60-30-10 Rule, Design Vocabulary",
+   "used_for": "definition by area, and the statement that it is a trade convention with no measurement behind it"
+  },
+  {
+   "id": "livingetc",
+   "url": "https://www.livingetc.com/advice/is-the-60-30-10-rule-outdated",
+   "title": "Is the 60-30-10 Rule Outdated?",
+   "used_for": "working designers break the ratio on purpose; the numbers are a starting point, not a target"
+  },
+  {
+   "id": "nngroup",
+   "url": "https://www.nngroup.com/articles/visual-hierarchy-ux-definition/",
+   "title": "Visual Hierarchy in UX: Definition",
+   "used_for": "hierarchy through colour/contrast, scale and grouping; at most 2 primary + 2 secondary colours; at most 3 contrast variations"
+  },
+  {
+   "id": "smashing",
+   "url": "https://www.smashingmagazine.com/2015/04/design-principles-compositional-flow-and-rhythm/",
+   "title": "Design Principles: Compositional Flow And Rhythm",
+   "used_for": "flow = entry point, path, exit; Arnheim's structural net; reading patterns describe text pages, not designed frames"
+  },
+  {
+   "id": "shotstack",
+   "url": "https://shotstack.io/learn/vertical-video-safe-zones/",
+   "title": "Vertical video safe zones for TikTok, Reels, Stories, Shorts",
+   "used_for": "per-platform margins, the combined box, and the fact that its centre sits at (450,768)"
+  },
+  {
+   "id": "primores",
+   "url": "https://primores.org/wiki/marketing/short-form-video-safe-zones/",
+   "title": "TikTok, Reels and Shorts Safe Zones in Pixels",
+   "used_for": "the per-edge table, the right rail below y 840, and the warning that no platform publishes an organic spec"
+  },
+  {
+   "id": "asapmotion",
+   "url": "https://asapmotion.co/guides/vertical-video-motion-graphics/",
+   "title": "Motion graphics for Reels, TikTok and YouTube Shorts (vendor blog)",
+   "used_for": "top 12% / bottom 20% / right 8%, headline 80-120 px at 1080 wide, 3-6 words, 1.5 s hold"
+  },
+  {
+   "id": "axisaistudios",
+   "url": "https://www.axisaistudios.com/blog/lower-third-design-for-vertical-drama-mobile-legibility",
+   "title": "Lower-Third Design for Vertical Drama",
+   "used_for": "top 15%, main 20-70%, bottom 20%; minimum 52-60 px primary type; lower third at 70-85%; two lines; 60% of width"
+  },
+  {
+   "id": "24fps",
+   "url": "https://24fps.dev/video-editor/layouts/thirds-bottom-subject",
+   "title": "Subject lower third, big text above (24fps layout library)",
+   "used_for": "a published layout: face at y 0.62, headline in y 0.12-0.40"
+  },
+  {
+   "id": "caba",
+   "url": "https://www.caba.in/blog/motion-graphics-for-reels",
+   "title": "Motion Graphics for Reels: Text, Safe Zones, Workflow",
+   "used_for": "Meta 14/35/6, hook in the upper middle, lower third above the bottom 35%"
+  },
+  {
+   "id": "gap-study",
+   "url": "https://github.com/moaazroushdy/shorts-studio/blob/main/skills/art-direction/GAP-STUDY.md",
+   "title": "Gap study, 11 Dec 2026 (this repo)",
+   "used_for": "source bright-run 0.24-0.27 against ours 0.05-0.07, and the three type floors 1/48, 1/18, 1/14"
+  },
+  {
+   "id": "film10-camera-read",
+   "url": "https://github.com/moaazroushdy/shorts-studio/commit/9060d6f",
+   "title": "film10 camera read off the source (this repo)",
+   "used_for": "the source's cast measures 0.52-0.59 of frame height, ours measured 0.28"
+  },
+  {
+   "id": "envato",
+   "url": "https://elements.envato.com/learn/motion-graphics-for-short-form-video",
+   "title": "Motion Graphics for short form video (Envato)",
+   "used_for": "center-weighted composition, title zone upper-middle, product centre, caption above the bottom band, bottom quarter expendable"
+  }
+ ]
+}

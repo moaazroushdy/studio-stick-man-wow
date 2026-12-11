@@ -1,0 +1,149 @@
+{
+  "film": "film7",
+  "source_video": {
+    "id": "jpj3u8o8pv0",
+    "views": 13932201,
+    "structure": "counter comparison: two stacked panels, continuous day counter 1..100, square stone morphs into rolling sphere, 0 hard cuts, payoff 80-86%, blurred end card at 96%"
+  },
+  "fps": 30,
+  "duration_s": 25.0,
+  "canvas": [
+    1080,
+    1920
+  ],
+  "hard_cuts": 0,
+  "panels": {
+    "count": 2,
+    "layout": "stacked",
+    "seam_y": [
+      870,
+      1030
+    ],
+    "regions": [
+      "top",
+      "bottom"
+    ]
+  },
+  "details_law": {
+    "environmental_pressure": "Heavy square granite block pressing into stone-dusted dark floor under overhead spotlight cones",
+    "micro_actions": "Braced shoulder drive, alternating non-slip step stride, flying rock chips, live pen-tip tracing on expanding 16-stage whiteboard, head glances, reaction pointing",
+    "motif": "Accumulating ground crumbs and flying chips under the Doer vs expanding paper plans on the Overthinker's easel",
+    "final_image": "Top: smooth sphere rolling continuously across clean floor past Doer under dimmed center verdict light; Bottom: Overthinker standing between giant 16-stage plan wall and untouched square stone pointing at both"
+  },
+  "counter": {
+    "present": true,
+    "unit": "day",
+    "start_value": 1,
+    "end_value": 100,
+    "visible_from_s": 0.0,
+    "end_s": 20.0,
+    "changes": 100
+  },
+  "diagram_progression": {
+    "present": true,
+    "panel": "bottom",
+    "total_stages": 16,
+    "start_s": 0.0,
+    "end_s": 20.0,
+    "continuous_stroke": true
+  },
+  "rolling_props": [
+    {
+      "id": "doer_stone",
+      "panel": "top",
+      "roll_start_s": 7.2,
+      "roll_end_s": 25.0,
+      "min_deg_per_3s": 45.0,
+      "expected_total_deg": 1400.0,
+      "asymmetric_marks": true
+    }
+  ],
+  "verdict": {
+    "start_s": 20.0,
+    "second_line_s": 21.2,
+    "end_s": 24.0,
+    "lamp_dimmed": true,
+    "text_en": [
+      "IDEAS DON'T ROLL.",
+      "MOTION DOES."
+    ],
+    "text_ar": [
+      "الأفكار مابتتحركش.",
+      "التنفيذ بيتحرك."
+    ]
+  },
+  "end_card": {
+    "present": true,
+    "start_s": 24.0,
+    "blur_dim": true,
+    "text_en": "FOLLOW FOR MORE",
+    "text_ar": "تابع للمزيد"
+  },
+  "motion_carriers": [
+    {
+      "panel": "top",
+      "t0": 0.0,
+      "t1": 7.2,
+      "carrier": "braced push stride + brisk ground scroll + flying chips + immediate corner chipping + rock tilt"
+    },
+    {
+      "panel": "top",
+      "t0": 7.2,
+      "t1": 20.0,
+      "carrier": "upright walk stride + ground scroll + continuous sphere rotation + flying chips (our cut: the stone holds at 590 px while he chips, then travels 590->830 px and rolls with the ground it covers, so this window carries both the chip stance and the roll)"
+    },
+    {
+      "panel": "top",
+      "t0": 19.6,
+      "t1": 24.0,
+      "carrier": "freed sphere keeps rolling forward across stage (~115 deg/3s) + Doer celebratory reaction and IDEA bulb + dust motes"
+    },
+    {
+      "panel": "top",
+      "t0": 24.0,
+      "t1": 25.0,
+      "carrier": "sphere keeps rolling gently behind gaussian blur end card"
+    },
+    {
+      "panel": "bottom",
+      "t0": 0.0,
+      "t1": 20.0,
+      "carrier": "continuous pen travel across 16 whiteboard stages with ink laid under the pen + the Overthinker's step-back-and-return cycle + cycling cross-outs"
+    },
+    {
+      "panel": "bottom",
+      "t0": 20.0,
+      "t1": 24.0,
+      "carrier": "Overthinker reaction choreography: steps back pointing left at board, turns right to untouched stone with ? gesture, gestures between both"
+    },
+    {
+      "panel": "bottom",
+      "t0": 24.0,
+      "t1": 25.0,
+      "carrier": "gaussian blur fade over scene + end card settle"
+    }
+  ],
+  "sound_cues": [
+    {
+      "t": 0.25,
+      "kind": "steps_and_chips",
+      "note": "sync with stride and chipping"
+    },
+    {
+      "t": 20.0,
+      "kind": "verdict_hit",
+      "note": "Day 100 impact + confirmation"
+    },
+    {
+      "t": 21.2,
+      "kind": "verdict_line2",
+      "note": "second verdict hit + ok"
+    },
+    {
+      "t": 23.95,
+      "kind": "end_card_transition",
+      "note": "soft transition accent into blur end card"
+    }
+  ],
+  "captions": []
+}

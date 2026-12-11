@@ -1,0 +1,14 @@
+{
+  "_what_this_is": "The films ask for production-library paths that are not redistributed with this repo. Each path below is answered by a synthesised starter file in starter/, so a fresh clone renders without hunting for a library. A real file found at the requested path always wins over an alias.",
+  "_regenerate": "python3 audio-library/build_starter.py",
+  "map": {
+    "audio/music/bgm-getting-it-done.mp3": "starter/bed-120bpm.mp3",
+    "audio/kenney-impact/footstep_concrete_000.ogg": "starter/step-a.ogg",
+    "audio/kenney-impact/footstep_concrete_002.ogg": "starter/step-b.ogg",
+    "audio/kenney-interface/click_001.ogg": "starter/click-a.ogg",
+    "audio/kenney-interface/click_002.ogg": "starter/click-b.ogg",
+    "audio/kenney-impact/impactSoft_medium_000.ogg": "starter/thud-soft.ogg",
+    "audio/kenney-impact/impactWood_heavy_000.ogg": "starter/thud-wood.ogg",
+    "audio/kenney-interface/confirmation_002.ogg": "starter/confirm.ogg"
+  }
+}

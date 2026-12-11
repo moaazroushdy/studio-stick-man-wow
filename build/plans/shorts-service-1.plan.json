@@ -1,0 +1,61 @@
+{
+ "film": "shorts-service-1",
+ "source_video": {
+  "id": "8TRNiaYDchM",
+  "views": "40M views",
+  "structure": "open inside the incident with one concrete number, hold the outcome to the last 10%",
+  "in_our_teardowns": true
+ },
+ "what_is_ours": "our own gate output on our own film, and the 0.48 motion ratio read off it",
+ "idea": "a film is checked before it is posted: the gate refuses the studio's own cut, and that refusal is the product",
+ "hook": "0.0s a reel plays and a red REFUSED stamp lands on it at 0.6s: 'the studio refused its own film'",
+ "cited": [
+  "story-and-hook/L1",
+  "story-and-hook/L2",
+  "edit-and-rhythm/L1",
+  "marketing-and-distribution/L3"
+ ],
+ "cited_rules": [
+  {
+   "id": "story-and-hook/L1",
+   "skill": "story-and-hook",
+   "discipline": "script",
+   "text": "Open inside the incident with one concrete number in the first line (\"I got a 585 on my SAT\" is on screen at 0.0 s). No setup sentence. Then give the absurd detail, then the one-line moral in the last 6 s (53 to 59 s of 59 s: \"make the best of them because they're life lessons. It's that simple.\").",
+   "source": "8TRNiaYDchM",
+   "views": "40M views"
+  },
+  {
+   "id": "story-and-hook/L2",
+   "skill": "story-and-hook",
+   "discipline": "suspense",
+   "text": "Hold the outcome of the story until the last 10% of the length. The viewer gets the setup (score), the odd detail (guessing a pattern), the feeling (biggest idiot in the world) and only then the reframing. Never state the moral before the story has been told.",
+   "source": "8TRNiaYDchM",
+   "views": "40M views"
+  },
+  {
+   "id": "edit-and-rhythm/L1",
+   "skill": "edit-and-rhythm",
+   "discipline": "directing",
+   "text": "For a spoken clip, cut to the listener's reaction at frame 0 for 0.3 s, then to the speaker, and end on the listener laughing. 30 frame changes above the cut threshold in 59 s, one about every 1.9 s, with punch-ins between sentences. The picture changes with the sentence, not on a timer.",
+   "source": "8TRNiaYDchM",
+   "views": "40M views"
+  },
+  {
+   "id": "marketing-and-distribution/L3",
+   "skill": "marketing-and-distribution",
+   "discipline": "thumbnail",
+   "text": "The feed frame for a short is a video frame, not a designed image: here a tight close-up of a face in black and white with a caption and the channel name at the top. Rule: choose a frame where the face or the key object fills the frame and a caption is readable. Click-through is not visible.",
+   "source": "8TRNiaYDchM",
+   "views": "40M views"
+  }
+ ],
+ "library": {
+  "path": "skills/rules.json",
+  "rules_sha256": "7bf78089628f83a0b0c213c79f6045eb4893211d33539661f28254a31da6721a",
+  "rules_file_sha256": "0720a0ef35cc716731cbb52656659ca8847108fe4fff14afa9ed1e7b9d622284",
+  "version": "2026-12-11.12",
+  "generated_at": "2026-12-11 17:43:33",
+  "rule_count": 160
+ },
+ "created_at": "2026-12-11 17:43:46"
+}

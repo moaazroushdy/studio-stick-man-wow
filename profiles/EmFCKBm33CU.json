@@ -1,0 +1,151 @@
+{
+ "id": "EmFCKBm33CU",
+ "title": "Boss vs Leader - same rock, same rope, same team",
+ "views": 345169,
+ "views_measured": "2026-12-11T19:04:00+02:00",
+ "measured_from": "read off the page at https://www.youtube.com/shorts/EmFCKBm33CU (lengthSeconds 14, viewCount 345169). Frames were NOT captured: yt-dlp is refused by YouTube's bot check from this box, so the structure below is the brief's shot list, not my measurement of pixels.",
+ "profile": {
+  "length_s": 14.0,
+  "native": "unknown",
+  "hard_cuts": 0,
+  "panels": {
+   "count": 2,
+   "layout": "stacked",
+   "same_stage": true,
+   "seam_y_1080": [
+    930,
+    990
+   ]
+  },
+  "shared_counter": {
+   "present": true,
+   "unit": "metre",
+   "range": [
+    0,
+    13
+   ],
+   "visible_from_s": 0.0
+  },
+  "payoff_s": 11.2,
+  "payoff_pct": 80.0,
+  "payoff_text": "BOSS RIDES / LEADER PULLS",
+  "payoff_note": "the brief puts the verdict lines in a 10-13 s window of a 14 s film (71-93%). The lane rule is a payoff at 80-90% of the runtime, so 80% is recorded here and a film whose verdict starts at 80% is at parity.",
+  "end_card": {
+   "present": false
+  },
+  "visual_mechanics": {
+   "top": "one figure rides a gold-loaded cart and shouts; three muted pullers drag it",
+   "bottom": "a bright leader pulls in front; a lightbulb at 3 s; the crew fits three rollers and the cart overtakes",
+   "camera": "locked off, 0 hard cuts"
+  },
+  "calibrated_motion": null,
+  "calibrated_motion_note": "not measured: no frames of the source were captured on this box, so the gate's source-parity motion ratio cannot be computed for this film. The gate falls back to its own floor (motion_energy >= 0.30, longest still <= 3.0 s)."
+ },
+ "measured_capture": {
+  "captured_at": "2026-12-11T19:52:00+02:00",
+  "method": "cloud browser (config-h, signed in to youtube.com) on the live watch page, 2026-12-11 19:52 EET: the page's <video> was paused, seeked to each sample time, drawn to a 90x160 canvas and read back with getImageData. Each value is the mean absolute grey-level difference (0-255) between that frame and the frame one sample earlier, on a 90x160 8-bit grey image. Nothing was downloaded: yt-dlp is refused by YouTube's bot check from the render box, so there is no encoded file and no per-frame 10 fps curve; the gate's motion-parity number cannot be computed from this capture and is not claimed.",
+  "sample_interval_s": 0.5,
+  "duration_measured_s": 14.041,
+  "motion_curve": {
+   "times_s": [
+    0,
+    0.5,
+    1,
+    1.5,
+    2,
+    2.5,
+    3,
+    3.5,
+    4,
+    4.5,
+    5,
+    5.5,
+    6,
+    6.5,
+    7,
+    7.5,
+    8,
+    8.5,
+    9,
+    9.5,
+    10,
+    10.5,
+    11,
+    11.5,
+    12,
+    12.5,
+    13,
+    13.5,
+    14
+   ],
+   "mean_abs_diff": [
+    83.61,
+    9.27,
+    9.21,
+    10.52,
+    2.11,
+    3.6,
+    8.44,
+    7.28,
+    6.32,
+    5.08,
+    5.76,
+    7.28,
+    8.02,
+    8.84,
+    3.94,
+    3.49,
+    9.55,
+    7.55,
+    7.4,
+    8.4,
+    10.32,
+    9.53,
+    11.19,
+    10.43,
+    6.77,
+    7.79,
+    14.35,
+    0
+   ],
+   "mean_luma": [
+    0,
+    83.6,
+    84.1,
+    84,
+    83.6,
+    83.6,
+    83.7,
+    84,
+    83.9,
+    83,
+    83.2,
+    83.6,
+    83.8,
+    83.3,
+    83.2,
+    83.3,
+    83.2,
+    83.5,
+    83.9,
+    84.3,
+    85.4,
+    85.3,
+    85.2,
+    85.8,
+    85.6,
+    85.4,
+    85.5,
+    79.8,
+    79.8
+   ]
+  },
+  "dark_windows_s": [],
+  "dark_windows_note": "Bright desert throughout (mean luma 83-86): no dark window, no cut.",
+  "caveats": {
+   "frame_0_sample_black": "the sample at t=0 reads 0: seeking to 0 returned black before the first frame painted, an artefact"
+  }
+ },
+ "calibrated_motion": null,
+ "calibrated_motion_note": "still null, and now for a measured reason: the capture gives frames only at 0.5s intervals through seek + canvas readback, while the gate's parity metric is a per-frame diff at 10 fps on the encoded file (measure._clean_pass). Feeding a 0.5 fps screenshot curve into that comparison would produce a ratio that means nothing, so the curve is recorded in measured_capture and no parity number is claimed."
+}

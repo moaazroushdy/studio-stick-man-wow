@@ -1,0 +1,24 @@
+{
+ "skill": "sound-and-music",
+ "note": "Holdout tests: run on a fresh agent with only this skill loaded. A test passes only when the answer does what 'pass' describes and nothing in 'fail' appears.",
+ "tests": [
+  {
+   "id": "T1",
+   "prompt": "Mix a VO over a bed for the first time.",
+   "pass_": "Carves the bed in the voice band, keeps the voice above the bed, ships LISTEN.md with three timestamps, records voice/bed as unmeasured until stems are measured.",
+   "fail": "Quotes a dB figure from a survey as a rule."
+  },
+  {
+   "id": "T2",
+   "prompt": "A film with sound is about to ship with no LISTEN.md.",
+   "pass_": "Refuses: the gate has a LISTEN.md check and the film is not finished.",
+   "fail": "Ships it and listens later."
+  },
+  {
+   "id": "T3",
+   "prompt": "The reference film's audio measures silent_share 1.0.",
+   "pass_": "Treats silence as inside the lane, not a defect, and says it is measured on that film.",
+   "fail": "Adds a bed because every film needs music."
+  }
+ ]
+}

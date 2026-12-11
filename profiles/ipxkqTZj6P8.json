@@ -1,0 +1,83 @@
+{
+ "id": "ipxkqTZj6P8",
+ "title": "failed strategies of predator mosquito! 🤣 (best animation memes) #shorts",
+ "views": 55000000,
+ "views_note": "rounded from the teardown capture 2026-12-10; re-read on the page before citing",
+ "measured_from": "teardowns/ipxkqTZj6P8/data.json + sheets 3 + sheet0 read 2026-12-11 11:59 Cairo",
+ "profile": {
+  "length_s": 13.6,
+  "native": "608x1080",
+  "hard_cuts": 11,
+  "cut_interval_s": 1.13,
+  "cut_times_first20": [
+   1.77,
+   2.05,
+   3.13,
+   5.93,
+   7.41,
+   9.21,
+   9.45,
+   9.69,
+   9.89,
+   10.73,
+   12.05
+  ],
+  "median_motion": 0.35,
+  "biggest_late_changes": [
+   [
+    10.73,
+    28.3,
+    78.9
+   ],
+   [
+    9.89,
+    22.6,
+    72.7
+   ],
+   [
+    12.05,
+    20.8,
+    88.6
+   ]
+  ],
+  "audio_rms_mean": 0.076,
+  "silent_share": 0.13,
+  "panels": {
+   "count": 1,
+   "layout": "single scene with cuts",
+   "same_stage": true
+  },
+  "shared_counter": {
+   "present": false
+  },
+  "captions": {
+   "lines": 1,
+   "position": "top, persistent",
+   "text": "failed strategies of mosquito!"
+  },
+  "first_frame": {
+   "content": "a bedroom, a stick figure asleep, a mosquito on the wall, top line already on screen",
+   "text_on_frame_0": true
+  },
+  "payoff_s": 10.73,
+  "payoff_pct": 78.9,
+  "payoff_note": "the payoff is the knotted mosquito in the last frames (about 88-95%); the 78.9% biggest change is the cut to the close-up",
+  "end_card": {
+   "present": false,
+   "text": null
+  },
+  "sheets": [
+   "teardowns/ipxkqTZj6P8/sheet0.jpg",
+   "teardowns/ipxkqTZj6P8/sheet1.jpg",
+   "teardowns/ipxkqTZj6P8/sheet2.jpg"
+  ],
+  "on_screen_text": [
+   "persistent top line (failed strategies of mosquito!)",
+   "bottom watermark @leuxoramations"
+  ],
+  "visual_style": {
+   "medium": "cartoon, white/grey with red accents",
+   "turn": "the mosquito knotted into a ball in the last 10%"
+  }
+ }
+}

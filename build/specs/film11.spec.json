@@ -1,0 +1,112 @@
+{
+ "film": "film11",
+ "source_video": {
+  "id": "EmFCKBm33CU",
+  "views": 345169,
+  "structure": "counter comparison: two stacked desert panels, 0 hard cuts, a distance counter per panel, a turn in the bottom panel, two-line verdict at 80%"
+ },
+ "fps": 30,
+ "duration_s": 14.0,
+ "canvas": [
+  1080,
+  1920
+ ],
+ "hard_cuts": 0,
+ "panels": {
+  "count": 2,
+  "layout": "stacked",
+  "seam_y": [
+   930,
+   990
+  ],
+  "regions": [
+   "top",
+   "bottom"
+  ]
+ },
+ "details_law": {
+  "environmental_pressure": "A loaded gold cart on sand: every metre is dragged, then rolled, and the load shifts on the pullers' backs",
+  "micro_actions": "Six feet planting in the dust, a rope that never settles, a collapsing puller at 6 s, three rollers turning under the load, the boss rocking on the heap",
+  "motif": "The same cart and the same crew twice: the top one is dragged, the bottom one gets wheels",
+  "final_image": "The wheeled cart 13 metres out and still rolling while the ridden one sits at 8"
+ },
+ "counter": {
+  "present": true,
+  "unit": "metre",
+  "start_value": 0,
+  "end_value": 13,
+  "visible_from_s": 0.0,
+  "end_s": 11.4,
+  "changes": 13
+ },
+ "diagram_progression": {
+  "present": false
+ },
+ "verdict": {
+  "start_s": 11.2,
+  "second_line_s": 11.2,
+  "end_s": 14.0,
+  "lamp_dimmed": true,
+  "text_en": [
+   "BOSS RIDES",
+   "LEADER PULLS"
+  ],
+  "text_ar": [
+   "الرئيس بيركب",
+   "القائد بيشد"
+  ]
+ },
+ "end_card": {
+  "present": false
+ },
+ "motion_carriers": [
+  {
+   "panel": "top",
+   "t0": 0.0,
+   "t1": 6.0,
+   "carrier": "three striding pullers on a taut rope + dust at every plant + cart bob + coins shifting + heat motes"
+  },
+  {
+   "panel": "top",
+   "t0": 6.0,
+   "t1": 7.5,
+   "carrier": "the middle puller collapses and recovers + rope slack whipping + the boss shouting + coins settling"
+  },
+  {
+   "panel": "top",
+   "t0": 7.3,
+   "t1": 11.5,
+   "carrier": "pullers stride on + cart travels 4 to 8 metres + rope + dust + boss weight rocking"
+  },
+  {
+   "panel": "top",
+   "t0": 11.4,
+   "t1": 14.0,
+   "carrier": "the cart keeps rolling under its own weight + pullers still striding + verdict line"
+  },
+  {
+   "panel": "bottom",
+   "t0": 0.0,
+   "t1": 4.2,
+   "carrier": "the leader and three crew stride and pull + dust + cart travel 0 to 1 metre"
+  },
+  {
+   "panel": "bottom",
+   "t0": 4.2,
+   "t1": 8.0,
+   "carrier": "the crew stoop to lift the cart + lightbulb at 3 s + rope + dust while the counter holds"
+  },
+  {
+   "panel": "bottom",
+   "t0": 8.0,
+   "t1": 12.2,
+   "carrier": "three rollers turning at the rate the travel implies + four pullers striding + cart 1 to 13 metres"
+  },
+  {
+   "panel": "bottom",
+   "t0": 11.4,
+   "t1": 14.0,
+   "carrier": "rollers still turning + crew still marching + verdict line"
+  }
+ ]
+}

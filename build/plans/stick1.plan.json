@@ -1,0 +1,63 @@
+{
+ "film": "stick1",
+ "idea": "A stickman tries three ways over a wall, then knocks: the wall was a door.",
+ "hook": "0.0s a stickman sprints at a wall taller than the frame; 1.1s he hits it flat, two impact frames.",
+ "cited": [
+  "story-and-hook/L3",
+  "story-and-hook/L2",
+  "edit-and-rhythm/L9",
+  "edit-and-rhythm/L10",
+  "studio-standard/L7"
+ ],
+ "cited_rules": [
+  {
+   "id": "story-and-hook/L3",
+   "skill": "story-and-hook",
+   "discipline": "script",
+   "text": "For a wordless gag, put the premise in the title text and let the picture deliver only attempts and the failure. \"failed strategies of mosquito!\" is on screen at the top for the first 3 s of 13.6 s, so a muted viewer knows what to wait for. The payoff (the mosquito knotted in a ball) lands at about 12 s, 88% of the length.",
+   "source": "ipxkqTZj6P8",
+   "views": "55M views"
+  },
+  {
+   "id": "story-and-hook/L2",
+   "skill": "story-and-hook",
+   "discipline": "suspense",
+   "text": "Hold the outcome of the story until the last 10% of the length. The viewer gets the setup (score), the odd detail (guessing a pattern), the feeling (biggest idiot in the world) and only then the reframing. Never state the moral before the story has been told.",
+   "source": "8TRNiaYDchM",
+   "views": "40M views"
+  },
+  {
+   "id": "edit-and-rhythm/L9",
+   "skill": "edit-and-rhythm",
+   "discipline": "edit",
+   "text": "Wordless animation: 34 visual changes in 15.9 s, but only four of them are scene changes (0.97, 3.89, 6.49, 7.09 s, diffs of 61 to 92); the other thirty are character movement against a static background, diffs of 12 to 18. The rhythm comes from movement, not from cutting, so the film never feels fast even though something changes every 0.45 s.",
+   "source": "nh37LqGWfwU",
+   "views": "28M views"
+  },
+  {
+   "id": "edit-and-rhythm/L10",
+   "skill": "edit-and-rhythm",
+   "discipline": "directing",
+   "text": "Impact frames instead of cutaways: a single near-black frame with one white slash, about two frames long, at the strike (around 1.0 s and again around 6.5 s). One frame of black sells the hit with no sound cue and no camera move, and it costs nothing to draw.",
+   "source": "nh37LqGWfwU",
+   "views": "28M views"
+  },
+  {
+   "id": "studio-standard/L7",
+   "skill": "studio-standard",
+   "discipline": "presentation",
+   "text": "Readable at a glance with two colours: the protagonist is purple, the threat is white, the ground is a single green band, the sky is a flat blue gradient. Faces are two dots and a mouth. A viewer knows who to follow in the first frame with no words and no lighting. No captions anywhere in the 16 s.",
+   "source": "nh37LqGWfwU",
+   "views": "28M views"
+  }
+ ],
+ "library": {
+  "path": "skills/rules.json",
+  "rules_sha256": "e2f5547e502e719c95a9716779e6227660cb61233236316a445e5105f0688695",
+  "rules_file_sha256": "908000fc2acb5147f3adde5b06bb60dae30597cc03b4bc03eeef9bbda7695bf5",
+  "version": "2026-12-10.1",
+  "generated_at": "2026-12-10 21:14:54",
+  "rule_count": 76
+ },
+ "created_at": "2026-12-10 21:14:54"
+}

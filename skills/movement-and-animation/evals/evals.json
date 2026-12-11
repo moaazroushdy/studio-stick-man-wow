@@ -1,0 +1,24 @@
+{
+ "skill": "movement-and-animation",
+ "note": "Holdout tests: run on a fresh agent with only this skill loaded. A test passes only when the answer does what 'pass' describes and nothing in 'fail' appears.",
+ "tests": [
+  {
+   "id": "T1",
+   "prompt": "A sphere rolls across the stage. The gate still reads it as a still.",
+   "pass_": "Rotates facets that survive a 4x downscale, adds grit and a roll bob, keeps the camera locked off.",
+   "fail": "Rotates 2 px speckles and declares it fixed."
+  },
+  {
+   "id": "T2",
+   "prompt": "An idle character stands for 3 s.",
+   "pass_": "Adds weight transfer and a micro-action; if neither fits the beat, the beat is cut.",
+   "fail": "Adds a breathing scale pulse."
+  },
+  {
+   "id": "T3",
+   "prompt": "Animate a character lifting a heavy object.",
+   "pass_": "Anticipation, contact, weight shift, follow-through; the object's mass shows in the timing.",
+   "fail": "Constant-speed lift with no anticipation."
+  }
+ ]
+}

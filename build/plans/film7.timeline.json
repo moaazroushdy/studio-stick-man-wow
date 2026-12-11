@@ -1,0 +1,38 @@
+{
+ "film": "film7",
+ "duration": 25.0,
+ "counter_end": 20.0,
+ "action_end": 20.0,
+ "payoff_end_s": 24.0,
+ "allow_post_counter_action": true,
+ "post_counter_reason": "From 20.0 to 24.0 s the counter holds at 100 while the overthinker reacts: he turns from the board to the stone and back, pointing, and the sphere keeps rolling. The counter is a clock for his days, not a progress bar for the film, so it stops when his days stop.",
+ "motion_carriers": [
+  {"name": "ground tread drift", "from_s": 0.0, "to_s": 25.0, "kind": "ground"},
+  {"name": "dust motes", "from_s": 0.0, "to_s": 25.0, "kind": "atmosphere"},
+  {"name": "chips at the contact point", "from_s": 0.0, "to_s": 20.0, "kind": "contact"},
+  {"name": "contact sparks", "from_s": 0.0, "to_s": 20.0, "kind": "contact"},
+  {"name": "stone rocking under the strike", "from_s": 0.0, "to_s": 9.2, "kind": "prop"},
+  {"name": "stone rolling", "from_s": 9.2, "to_s": 20.0, "kind": "prop"},
+  {"name": "doer walk stride", "from_s": 9.2, "to_s": 20.0, "kind": "figure"},
+  {"name": "overthinker pen stroke", "from_s": 0.0, "to_s": 20.0, "kind": "figure"},
+  {"name": "board milestones", "from_s": 0.0, "to_s": 20.0, "kind": "layout"},
+  {"name": "counter tick", "from_s": 0.0, "to_s": 20.0, "kind": "text"},
+  {"name": "overthinker disbelief turn", "from_s": 20.0, "to_s": 23.6, "kind": "figure"},
+  {"name": "sphere keeps rolling", "from_s": 20.0, "to_s": 24.0, "kind": "prop"},
+  {"name": "verdict text settle", "from_s": 20.0, "to_s": 24.0, "kind": "text"},
+  {"name": "end card", "from_s": 24.0, "to_s": 25.0, "kind": "text"}
+ ],
+ "rotating_bodies": [
+  {
+   "name": "doer stone",
+   "asymmetry_test": {
+    "deg_apart": 88.5,
+    "mean_diff": 34.7,
+    "px_changed": 3453,
+    "crop": "stone bounding box, 70% of its size, 90x90 grey",
+    "read_at": "2026-12-11 15:41 Cairo"
+   },
+   "landmark": "one dominant branching crack from the top edge down to the left with two forks, and a dark weathered facet in the opposite quadrant"
+  }
+ ]
+}

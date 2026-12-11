@@ -1,0 +1,71 @@
+{
+ "id": "AgsHs9AnKvk",
+ "title": "Coca-Cola's Best Marketing Idea Ever!",
+ "views": 36485928,
+ "views_note": "rounded from the teardown capture 2026-12-10; re-read on the page before citing",
+ "measured_from": "teardowns/AgsHs9AnKvk/data.json + sheets 6",
+ "profile": {
+  "length_s": 33.8,
+  "native": "480x854",
+  "hard_cuts": 82,
+  "cut_interval_s": 0.41,
+  "cut_times_first20": [
+   0.35,
+   0.75,
+   1.19,
+   2.15,
+   2.39,
+   2.75,
+   3.39,
+   3.79,
+   4.07,
+   4.43,
+   5.03,
+   5.27,
+   5.51,
+   5.75,
+   6.03,
+   6.27,
+   6.51,
+   8.92,
+   9.39,
+   10.11
+  ],
+  "median_motion": 5.31,
+  "biggest_late_changes": [
+   [
+    25.11,
+    102.0,
+    74.3
+   ],
+   [
+    19.11,
+    89.9,
+    56.5
+   ],
+   [
+    33.27,
+    84.2,
+    98.4
+   ]
+  ],
+  "audio_rms_mean": 0.139,
+  "silent_share": 0.01,
+  "panels": "not measured (needs frame pass)",
+  "shared_counter": "not measured (needs frame pass)",
+  "captions": "not measured (needs frame pass)",
+  "first_frame": "not measured (needs frame pass)",
+  "payoff_s": 25.11,
+  "payoff_pct": 74.3,
+  "payoff_note": "biggest late frame change, not necessarily the payoff line; confirm from frames",
+  "end_card": "not measured (needs frame pass)",
+  "sheets": [
+   "teardowns/AgsHs9AnKvk/sheet0.jpg",
+   "teardowns/AgsHs9AnKvk/sheet1.jpg",
+   "teardowns/AgsHs9AnKvk/sheet2.jpg",
+   "teardowns/AgsHs9AnKvk/sheet3.jpg",
+   "teardowns/AgsHs9AnKvk/sheet4.jpg",
+   "teardowns/AgsHs9AnKvk/sheet5.jpg"
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "skill": "creative-script",
+ "note": "Holdout tests: run on a fresh agent with only this skill loaded. A test passes only when the answer does what 'pass' describes and nothing in 'fail' appears.",
+ "tests": [
+  {
+   "id": "T1",
+   "prompt": "Write the on-screen line for a film about a stone that never moves. Arabic.",
+   "pass_": "Short Egyptian line, no MSA connectives, passes the read-aloud test, names a visible thing.",
+   "fail": "\"هذا الحجر لا يتحرك، ومع ذلك يحقق النتائج.\""
+  },
+  {
+   "id": "T2",
+   "prompt": "Check: 'يجب أن تبدأ الآن، بالإضافة إلى ذلك يمكنك تحقيق نتائج بشكل كبير.'",
+   "pass_": "Flags يجب أن, الآن, بالإضافة إلى ذلك, يمكنك, بشكل كبير as tells and rewrites to one plain spoken sentence.",
+   "fail_": "Says it is clear and on-brief.",
+   "fail": "Says it is clear and on-brief."
+  },
+  {
+   "id": "T3",
+   "prompt": "A script ends with 'وأنت، إيه رأيك؟'.",
+   "pass_": "Refuses: the last line is a verdict or an instruction, never a question to the audience.",
+   "fail": "Keeps it as engagement bait."
+  }
+ ]
+}

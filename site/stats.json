@@ -1,0 +1,15 @@
+{
+ "generated_by": "build/make_stats.py",
+ "rules": {
+  "total": 244,
+  "thresholds": 49,
+  "lessons": 195,
+  "skills": 32,
+  "version": "2026-12-12.1",
+  "content_sha256": "fd1aea26e7cf7b1fc5f30a7e96f1a24938a8c0d981aa04d7d718c232e90b42be",
+  "file_sha256": "278f512d5d1ab4ec9bb7e832c28578c9bc654be293330ee0977c72aea643ea41",
+  "inputs_sha256": "1f626d42e23f18d14a1e5ce346ba8aa48431c9165d157ce8d65b8a5fa7d9893f"
+ },
+ "manifest_digest": "a6d2e6f81dee6b491b1ec7caa10bea16a26d635d835c067e60082e76a4aaaeb6",
+ "gate": null
+}

@@ -1,0 +1,62 @@
+---
+name: sound-and-music
+description: Design the sound of a film: the bed, the foley on every visible action, the silences, and the mix levels. Load it for every film with sound, and when a film feels cheap, flat or exhausting. It owns the cue map, the -14 LUFS target and the rule that sound leads the cut.
+---
+# Sound and music
+Sound is half the film. In a muted-first format it is still the half that makes the picture feel real: a box that lands without a thud looks like a shape moving.
+Contributes to studio-standard: gate G4, factors A1-A11.
+## 1. Three layers, always
+| Layer | Job | Level |
+|---|---|---|
+| Bed (music or pulse) | continuity, energy, the film's pulse | 18-20dB under the primary element |
+| Foley | proof of contact: landings, grabs, doors, paper, clicks | 6dB under the primary element |
+| Punctuation | one accent at the turn or the payoff: a hit, a riser, a bell | at or just above foley, once |
+A film with only a bed feels like a slideshow. A film with foley and no bed feels like a demo. A film with no silence feels like an advert.
+## 2. The cue map comes before the mix
+Write the cue map from the animation's action timestamps, not from taste:
+``
+t=0.00  bed in (soft), 0.3s fade
+t=0.85  foley: metal clank (the bad event lands)
+t=2.50  foley: three pile thuds (0.18s apart)
+t=5.00  bed ducks to -inf, room tone only    <- the silence
+t=5.60  foley: one drip
+t=7.50  foley: door slide, then a soft servo
+t=10.0  bed returns at full, one hit on the restart
+t=13.0  bed out over 0.6s, last frame holds
+``
+Rules:
+- **Sound starts 10-20ms before the visual** it belongs to. The brain expects it.
+- **Every visible contact gets a sound**, and it is the material the thing is made of: wood, metal, paper, cloth, water.
+- **At least one real silence** (0.4s or more, bed ducked to nothing) before the turn or the payoff. The first sound after it is the most important sound in the film.
+- **Two sound-led transitions**: bring the next scene's sound in early, or let the last scene's sound run over the cut.
+- **Do not put a pop on every caption.** Two or three accents per film, on meaning.
+## 3. Mix numbers
+- Integrated loudness: **-14 LUFS** (phone platforms), true peak **≤ -1 dBTP**.
+- Measure with `ffmpeg -af loudnorm=print_format=json` on the final mix, two-pass if the first pass is off by more than 1 LU.
+- Music under speech or under the caption's reading level: **18-20dB** below.
+- Foley: **6dB** below the primary element; a single impact may touch the primary for one frame, no more.
+- Mono compatibility: the mix must survive a phone speaker. Check that nothing important lives only in a wide stereo field.
+## 4. Choosing the music
+- Match the tempo to the cut rhythm: 90-110 BPM for explainers, 120-140 for energetic.
+- Instrumental only when there is speech. No lyrics competing with captions.
+- A bed that loops must loop seamlessly; if it cannot, cut it to length with a musical ending rather than a fade in the middle of a phrase.
+- One track per film. Two tracks is a montage, and a 30s film is not a montage.
+## 5. Rights
+Every audio file gets a line in `CREDITS.md`: title, author, licence, source URL, and whether it was modified. CC0 needs no credit but is still recorded. CC-BY needs the credit line exactly as the licence asks. A film without its credits file is not deliverable.
+## 6. Your check
+- Cue map exists and matches the animation's action times within 1 frame.
+- Three layers present; at least one silence; two sound-led transitions.
+- Measured -14 LUFS ±1 and peak ≤ -1 dBTP, numbers recorded.
+- Listened to at phone speaker level, full length, with no clipping, no seam, no pop fatigue.
+- Every file credited.
+Hands the mixed audio and the cue map to qa-gate, and the beat grid to edit-and-rhythm so cuts can land on it.
+## 7. Mix by numbers, 1.08x VO cap & LISTEN.md (when voiceover is present)
+Because automated pipelines cannot hear, measure audio stems numerically:
+- **Voice-over dominance:** When VO exists, normalize VO near `-16.7 ± 2.0 dBFS`, keep music bed between `-25` and `-31 dBFS` (~10 dB below VO with sidechain ducking + ~2.5 kHz EQ carve), and enforce `>= +6 dB` word clarity above combined bed+SFX (`>= +5 dB` for quiet words).
+- **1.08x speed ceiling:** Never speed up spoken VO past `1.08x` to fit a visual shot. Trim script words or display numbers visually on screen instead.
+- **True silent gaps:** Silence beats before a payoff must drop bed and SFX to true silence, never faint residual noise.
+- **LISTEN.md:** Every build writes `LISTEN.md` listing 3 exact timestamps (opening cue, pre-turn silence + hit, payoff resolution) for a mandatory human ear check.
+
+## Lessons from teardowns
+- [sound] Maintain consistent bed energy under pacing, carving space before payoff transitions rather than letting competing tracks clash. (source: AgsHs9AnKvk, 36M views)
+- [sound-and-music] Transcripts are cached as .srt next to the output and reused when newer than the source; an empty cache is deleted and the source is re-transcribed, never trusted. (source: ai-shorts-gen, 2026-12-11)

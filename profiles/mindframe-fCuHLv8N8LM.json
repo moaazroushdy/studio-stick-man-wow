@@ -1,0 +1,169 @@
+{
+ "id": "mindframe-fCuHLv8N8LM",
+ "title": "fCuHLv8N8LM",
+ "views": 0,
+ "measured_from": "/home/hatch/workspace/research/refs/fCuHLv8N8LM.mp4",
+ "profile": {
+  "length_s": 33.1,
+  "native": "608x1080",
+  "hard_cuts": 2,
+  "panels": {
+   "count": 2,
+   "layout": "stacked",
+   "same_stage": true,
+   "seam_y_1080": [
+    885,
+    919
+   ]
+  },
+  "calibrated_motion": {
+   "calibrated_from": "/home/hatch/workspace/research/refs/fCuHLv8N8LM.mp4",
+   "scale_and_filter": "270x480 area+boxblur=1:1 @ 10fps",
+   "motion_energy": 3.961,
+   "min_sec_motion": 1.22,
+   "longest_still_s": 0.0,
+   "first_3s_motion": 3.728,
+   "verdict_window_motion": 4.845,
+   "per_sec_motion": [
+    3.1,
+    5.432,
+    2.652,
+    5.703,
+    2.002,
+    2.224,
+    4.907,
+    3.412,
+    2.488,
+    3.804,
+    5.151,
+    5.525,
+    5.571,
+    3.374,
+    4.628,
+    5.458,
+    3.244,
+    3.615,
+    4.634,
+    3.696,
+    2.366,
+    2.897,
+    4.532,
+    4.89,
+    2.614,
+    1.409,
+    1.22,
+    9.101,
+    4.532,
+    3.933,
+    3.839,
+    4.11,
+    4.66
+   ],
+   "panels": {
+    "top": {
+     "motion_energy": 6.187,
+     "longest_still_s": 0.0,
+     "longest_still_at_s": 0.0,
+     "first_3s_motion": 6.111,
+     "verdict_window_motion": 8.382
+    },
+    "seam": {
+     "motion_energy": 1.579,
+     "longest_still_s": 0.5,
+     "longest_still_at_s": 0.5,
+     "first_3s_motion": 0.834,
+     "verdict_window_motion": 2.157
+    },
+    "bottom": {
+     "motion_energy": 3.336,
+     "longest_still_s": 0.0,
+     "longest_still_at_s": 0.0,
+     "first_3s_motion": 2.911,
+     "verdict_window_motion": 2.835
+    }
+   },
+   "moving_share": 0.0144,
+   "excess_energy": 0.804,
+   "moving_share_panels": {
+    "top": 0.0254,
+    "seam": 0.0024,
+    "bottom": 0.009
+   },
+   "moving_share_per_sec": [
+    0.0097,
+    0.0223,
+    0.0115,
+    0.0219,
+    0.0084,
+    0.0046,
+    0.0128,
+    0.0144,
+    0.0088,
+    0.0158,
+    0.0206,
+    0.0212,
+    0.0205,
+    0.0109,
+    0.0162,
+    0.0202,
+    0.0124,
+    0.0145,
+    0.0146,
+    0.0118,
+    0.0082,
+    0.0109,
+    0.0176,
+    0.0182,
+    0.0099,
+    0.0025,
+    0.0025,
+    0.0473,
+    0.0172,
+    0.0172,
+    0.0136,
+    0.0157,
+    0.0031
+   ],
+   "grain_sigma": 19.898,
+   "grain_thr": 59.69
+  },
+  "shared_counter": {
+   "present": false,
+   "changes": 0,
+   "unit": "none",
+   "range": [
+    0,
+    0
+   ],
+   "visible_from_s": 0.0,
+   "progression_window_s": [
+    0.0,
+    33.1
+   ]
+  },
+  "captions": {
+   "lines": 7,
+   "position": "above head / center"
+  },
+  "first_frame": {
+   "content": "two stacked panels of the same slate-blue industrial room, a white stickman in each panel standing by the bursting pipe on the left as water sprays onto the floor drain grate, no text on frame 0",
+   "text_on_frame_0": false
+  },
+  "payoff_s": 27.0,
+  "payoff_pct": 81.6,
+  "end_card": {
+   "present": false,
+   "text": "",
+   "start_pct": 96.0,
+   "style": "held verdict text over final scene, hard loop to frame 0"
+  },
+  "palette": {
+   "dominant_hue_deg": 200,
+   "cast": "white faceless stickmen in a slate-blue industrial room, red EXIT sign, gold key and golden doorway light",
+   "contrast_ratio": [
+    19.77,
+    19.77
+   ]
+  }
+ }
+}

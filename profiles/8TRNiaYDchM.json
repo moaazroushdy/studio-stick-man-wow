@@ -1,0 +1,75 @@
+{
+ "id": "8TRNiaYDchM",
+ "title": "Kevin Hart motivational speech",
+ "views": 40000000,
+ "views_note": "rounded from the teardown capture 2026-12-10; re-read on the page before citing",
+ "measured_from": "teardowns/8TRNiaYDchM/data.json + sheets 10",
+ "profile": {
+  "length_s": 59.1,
+  "native": "720x1280",
+  "hard_cuts": 30,
+  "cut_interval_s": 1.91,
+  "cut_times_first20": [
+   0.3,
+   1.94,
+   11.14,
+   11.94,
+   16.54,
+   20.22,
+   20.5,
+   21.38,
+   24.02,
+   25.9,
+   26.22,
+   26.46,
+   26.66,
+   27.22,
+   27.82,
+   29.06,
+   30.74,
+   31.3,
+   32.7,
+   35.14
+  ],
+  "median_motion": 2.98,
+  "biggest_late_changes": [
+   [
+    52.43,
+    26.8,
+    88.7
+   ],
+   [
+    53.47,
+    20.8,
+    90.5
+   ],
+   [
+    35.78,
+    18.7,
+    60.5
+   ]
+  ],
+  "audio_rms_mean": 0.118,
+  "silent_share": 0.01,
+  "panels": "not measured (needs frame pass)",
+  "shared_counter": "not measured (needs frame pass)",
+  "captions": "not measured (needs frame pass)",
+  "first_frame": "not measured (needs frame pass)",
+  "payoff_s": 52.43,
+  "payoff_pct": 88.7,
+  "payoff_note": "biggest late frame change, not necessarily the payoff line; confirm from frames",
+  "end_card": "not measured (needs frame pass)",
+  "sheets": [
+   "teardowns/8TRNiaYDchM/sheet0.jpg",
+   "teardowns/8TRNiaYDchM/sheet1.jpg",
+   "teardowns/8TRNiaYDchM/sheet2.jpg",
+   "teardowns/8TRNiaYDchM/sheet3.jpg",
+   "teardowns/8TRNiaYDchM/sheet4.jpg",
+   "teardowns/8TRNiaYDchM/sheet5.jpg",
+   "teardowns/8TRNiaYDchM/sheet6.jpg",
+   "teardowns/8TRNiaYDchM/sheet7.jpg",
+   "teardowns/8TRNiaYDchM/sheet8.jpg",
+   "teardowns/8TRNiaYDchM/sheet9.jpg"
+  ]
+ }
+}

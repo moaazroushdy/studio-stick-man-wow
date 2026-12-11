@@ -1,0 +1,55 @@
+{
+ "id": "Q0BOH_s9gSU",
+ "title": "Such a great quote 🔥 #shorts",
+ "views": 26380418,
+ "views_note": "rounded from the teardown capture 2026-12-10; re-read on the page before citing",
+ "measured_from": "teardowns/Q0BOH_s9gSU/data.json + sheets 2",
+ "profile": {
+  "length_s": 10.5,
+  "native": "720x1280",
+  "hard_cuts": 8,
+  "cut_interval_s": 1.17,
+  "cut_times_first20": [
+   0.05,
+   2.42,
+   3.13,
+   5.22,
+   7.1,
+   7.58,
+   9.3,
+   9.62
+  ],
+  "median_motion": 2.81,
+  "biggest_late_changes": [
+   [
+    9.3,
+    73.5,
+    88.5
+   ],
+   [
+    7.3,
+    15.8,
+    69.5
+   ],
+   [
+    7.1,
+    13.3,
+    67.6
+   ]
+  ],
+  "audio_rms_mean": 0.103,
+  "silent_share": 0.1,
+  "panels": "not measured (needs frame pass)",
+  "shared_counter": "not measured (needs frame pass)",
+  "captions": "not measured (needs frame pass)",
+  "first_frame": "not measured (needs frame pass)",
+  "payoff_s": 9.3,
+  "payoff_pct": 88.5,
+  "payoff_note": "biggest late frame change, not necessarily the payoff line; confirm from frames",
+  "end_card": "not measured (needs frame pass)",
+  "sheets": [
+   "teardowns/Q0BOH_s9gSU/sheet0.jpg",
+   "teardowns/Q0BOH_s9gSU/sheet1.jpg"
+  ]
+ }
+}

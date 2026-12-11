@@ -1,0 +1,249 @@
+#!/usr/bin/env python3
+"""studio - the two commands a stranger needs.
+
+    python3 studio doctor            # can this machine render and gate a film?
+    python3 studio demo              # render the film that ships here and gate it
+
+`doctor` checks the machine, not the repository: python, ffmpeg with the three
+filters the gate uses, Pillow with raqm for Arabic shaping, the bundled fonts,
+the starter audio set, and the rule library's own digest. It exits non-zero if
+something required is missing, and says which command fixes it.
+
+`demo` renders the pre-wired film in build/film7.py with the bundled fonts and
+starter audio, runs the motion audit and the gate on the encoded file, and
+prints the verdict the gate gave. It does not pretend the verdict is a pass: a
+studio whose own film gets refused is the point of the studio. Exit code is 0
+after a completed run; pass --strict to exit with the gate's own code.
+"""
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(ROOT, "build"))
+
+OK, FAIL, WARN = "ok  ", "FAIL", "warn"
+
+
+class Report:
+    def __init__(self):
+        self.rows = []
+        self.failed = 0
+
+    def add(self, status, what, detail):
+        self.rows.append((status, what, detail))
+        if status == FAIL:
+            self.failed += 1
+
+    def show(self):
+        width = max(len(w) for _, w, _ in self.rows)
+        for status, what, detail in self.rows:
+            print(f"  {status}  {what:<{width}}  {detail}")
+
+
+def run(cmd, **kw):
+    return subprocess.run(cmd, capture_output=True, text=True, **kw)
+
+
+def check_python(r):
+    v = sys.version_info
+    if v >= (3, 10):
+        r.add(OK, "python", f"{v.major}.{v.minor}.{v.micro}")
+    else:
+        r.add(FAIL, "python", f"{v.major}.{v.minor}: the studio needs 3.10 or newer")
+
+
+def check_python_packages(r):
+    try:
+        import numpy
+        r.add(OK, "numpy", numpy.__version__)
+    except ImportError:
+        r.add(FAIL, "numpy", "missing: python3 -m pip install -r requirements.txt")
+    try:
+        import PIL
+        from PIL import features
+        raqm = features.check("raqm")
+        r.add(OK if raqm else WARN, "Pillow", f"{PIL.__version__}, raqm {'yes' if raqm else 'no: Arabic shaping falls back to arabic-reshaper'}")
+    except ImportError:
+        r.add(FAIL, "Pillow", "missing: python3 -m pip install -r requirements.txt")
+
+
+def check_ffmpeg(r):
+    if not shutil.which("ffmpeg"):
+        r.add(FAIL, "ffmpeg", "not on the path: apt install ffmpeg (or your platform's package)")
+        return
+    v = run(["ffmpeg", "-version"])
+    first = (v.stdout.splitlines() or ["?"])[0]
+    r.add(OK, "ffmpeg", first[:72])
+    enc = run(["ffmpeg", "-hide_banner", "-encoders"]).stdout
+    r.add(OK if "libx264" in enc else FAIL, "libx264",
+          "present" if "libx264" in enc else "missing: this build cannot encode the films")
+    filt = run(["ffmpeg", "-hide_banner", "-filters"]).stdout
+    for name in ("ebur128", "freezedetect"):
+        r.add(OK if name in filt else FAIL, f"filter {name}",
+              "present" if name in filt else "missing: the gate measures loudness and freezes with it")
+    if shutil.which("ffprobe"):
+        r.add(OK, "ffprobe", run(["ffprobe", "-version"]).stdout.splitlines()[0][:72])
+    else:
+        r.add(FAIL, "ffprobe", "not on the path: it ships with ffmpeg")
+
+
+def check_fonts(r):
+    try:
+        import studio as rig
+        r.add(OK if rig.F_AR else WARN, "Arabic font", rig.F_AR or "none found: install Noto Sans Arabic")
+        r.add(OK if rig.F_LAT else WARN, "Latin font", rig.F_LAT or "none found: install DejaVu Sans")
+    except Exception as e:                                   # noqa: BLE001
+        r.add(FAIL, "fonts", f"the rig could not load a font: {e}")
+    bundled = [f for f in ("NotoSansArabic-Bold.ttf", "NotoSansArabic-Black.ttf", "DejaVuSans-Bold.ttf")
+               if os.path.isfile(os.path.join(ROOT, "fonts", f))]
+    r.add(OK if len(bundled) == 3 else WARN, "bundled fonts",
+          f"{len(bundled)} of 3 in fonts/ (used when the system has none)")
+
+
+def check_audio(r):
+    try:
+        import audio as A
+        import film7
+    except Exception as e:                                   # noqa: BLE001
+        r.add(FAIL, "audio", f"the mixer would not import: {e}")
+        return
+    lib = A.LIB
+    r.add(OK if os.path.isdir(lib) else FAIL, "audio library", lib)
+    wanted = [film7.MUSIC] + sorted(set(film7.SND.values()))
+    missing = []
+    for rel in wanted:
+        try:
+            A._resolve_asset(rel)
+        except FileNotFoundError:
+            missing.append(rel)
+    r.add(OK if not missing else FAIL, "audio assets",
+          f"{len(wanted)} resolved" if not missing else f"missing {len(missing)}: {', '.join(missing[:3])}")
+
+
+def check_library(r):
+    path = os.path.join(ROOT, "skills", "rules.json")
+    try:
+        lib = json.load(open(path, encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        r.add(FAIL, "rule library", f"{path}: {e}")
+        return
+    import hashlib
+    rules = lib["rules"]
+    digest = hashlib.sha256(json.dumps(rules, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
+    r.add(OK if digest == lib.get("content_sha256") else FAIL, "rule library",
+          f"v{lib.get('version')}, {len(rules)} rules, digest {digest[:12]}"
+          + ("" if digest == lib.get("content_sha256") else " does not match content_sha256"))
+    try:
+        import gate                                              # noqa: F401
+        r.add(OK, "gate", f"loads, needs {len(gate.NEEDED)} threshold rules")
+    except SystemExit as e:
+        r.add(FAIL, "gate", str(e))
+    except Exception as e:                                       # noqa: BLE001
+        r.add(FAIL, "gate", f"would not import: {e}")
+
+
+def check_manifest(r):
+    p = os.path.join(ROOT, "skills", "build_manifest.py")
+    res = run([sys.executable, p, "--check"], cwd=os.path.join(ROOT, "skills"))
+    out = (res.stdout or res.stderr).strip().splitlines()
+    r.add(OK if res.returncode == 0 else FAIL, "library manifest",
+          out[-1] if out else f"exit {res.returncode}")
+
+
+def check_writable(r):
+    out = os.path.join(ROOT, "out")
+    try:
+        os.makedirs(out, exist_ok=True)
+        probe = os.path.join(out, ".write-probe")
+        open(probe, "w").close()
+        os.remove(probe)
+        r.add(OK, "output directory", out)
+    except OSError as e:
+        r.add(FAIL, "output directory", f"{out} is not writable: {e}")
+
+
+def doctor(verbose=True):
+    r = Report()
+    check_python(r)
+    check_python_packages(r)
+    check_ffmpeg(r)
+    check_fonts(r)
+    check_audio(r)
+    check_library(r)
+    check_manifest(r)
+    check_writable(r)
+    if verbose:
+        print("studio doctor\n")
+        r.show()
+        print()
+        if r.failed:
+            print(f"{r.failed} check(s) failed. Nothing renders until they pass.")
+        else:
+            print("Everything a render needs is here. Next: python3 studio demo")
+    return r
+
+
+def demo(lang, strict, no_render):
+    print("studio demo\n")
+    r = doctor(verbose=False)
+    hard = [row for row in r.rows if row[0] == FAIL]
+    if hard:
+        print("studio doctor found problems that stop a render:\n")
+        r.show()
+        return 1
+
+    tag = "film7" if lang == "ar" else "film7_en"
+    mp4 = os.path.join(ROOT, "out", tag + ".mp4")
+    gate_json = os.path.join(ROOT, "out", tag + ".gate.json")
+
+    if no_render and os.path.isfile(mp4):
+        print(f"  using the film already in out/{tag}.mp4\n")
+    else:
+        print(f"  rendering build/film7.py --lang {lang} ... (about two minutes)")
+        res = subprocess.run([sys.executable, os.path.join(ROOT, "build", "film7.py"), "--lang", lang], cwd=ROOT)
+        if res.returncode != 0:
+            print(f"\n  render failed with exit {res.returncode}")
+            return res.returncode
+
+    print("\n  gating the encoded file ...\n")
+    res = subprocess.run([sys.executable, os.path.join(ROOT, "gate.py"), mp4,
+                          "--source", os.path.join(ROOT, "build", "film7.py"),
+                          "--json-out", gate_json], cwd=ROOT)
+    verdict = None
+    if os.path.isfile(gate_json):
+        verdict = json.load(open(gate_json, encoding="utf-8"))
+    if verdict:
+        failed = [c for c in verdict["checks"] if not c["pass"]]
+        state = "PASS" if not failed else "REFUSED"
+        print(f"\n  {verdict['passed']} of {verdict['total']} checks passed -> {state}")
+        for c in failed:
+            print(f"    FAIL  {c['check']}: {c['detail']}")
+        print(f"\n  film    out/{tag}.mp4")
+        print(f"  verdict out/{tag}.gate.json")
+        print(f"  numbers python3 build/make_stats.py --gate-json out/{tag}.gate.json")
+        if strict:
+            return res.returncode
+        return 0
+    return res.returncode
+
+
+def main():
+    ap = argparse.ArgumentParser(prog="studio", description=__doc__.splitlines()[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("doctor", help="check that this machine can render and gate a film")
+    d = sub.add_parser("demo", help="render the film that ships here and gate it")
+    d.add_argument("--lang", choices=("en", "ar"), default="en")
+    d.add_argument("--strict", action="store_true", help="exit with the gate's own code")
+    d.add_argument("--no-render", action="store_true", help="gate the film already in out/")
+    a = ap.parse_args()
+    if a.cmd == "doctor":
+        return 1 if doctor().failed else 0
+    return demo(a.lang, a.strict, a.no_render)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

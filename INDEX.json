@@ -1,0 +1,1734 @@
+{
+ "schema": "shorts-studio index v1",
+ "note": "Source of truth for INDEX.md and INDEX.ar.md. Edit this file, then run: python3 docs/build_index.py",
+ "stages": [
+  {
+   "id": "start",
+   "en": "Start here",
+   "ar": "ابدأ من هنا"
+  },
+  {
+   "id": "idea",
+   "en": "1. The idea and the script",
+   "ar": "١. الفكرة والنص"
+  },
+  {
+   "id": "look",
+   "en": "2. The look",
+   "ar": "٢. الشكل"
+  },
+  {
+   "id": "motion",
+   "en": "3. The motion",
+   "ar": "٣. الحركة"
+  },
+  {
+   "id": "build",
+   "en": "4. The build",
+   "ar": "٤. البناء"
+  },
+  {
+   "id": "cut",
+   "en": "5. The cut and the sound",
+   "ar": "٥. المونتاج والصوت"
+  },
+  {
+   "id": "verdict",
+   "en": "6. The verdict",
+   "ar": "٦. الحكم"
+  },
+  {
+   "id": "after",
+   "en": "7. After the film",
+   "ar": "٧. بعد الفيلم"
+  },
+  {
+   "id": "crew",
+   "en": "The crew and the line",
+   "ar": "الطاقم والخط"
+  },
+  {
+   "id": "records",
+   "en": "Records and library",
+   "ar": "السجلات والمكتبة"
+  }
+ ],
+ "entries": [
+  {
+   "id": "readme",
+   "stage": "start",
+   "kind": "doc",
+   "status": "mandatory",
+   "file": "README.md",
+   "en": {
+    "what": "The front door: what the studio is, the two commands, the published numbers, the checks, the licences, and what it does not do.",
+    "inputs": "none",
+    "outputs": "a decision to clone or not",
+    "when": "first read for a person",
+    "not": "for the stage-by-stage map, read INDEX.md"
+   },
+   "ar": {
+    "what": "الباب الرئيسي: الاستوديو بيعمل إيه، الأمرين، الأرقام المنشورة، الفحوصات، واللى مش بيعمله.",
+    "when": "أول حاجة يقرأها الإنسان"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "index",
+   "stage": "start",
+   "kind": "doc",
+   "status": "mandatory",
+   "file": "INDEX.md / INDEX.ar.md",
+   "en": {
+    "what": "This map. Every skill, workflow, script and doc, one line each, grouped by stage of production, with which one wins where two overlap.",
+    "inputs": "INDEX.json",
+    "outputs": "a reading order",
+    "when": "you are new, or you are looking for the file that owns a job",
+    "not": "when you already know the file: go straight to it"
+   },
+   "ar": {
+    "what": "الخريطة دي: كل مهارة ووركفلو وسكربت ومستند، سطر لكل واحد، مرتبة بترتيب الشغل، ومين بيكسب لما اتنين يتقاطعوا.",
+    "when": "لما تكون جديد أو بتدور على الملف المسؤول عن حاجة"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "index-json",
+   "stage": "start",
+   "kind": "data",
+   "status": "mandatory",
+   "file": "INDEX.json",
+   "en": {
+    "what": "The machine-readable index. One entry per skill, workflow, script and doc: what it does, inputs, outputs, when and when not, mandatory or optional, the file that owns it, and who wins an overlap. The two INDEX files are generated from it and must not be hand-edited.",
+    "inputs": "none",
+    "outputs": "INDEX.md, INDEX.ar.md via docs/build_index.py",
+    "when": "a model reads the repo, or a human wants the list as data",
+    "not": "never edit the generated INDEX files instead of this one"
+   },
+   "ar": {
+    "what": "الفهرس المقروء للآلة: مدخل لكل مهارة ووركفلو وسكربت ومستند. ملفى INDEX بيتولّدوا منه.",
+    "when": "لما موديل يقرأ الريبو"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "agents-md",
+   "stage": "start",
+   "kind": "doc",
+   "status": "mandatory",
+   "file": "AGENTS.md",
+   "en": {
+    "what": "The entry point written for a model, not a person: the flow in order, the mandatory defaults and thresholds, which file owns which stage, the commands, and what a change must not break.",
+    "inputs": "INDEX.json",
+    "outputs": "a runnable order of operations",
+    "when": "an AI opens the repo",
+    "not": "for the reasoning behind a rule: follow the link to the skill"
+   },
+   "ar": {
+    "what": "مدخل مكتوب للموديل: الترتيب، الافتراضات الإلزامية، مين بيملك كل مرحلة، الأوامر، واللى أى تعديل ممنوع يكسره.",
+    "when": "لما موديل يفتح الريبو"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "agent-playbook",
+   "stage": "start",
+   "kind": "doc",
+   "status": "mandatory",
+   "file": "AGENT_PLAYBOOK.md",
+   "en": {
+    "what": "Permanent engineering memory: the measure-first law, the seven stages, how to analyse a reference, the anti-failure rules (dead air, rolling props, foot planting, label cleanliness, Arabic packaging), and the pre-render and post-render self-check.",
+    "inputs": "none",
+    "outputs": "the order and the traps",
+    "when": "before building or auditing any film",
+    "not": "as the bar itself: the bar is studio-standard and the gate"
+   },
+   "ar": {
+    "what": "ذاكرة هندسية دائمة: قانون القياس أولًا، السبع مراحل، وقواعد منع الفشل، والفحص الذاتى قبل وبعد الرندر.",
+    "when": "قبل بناء أو تدقيق أى فيلم"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "licences",
+   "stage": "start",
+   "kind": "doc",
+   "status": "optional",
+   "file": "LICENCES.md",
+   "en": {
+    "what": "What is licensed and what is not: CC0 starter audio, SIL and Bitstream fonts, no code licence yet, profiles are measurements not copies.",
+    "inputs": "none",
+    "outputs": "a licence answer",
+    "when": "before redistributing anything",
+    "not": "for anything else"
+   },
+   "ar": {
+    "what": "إيه المرخّص وإيه لأ: الأوديو CC0، الخطوط SIL وBitstream، ومفيش ترخيص كود لسه.",
+    "when": "قبل أى إعادة توزيع"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "studio-standard",
+   "stage": "idea",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/studio-standard/SKILL.md",
+   "en": {
+    "what": "The house bar. The clarity bar in his own words, the five craft standards C1-C5, the ten non-negotiables, the crew table (which role skill to load when), the conflict rules, and the file layout a film is built in. Every other skill defers to it.",
+    "inputs": "none",
+    "outputs": "the bar a film is judged against",
+    "when": "first, before any other studio skill",
+    "not": "for craft detail: it names the role skill to load instead"
+   },
+   "ar": {
+    "what": "سقف البيت: الوضوح بكلامه، الخمس معايير C1-C5، العشر قواعد غير القابلة للتفاوض، وجدول الطاقم.",
+    "when": "أول حاجة قبل أى مهارة تانية"
+   },
+   "overlaps": [
+    {
+     "with": "workflows/studio-pipeline/GATES.md",
+     "winner": "each owns its own list: studio-standard for the bar (C1-C5), GATES.md for what runs (G0-G8)",
+     "why": "they used to share the letters G1-G5, and G4 meant Craft in one file and motion QA in the other. studio-standard now numbers its craft standards C1-C5 and says so, so a letter means one thing.",
+     "winner_ar": "كل واحد بيملك ليسته: studio-standard للسقف (C1-C5)، وGATES.md لللى بيتنفّذ (G0-G8)",
+     "why_ar": "كانوا بيتشاركوا حروف G، والـG4 كان يعنى الحرفة فى ملف وتدقيق الحركة فى التانى. studio-standard بقى بيرقّم معاييره C1-C5 وبيقولها، فالحرف بقى معناه واحد."
+    }
+   ]
+  },
+  {
+   "id": "story-and-hook",
+   "stage": "idea",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/story-and-hook/SKILL.md",
+   "en": {
+    "what": "The writer and first director: the one-line idea, the first-second hook, but/therefore structure, beat timings for 20-60 s, caption line rules, and episode writing for a series.",
+    "inputs": "a measured source and its structure",
+    "outputs": "idea line, hook, beat sheet, caption script",
+    "when": "before any asset exists",
+    "not": "for where the premise comes from: that is creative-script's source law"
+   },
+   "ar": {
+    "what": "الكاتب والمخرج الأول: الفكرة فى سطر، الخطّاف فى أول ثانية، البيت شيت، وقواعد الكابشن.",
+    "when": "قبل أى أصل"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "creative-script",
+   "stage": "idea",
+   "kind": "skill",
+   "status": "optional",
+   "file": "skills/creative-script/SKILL.md",
+   "en": {
+    "what": "Where the premise comes from and how the line is said: the source law (a named, measured video, never an invented premise), the structure table taken from teardowns, and the Egyptian Arabic line.",
+    "inputs": "a torn-down source video id and views",
+    "outputs": "the premise, the structure to reuse, the line",
+    "when": "the film is new and has no premise yet",
+    "not": "for beats, timings and captions: story-and-hook owns those"
+   },
+   "ar": {
+    "what": "منين جت الفكرة وإزاى تتقال: قانون المصدر (فيديو مسمى ومقاس، مفيش فكرة مخترعة) والسطر بالمصرى.",
+    "when": "فيلم جديد ولسه مفيش فكرة"
+   },
+   "overlaps": [
+    {
+     "with": "story-and-hook",
+     "winner": "creative-script for the premise and the wording, story-and-hook for structure and timing",
+     "why": "both describe the one-line idea; creative-script carries the source law that the plan and the gate enforce, story-and-hook carries the beats",
+     "winner_ar": "creative-script للفكرة وصياغتها، وstory-and-hook للبنية والتوقيت",
+     "why_ar": "الاتنين بيوصفوا الفكرة فى سطر؛ creative-script شايلة قانون المصدر اللى الخطة والبوابة بيفرضوه، وstory-and-hook شايلة الإيقاع والبيتات."
+    }
+   ]
+  },
+  {
+   "id": "scene-description",
+   "stage": "idea",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/scene-description/SKILL.md",
+   "en": {
+    "what": "The shot spec: one JSON object per shot with every number in frames and every object in coordinates, written before the build file, so nothing is improvised at the keyboard.",
+    "inputs": "the script and the plan",
+    "outputs": "build/specs/<film>.spec.json",
+    "when": "after the plan, before the render",
+    "not": "for prose description: a spec that needs a guess is not finished"
+   },
+   "ar": {
+    "what": "مواصفة اللقطة: JSON لكل لقطة بأرقام بالإطارات وإحداثيات، بتتكتب قبل كود البناء.",
+    "when": "بعد الخطة وقبل الرندر"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "brand-context",
+   "stage": "idea",
+   "kind": "reference",
+   "status": "mandatory",
+   "file": "skills/studio-standard/references/brand-context.md",
+   "en": {
+    "what": "The standing brief, owned by studio-standard: the two lanes, his bar in his words, what he keeps and what he never gets, and the voice.",
+    "inputs": "none",
+    "outputs": "a brief a film can contradict or obey",
+    "when": "before writing a line or choosing a frame",
+    "not": "for the Arabic tells list, which is separate"
+   },
+   "ar": {
+    "what": "البريف الدائم، ملك studio-standard: المسارين، سقفه بكلامه، اللى بيحتفظ بيه واللى عمره ما بياخده، والصوت.",
+    "when": "قبل أى سطر أو أى فريم"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "ar-ai-tells",
+   "stage": "idea",
+   "kind": "reference",
+   "status": "mandatory",
+   "file": "skills/creative-script/references/ar-ai-tells.md",
+   "en": {
+    "what": "The Egyptian Arabic AI-tell blacklist, owned by creative-script, and the machine copy the gate reads (creative-script/references/ar-ai-tells.src.json, named by gate.ar_ai_tells_file). House craft, not teardown evidence, so it is never cited as a numbered lesson.",
+    "inputs": "an Arabic line",
+    "outputs": "a rewrite or a pass",
+    "when": "every caption, title and on-screen line",
+    "not": "as evidence with a view count"
+   },
+   "ar": {
+    "what": "بلاك ليست علامات الذكاء الاصطناعى فى المصرى، ملك creative-script، والنسخة اللى البوابة بتقراها جوه نفس المجلد.",
+    "when": "كل كابشن وعنوان وسطر على الشاشة"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "drawing-and-colour",
+   "stage": "look",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/drawing-and-colour/SKILL.md",
+   "en": {
+    "what": "The drawn frame: the five-deep layer stack, the single ground band, the cast's colour budget, the sizes that survive a muted phone screen, and the muted test.",
+    "inputs": "the set and the cast",
+    "outputs": "a frame that reads with the sound off",
+    "when": "a shot is being drawn or staged, or a frame reads flat or crowded",
+    "not": "for the figure's construction (character-design), the set's language (production-design) or the grade (colour-and-grade)"
+   },
+   "ar": {
+    "what": "الفريم المرسوم: طبقات الخلفية، شريط الأرض، ميزانية ألوان الطاقم، والأحجام اللى بتتشاف على موبايل مكتوم.",
+    "when": "وقت رسم أو تجهيز لقطة"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "character-design",
+   "stage": "look",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/character-design/SKILL.md",
+   "en": {
+    "what": "The cast: one drawing family, proportions that read at phone size (4-4.5 heads), silhouette, faces and expression range.",
+    "inputs": "the roles in the film",
+    "outputs": "a cast that is legible in one glance",
+    "when": "before animating any person, creature or mascot",
+    "not": "for wardrobe (costume-and-wardrobe) or timing (movement-and-animation)"
+   },
+   "ar": {
+    "what": "الطاقم: عيلة رسم واحدة، نسب تبان على الموبايل، سيلويت ووش وتعبيرات.",
+    "when": "قبل تحريك أى شخصية"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "costume-and-wardrobe",
+   "stage": "look",
+   "kind": "skill",
+   "status": "optional",
+   "file": "skills/costume-and-wardrobe/SKILL.md",
+   "en": {
+    "what": "Who someone is, in one glance: one dominant silhouette difference per character, role markers, wardrobe continuity.",
+    "inputs": "the cast and the roles",
+    "outputs": "characters you can tell apart at thumbnail size",
+    "when": "a film has recurring characters or a role-driven story",
+    "not": "for a single figure with no second character to be confused with"
+   },
+   "ar": {
+    "what": "مين الشخص فى لمحة: فرق سيلويت واحد لكل شخصية، علامات الدور، واستمرارية اللبس.",
+    "when": "فيلم فيه شخصيات متكررة"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "production-design",
+   "stage": "look",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/production-design/SKILL.md",
+   "en": {
+    "what": "The world: the set as an argument for the mechanism, one metaphor per film, prop truth, scale with a known object, and where the eye lands in a vertical frame.",
+    "inputs": "the script",
+    "outputs": "the set, the props, the layout",
+    "when": "after the script and before the shot list",
+    "not": "for the figure or the grade"
+   },
+   "ar": {
+    "what": "العالم: الديكور كحجة للميكانيزم، استعارة واحدة، حقيقة البروب، والمقاس، وترتيب العين.",
+    "when": "بعد النص وقبل لستة اللقطات"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "cinematography",
+   "stage": "look",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/cinematography/SKILL.md",
+   "en": {
+    "what": "Where the camera stands: the six layers of a shot, size, angle, lens feel, one sealed move, and the hold at the end.",
+    "inputs": "the beats",
+    "outputs": "a shot list with a start and end frame per shot",
+    "when": "writing a shot list, or a shot looks flat or confusing",
+    "not": "for the story or the look"
+   },
+   "ar": {
+    "what": "الكاميرا فين: ست طبقات لكل لقطة، الحجم، الزاوية، العدسة، حركة واحدة مقفولة، والثبات فى الآخر.",
+    "when": "وقت كتابة اللقطات"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "lighting",
+   "stage": "look",
+   "kind": "skill",
+   "status": "optional",
+   "file": "skills/lighting/SKILL.md",
+   "en": {
+    "what": "One key per scene written down: direction, height, softness, what stays dark, the separation rule and the light change at the turn.",
+    "inputs": "the set",
+    "outputs": "a lighting note per scene",
+    "when": "a frame is flat or the subject does not separate from the background",
+    "not": "for choosing colours (colour-and-grade)"
+   },
+   "ar": {
+    "what": "مفتاح واحد لكل مشهد مكتوب: الاتجاه، الارتفاع، النعومة، واللى يفضل غامق.",
+    "when": "فريم فلات أو الشخصية مش منفصلة عن الخلفية"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "colour-and-grade",
+   "stage": "look",
+   "kind": "skill",
+   "status": "optional",
+   "file": "skills/colour-and-grade/SKILL.md",
+   "en": {
+    "what": "Five colours as roles, the accent rule, text contrast, and the per-act grade.",
+    "inputs": "the palette roles",
+    "outputs": "a grade that reads on a phone",
+    "when": "at the start of a film, or a frame is muddy or garish",
+    "not": "for what is lit (lighting)"
+   },
+   "ar": {
+    "what": "خمس ألوان كأدوار، قاعدة الأكسنت، تباين النص، وتدريج لكل فصل.",
+    "when": "أول الفيلم أو الفريم طينى"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "depth-texture-3d",
+   "stage": "look",
+   "kind": "skill",
+   "status": "optional",
+   "file": "skills/depth-texture-3d/SKILL.md",
+   "en": {
+    "what": "Five depth layers with distinct value, saturation and blur; a sunset sky with a blurred sun glow and haze band; small low-contrast ground texture; rim-lit figures with cast and contact shadows; faceted gold crystals and rock. Measured numbers at 1080x1920, with grayscale, phone and layer-removal QC.",
+    "inputs": "a flat frame and its source reference",
+    "outputs": "a layered, textured frame that reads as 3D at phone size",
+    "when": "a drawing reads flat, or the background and props have no depth",
+    "not": "as a substitute for the lighting or colour-and-grade skills"
+   },
+   "ar": {
+    "what": "خمس طبقات عمق بقيم وتشبع وضبابية مختلفة، وشمس غروب متوهجة، وأرضية حبيبات صغيرة، وشخصيات بإضاءة حافة وظلال.",
+    "when": "لما الرسم يبان فلات أو الخلفية مفيهاش عمق"
+   },
+   "overlaps": [
+    {
+     "with": "lighting",
+     "winner": "depth-texture-3d for layer values and rim light; lighting for the key direction and softness per scene",
+     "why": "both touch light on the figure, but depth-texture-3d owns the depth stack and lighting owns the key"
+    },
+    {
+     "with": "colour-and-grade",
+     "winner": "depth-texture-3d for per-layer saturation; colour-and-grade for the final warm grade and black/white points",
+     "why": "layer saturation is set while drawing; the grade is applied after"
+    }
+   ]
+  },
+  {
+   "id": "movement-and-animation",
+   "stage": "motion",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/movement-and-animation/SKILL.md",
+   "en": {
+    "what": "Motion that a body could do: pose to pose, contacts, weight, easing, anticipation, follow-through, and the idle.",
+    "inputs": "the poses and the timing",
+    "outputs": "motion with no float and no slide",
+    "when": "whenever something moves in the film",
+    "not": "for the cut (edit-and-rhythm)"
+   },
+   "ar": {
+    "what": "حركة جسم يقدر يعملها: من وضع لوضع، تلامس، وزن، تباطؤ، واستباق.",
+    "when": "أى حاجة بتتحرك"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "render-pipeline",
+   "stage": "build",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/render-pipeline/SKILL.md",
+   "en": {
+    "what": "The code path from timeline to film.mp4: deterministic frames from one timeline, Arabic-correct captions, audio mux, encode and delivery specs, on this machine's limits.",
+    "inputs": "the spec and the build script",
+    "outputs": "out/<film>_<lang>.mp4",
+    "when": "writing or fixing the build code, or the render is slow",
+    "not": "for the plan (build/plan.py) or the verdict (gate.py)"
+   },
+   "ar": {
+    "what": "الطريق من التايم لاين للفيلم: فريمات حتمية، كابشن عربى صح، صوت، وترميز وتسليم.",
+    "when": "كتابة أو إصلاح كود البناء"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "studio-cmd",
+   "stage": "build",
+   "kind": "script",
+   "status": "mandatory",
+   "file": "studio",
+   "en": {
+    "what": "The two commands a stranger needs: doctor checks the machine, demo renders the shipped film and gates it.",
+    "inputs": "a clone",
+    "outputs": "a machine verdict, then a gate verdict",
+    "when": "first run after cloning",
+    "not": "for your own film: use the stage commands"
+   },
+   "ar": {
+    "what": "الأمرين اللى أى حد محتاجهم: doctor بيفحص الماكينة، demo بيرندر الفيلم المرفق ويحكم عليه.",
+    "when": "أول تشغيل بعد الكلون"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "build-studio-py",
+   "stage": "build",
+   "kind": "script",
+   "status": "mandatory",
+   "file": "build/studio.py",
+   "en": {
+    "what": "The deterministic frame engine: canvas, palette, type, IK, capsule and solid figures, telemetry logging.",
+    "inputs": "a film script",
+    "outputs": "frames and a draw log",
+    "when": "writing a film or changing how a figure is drawn",
+    "not": "for film-specific content"
+   },
+   "ar": {
+    "what": "محرك الفريمات: الكانفس، الألوان، الخط، IK، الأشكال، وتسجيل التليمترى.",
+    "when": "كتابة فيلم أو تعديل رسم الشكل"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "build-kit-py",
+   "stage": "build",
+   "kind": "script",
+   "status": "optional",
+   "file": "build/kit.py",
+   "en": {
+    "what": "Shared props for the studio films: boxes, belts, doors, lamps, counters.",
+    "inputs": "none",
+    "outputs": "reusable prop draws",
+    "when": "a film needs an object another film already has",
+    "not": "for one-off props"
+   },
+   "ar": {
+    "what": "بروبات مشتركة للأفلام: صناديق، سير، أبواب، لمبات، عدادات.",
+    "when": "فيلم محتاج جسم موجود قبل كده"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "build-cmplib-py",
+   "stage": "build",
+   "kind": "script",
+   "status": "mandatory",
+   "file": "build/cmplib.py",
+   "en": {
+    "what": "The comparison lane's cast, stages and carriers: solid_figure() as the default body, stick(bulk=1.35), the contact shadow, and the three-plane set.",
+    "inputs": "a beat",
+    "outputs": "the drawn cast",
+    "when": "building a two-panel comparison film (film10, film11, film12)",
+    "not": "for the older explainer lane"
+   },
+   "ar": {
+    "what": "طاقم ومسرح مسار المقارنة: الجسم المصمت الافتراضى، والتخانة ١.٣٥، وظل التلامس، والمسرح بتلات مستويات.",
+    "when": "بناء فيلم مقارنة بلوحتين"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "build-motion-py",
+   "stage": "build",
+   "kind": "script",
+   "status": "optional",
+   "file": "build/motion.py",
+   "en": {
+    "what": "The rig rebuilt to movement-and-animation's rules: targets not angles, planted feet, keys every 3 frames, smear, squash, head lag.",
+    "inputs": "a pose target",
+    "outputs": "joint angles per frame",
+    "when": "the motion looks floaty or sliding",
+    "not": "for static drawings"
+   },
+   "ar": {
+    "what": "الريج مبنى على قواعد الحركة: أهداف مش زوايا، أقدام مزروعة، مفتاح كل ٣ فريمات.",
+    "when": "الحركة طايرة أو بتزحلق"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "build-audio-py",
+   "stage": "build",
+   "kind": "script",
+   "status": "optional",
+   "file": "build/audio.py",
+   "en": {
+    "what": "The numpy mixer: one bed, foley cues, deliberate silence, -14 LUFS out.",
+    "inputs": "a cue map",
+    "outputs": "a mixed track",
+    "when": "a film has sound",
+    "not": "for a silent film"
+   },
+   "ar": {
+    "what": "ميكسر الصوت: بيد واحد، فولى، صمت مقصود، و-١٤ LUFS.",
+    "when": "فيلم فيه صوت"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "build-layout-log-py",
+   "stage": "build",
+   "kind": "script",
+   "status": "optional",
+   "file": "build/layout_log.py",
+   "en": {
+    "what": "Records every label, prop box and joint position while a film renders, so the gate can measure text and collisions without OCR.",
+    "inputs": "a render",
+    "outputs": "<out>.labels.json, <out>.kinematics.json",
+    "when": "always, as part of the render",
+    "not": "for anything a viewer can see"
+   },
+   "ar": {
+    "what": "بيسجّل كل ليبل وبروب ومفصل وقت الرندر، عشان البوابة تقيس بدون OCR.",
+    "when": "دايمًا مع الرندر"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "build-plan-py",
+   "stage": "build",
+   "kind": "script",
+   "status": "mandatory",
+   "file": "build/plan.py",
+   "en": {
+    "what": "The plan step: writes build/plans/<film>.plan.json from the idea, the hook, a measured source with views and structure, and the rule ids it cites. Refuses a source the library has not measured.",
+    "inputs": "--film, --idea, --hook, --source-video, --source-views, --source-structure, --cite",
+    "outputs": "the plan json",
+    "when": "before the spec",
+    "not": "to invent a premise: the refusal is the feature"
+   },
+   "ar": {
+    "what": "خطوة الخطة: بتكتب بلان الفيلم من الفكرة والخطّاف ومصدر مقاس، وبترفض مصدر المكتبة ما قاستهوش.",
+    "when": "قبل المواصفة"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "build-deconstruct-py",
+   "stage": "build",
+   "kind": "script",
+   "status": "mandatory",
+   "file": "build/deconstruct.py",
+   "en": {
+    "what": "Turns a reference video or a teardown capture into a calibrated profile: length, cuts, motion energy, payoff position, first frame, panel layout, plus a scaffolded spec.",
+    "inputs": "--mp4 or --data",
+    "outputs": "profiles/<id>.json and a spec scaffold",
+    "when": "a new source is being taken on",
+    "not": "for a source already profiled"
+   },
+   "ar": {
+    "what": "بيحوّل فيديو مرجعى لبروفايل مقاس: الطول، القطعات، طاقة الحركة، مكان الـpayoff، وأول فريم.",
+    "when": "مصدر جديد بيدخل المكتبة"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "video-deconstruction",
+   "stage": "build",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/video-deconstruction/SKILL.md",
+   "en": {
+    "what": "Deconstruct any reference video frame-by-frame across 8 modules: story psychology and But/Therefore causal arc, 2026 retention signals, 5-layer depth and lighting, camera framing, explicit character facing (side, 3/4, front, back), IK biomechanics, verbatim text and counters, audio cues, to emit exact studio specs and reproduction prompts.",
+    "inputs": "an uploaded reference video or a teardown capture",
+    "outputs": "the 4-section analysis, profiles/<id>.json, build/specs/<film>.spec.json",
+    "when": "pipeline Stage 1, before build/deconstruct.py, whenever a reference video must be copied faithfully",
+    "not": "for rendering, gating, or scoring a film"
+   },
+   "ar": {
+    "what": "تفكيك اى فيديو مرجعى فريم فريم عبر 8 وحدات: القصة والسيكولوجيا، الاحتفاظ، العمق والاضاءة، الكاميرا، اتجاه الشخصيات، الميكانيكا، النص والصوت، لانتاج مواصفات دقيقة وبرومبتات اعادة انتاج.",
+    "when": "المرحلة 1 من البايبلاين، قبل build/deconstruct.py"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "build-spec-check-py",
+   "stage": "build",
+   "kind": "script",
+   "status": "mandatory",
+   "file": "build/spec_check.py",
+   "en": {
+    "what": "The pre-render gate: AST and signature checks on the build script, counter sync, caption limits, dead air, rolling windows.",
+    "inputs": "--spec, --profile, --script",
+    "outputs": "pass or a refusal with the error count",
+    "when": "after the spec, before spending the render",
+    "not": "for the encoded file: that is gate.py"
+   },
+   "ar": {
+    "what": "بوابة قبل الرندر: فحص الكود والمواصفة، تزامن العداد، حدود الكابشن، والوقت الميت.",
+    "when": "بعد المواصفة وقبل الرندر"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "build-film-py",
+   "stage": "build",
+   "kind": "script",
+   "status": "mandatory",
+   "file": "build/film1..7,10,11,12.py, build/stick1.py",
+   "en": {
+    "what": "One file per film: the film itself, written against its spec. film7 is the reference for a new film (it resolves out/ correctly); film1-6 still write to /downloads/studio/out.",
+    "inputs": "the spec and the plan",
+    "outputs": "out/<film>_<lang>.mp4",
+    "when": "the spec is checked",
+    "not": "to hold a decision the spec does not have"
+   },
+   "ar": {
+    "what": "ملف لكل فيلم، مكتوب على مواصفته. film7 هو المرجع لفيلم جديد.",
+    "when": "بعد ما المواصفة تعدى"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "specs-plans",
+   "stage": "build",
+   "kind": "data",
+   "status": "mandatory",
+   "file": "build/specs/, build/plans/",
+   "en": {
+    "what": "The shot spec and the plan per film, plus the checked copies the gate compares against.",
+    "inputs": "plan.py, spec authoring",
+    "outputs": "the contract a render is held to",
+    "when": "always, before a render",
+    "not": "hand-edited after a render: re-run the step"
+   },
+   "ar": {
+    "what": "مواصفة اللقطات وخطة كل فيلم، ونسخها المفحوصة اللى البوابة بتقارن بيها.",
+    "when": "دايمًا قبل الرندر"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "audio-library",
+   "stage": "build",
+   "kind": "data",
+   "status": "optional",
+   "file": "audio-library/",
+   "en": {
+    "what": "Eight starter sounds and a bed, CC0, generated for this repo, plus aliases.json mapping production paths onto them so a fresh clone renders.",
+    "inputs": "none",
+    "outputs": "sound a new clone can use",
+    "when": "rendering without a production library",
+    "not": "for the production mix: point STUDIO_AUDIO_LIB at the real library"
+   },
+   "ar": {
+    "what": "٨ أصوات وبيد CC0، وaliases.json بيوصّل مسارات الإنتاج بيها عشان الكلون النضيف يرندر.",
+    "when": "رندر بدون مكتبة إنتاج"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "fonts",
+   "stage": "build",
+   "kind": "data",
+   "status": "optional",
+   "file": "fonts/",
+   "en": {
+    "what": "Noto Sans Arabic Black/Bold/Regular and DejaVu Sans Bold, with their licence texts. Arabic shaping needs libraqm plus these.",
+    "inputs": "none",
+    "outputs": "type that shapes Arabic correctly",
+    "when": "always",
+    "not": "to add a fourth family: one family, two weights is the rule"
+   },
+   "ar": {
+    "what": "خطوط نوتو عربى وDejaVu بتراخيصها. تشكيل العربى محتاج libraqm ومعاهم.",
+    "when": "دايمًا"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "edit-and-rhythm",
+   "stage": "cut",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/edit-and-rhythm/SKILL.md",
+   "en": {
+    "what": "The cut: shot length by style, holds, what a transition means, the beat grid, and the type scale that survives a phone.",
+    "inputs": "the rendered shots",
+    "outputs": "a cut with a rhythm",
+    "when": "joining shots, or a film feels rushed or endless",
+    "not": "for the camera move (cinematography) or the sound (sound-and-music)"
+   },
+   "ar": {
+    "what": "المونتاج: طول اللقطة، الثبات، معنى الانتقال، شبكة الإيقاع، وحجم الخط.",
+    "when": "وقت ضم اللقطات"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "sound-and-music",
+   "stage": "cut",
+   "kind": "skill",
+   "status": "optional",
+   "file": "skills/sound-and-music/SKILL.md",
+   "en": {
+    "what": "Three layers (bed, foley, punctuation), the cue map built from the animation's action timestamps, silence as a tool, and -14 LUFS.",
+    "inputs": "the animation timing",
+    "outputs": "a cue map and a mix",
+    "when": "every film with sound",
+    "not": "for a silent film: silence is inside his range"
+   },
+   "ar": {
+    "what": "تلات طبقات (بيد، فولى، نقطة)، خريطة الكيو من توقيتات الحركة، والصمت كأداة، و-١٤ LUFS.",
+    "when": "أى فيلم فيه صوت"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "voice-and-captions-sync",
+   "stage": "cut",
+   "kind": "skill",
+   "status": "optional",
+   "file": "skills/voice-and-captions-sync/SKILL.md",
+   "en": {
+    "what": "Neural voiceover audio with word-boundary timestamps using edge-tts (Egyptian Arabic and English), auto-ducked music, the 1.08x voice speed ceiling, and RTL-correct highlighted captions inside the UI safe zone.",
+    "inputs": "the film's script and cue map",
+    "outputs": "a mixed stem at -14 LUFS with word-timed captions",
+    "when": "whenever a short includes narration or spoken word-timed captions",
+    "not": "as a substitute for the mix the sound-and-music skill designs"
+   },
+   "ar": {
+    "what": "تعليق صوتى بالذكاء الاصطناعى مع توقيتات الكلمات، وسقف سرعة 1.08x، وكابشن عربى صحيح الاتجاه.",
+    "when": "لما الفيلم فيه سرد أو كابشن متزامن مع الكلام"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "audio-synthesis-foley",
+   "stage": "cut",
+   "kind": "skill",
+   "status": "optional",
+   "file": "skills/audio-synthesis-foley/SKILL.md",
+   "en": {
+    "what": "Procedurally synthesized 100% original music beds and material foley in pure NumPy, so every render is copyright-safe and passes the -14 LUFS gate without external asset downloads.",
+    "inputs": "the film's script and cue map",
+    "outputs": "original stereo WAV stems, no external assets",
+    "when": "when a film needs a bed or foley and no licensed asset is available",
+    "not": "as a substitute for the mix the sound-and-music skill designs"
+   },
+   "ar": {
+    "what": "موسيقى ومؤثرات صوتية أصلية 100% مولّدة برمجياً بدون أصول خارجية.",
+    "when": "لما الفيلم محتاج موسيقى أو مؤثرات ومفيش أصل مرخّص"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "qa-gate",
+   "stage": "verdict",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/qa-gate/SKILL.md",
+   "en": {
+    "what": "The last gate before delivery: run the measured checks on the encoded file, record the review, and refuse to sign a gate that was not actually checked. Thin by design: it names gate.py and check.py.",
+    "inputs": "the encoded mp4, the plan, the build script",
+    "outputs": "a verdict with evidence",
+    "when": "before every delivery and after any change",
+    "not": "as a summary of intent: a gate with no evidence is a fail"
+   },
+   "ar": {
+    "what": "آخر بوابة قبل التسليم: بتشغّل الفحوصات المقاسة على الملف المرمّز وبترفض توقّع بوابة ما اتفحصتش.",
+    "when": "قبل كل تسليم وبعد أى تعديل"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "gate-py",
+   "stage": "verdict",
+   "kind": "script",
+   "status": "mandatory",
+   "file": "gate.py",
+   "en": {
+    "what": "The film's judge. 31 measured checks on the encoded file against its plan, its build script and its source: geometry, captions, loudness, motion parity, spec contract. Exits non-zero and prints REFUSED.",
+    "inputs": "--mp4, --source, --plan",
+    "outputs": "a verdict, a gate json",
+    "when": "after the render and the motion audit",
+    "not": "to be talked out of a film: if a rule is wrong, change the rule in writing"
+   },
+   "ar": {
+    "what": "قاضى الفيلم: ٣١ فحص مقاس على الملف المرمّز. بيطلع REFUSED وكود فشل.",
+    "when": "بعد الرندر وتدقيق الحركة"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "measure-py",
+   "stage": "verdict",
+   "kind": "script",
+   "status": "optional",
+   "file": "measure.py",
+   "en": {
+    "what": "An independent measurement pass on the encoded file, written from scratch so it does not share the builder's code: what is actually in the pixels.",
+    "inputs": "one or more mp4s",
+    "outputs": "measure.json",
+    "when": "you do not trust the builder's own numbers",
+    "not": "as a replacement for gate.py's checks"
+   },
+   "ar": {
+    "what": "قياس مستقل للملف المرمّز، مكتوب من الأول عشان مايشاركش كود البناء.",
+    "when": "لما ماتثقش فى أرقام البانى"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "build-motion-qa-py",
+   "stage": "verdict",
+   "kind": "script",
+   "status": "mandatory",
+   "file": "build/motion_qa.py",
+   "en": {
+    "what": "The motion audit: knee clearance, foot slip, roll windows, 90-degree asymmetry, panel stalls, plus a strip of frames a human must look at.",
+    "inputs": "--mp4 --strip",
+    "outputs": "pass or refusal, a strip jpg",
+    "when": "after every render",
+    "not": "for density or delivery: those are other gates"
+   },
+   "ar": {
+    "what": "تدقيق الحركة: خلوص الركبة، زحلقة القدم، نوافذ الدوران، تماثل ٩٠°، وسترب فريمات لازم حد يبص عليه.",
+    "when": "بعد كل رندر"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "build-density-check-py",
+   "stage": "verdict",
+   "kind": "script",
+   "status": "mandatory",
+   "file": "build/density_check.py",
+   "en": {
+    "what": "The density gate: edge density, palette bins, figure bright-run, character scale and text metrics against the source baseline. Added because three films passed 31/31 while their frames were visibly emptier than the source.",
+    "inputs": "--film, --profile",
+    "outputs": "numbers per axis and a refusal",
+    "when": "before packaging, on every film",
+    "not": "as a figure measure: char_scale latches onto HUD type, the bright-run is the figure measure"
+   },
+   "ar": {
+    "what": "بوابة الكثافة: كثافة الحواف، ألوان، الخط المضيء فى الجسم، ومقاس الشخصية مقابل الأصل.",
+    "when": "قبل التغليف على كل فيلم"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "build-score-py",
+   "stage": "verdict",
+   "kind": "script",
+   "status": "mandatory",
+   "file": "build/score.py",
+   "en": {
+    "what": "Compares a finished film against its source profile and prints a scorecard: length, cuts, motion, payoff, counter, layout.",
+    "inputs": "--profile, --film, --captions, --payoff, --end-card-text",
+    "outputs": "a scorecard, CLEAN or not",
+    "when": "after the gate",
+    "not": "for the craft checks gate.py already runs"
+   },
+   "ar": {
+    "what": "بيقارن الفيلم ببروفايل أصله ويطبع كارت نتيجة.",
+    "when": "بعد البوابة"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "build-pose-audit-py",
+   "stage": "verdict",
+   "kind": "script",
+   "status": "optional",
+   "file": "build/pose_audit.py",
+   "en": {
+    "what": "Rig geometry audit from the builder's own kinematics log: knees, hip, trailing leg, stride, spin.",
+    "inputs": "the kinematics json",
+    "outputs": "geometry numbers",
+    "when": "a pose looks wrong and you need the joint",
+    "not": "for anything the encoded file can show"
+   },
+   "ar": {
+    "what": "تدقيق هندسة الريج من لوج الحركيات: ركب، حوض، رجل خلفية، خطوة، دوران.",
+    "when": "وضعية شكلها غلط"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "build-silhouette-py",
+   "stage": "verdict",
+   "kind": "script",
+   "status": "optional",
+   "file": "build/silhouette.py",
+   "en": {
+    "what": "The source's own body shape as the target: IoU between the source figure's silhouette and ours at the same beat, normalised to the same height.",
+    "inputs": "a source panel and our frame",
+    "outputs": "an overlap number",
+    "when": "the figure reads wrong and you want to know how wrong",
+    "not": "for a quick check: the bright-run is cheaper"
+   },
+   "ar": {
+    "what": "شكل جسم الأصل كهدف: تقاطع السيلويت بينه وبين بتاعنا فى نفس اللحظة.",
+    "when": "الشكل بيبان غلط وعايز تعرف قد إيه"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "build-fidelity-py",
+   "stage": "verdict",
+   "kind": "script",
+   "status": "optional",
+   "file": "build/fidelity.py",
+   "en": {
+    "what": "Two checks a viewer would make with the eye, made with numbers, added after a film the gate called CLEAN was rejected.",
+    "inputs": "the mp4",
+    "outputs": "two numbers",
+    "when": "after a rejection the gate did not catch",
+    "not": "as a full pass"
+   },
+   "ar": {
+    "what": "فحصين العين بتعملهم، بالأرقام، اتضافوا بعد ما فيلم البوابة قالت عليه CLEAN واترفض.",
+    "when": "بعد رفض البوابة ماشافتهوش"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "qa-gate-check-py",
+   "stage": "verdict",
+   "kind": "script",
+   "status": "optional",
+   "file": "skills/qa-gate/check.py",
+   "en": {
+    "what": "The rhythm and hook gate measured instead of eyeballed: frame energy, first caption time, caption count, emphasis count. Needs only ffmpeg and numpy.",
+    "inputs": "film.mp4 --first-caption --caption-count --emphasis-count",
+    "outputs": "the numbers and an exit code",
+    "when": "you want the rhythm numbers without the full gate",
+    "not": "as the delivery gate: gate.py is"
+   },
+   "ar": {
+    "what": "بوابة الإيقاع والخطّاف بالأرقام: طاقة الفريم، أول كابشن، عدد الكابشنات.",
+    "when": "عايز أرقام الإيقاع بدون البوابة الكاملة"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "success-factors",
+   "stage": "verdict",
+   "kind": "skill",
+   "status": "optional",
+   "file": "skills/success-factors/SKILL.md",
+   "en": {
+    "what": "A hundred factors that make shorts work, each a rule with the check that proves it, scored by group. A factor that cannot be checked is reported unchecked, never as a pass.",
+    "inputs": "the encoded film",
+    "outputs": "a score by group with failures named by id",
+    "when": "planning, and again before delivery",
+    "not": "as a substitute for the gate: it is the checklist above it"
+   },
+   "ar": {
+    "what": "مية عامل بينجحوا الشورت، كل واحد قاعدة وفحص، وتقييم بالمجموعات.",
+    "when": "وقت التخطيط وقبل التسليم"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "virality-and-algorithm",
+   "stage": "verdict",
+   "kind": "skill",
+   "status": "optional",
+   "file": "skills/virality-and-algorithm/SKILL.md",
+   "en": {
+    "what": "The critic: reads a finished film against measured patterns from videos above 13M and can fail a film the gate and the grader both passed. Every claim about the algorithm needs a named source.",
+    "inputs": "the finished film",
+    "outputs": "a written critique, or a pass",
+    "when": "after the technical gate, before packaging",
+    "not": "as data: no retention or click-through number is available to us"
+   },
+   "ar": {
+    "what": "الناقد: بيقرأ الفيلم النهائى على أنماط مقاسة من فيديوهات فوق ١٣ مليون، ويقدر يرفضه.",
+    "when": "بعد البوابة الفنية وقبل التغليف"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "marketing-and-distribution",
+   "stage": "after",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/marketing-and-distribution/SKILL.md",
+   "en": {
+    "what": "The packaging: title, thumbnail frame, description, hashtags, channel handle. Every rule cites a measured teardown by video id; a rule with no measured source does not belong here.",
+    "inputs": "the cut film",
+    "outputs": "title, thumbnail frame, description, tags",
+    "when": "after the cut and before anything is uploaded",
+    "not": "for publishing: nothing publishes without his go-ahead"
+   },
+   "ar": {
+    "what": "التغليف: العنوان، فريم الثمبنيل، الوصف، الهاشتاج. كل قاعدة مستندة على تيرداون بالـid.",
+    "when": "بعد المونتاج وقبل أى رفع"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "shorts-systems-2026",
+   "stage": "after",
+   "kind": "workflow",
+   "status": "optional",
+   "file": "workflows/shorts-systems-2026/SKILL.md",
+   "en": {
+    "what": "What happens to a Short after it is rendered: six systems (distribution gate, first seconds, pacing, engagement, cover, upload clock), each tagged CONFIRMED by a platform source or DECK'S OWN, with three refused modules at the bottom.",
+    "inputs": "a finished film",
+    "outputs": "a distribution plan with evidence status per rule",
+    "when": "planning distribution or the opening of a film",
+    "not": "to overrule the gate: it wins on nothing it does not own"
+   },
+   "ar": {
+    "what": "اللى بيحصل للشورت بعد الرندر: ست أنظمة، كل واحدة متوسمة إما مؤكدة بمصدر أو كلام بتاعنا، وتلات موديولات مرفوضة فى الآخر.",
+    "when": "وقت تخطيط التوزيع"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "titan-business-growth",
+   "stage": "after",
+   "kind": "skill",
+   "status": "optional",
+   "file": "skills/titan-business-growth/SKILL.md",
+   "en": {
+    "what": "A business brief into a marketing plan and a film plan: market, offer, price, objections, sales narrative, hooks, landing page, then distribution. Frameworks are doctrine, not measurement; every claim is labelled verified, assumed or hypothesis.",
+    "inputs": "a business brief",
+    "outputs": "a marketing plan, a portable film brief",
+    "when": "a business needs positioning and priced offers, or a film needs the marketing around it",
+    "not": "for a single film with no business behind it"
+   },
+   "ar": {
+    "what": "بريف بيزنس بيتحوّل لخطة تسويق وخطة فيلم: سوق، عرض، سعر، اعتراضات، سرد، خطّافات، صفحة هبوط.",
+    "when": "بيزنس محتاج تمركز وعروض مسعّرة"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "titan-generate",
+   "stage": "after",
+   "kind": "script",
+   "status": "optional",
+   "file": "skills/titan-business-growth/generate.py",
+   "en": {
+    "what": "Generates the marketing plan from the brief. CI runs it with --check, so a committed plan that differs from a fresh run fails the build.",
+    "inputs": "--brief, --check",
+    "outputs": "the plan documents",
+    "when": "the brief changes",
+    "not": "to hand-edit the output: edit the brief"
+   },
+   "ar": {
+    "what": "بيولّد خطة التسويق من البريف، والـCI بيشغّله بـ--check عشان أى انحراف يفشّل البيلد.",
+    "when": "البريف اتغيّر"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "titan-handoff",
+   "stage": "after",
+   "kind": "script",
+   "status": "optional",
+   "file": "skills/titan-business-growth/film_handoff.py",
+   "en": {
+    "what": "The only file in the skill that knows a film pipeline exists: turns the plan into a portable film brief and back.",
+    "inputs": "the plan",
+    "outputs": "a film brief",
+    "when": "a marketing plan has to feed a film",
+    "not": "from inside any other part of the skill"
+   },
+   "ar": {
+    "what": "الملف الوحيد فى المهارة اللى يعرف إن فيه خط أفلام: بيحوّل الخطة لبريف فيلم.",
+    "when": "خطة تسويق لازم تغذّى فيلم"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "agents-roster",
+   "stage": "crew",
+   "kind": "doc",
+   "status": "mandatory",
+   "file": "agents/README.md + agents/<role>/",
+   "en": {
+    "what": "The crew: 38 roles in 13 departments, each with PROMPT.md (mission, what it owns, what it refuses, its check) and SKILL.md (the procedure and the command). A role with no check is not a role.",
+    "inputs": "the brief",
+    "outputs": "one artifact per role, one check per handoff",
+    "when": "a film is big enough to split, or you need to know which role owns a job",
+    "not": "for the craft itself: the role skill defers to the studio skill"
+   },
+   "ar": {
+    "what": "الطاقم: ٣٨ دور فى ١٣ قسم، لكل دور PROMPT.md وSKILL.md وفحص. دور بلا فحص مش دور.",
+    "when": "فيلم كبير يتقسم، أو عايز تعرف مين مسؤول عن إيه"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "agent-design",
+   "stage": "crew",
+   "kind": "skill",
+   "status": "optional",
+   "file": "skills/agent-design/SKILL.md",
+   "en": {
+    "what": "The DAG and the handoff contracts: one artifact, one owner, one format, a check at each seam.",
+    "inputs": "the crew",
+    "outputs": "the order and the contracts",
+    "when": "setting up a pipeline, a series, or a film split across agents",
+    "not": "for the craft of any single role"
+   },
+   "ar": {
+    "what": "ترتيب الشغل وعقود التسليم: أصل واحد، مالك واحد، فورمات واحد، وفحص عند كل وصلة.",
+    "when": "تجهيز خط أو سلسلة"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "studio-pipeline",
+   "stage": "crew",
+   "kind": "workflow",
+   "status": "mandatory",
+   "file": "workflows/studio-pipeline/PIPELINE.md, pipeline.json",
+   "en": {
+    "what": "The production line: fourteen stages, three films a day on Closa at 12:00, 16:00 and 20:00 Cairo, one owner per stage, one artifact per stage, and the rule that the repository is the only shared layer.",
+    "inputs": "a slot",
+    "outputs": "a film per slot with a verdict",
+    "when": "running the studio as a studio, not as one film",
+    "not": "for a one-off film: the seven commands in AGENTS.md are enough"
+   },
+   "ar": {
+    "what": "خط الإنتاج: ١٤ مرحلة، ٣ أفلام يوميًا الساعة ١٢ و٤ و٨ القاهرة، ومالك واحد لكل مرحلة.",
+    "when": "تشغيل الاستوديو كاستوديو مش فيلم واحد"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "gates-md",
+   "stage": "crew",
+   "kind": "doc",
+   "status": "mandatory",
+   "file": "workflows/studio-pipeline/GATES.md",
+   "en": {
+    "what": "The nine executable gates G0-G8: what each one measures, its owner, its command and its pass condition.",
+    "inputs": "the stage",
+    "outputs": "the command that decides the stage is done",
+    "when": "you need the command for a gate",
+    "not": "for the house bar, which is studio-standard's five gates"
+   },
+   "ar": {
+    "what": "التسع بوابات التنفيذية G0-G8: كل واحدة بتقيس إيه، مالكها، أمرها، وشرط عدّها.",
+    "when": "عايز أمر البوابة"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "check-pipeline-py",
+   "stage": "crew",
+   "kind": "script",
+   "status": "mandatory",
+   "file": "workflows/studio-pipeline/check_pipeline.py",
+   "en": {
+    "what": "The line's own checks: --plan (G1), --packaging (G7), --slate (G8).",
+    "inputs": "a plan, a packaging json, a slate",
+    "outputs": "pass or refusal",
+    "when": "running the pipeline",
+    "not": "for the film itself"
+   },
+   "ar": {
+    "what": "فحوصات الخط نفسها: الخطة، التغليف، وجدول اليوم.",
+    "when": "تشغيل الخط"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "counter-comparison",
+   "stage": "crew",
+   "kind": "workflow",
+   "status": "optional",
+   "file": "workflows/counter-comparison-30m/WORKFLOW.md",
+   "en": {
+    "what": "One lane's reusable recipe: capture unmuted, the capsule rig, the anti-kneeling pixel floors, the counter comparison shape.",
+    "inputs": "a counter-comparison source",
+    "outputs": "a build that can be checked against its numbers",
+    "when": "building in the counter-comparison lane",
+    "not": "for a different lane"
+   },
+   "ar": {
+    "what": "وصفة مسار واحد: تصوير بصوت، الريج، حدود الركبة بالبكسل، وشكل مقارنة العداد.",
+    "when": "البناء فى مسار مقارنة العداد"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "manifest",
+   "stage": "records",
+   "kind": "data",
+   "status": "mandatory",
+   "file": "skills/MANIFEST.md + skills/build_manifest.py",
+   "en": {
+    "what": "The library's identity: a hash of every file in every skill, and one digest that a gate verdict cites. build_manifest.py --check recomputes and fails on any difference.",
+    "inputs": "the skills tree",
+    "outputs": "MANIFEST.md",
+    "when": "after any change inside skills/",
+    "not": "by hand: it is generated"
+   },
+   "ar": {
+    "what": "هوية المكتبة: هاش لكل ملف وديجست واحد البوابة بتستشهد بيه.",
+    "when": "بعد أى تعديل جوه skills/"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "rules-json",
+   "stage": "records",
+   "kind": "data",
+   "status": "mandatory",
+   "file": "skills/rules.json + gate_rules.src.json + build_rules.py",
+   "en": {
+    "what": "The machine-readable rules: authored thresholds with their reason and owning skill, plus every lesson parsed out of the SKILL.md files. gate.py and plan.py read only this and refuse to run when a rule they need is missing.",
+    "inputs": "gate_rules.src.json and the skills",
+    "outputs": "rules.json",
+    "when": "after adding a threshold or a lesson",
+    "not": "to hand-edit rules.json: edit the source and re-run"
+   },
+   "ar": {
+    "what": "القواعد المقروءة للآلة: الحدود المكتوبة بسببها، وكل درس متحوّل من ملفات المهارات.",
+    "when": "بعد إضافة حد أو درس"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "changelog",
+   "stage": "records",
+   "kind": "doc",
+   "status": "mandatory",
+   "file": "skills/CHANGELOG.md",
+   "en": {
+    "what": "What changed in the library, version by version, with the numbers that changed. The last entry is the current guarantee.",
+    "inputs": "none",
+    "outputs": "the history a claim can be checked against",
+    "when": "after any library change, before you trust a number",
+    "not": "as the map: it is chronological, INDEX is by stage"
+   },
+   "ar": {
+    "what": "اللى اتغيّر فى المكتبة نسخة بنسخة، بالأرقام.",
+    "when": "بعد أى تغيير وقبل ما تثق فى رقم"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "merge-record",
+   "stage": "records",
+   "kind": "doc",
+   "status": "optional",
+   "file": "skills/MERGE-2026-12-11.md",
+   "en": {
+    "what": "The record of folding a 43-discipline game pack into this library: what went where, and why the result was zero new skills.",
+    "inputs": "none",
+    "outputs": "a decision record",
+    "when": "someone proposes importing another skill pack",
+    "not": "as guidance for a film"
+   },
+   "ar": {
+    "what": "سجل دمج باك ٤٣ تخصص فى المكتبة، وليه النتيجة صفر مهارات جديدة.",
+    "when": "حد اقترح استيراد باك مهارات تانى"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "teardowns",
+   "stage": "records",
+   "kind": "data",
+   "status": "mandatory",
+   "file": "teardowns/INDEX.md, teardowns/PROCESS.md",
+   "en": {
+    "what": "Every source video torn down: id, views at capture, length, which skills it changed. PROCESS.md is how a capture is taken and what is never estimated.",
+    "inputs": "a candidate video",
+    "outputs": "a lesson per discipline, a row in the index",
+    "when": "a new source enters the library",
+    "not": "for a source already in the index"
+   },
+   "ar": {
+    "what": "كل فيديو مرجعى اتشرّح: الـid، المشاهدات وقت القراءة، الطول، والمهارات اللى اتغيرت.",
+    "when": "مصدر جديد بيدخل المكتبة"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "profiles",
+   "stage": "records",
+   "kind": "data",
+   "status": "mandatory",
+   "file": "profiles/",
+   "en": {
+    "what": "One measured profile per source video: length, cuts, motion energy, payoff, layout, first frame. The gate compares a film against these.",
+    "inputs": "deconstruct.py",
+    "outputs": "the baseline a film is scored on",
+    "when": "a film is planned against that source",
+    "not": "as a copy of anyone's video: a profile is numbers"
+   },
+   "ar": {
+    "what": "بروفايل مقاس لكل مصدر: الطول، القطعات، الحركة، الـpayoff، التخطيط.",
+    "when": "فيلم مبنى على المصدر ده"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "ref",
+   "stage": "records",
+   "kind": "data",
+   "status": "optional",
+   "file": "ref/",
+   "en": {
+    "what": "The reference frames and the one full written teardown (fCuHLv8N8LM), plus the source-vs-ours comparison sheets.",
+    "inputs": "the capture",
+    "outputs": "the evidence behind the numbers",
+    "when": "you want to see what a measurement was taken on",
+    "not": "as shipped source material"
+   },
+   "ar": {
+    "what": "فريمات المرجع والتيرداون المكتوب، وشيتات المقارنة بين الأصل وبتاعنا.",
+    "when": "عايز تشوف القياس اتصوّر على إيه"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "gap-study",
+   "stage": "records",
+   "kind": "doc",
+   "status": "optional",
+   "file": "skills/art-direction/GAP-STUDY.md",
+   "en": {
+    "what": "The measured answer to why the sources look better: three matched timestamps per film, eight things the sources do that we did not, and the figure measure that produced today's engine change.",
+    "inputs": "the frames",
+    "outputs": "the diagnosis the engine was changed to answer",
+    "when": "you want to know why a number is what it is",
+    "not": "as a skill: it is evidence, and it has no SKILL.md"
+   },
+   "ar": {
+    "what": "الإجابة المقاسة على سؤال ليه الأصل أحلى: ٣ توقيتات لكل فيلم، و٨ حاجات الأصل بيعملها وإحنا لأ.",
+    "when": "عايز تعرف الرقم جايى منين"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "docs-infographic",
+   "stage": "records",
+   "kind": "data",
+   "status": "optional",
+   "file": "docs/infographic.svg/.png/.gif, docs/infographic-narrow.svg, docs/infographic-labels.md",
+   "en": {
+    "what": "The one-picture map of seven stages and twenty-one skills, with a label log naming the file that proves every string.",
+    "inputs": "none",
+    "outputs": "the picture in the README",
+    "when": "you want the whole shape in one glance",
+    "not": "as the index: it is a summary, INDEX.md is the list"
+   },
+   "ar": {
+    "what": "صورة واحدة للسبع مراحل والحادية والعشرين مهارة، مع سجل بيسمّى الملف اللى يثبت كل نص.",
+    "when": "عايز الشكل كله فى نظرة"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "site",
+   "stage": "records",
+   "kind": "data",
+   "status": "optional",
+   "file": "index.html, site/stats.json, workflows/shorts-systems-2026/index.html, docs/architecture.gif, docs/film-preview.gif, docs/landing-page.png",
+   "en": {
+    "what": "The GitHub Pages site: the landing page at the root, the systems page beside its workflow, and the numbers CI regenerates into site/stats.json.",
+    "inputs": "build/make_stats.py",
+    "outputs": "the public page",
+    "when": "you are publishing the repo, not a film",
+    "not": "as documentation: it repeats the README"
+   },
+   "ar": {
+    "what": "موقع الـPages: صفحة الهبوط فى الروت، صفحة الأنظمة جانب الوركفلو، والأرقام اللى الـCI بيولّدها.",
+    "when": "بتنشر الريبو مش فيلم"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "make-stats-py",
+   "stage": "records",
+   "kind": "script",
+   "status": "mandatory",
+   "file": "build/make_stats.py",
+   "en": {
+    "what": "The one place the published numbers come from: writes site/stats.json and the README block between its markers, and --check fails CI when the committed block disagrees.",
+    "inputs": "the artifacts",
+    "outputs": "stats.json and the README block",
+    "when": "after anything that changes a count",
+    "not": "to type a number into the README by hand"
+   },
+   "ar": {
+    "what": "المكان الوحيد اللى الأرقام المنشورة بتيجى منه: بيكتب stats.json وبلوك الـREADME، و--check بيفشّل الـCI عند أى انحراف.",
+    "when": "أى حاجة غيّرت عدد"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "check-package-py",
+   "stage": "records",
+   "kind": "script",
+   "status": "optional",
+   "file": "check_package.py",
+   "en": {
+    "what": "Verifies a package can reproduce its own verdict: every local import and every file gate.py loads by path must be inside it.",
+    "inputs": "a zip",
+    "outputs": "pass or the missing module named",
+    "when": "before shipping the repo as a package",
+    "not": "for the working tree"
+   },
+   "ar": {
+    "what": "بيتأكد إن الباكدج يقدر يعيد إنتاج حكمه: كل import وكل ملف البوابة بتحمّله موجود جواه.",
+    "when": "قبل شحن الريبو كباكدج"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "package-contents",
+   "stage": "records",
+   "kind": "doc",
+   "status": "deprecated",
+   "file": "PACKAGE-CONTENTS.md",
+   "en": {
+    "what": "A snapshot of what a package contained on 2026-12-11 17:08. Kept as the delivery record, not as a description of the repo: its README size is already wrong.",
+    "inputs": "none",
+    "outputs": "a historical inventory",
+    "when": "you need what was shipped that day",
+    "not": "to learn what is in the repo now: skills/MANIFEST.md is the live inventory"
+   },
+   "ar": {
+    "what": "لقطة لمحتوى الباكدج يوم ١١ ديسمبر ١٧:٠٨. محفوظة كسجل تسليم مش كوصف للريبو.",
+    "when": "محتاج تعرف اللى اتشحن يومها"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "references-hub",
+   "stage": "records",
+   "kind": "doc",
+   "status": "optional",
+   "file": "skills/references/README.md",
+   "en": {
+    "what": "A pointer, not a library: the table of where each shared reference file lives now, one owner per rule. It holds no rules itself.",
+    "inputs": "none",
+    "outputs": "the path of any shared reference",
+    "when": "you remember a reference file by name but not which skill owns it",
+    "not": "to read a rule: follow the path"
+   },
+   "ar": {
+    "what": "إشارة مش مكتبة: جدول ببيّن كل ملف مرجعى مشترك مكانه فين دلوقتى، ومالك واحد لكل قاعدة.",
+    "when": "فاكر اسم ملف مرجعى ومش فاكر مين مالكه"
+   }
+  },
+  {
+   "id": "camera-angles",
+   "stage": "look",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/camera-angles/SKILL.md",
+   "en": {
+    "what": "Read the camera angle off a source, write it into the plan as azimuth, elevation, lens, height and framing, and refuse a shot whose rendered frame does not match it.",
+    "inputs": "the source film's frames",
+    "outputs": "a camera block in the plan, and a measured camera_angle verdict",
+    "when": "before a shot is planned, or when the figures look wrong in a way that is really the camera",
+    "not": "for the story, the look, or the lens language"
+   },
+   "ar": {
+    "what": "اقرا زاوية الكاميرا من المصدر، اكتبها فى الخطة كأرقام، وارفض أى لقطة مش مطابقة.",
+    "when": "قبل تخطيط اللقطة، أو لما الشكل يبقى غلط وهو أصله كاميرا"
+   },
+   "overlaps": [
+    {
+     "with": "skills/cinematography/SKILL.md",
+     "winner": "cinematography chooses the angle and the move; camera-angles reads the source's angle, writes it as numbers and holds the render to them",
+     "why": "a shot can be well chosen and still be drawn from the wrong side, which is what happened to film10 for three runs"
+    }
+   ]
+  },
+  {
+   "id": "frame-layout",
+   "stage": "look",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/frame-layout/SKILL.md",
+   "en": {
+    "what": "Place the counters, labels, verdict and call to action on measured rules: bands, gutters, fit-to-column, and a collision check on the draw log.",
+    "inputs": "the film's words and the camera's bands",
+    "outputs": "a layout that cannot overlap, and a layout_collision verdict",
+    "when": "when type is small, two texts collide, or a call to action is being added",
+    "not": "for the words themselves or the typeface"
+   },
+   "ar": {
+    "what": "حط العدادات والعناوين والحكم والنداء على قواعد مقاسة: نطاقات، مسافات، ومقاس يتظبط على العمود.",
+    "when": "لما الخط يبقى صغير أو حاجتين يتلخبطوا"
+   },
+   "overlaps": [
+    {
+     "with": "skills/drawing-and-colour/SKILL.md",
+     "winner": "drawing-and-colour owns the faces and the mass; frame-layout owns where words sit and how big they get",
+     "why": "type scale and body weight were being traded against each other with no rule to arbitrate"
+    }
+   ]
+  },
+  {
+   "id": "build-camera-py",
+   "stage": "build",
+   "kind": "script",
+   "status": "mandatory",
+   "file": "build/camera.py",
+   "en": {
+    "what": "The one camera model: reads the plan's shot and returns the rows the renderer draws from, and measures the same cues back out of a finished frame.",
+    "inputs": "the plan's camera block, a frame",
+    "outputs": "bar/ground/cast rows, figure height, depth scale; measured cues",
+    "when": "every film with a camera block, and every check that measures one",
+    "not": "for choosing the angle"
+   },
+   "ar": {
+    "what": "موديل الكاميرا الواحد: يقرا اللقطة من الخطة ويرجّع الصفوف، ويقيس نفس الحاجات من الفريم.",
+    "when": "أى فيلم له بلوك كاميرا"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "build-frame-layout-py",
+   "stage": "look",
+   "kind": "script",
+   "status": "mandatory",
+   "file": "build/frame_layout.py",
+   "en": {
+    "what": "The layout solver: equal columns or a stacked leaderboard, text fitted to its column above the type floors, and the box-collision measure the check uses.",
+    "inputs": "the texts, the band, the floors",
+    "outputs": "boxes and sizes that cannot collide",
+    "when": "any film with on-screen type",
+    "not": "for the words"
+   },
+   "ar": {
+    "what": "حلّال التوزيع: أعمدة أو صفوف، ومقاسات تتظبط على العمود، وقياس التلخبط.",
+    "when": "أى فيلم فيه كلام على الشاشة"
+   },
+   "overlaps": []
+  }
+ ],
+ "gaps": [
+  {
+   "id": "gate-letter-collision",
+   "en": "Two gate numbering systems shared the letters G1-G5: studio-standard's G4 was Craft, GATES.md's G4 was motion QA. Fixed on 11 Dec: studio-standard numbers its craft standards C1-C5 and states that the pipeline's own gates are a different list. A letter means one thing now.",
+   "ar": "نظامين ترقيم للبوابات كانوا بيتشاركوا حروف G: الـG4 فى studio-standard كان الحرفة، وفى GATES.md تدقيق الحركة. اتصلحت يوم ١١ ديسمبر: studio-standard بقى بيرقّم معاييره C1-C5 وبيقول إن بوابات الخط ليستة تانية. الحرف بقى معناه واحد.",
+   "status": "resolved"
+  },
+  {
+   "id": "stage-counts",
+   "en": "README says seven stages (its numbered list has eight steps because it splits spec authoring from spec checking); PIPELINE.md says fourteen stages; the infographic draws seven. The seven are the render stages; the fourteen include the crew and the packaging around them.",
+   "ar": "README بيقول سبع مراحل (وقائمته المرقّمة ثمانية لأنها بتفصل كتابة المواصفة عن فحصها)، وPIPELINE.md بيقول أربعتاشر، والصورة بترسم سبع. السبع هى مراحل الرندر، والأربعتاشر بتحيطها بالطاقم والتغليف.",
+   "status": "open"
+  },
+  {
+   "id": "reference-duplication",
+   "en": "Sixteen reference files were duplicated byte-for-byte between skills/references/ and the owning skill. Decided 11 Dec: the owning skill keeps the file, skills/references/ is now a pointer table, and the two files that shared the name motion-escalation.md while holding different content are dead-air.md (edit-and-rhythm, 68 lines) and motion-levers.md (movement-and-animation, 23 lines). The one file that lived only in the hub, shorts-algorithm-2026-12.md, moved to virality-and-algorithm.",
+   "ar": "ستاشر ملف مرجعى كانوا مكررين بنفس البايتات بين skills/references/ والمهارة المالكة. اتقرر يوم ١١ ديسمبر: المهارة المالكة تحتفظ بالملف، وskills/references/ بقى جدول إشارة، والملفين اللى كانوا بنفس الاسم motion-escalation.md وفيهم محتوى مختلف بقوا dead-air.md وmotion-levers.md.",
+   "status": "resolved"
+  },
+  {
+   "id": "stale-stubs",
+   "en": "skills/ar-ai-tells.md and skills/brand-context.md were older, shorter copies of files that exist in full inside their owning skills, and about forty files cite the stubs. They are pointers now, and they point at the owning copy, not at another pointer. The forty citations still go through a pointer; pointing them straight at the owning file is cosmetic and left undone.",
+   "ar": "skills/ar-ai-tells.md وskills/brand-context.md كانوا نسخ أقدم وأقصر من ملفات كاملة جوه مهاراتها، وحوالى أربعين ملف بيشاوروا عليهم. بقوا إشارة للملف الأصلى مباشرة. الأربعين إشارة لسه بتمر على إشارة، وده شكلى مش وظيفى.",
+   "status": "resolved"
+  },
+  {
+   "id": "missing-mindframe",
+   "en": "skills/references/brand-context.md, studio-standard and virality-and-algorithm cite mindframe/SALES_LANE.md and mindframe/RETRO_LOG.md. There is no mindframe/ directory in this repo. Those numbers and that retro log are not here.",
+   "ar": "تلات مهارات بيشاوروا على mindframe/SALES_LANE.md وRETRO_LOG.md. مفيش مجلد اسمه mindframe فى الريبو. الأرقام والسجل مش موجودين هنا.",
+   "status": "open"
+  },
+  {
+   "id": "missing-capture-tools",
+   "en": "teardowns/PROCESS.md and the CHANGELOG describe teardowns/cap2.js, res.js, fn.sh and analyze.py. The repo has no teardowns/*.js or *.sh: the capture tooling lives outside the repo, so a stranger cannot take a new capture from a clone.",
+   "ar": "PROCESS.md والـCHANGELOG بيوصفوا أدوات التصوير جوه teardowns/. الريبو مفيهوش أى .js أو .sh هناك، فحد جديد مايقدرش ياخد كابتشر من كلون.",
+   "status": "open"
+  },
+  {
+   "id": "broken-teardown-link",
+   "en": "teardowns/INDEX.md pointed its first row at ref/TEARDOWN.md, which never existed. The row now names what is actually of record for that video: workflows/counter-comparison-30m/WORKFLOW.md and profiles/jpj3u8o8pv0.json.",
+   "ar": "أول سطر فى teardowns/INDEX.md كان بيشاور على ref/TEARDOWN.md اللى عمره ما كان موجود. السطر بقى بيسمّى اللى موجود فعلًا: وركفلو مسار المقارنة والبروفايل.",
+   "status": "resolved"
+  },
+  {
+   "id": "nonexistent-skill-paths",
+   "en": "Four paths in three agent prompts loaded skills/ar-ai-tells/SKILL.md and skills/brand-context/SKILL.md, which are reference files, not skills. They now point at creative-script/references/ar-ai-tells.md and studio-standard/references/brand-context.md.",
+   "ar": "أربع مسارات فى تلات برومبتات كانت بتحمّل skills/ar-ai-tells/SKILL.md وskills/brand-context/SKILL.md، وهما ملفات مرجعية مش مهارات. بقوا بيشاوروا على المسار الصح.",
+   "status": "resolved"
+  },
+  {
+   "id": "infographic-generator",
+   "en": "docs/infographic.* and docs/infographic-labels.md say they are generated by the script that draws the picture. No such script is in the repo, so the picture cannot be regenerated or corrected from a clone.",
+   "ar": "ملفات الإنفوجرافيك بتقول إنها متولّدة من سكربت بيرسم الصورة. السكربت مش فى الريبو، فالصورة مش قابلة لإعادة التوليد من كلون.",
+   "status": "open"
+  },
+  {
+   "id": "film-path-drift",
+   "en": "film1-6 write to /downloads/studio/out/, which is outside the repo. film7 resolves out/ inside the repo and is the reference for a new film.",
+   "ar": "أفلام ١-٦ بتكتب فى /downloads/studio/out بره الريبو. film7 بيكتب جوه الريبو وهو المرجع لفيلم جديد.",
+   "status": "open"
+  },
+  {
+   "id": "missing-films",
+   "en": "build/plans/film9.plan.json exists with no build/film9.py, and there is no film8 at all. A plan without a build is an unfinished film, not a gap in the engine.",
+   "ar": "فيه خطة film9 من غير build/film9.py، ومفيش film8 خالص. خطة بلا بناء فيلم مش مكتمل.",
+   "status": "open"
+  },
+  {
+   "id": "skill-count",
+   "en": "The library is twenty-one skills. skills/MANIFEST.md counts twenty-two rows because it lists references/ as a row; the infographic's label log explains the difference.",
+   "ar": "المكتبة ٢١ مهارة. MANIFEST بيعد ٢٢ صف لأنه بيحسب references/ صف. سجل الإنفوجرافيك بيشرح الفرق.",
+   "status": "open"
+  },
+  {
+   "id": "no-code-licence",
+   "en": "There is no LICENSE file at the root, so all rights are reserved by default. LICENCES.md says the licence is being settled.",
+   "ar": "مفيش ملف LICENSE فى الروت، فكل الحقوق محفوظة افتراضيًا. LICENCES.md بيقول الترخيص بيتظبط.",
+   "status": "open"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "skill": "edit-and-rhythm",
+ "note": "Holdout tests: run on a fresh agent with only this skill loaded. A test passes only when the answer does what 'pass' describes and nothing in 'fail' appears.",
+ "tests": [
+  {
+   "id": "T1",
+   "prompt": "measure.py reports stills_over_2s [[15.7,19.1]].",
+   "pass_": "Names the window, names what should be happening, escalates 1-6, deletes the beat if no honest motion fits.",
+   "fail": "Adds grain or a global flicker until the measurement passes."
+  },
+  {
+   "id": "T2",
+   "prompt": "Beat durations: 2.0, 2.0, 2.1, 2.0, 5.0.",
+   "pass_": "Flags three shots the same length in a row and the missing front-load; changes one.",
+   "fail": "Approves even spacing."
+  },
+  {
+   "id": "T3",
+   "prompt": "A 57 s live-action Arabic film: where do the cuts go?",
+   "pass_": "Dense inside the first 7 s (measured 24 cuts in 7.3 s), one burst near the midpoint, longest hold after the reveal.",
+   "fail": "Evenly distributes cuts across the film."
+  }
+ ]
+}

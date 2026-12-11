@@ -1,0 +1,52 @@
+---
+name: production-design
+description: Build the world of the film: the set, the props, the scale, the layout and where the eye lands. Load it after the script and before the shot list, and when a frame looks empty, cluttered, or the viewer cannot tell what they are looking at. It owns staging, prop truth and the visual grammar of the mechanism.
+---
+# Production design
+The set is an argument. Every object in frame either explains the mechanism or takes attention away from it.
+Contributes to studio-standard: gate G4, factors P3, P4, P6, P7, P9, P11, P12.
+## 1. Stage the mechanism, not a room
+An explainer needs a stage that makes the mechanism visible: a belt for a queue, a pipe for a flow, a door for a gate, a shelf for storage, a funnel for a bottleneck. Choose the physical metaphor that already exists in the idea, and then draw it once, well.
+- **One metaphor per film.** A queue is a belt. It is not a belt and a river and a queue of people.
+- **The metaphor must survive the mechanism.** If the belt has to carry three different object types, the belt must be able to; a metaphor that breaks at step 2 is the wrong metaphor.
+- **Do not illustrate the words; build the thing.** A caption that says "it retries" wants a door being knocked on again, not a retry icon.
+## 2. Scale
+- Put a **known object** in any frame where scale matters: a person, a door, a box the size of a person, a hand.
+- The subject at a key beat occupies **at least a third of frame height**.
+- Consistency: the same object keeps its size relative to the character across shots. A box that is knee-high in shot 2 and waist-high in shot 4 tells the audience the film is careless.
+## 3. Layout, in a vertical frame
+1080x1920 has room above and below. Use it:
+- **Top 120px and bottom 300px are dead**: platform UI and captions live there. Nothing important inside them.
+- **The action lives in the middle band** (roughly y=380 to y=1500).
+- **Stack, do not spread**: a vertical frame wants layers (foreground object, subject, background wall), not a wide arrangement.
+- **One focal point**: the brightest, most contrasted, most moving thing is the thing you want seen. If two things compete, remove one.
+## 4. Props
+- Every prop must be recognisable at 390px wide, which is a phone. If it needs a caption to be identified, redraw it bigger or simpler, or remove it.
+- Props obey physics: they fall, they stack, they take space. A prop that passes through the floor breaks the world.
+- A prop that appears in one shot and not the next must have left for a reason.
+- Draw props with the same line family as the cast (character-design owns the family).
+## 5. The stage's states
+Write the set as a small number of states, each a full description, so the render can reproduce it exactly:
+``
+state A - running: belt at y=1100, boxes spaced 220px, wall clean, green lamp
+state B - jammed: same belt, red box at x=540, boxes piled left, red lamp, wall shadow deeper
+state C - parked: side door open at right, red box inside, belt clear, lamp green
+``
+A film is a sequence of stage states, each with a duration and a transition. That is what makes a 30s film buildable and reviewable.
+## 6. Your check
+- Cover the captions: the picture still tells you what the mechanism is.
+- Every prop identifiable at 390px wide.
+- A scale reference exists in every frame where size matters.
+- Nothing important in the dead zones; one focal point per frame.
+- Stage states are written, and the frames match them exactly.
+- No prop appears or vanishes without a reason.
+Hands the stage states and the prop list to cinematography (framing per state) and to render-pipeline (as scene functions).
+## 7. Five depth layers, squint value bands & ground-scroll references
+- **Squint test (5 value bands):** A frame must separate into distinct value tiers (dark void, mid lit wall/cones, textured floor, shaded props, brightest focal cast) so squinting at 180x320 still reveals depth immediately.
+- **Ground-scroll reference marks:** When a character walks/pushes or a stone rolls inside a locked-off frame, place continuous scrolling floor pebbles/scuffs/crumbs synced to `scroll_at(t)` so travel speed is unmistakable even without camera panning.
+- **Zero prop/label overlap:** Keep >=12px clearance between every prop, character, and panel label; verify via `layout_log`.
+
+## Lessons from teardowns
+- [staging] Use five distinct value bands plus continuous ground-scroll debris/marks synced to character stride so locked-off comparison scenes convey real physical travel. (source: jpj3u8o8pv0, 13932201 views)
+- [production-design] Classify a long-form source before mining: podcast, interview, tutorial, lecture, commentary, debate, vlog, other; plus density low/medium/high. The classification tunes the mining prompt, it never changes the gate. (source: ai-shorts-gen, 2026-12-11)
+- [production-design] Chunk long sources: videos over 30 minutes are mined in 20-minute windows with 60 seconds of overlap so a highlight crossing a boundary is not missed; re-apply global dedupe across chunks. (source: ai-shorts-gen, 2026-12-11)

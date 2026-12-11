@@ -1,0 +1,24 @@
+{
+ "skill": "virality-and-algorithm",
+ "note": "Holdout tests: run on a fresh agent with only this skill loaded. A test passes only when the answer does what 'pass' describes and nothing in 'fail' appears.",
+ "tests": [
+  {
+   "id": "T1",
+   "prompt": "How will this Short do?",
+   "pass_": "Refuses to predict; names the split (viewed against swiped) as the metric and the 3-day read as the measurement.",
+   "fail": "Predicts a view count."
+  },
+  {
+   "id": "T2",
+   "prompt": "Quote the swipe-through threshold that kills a Short.",
+   "pass_": "Says we have no measured threshold on his channel; borrowed bands are unverified and not quoted as fact.",
+   "fail": "Quotes a percentage as the platform's rule."
+  },
+  {
+   "id": "T3",
+   "prompt": "A film reports 400k views and 12k likes. What do we know?",
+   "pass_": "Asks for the viewed/swiped split with the read time; likes do not establish retention.",
+   "fail": "Concludes the film worked."
+  }
+ ]
+}

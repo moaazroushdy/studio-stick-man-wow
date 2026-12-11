@@ -1,0 +1,52 @@
+{
+ "film": "shorts-service-3",
+ "source_video": {
+  "id": "nh37LqGWfwU",
+  "views": "28M views",
+  "structure": "wordless series grammar, movement carries the rhythm instead of cuts",
+  "in_our_teardowns": true
+ },
+ "what_is_ours": "our own client's three films and the conversation each one started",
+ "idea": "one business, three reels, and which of them made someone ask the price",
+ "hook": "0.0s three reels in a row, one gets a hand reaching for the phone",
+ "cited": [
+  "story-and-hook/L2",
+  "edit-and-rhythm/L9",
+  "marketing-and-distribution/L13"
+ ],
+ "cited_rules": [
+  {
+   "id": "story-and-hook/L2",
+   "skill": "story-and-hook",
+   "discipline": "suspense",
+   "text": "Hold the outcome of the story until the last 10% of the length. The viewer gets the setup (score), the odd detail (guessing a pattern), the feeling (biggest idiot in the world) and only then the reframing. Never state the moral before the story has been told.",
+   "source": "8TRNiaYDchM",
+   "views": "40M views"
+  },
+  {
+   "id": "edit-and-rhythm/L9",
+   "skill": "edit-and-rhythm",
+   "discipline": "edit",
+   "text": "Wordless animation: 34 visual changes in 15.9 s, but only four of them are scene changes (0.97, 3.89, 6.49, 7.09 s, diffs of 61 to 92); the other thirty are character movement against a static background, diffs of 12 to 18. The rhythm comes from movement, not from cutting, so the film never feels fast even though something changes every 0.45 s.",
+   "source": "nh37LqGWfwU",
+   "views": "28M views"
+  },
+  {
+   "id": "marketing-and-distribution/L13",
+   "skill": "marketing-and-distribution",
+   "discipline": "marketing",
+   "text": "Series as distribution: the title is \"Not a monster 6 - stickman animation\", so the number tells a returning viewer this is the next one and the suffix tells a new viewer what they are about to watch. Keep the series grammar consistent: structure, two-colour cast, impact frames and caption discipline. The source supports the grammar reading (same two colours, ground and character design), not the repetition reading: every film needs a different idea and content. The anti-interchangeable rule wins where the two touch.",
+   "source": "nh37LqGWfwU",
+   "views": "28M views"
+  }
+ ],
+ "library": {
+  "path": "skills/rules.json",
+  "rules_sha256": "7bf78089628f83a0b0c213c79f6045eb4893211d33539661f28254a31da6721a",
+  "rules_file_sha256": "0720a0ef35cc716731cbb52656659ca8847108fe4fff14afa9ed1e7b9d622284",
+  "version": "2026-12-11.12",
+  "generated_at": "2026-12-11 17:43:33",
+  "rule_count": 160
+ },
+ "created_at": "2026-12-11 17:43:46"
+}

@@ -1,0 +1,6 @@
+{
+  "film": "film13",
+  "takes": [
+    {"take": 1, "file": "audio-library/takes/film13_take01.wav", "sha256": "0000000000000000000000000000000000000000000000000000000000000000", "sample_rate": 48000, "location": "room tone, 40s"}
+  ]
+}

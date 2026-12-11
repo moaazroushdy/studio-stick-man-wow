@@ -1,0 +1,117 @@
+{
+  "id": "jpj3u8o8pv0",
+  "title": "Overthinker vs Doer: Same Stone",
+  "views": 13932201,
+  "views_measured": "2026-12-11T11:58:00+02:00",
+  "measured_from": "/downloads/studio/mindframe/jpj3u8o8pv0/data.json + 26 key frames inspected",
+  "profile": {
+    "length_s": 25.0,
+    "native": "360x640",
+    "hard_cuts": 0,
+    "cut_interval_s": null,
+    "panels": {
+      "count": 2,
+      "layout": "stacked",
+      "same_stage": true,
+      "seam_y_1080": [
+        870,
+        1030
+      ]
+    },
+    "shared_counter": {
+      "present": true,
+      "changes": 100,
+      "unit": "day",
+      "range": [
+        1,
+        100
+      ],
+      "visible_from_s": 0.0,
+      "progression_window_s": [
+        0.0,
+        20.0
+      ]
+    },
+    "captions": {
+      "lines": 0,
+      "position": null
+    },
+    "on_screen_text": [
+      "panel labels DOER (top) / OVERTHINKER (bottom)",
+      "shared counter SAME STONE + DAY 1..100 in middle seam",
+      "verdict IDEAS DON'T ROLL. / MOTION DOES. at 80-85%",
+      "end card FOLLOW FOR MORE over blurred scene at 96%"
+    ],
+    "first_frame": {
+      "content": "two lit dark-stage panels, faceless 3D capsule figures, Doer leaning pushing square stone, Overthinker facing left drawing on tripod whiteboard with untouched stone on right, SAME STONE DAY 1 in seam",
+      "text_on_frame_0": true
+    },
+    "visual_mechanics": {
+      "character_style": "faceless 3D-shaded capsule mannequin with dark outline and oval shoes",
+      "doer_action": "hands pinned to stone left surface, braced push stance, transitions to upright stride as stone rounds",
+      "doer_stone": "square cracked stone chips corners continuously into a smooth rolling sphere by Day 55-69, leaving ground crumbs behind",
+      "overthinker_action": "faces left toward tripod easel board, turns back on untouched square stone on right, progressively draws 12+ chart/diagram steps",
+      "lighting": "hanging ceiling spotlight fixtures with soft volumetric cones and floor glow pools",
+      "camera": "locked-off, 0 hard cuts, 0 zoom punches"
+    },
+    "payoff_s": 20.0,
+    "payoff_pct": 80.0,
+    "payoff_text": "IDEAS DON'T ROLL. MOTION DOES.",
+    "end_card": {
+      "present": true,
+      "text": "FOLLOW FOR MORE",
+      "start_pct": 96.0,
+      "style": "gaussian blur + dim over final scene"
+    },
+    "palette": {
+      "dominant_hue_deg": 28,
+      "cast": "3D shaded white/silver faceless capsule figures on warm dark spotlight stage",
+      "contrast_ratio": [
+        9.4,
+        14.0
+      ]
+    },
+    "audio": {
+      "rms_mean": 0.0,
+      "note": "original capture muted (cap2.js bug); target continuous music bed + stone push/chip foley + Day 100 impact"
+    },
+    "calibrated_motion": {
+      "calibrated_from": "mindframe/jpj3u8o8pv0/data.json",
+      "scale_and_filter": "60Hz browser tap + deduplicated frame-step calibration",
+      "motion_energy": 0.986,
+      "true_frame_diff_mean": 1.972,
+      "min_sec_motion": 0.68,
+      "longest_still_s": 0.2,
+      "first_3s_motion": 0.78,
+      "verdict_window_motion": 0.85,
+      "per_sec_motion": [
+        0.76,
+        0.85,
+        0.84,
+        0.97,
+        1.03,
+        0.89,
+        1.07,
+        0.96,
+        0.96,
+        1.04,
+        1.13,
+        1.27,
+        1.28,
+        1.15,
+        1.18,
+        1.04,
+        1.15,
+        1.27,
+        0.96,
+        0.88,
+        0.72,
+        0.74,
+        0.69,
+        0.98,
+        0.71
+      ],
+      "recipe_note": "Measured by a 60 Hz in-browser tap with grain NOT suppressed. Kept for traceability; the like-for-like reference is profiles/jpj3u8o8pv0_cleanref.json, measured by build/deconstruct.py on the source mp4 with the same function the gate uses on the film."
+    }
+  }
+}

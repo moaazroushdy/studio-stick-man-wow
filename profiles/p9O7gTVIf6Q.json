@@ -1,0 +1,67 @@
+{
+ "id": "p9O7gTVIf6Q",
+ "title": "Sell Me This Pen",
+ "views": 43000000,
+ "views_note": "rounded from the teardown capture 2026-12-10; re-read on the page before citing",
+ "measured_from": "teardowns/p9O7gTVIf6Q/data.json + sheets 5",
+ "profile": {
+  "length_s": 27.6,
+  "native": "608x1080",
+  "hard_cuts": 17,
+  "cut_interval_s": 1.53,
+  "cut_times_first20": [
+   0.37,
+   0.69,
+   0.9,
+   1.21,
+   3.45,
+   6.33,
+   9.17,
+   13.61,
+   14.17,
+   14.49,
+   14.69,
+   16.01,
+   19.09,
+   20.57,
+   21.89,
+   24.73,
+   25.82
+  ],
+  "median_motion": 1.4,
+  "biggest_late_changes": [
+   [
+    16.01,
+    31.9,
+    58.0
+   ],
+   [
+    25.82,
+    30.0,
+    93.5
+   ],
+   [
+    21.89,
+    30.0,
+    79.3
+   ]
+  ],
+  "audio_rms_mean": 0.059,
+  "silent_share": 0.05,
+  "panels": "not measured (needs frame pass)",
+  "shared_counter": "not measured (needs frame pass)",
+  "captions": "not measured (needs frame pass)",
+  "first_frame": "not measured (needs frame pass)",
+  "payoff_s": 16.01,
+  "payoff_pct": 58.0,
+  "payoff_note": "biggest late frame change, not necessarily the payoff line; confirm from frames",
+  "end_card": "not measured (needs frame pass)",
+  "sheets": [
+   "teardowns/p9O7gTVIf6Q/sheet0.jpg",
+   "teardowns/p9O7gTVIf6Q/sheet1.jpg",
+   "teardowns/p9O7gTVIf6Q/sheet2.jpg",
+   "teardowns/p9O7gTVIf6Q/sheet3.jpg",
+   "teardowns/p9O7gTVIf6Q/sheet4.jpg"
+  ]
+ }
+}

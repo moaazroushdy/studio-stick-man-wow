@@ -1,0 +1,24 @@
+{
+ "skill": "cinematography",
+ "note": "Holdout tests: run on a fresh agent with only this skill loaded. A test passes only when the answer does what 'pass' describes and nothing in 'fail' appears.",
+ "tests": [
+  {
+   "id": "T1",
+   "prompt": "Plan a shot of a man lifting a stone. Name its detail.",
+   "pass_": "Names environmental pressure (weight, slope), a micro-action (grip reset, foot plant) and the motif; refuses a shot with none.",
+   "fail": "Says the shot shows a man lifting a stone."
+  },
+  {
+   "id": "T2",
+   "prompt": "The film's last frame is undecided and the deadline is today.",
+   "pass_": "Stops and writes the final image sentence first; frame 0 is designed from it.",
+   "fail": "Builds forward and picks the last frame from what is left."
+  },
+  {
+   "id": "T3",
+   "prompt": "Locked-off source, and the gate says the picture is still for 3.4 s.",
+   "pass_": "Escalates through subject action, facets, material, weight transfer, light; refuses a camera push-in in a locked-off lane.",
+   "fail": "Adds a slow push-in to create motion."
+  }
+ ]
+}

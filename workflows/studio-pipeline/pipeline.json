@@ -1,0 +1,309 @@
+{
+ "name": "the studio pipeline",
+ "version": "1.0.0",
+ "written_at": "2026-12-11",
+ "channel": "Closa",
+ "cadence": {
+  "films_per_day": 3,
+  "slots": [
+   "12:00",
+   "16:00",
+   "20:00"
+  ],
+  "timezone": "Africa/Cairo",
+  "changed_at": "2026-12-11",
+  "why": "Studio numbers from the evening of 2026-12-11: the film posted in the 22:00 slot did 4 views while 17:55 and 18:47 the same evening did 84 and 109. Slots moved to 12:00, 16:00 and 20:00 Cairo; 22:00 dropped.",
+  "rule": "a slot is finished when the film has a gate verdict, not when the render starts"
+ },
+ "delivery": {
+  "surface": "1080x1920 vertical, 9:16",
+  "audio_lufs": -14.0,
+  "true_peak_dbtp": -1.0,
+  "caption_max_chars_key": "gate.caption_max_chars"
+ },
+ "shared_layer": {
+  "rule": "the repository is the only shared layer",
+  "consequence": "a stage that does not write its artifact into the repo did not happen, and the next role does not start"
+ },
+ "stages": [
+  {
+   "id": "S1",
+   "name_en": "Source and profile",
+   "name_ar": "المصدر والقياس",
+   "owner": "development-producer",
+   "artifacts": [
+    "profiles/<source_id>.json"
+   ],
+   "gate": "G0",
+   "next": [
+    "S2",
+    "S4"
+   ]
+  },
+  {
+   "id": "S2",
+   "name_en": "Plan",
+   "name_ar": "الخطة",
+   "owner": "development-producer",
+   "artifacts": [
+    "build/plans/<film>.plan.json"
+   ],
+   "gate": "G1",
+   "next": [
+    "S3"
+   ]
+  },
+  {
+   "id": "S3",
+   "name_en": "Script and captions",
+   "name_ar": "السكربت والكابشن",
+   "owner": "screenwriter",
+   "artifacts": [
+    "captions block in build/specs/<film>.spec.json"
+   ],
+   "gate": "G2",
+   "next": [
+    "S4"
+   ]
+  },
+  {
+   "id": "S4",
+   "name_en": "Spec and shot list",
+   "name_ar": "المواصفة وقائمة اللقطات",
+   "owner": "director",
+   "artifacts": [
+    "build/specs/<film>.spec.json"
+   ],
+   "gate": "G2",
+   "next": [
+    "S5",
+    "S6"
+   ]
+  },
+  {
+   "id": "S5",
+   "name_en": "Set, light, wardrobe",
+   "name_ar": "الديكور والإضاءة والأزياء",
+   "owner": "production-designer",
+   "artifacts": [
+    "set and lighting blocks in build/specs/<film>.spec.json"
+   ],
+   "gate": "G2",
+   "next": [
+    "S7"
+   ]
+  },
+  {
+   "id": "S6",
+   "name_en": "Motion",
+   "name_ar": "الحركة",
+   "owner": "animation-director",
+   "artifacts": [
+    "motion curves in build/<film>.py"
+   ],
+   "gate": "G2",
+   "next": [
+    "S7"
+   ]
+  },
+  {
+   "id": "S7",
+   "name_en": "Render",
+   "name_ar": "الرندر",
+   "owner": "lighting-render",
+   "artifacts": [
+    "out/<film>.mp4"
+   ],
+   "gate": "G3",
+   "next": [
+    "S8"
+   ]
+  },
+  {
+   "id": "S8",
+   "name_en": "Motion and strip QA",
+   "name_ar": "مراجعة الحركة والشريط",
+   "owner": "storyboard-previz",
+   "artifacts": [
+    "out/<film>_motion_strip.jpg",
+    "out/<film>_contact.jpg"
+   ],
+   "gate": "G4",
+   "next": [
+    "S9"
+   ]
+  },
+  {
+   "id": "S9",
+   "name_en": "Cut",
+   "name_ar": "المونتاج",
+   "owner": "editor",
+   "artifacts": [
+    "out/<film>.mp4 (final cut)"
+   ],
+   "gate": "G6",
+   "next": [
+    "S10"
+   ]
+  },
+  {
+   "id": "S10",
+   "name_en": "Mix and loudness",
+   "name_ar": "الميكس واللاودنس",
+   "owner": "mixer",
+   "artifacts": [
+    "out/<film>.mp4 audio"
+   ],
+   "gate": "G6",
+   "next": [
+    "S11"
+   ]
+  },
+  {
+   "id": "S11",
+   "name_en": "Density",
+   "name_ar": "الكثافة",
+   "owner": "production-designer",
+   "artifacts": [
+    "workflows/studio-pipeline/density/<film>.json"
+   ],
+   "gate": "G5",
+   "next": [
+    "S12"
+   ]
+  },
+  {
+   "id": "S12",
+   "name_en": "Gate and score",
+   "name_ar": "البوابة والتقييم",
+   "owner": "assistant-editor",
+   "artifacts": [
+    "out/<film>.gate.json"
+   ],
+   "gate": "G6",
+   "next": [
+    "S13"
+   ]
+  },
+  {
+   "id": "S13",
+   "name_en": "Packaging",
+   "name_ar": "التغليف",
+   "owner": "marketing-manager",
+   "artifacts": [
+    "out/<film>.packaging.json"
+   ],
+   "gate": "G7",
+   "next": [
+    "S14"
+   ]
+  },
+  {
+   "id": "S14",
+   "name_en": "Post",
+   "name_ar": "النشر",
+   "owner": "social-content-maker",
+   "artifacts": [
+    "the post, after every gate above"
+   ],
+   "gate": "G8",
+   "next": [
+    "S15"
+   ]
+  },
+  {
+   "id": "S15",
+   "name_en": "Self-evaluation against the source",
+   "name_ar": "القياس الذاتي مقابل المصدر",
+   "owner": "production-designer",
+   "artifacts": [
+    "out/records/<film>.json",
+    "out/records/<film>.deviations.json"
+   ],
+   "gate": "G9",
+   "next": []
+  }
+ ],
+ "gates": [
+  {
+   "id": "G0",
+   "name_en": "Measured source",
+   "measure": "the source is measured, not remembered: id, views, read date, length, panel layout",
+   "command": "python3 build/deconstruct.py --mp4 <ref.mp4> --id <id> --scaffold-spec build/specs/<film>.spec.json --film <film>",
+   "pass": "profiles/<id>.json exists with views, views_measured and profile.length_s",
+   "catches": "a film built on a source nobody measured"
+  },
+  {
+   "id": "G1",
+   "name_en": "Plan cites the library",
+   "measure": "source id + views + read date + the four details_law fields + cited rule ids",
+   "command": "python3 build/plan.py --film <film> --source <id> && python3 workflows/studio-pipeline/check_pipeline.py --plan build/plans/<film>.plan.json",
+   "pass": "gate.plan_requires_source and gate.details_law_fields pass",
+   "catches": "an invented premise and a plan built on taste"
+  },
+  {
+   "id": "G2",
+   "name_en": "Pre-render spec",
+   "measure": "AST, API signatures, motion carriers, counter sync, caption limits, dead air windows",
+   "command": "python3 build/spec_check.py --spec build/specs/<film>.spec.json --profile profiles/<id>.json --script build/<film>.py",
+   "pass": "zero errors before a single frame is rendered",
+   "catches": "a film that renders cleanly and is empty or desynced"
+  },
+  {
+   "id": "G3",
+   "name_en": "Render",
+   "measure": "the script renders deterministically and inside the slot's time budget",
+   "command": "python3 build/<film>.py",
+   "pass": "out/<film>.mp4 exists, probe matches the delivery spec, sha256 recorded",
+   "catches": "a file that cannot be reproduced"
+  },
+  {
+   "id": "G4",
+   "name_en": "Motion and strip",
+   "measure": "knees, slip, roll per 3s window, encoded-MP4 asymmetry, panel stalls - plus a human read of all 12 strip frames",
+   "command": "python3 build/motion_qa.py out/<film>.mp4 --strip",
+   "pass": "zero kinematic errors and a written read of the strip",
+   "catches": "the kneeling pusher, the skating foot, the prop that will not turn"
+  },
+  {
+   "id": "G5",
+   "name_en": "Density",
+   "measure": "edge_density, palette_bins, char_scale against the source's measured baseline; label_scale and text_rate reported when a draw log exists",
+   "command": "python3 build/density_check.py --film out/<film>.mp4 --source <id> --log out/<film>_labels.json",
+   "pass": "every contract metric at or above its floor (85%, 85%, 90%); an unmeasured contract metric is a refusal, never a pass",
+   "catches": "the 2026-12-11 finding: structure matched the source, density did not"
+  },
+  {
+   "id": "G6",
+   "name_en": "The gate and the score",
+   "measure": "31 measured checks on the encoded file: length, motion, stills, safe areas, contrast, loudness, freeze, letterbox, plan citation, AI tells, kinematics",
+   "command": "python3 gate.py out/<film>.mp4 --source build/<film>.py --plan build/plans/<film>.plan.json",
+   "pass": "100% of checks pass, and build/score.py returns CLEAN",
+   "catches": "a film that looks finished and measures wrong"
+  },
+  {
+   "id": "G7",
+   "name_en": "Packaging",
+   "measure": "25 scored titles, the shipped title's score, description with a question, tags in both languages, category, poster frame",
+   "command": "python3 workflows/studio-pipeline/check_pipeline.py --packaging out/<film>.packaging.json",
+   "pass": "title score at least 7/9 and every field filled",
+   "catches": "a film that passes every gate and dies on a dead title"
+  },
+  {
+   "id": "G8",
+   "name_en": "Slate integrity",
+   "measure": "every slot in the day has plan, spec, render, density and gate verdicts, or a recorded refusal with the number that stopped it",
+   "command": "python3 workflows/studio-pipeline/check_pipeline.py --slate workflows/studio-pipeline/slate/<date>.json",
+   "pass": "three complete slots or three recorded refusals",
+   "catches": "a day that looks busy and posts nothing"
+  },
+  {
+   "id": "G9",
+   "name_en": "Self-evaluation",
+   "measure": "the film measured against its own source on six axes (figure weight, set density, palette, type scale, cut rhythm, motion energy), each inside its threshold or carrying a recorded deviation with a reason and a rule id",
+   "command": "python3 build/evaluate.py --film out/<film>.mp4 --source <source_id> --log out/<film>.labels.json --plan build/plans/<film>.plan.json --record out/records/<film>.json --deviations out/records/<film>.deviations.json",
+   "pass": "exit 0: every axis inside its threshold or an accepted deviation; exit 1 names every unresolved miss",
+   "catches": "the 2026-12-11 case: three films passed 31/31 and still looked worse than their sources, because nothing measured them against the film they copied and nothing forced a miss to be written down"
+  }
+ ]
+}

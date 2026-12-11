@@ -1,0 +1,84 @@
+{
+ "film": "film11",
+ "source_video": {
+  "id": "EmFCKBm33CU",
+  "views": "345169",
+  "structure": "counter comparison: two stacked desert panels, 0 hard cuts, a distance counter per panel, a turn in the bottom panel, two-line verdict at 80%",
+  "in_our_teardowns": true,
+  "length_s": 14.0
+ },
+ "what_is_ours": "Our own desert, our own crew, our own gold cart and three wooden rollers; the source supplies the two-panel comparison shape only.",
+ "idea": "Two crews, one cart of gold, one desert: the one who rides gets 8 metres, the one who fits wheels gets 13.",
+ "hook": "Frame 0: both carts are already moving and both counters are already above zero.",
+ "cited": [
+  "story-and-hook/L17",
+  "story-and-hook/L22",
+  "edit-and-rhythm/L16",
+  "movement-and-animation/L1",
+  "edit-and-rhythm/L9"
+ ],
+ "cited_rules": [
+  {
+   "id": "story-and-hook/L17",
+   "skill": "story-and-hook",
+   "discipline": "script",
+   "text": "Comparison film: put both answers in one frame with a label and a counter per panel so the comparison needs no cut; 2 cuts in 14.0 s, verdicts at 75% and 93%, the question to the viewer at 97%.",
+   "source": "EmFCKBm33CU",
+   "views": "32910 views"
+  },
+  {
+   "id": "story-and-hook/L22",
+   "skill": "story-and-hook",
+   "discipline": "script",
+   "text": "The counter comparison is the strongest structure measured in this channel: two stacked panels, one stage, a counter above each that changes at least five times (DAY 5-100, TAKES 1-10 against 2, PAIN, effort in millions), and 0 to 2 hard cuts in the whole film.",
+   "source": "jpj3u8o8pv0",
+   "views": "13911048 views"
+  },
+  {
+   "id": "edit-and-rhythm/L16",
+   "skill": "edit-and-rhythm",
+   "discipline": "edit",
+   "text": "A comparison film needs no cut at all when a counter does the changing: 0 hard cuts in 25.0 s at 13,911,048 views, against 63 cuts in 35.0 s at 471,635 views in the same channel.",
+   "source": "jpj3u8o8pv0",
+   "views": "13911048 views"
+  },
+  {
+   "id": "movement-and-animation/L1",
+   "skill": "movement-and-animation",
+   "discipline": "motion",
+   "text": "No cut inside a comparison panel: 2 cuts in 14.0 s and 2 cuts in 33.1 s, so all motion happens inside one continuous shot and both sides of the comparison stay in one glance.",
+   "source": "EmFCKBm33CU",
+   "views": "32910 views"
+  },
+  {
+   "id": "edit-and-rhythm/L9",
+   "skill": "edit-and-rhythm",
+   "discipline": "edit",
+   "text": "Wordless animation: 34 visual changes in 15.9 s, but only four of them are scene changes (0.97, 3.89, 6.49, 7.09 s, diffs of 61 to 92); the other thirty are character movement against a static background, diffs of 12 to 18. The rhythm comes from movement, not from cutting, so the film never feels fast even though something changes every 0.45 s.",
+   "source": "nh37LqGWfwU",
+   "views": "28M views"
+  }
+ ],
+ "library": {
+  "path": "skills/rules.json",
+  "rules_sha256": "7bf78089628f83a0b0c213c79f6045eb4893211d33539661f28254a31da6721a",
+  "rules_file_sha256": "0720a0ef35cc716731cbb52656659ca8847108fe4fff14afa9ed1e7b9d622284",
+  "version": "2026-12-11.12",
+  "generated_at": "2026-12-11 17:43:33",
+  "rule_count": 160
+ },
+ "created_at": "2026-12-11 19:09:41",
+ "lane": "comparison",
+ "panels": {
+  "count": 2,
+  "layout": "stacked"
+ },
+ "hard_cuts": 0,
+ "details": {
+  "environmental_pressure": "A loaded gold cart on sand: every metre is dragged, then rolled, and the load shifts on the pullers' backs",
+  "micro_action": "Six feet planting in the dust, a rope that never settles, a collapsing puller at 6 s, three rollers turning under the load, the boss rocking on the heap",
+  "motif": "The same cart and the same crew twice: the top one is dragged, the bottom one gets wheels",
+  "final_image": "The wheeled cart 13 metres out and still rolling while the ridden one sits at 8"
+ },
+ "state_changes": 3
+}

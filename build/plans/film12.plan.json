@@ -1,0 +1,84 @@
+{
+ "film": "film12",
+ "source_video": {
+  "id": "fCuHLv8N8LM",
+  "views": "1154043",
+  "structure": "33 s wordless split-screen comparison, 0 hard cuts, one rising water clock in both panels, the question at 87%",
+  "in_our_teardowns": true,
+  "length_s": 33.0
+ },
+ "what_is_ours": "Our own room, our own two men, our own drain and depth readout: the source supplies the two-panel comparison and the rising clock only.",
+ "idea": "Two men in one flooding room with one exit: one works the problem, one waits for rescue. The water says which answer was right.",
+ "hook": "Frame 0: the pipe is already bursting and the water is already at their ankles.",
+ "cited": [
+  "story-and-hook/L18",
+  "story-and-hook/L17",
+  "edit-and-rhythm/L16",
+  "movement-and-animation/L1",
+  "edit-and-rhythm/L9"
+ ],
+ "cited_rules": [
+  {
+   "id": "story-and-hook/L18",
+   "skill": "story-and-hook",
+   "discipline": "suspense",
+   "text": "A rising water line is the clock: the same rising level in both panels turns 33.1 s into a countdown, and the payoff lands at 81% when one door opens on light.",
+   "source": "fCuHLv8N8LM",
+   "views": "747520 views"
+  },
+  {
+   "id": "story-and-hook/L17",
+   "skill": "story-and-hook",
+   "discipline": "script",
+   "text": "Comparison film: put both answers in one frame with a label and a counter per panel so the comparison needs no cut; 2 cuts in 14.0 s, verdicts at 75% and 93%, the question to the viewer at 97%.",
+   "source": "EmFCKBm33CU",
+   "views": "32910 views"
+  },
+  {
+   "id": "edit-and-rhythm/L16",
+   "skill": "edit-and-rhythm",
+   "discipline": "edit",
+   "text": "A comparison film needs no cut at all when a counter does the changing: 0 hard cuts in 25.0 s at 13,911,048 views, against 63 cuts in 35.0 s at 471,635 views in the same channel.",
+   "source": "jpj3u8o8pv0",
+   "views": "13911048 views"
+  },
+  {
+   "id": "movement-and-animation/L1",
+   "skill": "movement-and-animation",
+   "discipline": "motion",
+   "text": "No cut inside a comparison panel: 2 cuts in 14.0 s and 2 cuts in 33.1 s, so all motion happens inside one continuous shot and both sides of the comparison stay in one glance.",
+   "source": "EmFCKBm33CU",
+   "views": "32910 views"
+  },
+  {
+   "id": "edit-and-rhythm/L9",
+   "skill": "edit-and-rhythm",
+   "discipline": "edit",
+   "text": "Wordless animation: 34 visual changes in 15.9 s, but only four of them are scene changes (0.97, 3.89, 6.49, 7.09 s, diffs of 61 to 92); the other thirty are character movement against a static background, diffs of 12 to 18. The rhythm comes from movement, not from cutting, so the film never feels fast even though something changes every 0.45 s.",
+   "source": "nh37LqGWfwU",
+   "views": "28M views"
+  }
+ ],
+ "library": {
+  "path": "skills/rules.json",
+  "rules_sha256": "d9eb4ae4283d982e90049660b0246cbc78ffeee0adfb48fa77f80e8e00311457",
+  "rules_file_sha256": "05730be584546c45242c7e04caa4cf16a071d206e904f7d01fa1fdfa9a804292",
+  "version": "2026-12-11.12",
+  "generated_at": "2026-12-11 19:16:28",
+  "rule_count": 163
+ },
+ "created_at": "2026-12-11 19:19:42",
+ "lane": "comparison",
+ "panels": {
+  "count": 2,
+  "layout": "stacked"
+ },
+ "hard_cuts": 0,
+ "state_changes": 1,
+ "details": {
+  "environmental_pressure": "Water rising through a locked room from ankle to chin, with a pipe that keeps feeding it",
+  "micro_action": "Spray from the burst pipe, bubbles, a surface ripple, hands working a door and a drain, a man climbing a table",
+  "motif": "The same rising line in both panels: one man's hands are in it, the other man's hands are up",
+  "final_image": "One door open into warm light and a drained floor, beside a room still full to the chin"
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "film": "film12",
+ "source_video": {
+  "id": "fCuHLv8N8LM",
+  "views": 1154043,
+  "structure": "33 s wordless split-screen comparison, 0 hard cuts, one rising water clock in both panels, the question at 87%"
+ },
+ "fps": 30,
+ "duration_s": 33.0,
+ "canvas": [
+  1080,
+  1920
+ ],
+ "hard_cuts": 0,
+ "panels": {
+  "count": 2,
+  "layout": "stacked",
+  "seam_y": [
+   900,
+   950
+  ],
+  "regions": [
+   "top",
+   "bottom"
+  ]
+ },
+ "details_law": {
+  "environmental_pressure": "Water rising through a locked room from ankle to chin, with a pipe that keeps feeding it",
+  "micro_action": "Spray from the burst pipe, bubbles, a surface ripple, hands working a door and a drain, a man climbing a table",
+  "motif": "The same rising line in both panels: one man's hands are in it, the other man's hands are up",
+  "final_image": "One door open into warm light and a drained floor, beside a room still full to the chin",
+  "micro_actions": "Spray from the burst pipe, bubbles, a surface ripple, hands working a door and a drain, a man climbing a table"
+ },
+ "counter": {
+  "present": true,
+  "unit": "cm of water",
+  "start_value": 0,
+  "end_value": 160,
+  "visible_from_s": 0.0,
+  "end_s": 28.8,
+  "changes": 40
+ },
+ "diagram_progression": {
+  "present": false
+ },
+ "verdict": {
+  "start_s": 28.7,
+  "second_line_s": 28.7,
+  "end_s": 33.0,
+  "lamp_dimmed": true,
+  "text_en": [
+   "WHICH ONE ARE YOU?"
+  ],
+  "text_ar": [
+   "انتَ مين فيهم؟"
+  ]
+ },
+ "end_card": {
+  "present": false
+ },
+ "motion_carriers": [
+  {
+   "panel": "top",
+   "t0": 0.0,
+   "t1": 8.6,
+   "carrier": "pipe spray + bubbles + surface ripple + the man working the door + rising water line"
+  },
+  {
+   "panel": "top",
+   "t0": 8.4,
+   "t1": 18.0,
+   "carrier": "the man crossing the room and climbing the table + spray + bubbles + rising water"
+  },
+  {
+   "panel": "top",
+   "t0": 17.4,
+   "t1": 27.0,
+   "carrier": "the man swimming to the drain and prying the grate + spray + bubbles + rising water"
+  },
+  {
+   "panel": "top",
+   "t0": 27.0,
+   "t1": 33.0,
+   "carrier": "the water draining + the door swinging open into warm light + the man walking out"
+  },
+  {
+   "panel": "bottom",
+   "t0": 0.0,
+   "t1": 9.8,
+   "carrier": "the man shouting, checking a dead phone, crossing to the door + spray + bubbles + rising water"
+  },
+  {
+   "panel": "bottom",
+   "t0": 9.4,
+   "t1": 20.6,
+   "carrier": "the man sitting on the table and standing again + spray + bubbles + rising water"
+  },
+  {
+   "panel": "bottom",
+   "t0": 20.4,
+   "t1": 33.0,
+   "carrier": "hands raised in the rising water + spray + bubbles + ripple + the water still climbing"
+  }
+ ]
+}

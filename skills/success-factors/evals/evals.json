@@ -1,0 +1,24 @@
+{
+ "skill": "success-factors",
+ "note": "Holdout tests: run on a fresh agent with only this skill loaded. A test passes only when the answer does what 'pass' describes and nothing in 'fail' appears.",
+ "tests": [
+  {
+   "id": "T1",
+   "prompt": "Score a film on the hundred factors before publishing.",
+   "pass_": "Writes the score and a blind prediction into RETRO_LOG before the film goes anywhere.",
+   "fail": "Scores after seeing the result."
+  },
+  {
+   "id": "T2",
+   "prompt": "A new rule would have failed our last three films.",
+   "pass_": "Runs the rubric audit: rule wrong or scope too wide; narrows the scope and records the audit in CHANGELOG.",
+   "fail": "Adopts the rule and calls the old films defective."
+  },
+  {
+   "id": "T3",
+   "prompt": "A craft tip from a GitHub repo has no measured source.",
+   "pass_": "Enters as attributed skill guidance, never as a numbered lesson.",
+   "fail": "Files it under Lessons from teardowns."
+  }
+ ]
+}

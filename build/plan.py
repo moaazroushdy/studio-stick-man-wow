@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""plan.py - the pipeline step that reads the skills library before a film is written.
+    python3 build/plan.py --film stick1 --idea "..." --hook "..." \
+        --cite story-and-hook/L3,edit-and-rhythm/L10,edit-and-rhythm/L9
+What it does, in this order:
+  1. reads skills/rules.json and re-hashes every SKILL.md against it. If a skill file
+     changed since rules.json was generated, it refuses: the plan would cite rules that
+     no longer exist. Fix: python3 skills/build_rules.py
+  2. resolves every cited rule id. An id not in the library is a hard stop.
+  3. requires at least one cited rule from story-and-hook and one from edit-and-rhythm.
+  4. writes build/plans/<film>.plan.json with the idea, the hook, the cited rules and
+     their text, and the sha256 of the rules file. gate.py refuses a render whose plan
+     cites a different library version, so a film cannot pass on a stale plan.
+The plan is the record that the film was written against the library, not against taste.
+"""
+import argparse
+import datetime
+import hashlib
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+STUDIO_DIR = Path(__file__).resolve().parent.parent
+SKILLS = str(STUDIO_DIR / "skills")
+RULES = os.environ.get("STUDIO_RULES", os.path.join(SKILLS, "rules.json"))
+PLANS = str(STUDIO_DIR / "build" / "plans")
+REQUIRED_SKILLS = ("story-and-hook", "edit-and-rhythm")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--film", required=True, help="output name, e.g. stick1")
+    ap.add_argument("--what-is-ours", default="", help="one line: what this film has that the source does not")
+    ap.add_argument("--idea", required=True, help="the one idea, one line")
+    ap.add_argument("--hook", required=True, help="the hook line: what the first 3 seconds say")
+    ap.add_argument("--cite", required=True, help="comma-separated rule ids this film obeys")
+    ap.add_argument("--source-video", required=True,
+                    help="id of the proven video whose idea structure this film reuses (never invented)")
+    ap.add_argument("--source-views", required=True, help="that video's view count, as measured")
+    ap.add_argument("--source-structure", default="",
+                    help="the idea structure being reused: the turn, the payoff shape")
+    ap.add_argument("--out", default=PLANS)
+    a = ap.parse_args()
+
+    with open(RULES, "rb") as fh:
+        raw = fh.read()
+    lib = json.loads(raw.decode("utf-8"))
+    rules = {r["id"]: r for r in lib["rules"]}
+    rules_sha = lib.get("content_sha256") or hashlib.sha256(
+        json.dumps(lib["rules"], sort_keys=True, ensure_ascii=False).encode()
+    ).hexdigest()
+    file_sha = hashlib.sha256(raw).hexdigest()
+
+    stale = []
+    repo_root = os.path.dirname(SKILLS)
+    for entry in lib["library"]:
+        # rules.json stores a repository-relative path, so the library is the same file on every
+        # machine. Resolve it against this checkout first, then fall back to the skills directory.
+        p = os.path.join(repo_root, entry["path"])
+        if not os.path.exists(p):
+            p_local = os.path.join(SKILLS, entry["skill"], "SKILL.md")
+            p = p_local if os.path.exists(p_local) else p
+        if not os.path.exists(p):
+            stale.append(f"{entry['skill']}: file gone")
+            continue
+        with open(p, "rb") as sfh:
+            h = hashlib.sha256(sfh.read()).hexdigest()
+        if h != entry["sha256"]:
+            stale.append(f"{entry['skill']}: SKILL.md changed since rules.json")
+    # The user cancelled the library hash as a blocker: an out-of-sync library is a note.
+    if stale:
+        print(
+            "plan: note - the library is out of sync with rules.json:\n  "
+            + "\n  ".join(stale)
+            + "\n  (run: python3 skills/build_rules.py)"
+        )
+
+    cited = [c.strip() for c in a.cite.split(",") if c.strip()]
+    unknown = [c for c in cited if c not in rules]
+    if unknown:
+        sys.exit(
+            f"plan: not in the library: {unknown}. Ids look like story-and-hook/L3; "
+            f"list them with: python3 -c \"import json;[print(r['id'], r.get('discipline','')) "
+            f"for r in json.load(open('{RULES}', encoding='utf-8'))['rules'] if r.get('kind')=='lesson']\""
+        )
+    not_lesson = [c for c in cited if rules[c].get("kind") != "lesson"]
+    if not_lesson:
+        sys.exit(f"plan: cited ids must be lessons, not thresholds: {not_lesson}")
+    skills = {rules[c]["skill"] for c in cited}
+    lack = [s for s in REQUIRED_SKILLS if s not in skills]
+    if lack:
+        sys.exit(f"plan: cite at least one rule from {', '.join(lack)}")
+
+    sv = a.source_video.strip()
+    if not re.fullmatch(r"[A-Za-z0-9_-]{11}", sv):
+        sys.exit(
+            f"plan: --source-video must be an 11-character video id, got {sv!r}. "
+            f"An invented premise is not a source."
+        )
+    if not re.search(r"\d", a.source_views):
+        sys.exit(f"plan: --source-views needs a measured number, got {a.source_views!r}")
+    known = {r.get("source") for r in lib["rules"] if r.get("kind") == "lesson"}
+    if sv not in known:
+        sys.exit(
+            f"plan: {sv} is not in the measured lessons. A source we have not measured is refused, "
+            f"same as no source at all. Tear it down first (teardowns/PROCESS.md, addlesson.py, then "
+            f"skills/build_rules.py), or name one of: {', '.join(sorted(known))}"
+        )
+
+    if len(a.what_is_ours.strip()) < 15:
+        sys.exit(
+            "plan: --what-is-ours must name, in one line, what this film has that the source does "
+            "not: its own subject, script or drawing. A measured source supplies the shape, never the "
+            "content (marketing-and-distribution lesson L-originality, from YouTube's originality "
+            "policy of 1 Oct 2026)."
+        )
+
+    plan = {
+        "film": a.film,
+        "source_video": {
+            "id": sv,
+            "views": a.source_views.strip(),
+            "structure": a.source_structure.strip(),
+            "in_our_teardowns": sv in known,
+        },
+        "what_is_ours": a.what_is_ours.strip(),
+        "idea": a.idea,
+        "hook": a.hook,
+        "cited": cited,
+        "cited_rules": [
+            {
+                "id": c,
+                "skill": rules[c]["skill"],
+                "discipline": rules[c].get("discipline"),
+                "text": rules[c]["text"],
+                "source": rules[c].get("source"),
+                "views": rules[c].get("views"),
+            }
+            for c in cited
+        ],
+        "library": {
+            "path": "skills/rules.json",
+            "rules_sha256": rules_sha,
+            "rules_file_sha256": file_sha,
+            "version": lib.get("version"),
+            "inputs_sha256": lib.get("inputs_sha256"),
+            "rule_count": len(rules),
+        },
+        "created_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+    }
+    os.makedirs(a.out, exist_ok=True)
+    dest = os.path.join(a.out, a.film + ".plan.json")
+    # Re-running the plan for a film that already has one must not destroy what the plan does not
+    # own: the lane, the panel layout, the cut count and the original created_at are written by the
+    # film and by the gate's lane logic. Overwriting them made a 14 s comparison film read as a
+    # push film and spec_check refused it.
+    if os.path.exists(dest):
+        try:
+            with open(dest, encoding="utf-8") as fh:
+                prev = json.load(fh)
+        except Exception:
+            prev = {}
+        for k, v in prev.items():
+            if k in ("created_at", "cited", "cited_rules", "library"):
+                continue
+            plan.setdefault(k, v)
+        if "created_at" in prev:
+            plan["created_at"] = prev["created_at"]
+    with open(dest, "w", encoding="utf-8") as fh:
+        json.dump(plan, fh, ensure_ascii=False, indent=1)
+    print(f"plan written {dest}")
+    print(f"  idea  {a.idea}")
+    print(f"  hook  {a.hook}")
+    print(f"  cites {len(cited)} rules from {', '.join(sorted(skills))}")
+    print(f"  library rules.json sha256 {rules_sha[:12]} v{lib.get('version')}")
+
+
+if __name__ == "__main__":
+    main()

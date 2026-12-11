@@ -1,0 +1,115 @@
+{
+ "id": "jpj3u8o8pv0",
+ "title": "jpj3u8o8pv0",
+ "views": 0,
+ "measured_from": "ref/src/jpj3u8o8pv0.webm",
+ "profile": {
+  "length_s": 25.0,
+  "native": "360x640",
+  "hard_cuts": 1,
+  "panels": {
+   "count": 2,
+   "layout": "stacked",
+   "same_stage": true,
+   "seam_y_1080": [
+    870,
+    1086
+   ]
+  },
+  "calibrated_motion": {
+   "calibrated_from": "ref/src/jpj3u8o8pv0.webm",
+   "scale_and_filter": "270x480 area+boxblur=1:1 @ 10fps",
+   "motion_energy": 4.004,
+   "min_sec_motion": 2.91,
+   "longest_still_s": 0.0,
+   "first_3s_motion": 3.197,
+   "verdict_window_motion": 3.453,
+   "per_sec_motion": [
+    3.019,
+    3.264,
+    3.309,
+    3.608,
+    3.873,
+    3.497,
+    4.213,
+    3.861,
+    4.061,
+    4.05,
+    4.724,
+    4.962,
+    5.114,
+    4.419,
+    5.165,
+    4.675,
+    5.15,
+    4.697,
+    3.957,
+    3.538,
+    3.034,
+    3.283,
+    2.91,
+    4.586,
+    3.04
+   ],
+   "panels": {
+    "top": {
+     "motion_energy": 6.996,
+     "longest_still_s": 0.0,
+     "longest_still_at_s": 0.0,
+     "first_3s_motion": 5.313,
+     "verdict_window_motion": 6.656
+    },
+    "seam": {
+     "motion_energy": 0.621,
+     "longest_still_s": 3.0,
+     "longest_still_at_s": 20.7,
+     "first_3s_motion": 0.459,
+     "verdict_window_motion": 0.98
+    },
+    "bottom": {
+     "motion_energy": 2.579,
+     "longest_still_s": 0.6,
+     "longest_still_at_s": 19.7,
+     "first_3s_motion": 2.465,
+     "verdict_window_motion": 1.193
+    }
+   },
+   "moving_share": 0.1129,
+   "excess_energy": 3.354,
+   "moving_share_panels": {
+    "top": 0.2156,
+    "seam": 0.0148,
+    "bottom": 0.0467
+   },
+   "moving_share_per_sec": [
+    0.0782,
+    0.0947,
+    0.0903,
+    0.0876,
+    0.103,
+    0.0931,
+    0.1131,
+    0.1037,
+    0.1104,
+    0.109,
+    0.1262,
+    0.1288,
+    0.1295,
+    0.1287,
+    0.1277,
+    0.1197,
+    0.1283,
+    0.1238,
+    0.1154,
+    0.1066,
+    0.0932,
+    0.1017,
+    0.0944,
+    0.1614,
+    0.1575
+   ],
+   "grain_sigma": 1.01,
+   "grain_thr": 4.0
+  }
+ }
+}

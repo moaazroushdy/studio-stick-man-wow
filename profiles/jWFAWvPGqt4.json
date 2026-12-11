@@ -1,0 +1,49 @@
+{
+ "id": "jWFAWvPGqt4",
+ "title": "Be silent in these 3 things ✅ #inspiration #motivation #speech #youtubeshorts #shorts",
+ "views": 27281445,
+ "views_note": "rounded from the teardown capture 2026-12-10; re-read on the page before citing",
+ "measured_from": "teardowns/jWFAWvPGqt4/data.json + sheets 5",
+ "profile": {
+  "length_s": 25.0,
+  "native": "384x854",
+  "hard_cuts": 0,
+  "cut_interval_s": 25.02,
+  "cut_times_first20": [],
+  "median_motion": 1.7,
+  "biggest_late_changes": [
+   [
+    23.01,
+    11.9,
+    92.1
+   ],
+   [
+    20.32,
+    10.6,
+    81.3
+   ],
+   [
+    22.65,
+    10.0,
+    90.6
+   ]
+  ],
+  "audio_rms_mean": 0.093,
+  "silent_share": 0.07,
+  "panels": "not measured (needs frame pass)",
+  "shared_counter": "not measured (needs frame pass)",
+  "captions": "not measured (needs frame pass)",
+  "first_frame": "not measured (needs frame pass)",
+  "payoff_s": 23.01,
+  "payoff_pct": 92.1,
+  "payoff_note": "biggest late frame change, not necessarily the payoff line; confirm from frames",
+  "end_card": "not measured (needs frame pass)",
+  "sheets": [
+   "teardowns/jWFAWvPGqt4/sheet0.jpg",
+   "teardowns/jWFAWvPGqt4/sheet1.jpg",
+   "teardowns/jWFAWvPGqt4/sheet2.jpg",
+   "teardowns/jWFAWvPGqt4/sheet3.jpg",
+   "teardowns/jWFAWvPGqt4/sheet4.jpg"
+  ]
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "film": "film7",
+ "source_video": {
+  "id": "jpj3u8o8pv0",
+  "views": 13937251,
+  "structure": "counter comparison: two stacked panels on one dark stage, shared day counter in the seam changing 10 times, no cut inside a panel, verdict at 88%, end card in the last 4%",
+  "in_our_teardowns": true,
+  "views_read_at": "2026-12-11 15:12 Cairo (13:12Z), read from the watch page's ytInitialPlayerResponse"
+ },
+ "idea": "نفس الطلب: واحد بينفّذ بينقص الطلب يوم بيوم وواحد بيفكّر والطلب واقف مكانه",
+ "hook": "شاشتين وعدّاد أيام شغال من أول ثانية",
+ "cited": [
+  "story-and-hook/L22",
+  "story-and-hook/L17",
+  "story-and-hook/L21",
+  "edit-and-rhythm/L16",
+  "edit-and-rhythm/L13",
+  "drawing-and-colour/L1",
+  "movement-and-animation/L1"
+ ],
+ "cited_rules": [
+  {
+   "id": "story-and-hook/L22",
+   "skill": "story-and-hook",
+   "discipline": "script",
+   "text": "- [script] The counter comparison is the strongest structure measured in this channel: two stacked panels, one stage, a counter above each that changes at least five times (DAY 5-100, TAKES 1-10 against 2, PAIN, effort in millions), and 0 to 2 hard cuts in the whole film. (source: jpj3u8o8pv0, 13,911,048 views)",
+   "source": "jpj3u8o8pv0",
+   "views": "13911048 views"
+  },
+  {
+   "id": "story-and-hook/L17",
+   "skill": "story-and-hook",
+   "discipline": "script",
+   "text": "- [script] Comparison film: put both answers in one frame with a label and a counter per panel so the comparison needs no cut; 2 cuts in 14.0 s, verdicts at 75% and 93%, the question to the viewer at 97%. (source: EmFCKBm33CU, 32,910 views)",
+   "source": "EmFCKBm33CU",
+   "views": "32910 views"
+  },
+  {
+   "id": "story-and-hook/L21",
+   "skill": "story-and-hook",
+   "discipline": "script",
+   "text": "- [script] All 5 films in this channel end on a written verdict of three lines or fewer, and 4 of 5 hold a label or a question at the top of frame through the body; a silent last image is not used once. (source: 7owqvI9foy4, 471,635 views)",
+   "source": "7owqvI9foy4",
+   "views": "471635 views"
+  },
+  {
+   "id": "edit-and-rhythm/L16",
+   "skill": "edit-and-rhythm",
+   "discipline": "edit",
+   "text": "- [script] A comparison film needs no cut at all when a counter does the changing: 0 hard cuts in 25.0 s at 13,911,048 views, against 63 cuts in 35.0 s at 471,635 views in the same channel. (source: jpj3u8o8pv0, 13,911,048 views)",
+   "source": "jpj3u8o8pv0",
+   "views": "13911048 views"
+  },
+  {
+   "id": "edit-and-rhythm/L13",
+   "skill": "edit-and-rhythm",
+   "discipline": "edit",
+   "text": "Zero cuts in 25 s: one locked-off talking head against black, median frame diff 1.7. The only rhythm is the caption changing every second or so, in chunks of two to four words. Audio mean RMS 0.093 with 7% silence, the quietest of the ten, so the voice is doing all of the work with no music drop and no visual change.",
+   "source": "jWFAWvPGqt4",
+   "views": "27M views"
+  },
+  {
+   "id": "drawing-and-colour/L1",
+   "skill": "drawing-and-colour",
+   "discipline": "colour",
+   "text": "One hue per film with the cast in white against it: 22 deg amber (EmFCKBm33CU, 32,910 views), 200 deg blue (fCuHLv8N8LM, 747,520), 124 deg green (7owqvI9foy4, 471,635), 353 deg red on a 74-97% near-black stage (FGbp4MGzWuE, 328,746).",
+   "source": "7owqvI9foy4",
+   "views": "471,635 views"
+  },
+  {
+   "id": "movement-and-animation/L1",
+   "skill": "movement-and-animation",
+   "discipline": "motion",
+   "text": "- [motion] No cut inside a comparison panel: 2 cuts in 14.0 s and 2 cuts in 33.1 s, so all motion happens inside one continuous shot and both sides of the comparison stay in one glance. (source: EmFCKBm33CU, 32,910 views)",
+   "source": "EmFCKBm33CU",
+   "views": "32910 views"
+  }
+ ],
+ "library": {
+  "path": "skills/rules.json",
+  "rules_sha256": "e0d0485023faacb2805a6918acf6ea6af8a6b54d82646401470a9fa479b3f126",
+  "rules_file_sha256": "31cc04e4ea9381e650538286049e98586a59ccb854d7304e0b0328ae3f34291c",
+  "version": "2026-12-10.2",
+  "generated_at": "2026-12-11 09:11:49",
+  "rule_count": 107
+ },
+ "created_at": "2026-12-11 11:46:13",
+ "what_is_ours": "Our own subject and drawing: a man who spends a hundred days chipping a stone he will never move against one who plans a hundred days and never lifts one, drawn on this studio's own rig, board and stage; the source's counter comparison structure is borrowed, none of its content.",
+ "details": {
+  "environmental_pressure": "A heavy square stone under a hanging spotlight, chips flying off the contact corner, the floor carrying the rubble he has already knocked off",
+  "micro_action": "Braced two-handed push, weight shifting foot to foot, chips leaving the stone, the overthinker's pen laying ink and crossing out what he drew",
+  "motif": "Ground rubble accumulating under the doer against cross-outs accumulating on the overthinker's board",
+  "final_image": "The stone rolling on alone past a standing man while the other man stands back from a full board he cannot use"
+ },
+ "rolling": {
+  "prop": "doer_stone",
+  "from_s": 11.0,
+  "to_s": 13.0,
+  "cx": 591.2,
+  "cy": 665.0,
+  "cx_to": 623.3,
+  "radius_px": 105.1,
+  "travel_px": 417.9
+ },
+ "lane": "push",
+ "panels": {
+  "count": 2,
+  "layout": "stacked"
+ }
+}

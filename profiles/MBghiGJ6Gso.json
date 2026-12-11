@@ -1,0 +1,149 @@
+{
+ "id": "MBghiGJ6Gso",
+ "title": "Motivation vs Discipline vs Obsession: 365 Days on One Bar",
+ "views": 33032053,
+ "views_measured": "2026-12-11T19:04:00+02:00",
+ "measured_from": "viewCount 33032053 and lengthSeconds 50 read off the page at https://www.youtube.com/shorts/MBghiGJ6Gso. Frames were NOT captured (yt-dlp refused by the bot check), so the structure is the brief's shot list and the title, not my measurement of pixels.",
+ "profile": {
+  "length_s": 50.0,
+  "native": "unknown",
+  "hard_cuts": 0,
+  "panels": {
+   "count": 1,
+   "layout": "single scene",
+   "same_stage": true
+  },
+  "shared_counter": {
+   "present": true,
+   "unit": "day",
+   "range": [
+    1,
+    365
+   ],
+   "visible_from_s": 0.0
+  },
+  "payoff_s": 43.0,
+  "payoff_pct": 86.0,
+  "payoff_text": "WHO'S GONNA CARRY THE BOATS? then WHICH ONE ARE YOU?",
+  "payoff_note": "the brief puts NEVER FINISHED at 40 s (80%) and WHO'S GONNA CARRY THE BOATS at 43 s (86%), with the closing question at 48-49 s (96-98%). The lane rule is a payoff at 80-90%, so 86% is recorded as the payoff position and the closing question stays as the last card.",
+  "end_card": {
+   "present": false
+  },
+  "visual_mechanics": {
+   "stage": "one locked-off near-black alley, two dim amber side lamps, chain-link fence at the bottom, one horizontal pull-up bar at y=600",
+   "cast": "three faceless rounded stickmen hanging side by side, one label and one counter each",
+   "weather": "dry 0-14 s, diagonal rain 24-34 s, snow 35-49 s",
+   "turn": "the third figure loses an arm at 39 s and keeps going one-armed"
+  },
+  "calibrated_motion": null,
+  "calibrated_motion_note": "not measured: no frames of the source were captured on this box."
+ },
+ "measured_capture": {
+  "captured_at": "2026-12-11T19:52:00+02:00",
+  "method": "cloud browser (config-h, signed in to youtube.com) on the live watch page, 2026-12-11 19:52 EET: the page's <video> was paused, seeked to each sample time, drawn to a 90x160 canvas and read back with getImageData. Each value is the mean absolute grey-level difference (0-255) between that frame and the frame one sample earlier, on a 90x160 8-bit grey image. Nothing was downloaded: yt-dlp is refused by YouTube's bot check from the render box, so there is no encoded file and no per-frame 10 fps curve; the gate's motion-parity number cannot be computed from this capture and is not claimed.",
+  "sample_interval_s": 2.0,
+  "duration_measured_s": 50.001,
+  "motion_curve": {
+   "times_s": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48
+   ],
+   "mean_abs_diff": [
+    19.58,
+    3.85,
+    6.42,
+    7.43,
+    8.88,
+    9.7,
+    6.98,
+    25.28,
+    26.68,
+    8.01,
+    7.15,
+    26.97,
+    24.38,
+    5.36,
+    8.4,
+    6.24,
+    4.28,
+    26.83,
+    29.09,
+    9.12,
+    9.92,
+    10.0,
+    10.43,
+    9.78
+   ],
+   "mean_luma": [
+    5,
+    23.7,
+    24.3,
+    24.8,
+    24.8,
+    24.5,
+    24.2,
+    23.8,
+    3.3,
+    26,
+    25.7,
+    26,
+    3.5,
+    25.8,
+    26.1,
+    25.6,
+    26,
+    26,
+    3.6,
+    28.1,
+    28.6,
+    28.4,
+    30.2,
+    29.7,
+    31.4
+   ]
+  },
+  "dark_windows_s": [
+   [
+    15.0,
+    16.2
+   ],
+   [
+    23.6,
+    24.8
+   ],
+   [
+    35.6,
+    36.4
+   ]
+  ],
+  "dark_windows_note": "Sampled again at 0.2 s around each dip: the picture sits at mean luma 3.3 from 15.0 to 16.0 s and is back to 19.7 by 16.4 s; 3.5 from 23.6 to 24.8 s; 3.6 from 35.6 to 36.4 s. Three near-black windows, which read as the act breaks of a three-act film. The plan declares three state changes; this is an observation about the source, not a parity claim about our film.",
+  "caveats": {
+   "frame_0_sample_black": "the sample at t=0 reads mean luma 5: seeking to 0 returns black before the first frame paints, so that value is an artefact, not a black opening frame"
+  }
+ },
+ "calibrated_motion": null,
+ "calibrated_motion_note": "still null, and now for a measured reason: the capture gives frames only at 2.0s intervals through seek + canvas readback, while the gate's parity metric is a per-frame diff at 10 fps on the encoded file (measure._clean_pass). Feeding a 0.5 fps screenshot curve into that comparison would produce a ratio that means nothing, so the curve is recorded in measured_capture and no parity number is claimed."
+}

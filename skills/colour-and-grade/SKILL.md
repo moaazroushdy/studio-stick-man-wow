@@ -1,0 +1,70 @@
+---
+name: colour-and-grade
+description: Choose the palette, assign meaning to each colour, and grade the film so it reads on a phone. Load it at the start of any film, when a frame looks muddy or garish, or when text contrast fails. It owns the five-colour limit, the accent rule, text contrast and the per-act grade. It does not decide what is lit (lighting) or how big the type is (edit-and-rhythm).
+---
+
+# Colour and grade
+
+Colour is a labelling system that the viewer reads without being told. Five colours is a language. Fifteen is noise.
+
+Contributes to studio-standard: gate G4, factors L3, L4, L5, L7, L8, L9, T6.
+
+## 1. Build the palette before the first frame
+
+Write it as five roles, not five hex codes:
+
+| Role | Job | Example (this studio's default) |
+|---|---|---|
+| Paper / ground | the world, the least saturated colour | warm off-white #F6F1E7 |
+| Ink | everything structural: lines, bodies, type | near-black #14161A |
+| Support | secondary objects, inactive states | slate #3E4A5A |
+| Accent | the one thing that matters in this film | amber #E4A11B |
+| Alarm | failure, poison, the thing that breaks | red #C4442E |
+
+Rules:
+
+- **One accent per film.** It marks the idea. If two things are accented, the viewer has two ideas.
+- **The accent covers ≤15% of the frame.** An accent everywhere is a background.
+- **One colour, one meaning, held to the end.** If red means poison at 3s, red cannot mean "important" at 20s.
+- **Backgrounds are the least saturated thing in frame.** Saturation is attention.
+- **Never two similar mid-tones adjacent** (a mid-blue shape on a mid-grey wall). Change value, not just hue.
+
+## 2. Colour as the story's spine
+
+A three-act colour move, decided before drawing:
+
+- **Problem**: palette is correct but cool or dulled. The accent is absent.
+- **Turn**: the accent enters, on the thing that changes.
+- **Payoff**: the accent is now normal in the frame, and the frame is warmer or clearer.
+
+That single arc does more for "I understood it" than any single beautiful frame.
+
+## 3. Text contrast, measured not eyeballed
+
+- Body and caption text: **≥4.5:1** against its backing; 7:1 for small text.
+- If the text sits on the picture, give it a backing: a solid plate, a scrim, or a 3px stroke. Do not rely on luck.
+- Measure it: sample the text pixels and the backing pixels from the encoded frame, compute the ratio. Two decimals. If you cannot measure it, you cannot claim it.
+- On a phone in daylight, 4.5:1 is the floor, not the target.
+
+## 4. Grade rules for a drawn film
+
+- Keep **black at 6-14** and **white at 240-250**, never 0 and 255. Pure black and pure white look like a template.
+- **One grade for the whole film.** A per-shot grade drift is the second most common amateur tell after inconsistent lighting.
+- **Slight warm lift in the highlights** reads as film; a neutral digital look reads as a slide deck.
+- **Add grain sparingly, in ffmpeg not in the frame loop.** Grain drawn per frame kills compression and slows the render.
+- **Vignette only if it does a job**: focus, or a scene that closes in. One value for the film.
+
+## 5. Your check
+
+- Palette has exactly five roles; the accent appears only on the idea.
+- Grayscale test passes (this is shared with lighting).
+- Every text run measures ≥4.5:1 on the encoded frame, with the number recorded.
+- Blacks are not 0, whites are not 255.
+- Contact sheet shows no shot that drifts in temperature from its neighbours.
+- The colour arc matches the three acts: accent absent, accent entering, accent normal.
+
+Hands the final palette and the per-act grade to render-pipeline as constants in the frame function, so no shot can drift.
+
+## Lessons from teardowns
+- [colour] One hue per film with the cast in white against it: 22 deg amber (EmFCKBm33CU, 32,910), 200 deg blue (fCuHLv8N8LM, 747,520), 124 deg green (7owqvI9foy4, 471,635), 353 deg red on a 74-97% near-black stage (FGbp4MGzWuE, 328,746). (source: 7owqvI9foy4, 471635 views)
+- [grade] Bright elements against the frame median measure 5.1 to 14.3 in contrast across the five films, so all of them read muted; the darkest stage (74-97% near-black) still holds 5.2. (source: FGbp4MGzWuE, 328746 views)

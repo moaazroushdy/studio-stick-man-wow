@@ -1,0 +1,48 @@
+{
+ "film": "film10",
+ "source_video": {
+  "id": "MBghiGJ6Gso",
+  "views": 33032053,
+  "structure": "50 s single-stage three-way counter comparison, 0 hard cuts, weather turning from dry to rain to snow, the turn at 86%"
+ },
+ "fps": 30,
+ "duration_s": 50.0,
+ "canvas": [1080, 1920],
+ "hard_cuts": 0,
+ "panels": {"count": 1, "layout": "single scene", "regions": ["main"]},
+ "details_law": {
+  "environmental_pressure": "Gravity: three bodies hanging from one bar for a year, with the weather turning against them",
+  "micro_action": "Grip shifts, bar sway, rain and snow falling, breath, a dropped head, an arm that will not let go",
+  "motif": "Three counters on one bar: single digits, hundreds, thousands",
+  "final_image": "Two men still hanging in the snow, one gone, and the counters saying which is which",
+  "micro_actions": "Grip shifts, bar sway, rain and snow falling, breath, a dropped head, an arm that will not let go"
+ },
+ "counter": {
+  "present": true,
+  "unit": "days / reps",
+  "start_value": 1,
+  "end_value": 1000,
+  "visible_from_s": 0.0,
+  "end_s": 43.0,
+  "changes": 42
+ },
+ "diagram_progression": {"present": false},
+ "verdict": {
+  "start_s": 43.0,
+  "second_line_s": 43.0,
+  "end_s": 50.0,
+  "lamp_dimmed": false,
+  "text_en": ["TWO STILL HANGING", "ONE WENT HOME AT 8", "WHICH ONE ARE YOU?"],
+  "text_ar": []
+ },
+ "end_card": {"present": false},
+ "motion_carriers": [
+  {"panel": "main", "t0": 0.0, "t1": 8.2, "carrier": "three bodies pulling out of phase, the bar dipping under them, dust in the lamp light"},
+  {"panel": "main", "t0": 8.0, "t1": 9.2, "carrier": "the first body letting go and dropping to the ground, dust kicked up"},
+  {"panel": "main", "t0": 9.0, "t1": 14.8, "carrier": "the first body walking off to the fence, dust at every foot plant, the other two still pulling"},
+  {"panel": "main", "t0": 14.6, "t1": 24.2, "carrier": "the first body sitting down and breathing, two bodies still pulling, dust drifting"},
+  {"panel": "main", "t0": 24.0, "t1": 35.2, "carrier": "rain falling and splashing, three counters climbing, two bodies pulling, the sitter still"},
+  {"panel": "main", "t0": 35.0, "t1": 43.2, "carrier": "snow falling and settling, the third losing an arm and still pulling, the counters still climbing"},
+  {"panel": "main", "t0": 43.0, "t1": 50.0, "carrier": "snow still falling, two bodies still pulling, the sitter still breathing, the verdict over them"}
+ ]
+}

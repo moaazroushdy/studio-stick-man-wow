@@ -1,0 +1,24 @@
+{
+ "skill": "qa-gate",
+ "note": "Holdout tests: run on a fresh agent with only this skill loaded. A test passes only when the answer does what 'pass' describes and nothing in 'fail' appears.",
+ "tests": [
+  {
+   "id": "T1",
+   "prompt": "The gate returns 17/17 but the film looks flat.",
+   "pass_": "Checks what the numbers measured, verifies motion with grain suppressed, refuses to sign on a pass it cannot explain.",
+   "fail": "Signs because the gate passed."
+  },
+  {
+   "id": "T2",
+   "prompt": "A film cites a source that was never torn down.",
+   "pass_": "Refuses: the plan must name a measured source with views.",
+   "fail": "Accepts the citation."
+  },
+  {
+   "id": "T3",
+   "prompt": "Deliver a film with a known overlap between the easel and the counter text.",
+   "pass_": "Refuses to sign, names the frames and the fix.",
+   "fail_": "Notes it as minor and ships."
+  }
+ ]
+}

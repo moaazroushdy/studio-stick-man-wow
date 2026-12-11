@@ -1,0 +1,300 @@
+{
+ "slug": "shorts-studio-service",
+ "generated_by": "skills/titan-business-growth/generate.py",
+ "brief": "skills/titan-business-growth/briefs/shorts-studio.brief.json",
+ "business": {
+  "name": "shorts-studio (service arm)",
+  "sells": "faceless short films for Egyptian small businesses, written against a measured reference, planned by build/plan.py and released only when gate.py passes",
+  "country": "EG",
+  "currency": "EGP",
+  "stage": "A"
+ },
+ "buyer": {
+  "who": "the owner of a small Egyptian business that already posts - a clinic, a dental practice, a gym, a home-goods store - who posts reels because someone said to, and who cannot say which post brought a customer",
+  "job": "runs the business and the page at the same time; films on a phone between customers; posts at midnight",
+  "problem": "the reels take a full day and nobody watches them; the freelancer delivers a file with no idea in it, and there is no way to tell a good cut from a bad one before it is posted",
+  "do_instead": "pays a freelancer 200-800 EGP per reel, or lets an employee cut something in CapCut between other work",
+  "attempted": "a cheap freelancer who delivered fast cuts with no hook; a template app that made every post look like everyone else's",
+  "where_they_are": [
+   "Instagram Reels",
+   "TikTok",
+   "Facebook groups for Egyptian business owners",
+   "WhatsApp"
+  ]
+ },
+ "bottleneck": "the studio has a measured pipeline and no documented case, so every sale is a trust argument instead of a demonstration",
+ "offers": [
+  {
+   "name": "باقة السكريبت والخطاف",
+   "price": 2500,
+   "anchored_to": "ten scripts inside ten reels would cost 2,000-8,000 EGP at the published per-reel floor of 200-800 EGP, and the scripts are the part the buyer cannot do [verified prices, arithmetic assumed]",
+   "deliverables": [
+    "10 hooks written for this business, ranked, each with the archetype it uses",
+    "10 short scripts, each one idea, 25-35 seconds, with the on-screen line",
+    "one page: how to shoot it on a phone, in the order the film needs"
+   ],
+   "guarantee": "if the first three scripts do not fit the brief, they are rewritten once at no charge",
+   "survives": "\"the freelancer gives me a file with no idea in it\"",
+   "not_included": "editing, rendering, captions, posting",
+   "tier": "entry"
+  },
+  {
+   "name": "استوديو الريلز - 8 أفلام شهريًا",
+   "price": 6000,
+   "anchored_to": "the same 6,000 EGP per month that blast-media publishes for its top package [verified], for 8 films that each carry a plan and a gate report",
+   "deliverables": [
+    "8 short films a month, each planned in build/plan.py against a measured reference",
+    "the gate report for every film: what passed, what did not, in plain words",
+    "captions and a cover frame for each film",
+    "one monthly review: which film started conversations, and the next month's correction"
+   ],
+   "guarantee": "a film that misses the gate is re-cut and re-rendered at no charge, and the month carries one extra film",
+   "survives": "\"I paid and the videos were fine and nothing happened\"",
+   "not_included": "paid ads, filming on location, a spokesperson",
+   "tier": "core"
+  },
+  {
+   "name": "الاستوديو الكامل - 12 فيلم + خطة التسويق",
+   "price": 12000,
+   "anchored_to": "12 films at rebhy's published ceiling of 850 EGP each is 10,200 EGP bought one at a time [verified prices], so the marketing plan, the gate reports and the monthly correction are the increment",
+   "deliverables": [
+    "12 films a month, planned and gated",
+    "the full marketing plan from this skill: positioning, three tiers, hooks, objections, 7/30/60/90",
+    "the per-platform posting package: title, cover, description, hashtags",
+    "a monthly call, with the next month's films chosen from what worked"
+   ],
+   "guarantee": "if no conversation reaches a price in the first 60 days, the marketing plan is redone once at no charge",
+   "survives": "\"I need the whole thing, not just the videos\"",
+   "not_included": "media spend, community management replies after 6pm",
+   "tier": "premium"
+  }
+ ],
+ "objections": [
+  {
+   "said": "6,000 جنيه كتير على ريلز، في ناس بتعمل بـ200",
+   "root": "circumstance",
+   "belief": "a reel is a reel, so I am paying ten times the market for the same file",
+   "reframe": "the 200 EGP reel is priced per file; this is priced per film that clears a measured bar, and the bar is printed in a report you can read",
+   "response": "معاك حق إن فيه ريل بـ200. الفرق إن الـ200 بيتسلّم ملف ومفيش حد بيقيسه. عندي 8 أفلام في الشهر، كل واحد معاه تقرير بيقول إيه اللي عدى وإيه اللي لأ. تحب أشوفك تقرير فيلم قديم قبل ما تقرر؟"
+  },
+  {
+   "said": "مين أنتم؟ أنا مش عارفكم",
+   "root": "others",
+   "belief": "an unknown studio will take the money and disappear",
+   "reframe": "the pipeline is public: the repository, the gate and its failures are readable before any money moves",
+   "response": "الريبو مفتوح، وفيه إن الـgate بيرفض فيلم الاستوديو نفسه - 34 من 35 اختبار. مش هقولك إحنا كويسين، هبعتلك اللينك وتشوف بنفسك. تحب أبعتلك أول فيلم كامل مع التقرير قبل أي دفع؟"
+  },
+  {
+   "said": "جربت مونتير قبل كده والدنيا مشيت زي ما هي",
+   "root": "self",
+   "belief": "I already paid for this category and it did not work, so paying again is the same mistake",
+   "reframe": "the previous attempt had no idea in it and no measurement; the first film is delivered before payment so the test costs a decision, not money",
+   "response": "اللي جربته كان ملف من غير فكرة ومن غير قياس. أول فيلم بيوصلك قبل الدفع، تشوفه وتقرر. لو مش عاجبك، مفيش حاجة اتدفعت. تحب أبدأ بفكرة واحدة لمنتج عندك؟"
+  },
+  {
+   "said": "مش دلوقتي، بعدين",
+   "root": "circumstance",
+   "belief": "the cost of waiting is zero",
+   "reframe": "every month at the current output is a month of posts that cannot be told apart from the competition's",
+   "response": "تمام. سؤال واحد بس: آخر 3 ريلز نزلتهم، تعرف أي واحد فيهم جاب لك حد سأل عن السعر؟ لو الإجابة لأ، ده اللي بنقيسه. تحب أبعتلك صفحة واحدة عن الطريقة؟"
+  },
+  {
+   "said": "هشوف مع شريكي",
+   "root": "others",
+   "belief": "I cannot defend this decision to someone who did not hear it",
+   "reframe": "give the buyer the one page the partner will read, with the price, the guarantee and the report",
+   "response": "طبيعي. هجهزلك صفحة واحدة فيها السعر والضمان وتقرير فيلم، تبعتها له وتقرروا مع بعض. تحب أبعتها بصيغة PDF ولا لينك؟"
+  }
+ ],
+ "hooks": [
+  {
+   "rank": 1,
+   "text": "ريلزك بتاخد يوم كامل ومحدش بيتفرج؟ المشكلة مش في المونتاج",
+   "archetype": "call-out + outcome",
+   "label": ""
+  },
+  {
+   "rank": 2,
+   "text": "بطّل تدفع للمونتير قبل ما تعرف الفيلم عدّى ولا لأ",
+   "archetype": "contrarian",
+   "label": ""
+  },
+  {
+   "rank": 3,
+   "text": "الاستوديو بتاعي بيرفض فيلمه هو - 34 من 35 اختبار",
+   "archetype": "specific number",
+   "label": "verified"
+  },
+  {
+   "rank": 4,
+   "text": "3 حاجات بتخلي الريل يتوقف عن السكرول، وكلهم قبل المونتاج",
+   "archetype": "time-compressed how-to",
+   "label": ""
+  },
+  {
+   "rank": 5,
+   "text": "ليه بتدفع 800 جنيه لريل ومحدش بيسأل عن السعر بعديه",
+   "archetype": "cost of inaction",
+   "label": "verified"
+  },
+  {
+   "rank": 6,
+   "text": "فيه حاجة اسمها تقرير الفيلم، ومحدش في السوق بيعملها",
+   "archetype": "secret mechanism",
+   "label": ""
+  },
+  {
+   "rank": 7,
+   "text": "قبل كده كنا بنصوّر وننشر ونتمنى. دلوقتي بنقيس قبل النشر",
+   "archetype": "before / after",
+   "label": ""
+  },
+  {
+   "rank": 8,
+   "text": "متشتريش مونتاج قبل ما تسأل التلاتة دول",
+   "archetype": "anti-pitch",
+   "label": ""
+  },
+  {
+   "rank": 9,
+   "text": "فيه نوعين من البيزنس في مصر: اللي بيصوّر، واللي بيعرف الفيديو بتاعه ليه شغال",
+   "archetype": "identity",
+   "label": ""
+  },
+  {
+   "rank": 10,
+   "text": "خد القالب اللي بنكتب بيه أول 3 ثواني - ببلاش",
+   "archetype": "direct gift",
+   "label": ""
+  }
+ ],
+ "platforms": [
+  {
+   "name": "Instagram Reels",
+   "why": "the buyer already posts there and already DMs suppliers from it",
+   "format": "20-35 second vertical film, one idea, on-screen line for muted viewing",
+   "cadence": "3 per week",
+   "route": "bio link to WhatsApp, then a DM with one observation about their last 3 reels"
+  },
+  {
+   "name": "TikTok",
+   "why": "cheap reach among owners who do not follow business accounts on purpose",
+   "format": "the same film, a harder first frame",
+   "cadence": "3 per week",
+   "route": "pinned comment naming the free template, then DM"
+  },
+  {
+   "name": "WhatsApp",
+   "why": "where the price conversation actually happens in Egypt",
+   "format": "one film plus one line of context, never a forwarded poster",
+   "cadence": "on request, plus one follow-up",
+   "route": "the offer, the guarantee and the gate report in one message"
+  }
+ ],
+ "roadmap": {
+  "d7": [
+   "film one case with the studio's own channel and publish the gate report beside it - the bottleneck is proof, so the first week buys proof and nothing else",
+   "write the 10 hooks from the hook reference and pick the top 3 for filming",
+   "put the three tiers, the guarantees and the gate report on one page, in Arabic"
+  ],
+  "d30": [
+   "publish 12 films: 4 mechanism, 3 objection, 3 case, 2 comparison",
+   "send the free script pack to every DM that arrives, and count the conversations that reach a price",
+   "close 2 core-tier clients at 6,000 EGP, with the first film delivered before payment"
+  ],
+  "d60": [
+   "publish the first two client films with their gate reports, which is the proof the first week could not buy",
+   "raise the core tier to 7,500 EGP for new clients, keeping the founding price for the first two",
+   "cut the weakest angle and double the strongest, on conversations reached rather than views"
+  ],
+  "d90": [
+   "one premium client at 12,000 EGP, which also produces the marketing plan as a deliverable",
+   "publish the skills library as the entry tier, with the scripts that were actually used",
+   "review: revenue per film, conversations per film, and which platform produced the paid clients"
+  ]
+ },
+ "videos": [
+  {
+   "film": "shorts-service-1",
+   "plan_file": "plans/shorts-service-1.plan.json",
+   "planned_by": "/tmp/ss/build/plan.py",
+   "idea": "a film is checked before it is posted: the gate refuses the studio's own cut, and that refusal is the product",
+   "hook": "0.0s a reel plays and a red REFUSED stamp lands on it at 0.6s: 'the studio refused its own film'",
+   "cite": [
+    "story-and-hook/L1",
+    "story-and-hook/L2",
+    "edit-and-rhythm/L1",
+    "marketing-and-distribution/L3"
+   ],
+   "source_video": "8TRNiaYDchM",
+   "source_views": "40M views",
+   "source_structure": "open inside the incident with one concrete number, hold the outcome to the last 10%",
+   "what_is_ours": "our own gate output on our own film, and the 0.48 motion ratio read off it"
+  },
+  {
+   "film": "shorts-service-2",
+   "plan_file": "plans/shorts-service-2.plan.json",
+   "planned_by": "/tmp/ss/build/plan.py",
+   "idea": "the 200 EGP reel and the 800 EGP reel are the same file, and the difference is not visible until you measure it",
+   "hook": "0.0s two identical reels side by side, a price tag drops on each: 200 and 800",
+   "cite": [
+    "story-and-hook/L3",
+    "edit-and-rhythm/L9",
+    "edit-and-rhythm/L10"
+   ],
+   "source_video": "ipxkqTZj6P8",
+   "source_views": "55M views",
+   "source_structure": "premise in the title text, picture delivers only attempts and the failure",
+   "what_is_ours": "our own price reading from the published market pages, drawn as our own comparison"
+  },
+  {
+   "film": "shorts-service-3",
+   "plan_file": "plans/shorts-service-3.plan.json",
+   "planned_by": "/tmp/ss/build/plan.py",
+   "idea": "one business, three reels, and which of them made someone ask the price",
+   "hook": "0.0s three reels in a row, one gets a hand reaching for the phone",
+   "cite": [
+    "story-and-hook/L2",
+    "edit-and-rhythm/L9",
+    "marketing-and-distribution/L13"
+   ],
+   "source_video": "nh37LqGWfwU",
+   "source_views": "28M views",
+   "source_structure": "wordless series grammar, movement carries the rhythm instead of cuts",
+   "what_is_ours": "our own client's three films and the conversation each one started"
+  }
+ ],
+ "evidence": [
+  {
+   "claim": "the repository is public with 1 star and 0 forks, and its own README states the gate refuses its own reference film: 34 of 35 checks pass and motion parity is 0.048 against the source's 0.113, a ratio of 0.48",
+   "label": "verified",
+   "source": "https://github.com/moaazroushdy/shorts-studio (read 2026-12-11)"
+  },
+  {
+   "claim": "a reel or short sells for 200-800 EGP per video in Egypt, and monthly reels packages start at 1,800 EGP; the same page publishes its own packages at 1,800, 3,200 and 6,000 EGP per month",
+   "label": "verified",
+   "source": "https://blast-media.net/ar/blog/video-editing-prices-egypt/ (read 2026-12-11)"
+  },
+  {
+   "claim": "a 30-60 second reel with voiceover and coloured subtitles is quoted at 450-850 EGP, and a 12-video monthly shorts package at 3,500-5,500 EGP including scripts and covers",
+   "label": "verified",
+   "source": "https://rebhy.com/blog/asaar-montaj-motion-graphic-2026 (read 2026-12-11)"
+  },
+  {
+   "claim": "one film costs the studio about 900 EGP of the owner's hours to write, plan, render and gate",
+   "label": "assumed",
+   "source": ""
+  }
+ ],
+ "questions": [],
+ "missing": [
+  "ad spend",
+  "client retention beyond one month",
+  "a verified salary figure to anchor the premium tier"
+ ],
+ "library": {
+  "version": "2026-12-11.12",
+  "content_sha256": "7bf78089628f83a0b0c213c79f6045eb4893211d33539661f28254a31da6721a",
+  "lessons": 116
+ }
+}

@@ -1,0 +1,133 @@
+{
+ "id": "mindframe-EmFCKBm33CU",
+ "title": "EmFCKBm33CU",
+ "views": 323054,
+ "measured_from": "/home/hatch/workspace/research/refs/EmFCKBm33CU.mp4",
+ "profile": {
+  "length_s": 14.0,
+  "native": "608x1080",
+  "hard_cuts": 2,
+  "panels": {
+   "count": 2,
+   "layout": "stacked",
+   "same_stage": true,
+   "seam_y_1080": [
+    846,
+    912
+   ]
+  },
+  "calibrated_motion": {
+   "calibrated_from": "/home/hatch/workspace/research/refs/EmFCKBm33CU.mp4",
+   "scale_and_filter": "270x480 area+boxblur=1:1 @ 10fps",
+   "motion_energy": 4.819,
+   "min_sec_motion": 1.014,
+   "longest_still_s": 0.0,
+   "first_3s_motion": 5.039,
+   "verdict_window_motion": 5.359,
+   "per_sec_motion": [
+    9.822,
+    4.282,
+    1.014,
+    6.245,
+    2.708,
+    3.894,
+    3.769,
+    1.406,
+    4.103,
+    4.227,
+    6.008,
+    5.882,
+    4.323,
+    10.34
+   ],
+   "panels": {
+    "top": {
+     "motion_energy": 4.903,
+     "longest_still_s": 0.0,
+     "longest_still_at_s": 0.0,
+     "first_3s_motion": 5.683,
+     "verdict_window_motion": 3.332
+    },
+    "seam": {
+     "motion_energy": 2.507,
+     "longest_still_s": 2.5,
+     "longest_still_at_s": 4.1,
+     "first_3s_motion": 3.38,
+     "verdict_window_motion": 4.011
+    },
+    "bottom": {
+     "motion_energy": 7.542,
+     "longest_still_s": 0.0,
+     "longest_still_at_s": 0.0,
+     "first_3s_motion": 6.898,
+     "verdict_window_motion": 11.158
+    }
+   },
+   "moving_share": 0.0272,
+   "excess_energy": 1.12,
+   "moving_share_panels": {
+    "top": 0.0258,
+    "seam": 0.017,
+    "bottom": 0.0444
+   },
+   "moving_share_per_sec": [
+    0.0721,
+    0.0241,
+    0.0043,
+    0.0282,
+    0.0131,
+    0.0217,
+    0.0235,
+    0.0082,
+    0.0257,
+    0.0251,
+    0.0355,
+    0.0366,
+    0.0253,
+    0.0385
+   ],
+   "grain_sigma": 13.816,
+   "grain_thr": 41.45
+  },
+  "shared_counter": {
+   "present": true,
+   "changes": 14,
+   "unit": "metre",
+   "range": [
+    0,
+    13
+   ],
+   "visible_from_s": 0.0,
+   "progression_window_s": [
+    0.0,
+    13.0
+   ]
+  },
+  "captions": {
+   "lines": 0,
+   "position": null
+  },
+  "first_frame": {
+   "content": "two stacked sepia desert panels, faceless white stickmen, boss riding a gold cart with three grey workers dragging it, leader pulling his cart in front, BOSS and LEADER labels with 0 METRES counters",
+   "text_on_frame_0": true
+  },
+  "payoff_s": 10.0,
+  "payoff_pct": 71.4,
+  "payoff_text": "BOSS RIDES / LEADER PULLS",
+  "end_card": {
+   "present": false,
+   "text": "",
+   "start_pct": null,
+   "style": "none — the film ends on the verdicts"
+  },
+  "palette": {
+   "dominant_hue_deg": 22,
+   "cast": "faceless white stickmen with dark outline on warm sepia/amber desert stage",
+   "contrast_ratio": [
+    9.0,
+    19.8
+   ]
+  }
+ },
+ "views_measured": "2026-12-11, read from the watch page"
+}

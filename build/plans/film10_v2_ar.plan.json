@@ -1,0 +1,174 @@
+{
+ "film": "film10_v2_ar",
+ "source_video": {
+  "id": "fCuHLv8N8LM",
+  "views": "1,096,842 (2026-12-11)",
+  "structure": "counter comparison: two stacked panels, rising water clock 0..26s, 2 hard cuts, payoff 81%, hard loop to frame 0",
+  "in_our_teardowns": true
+ },
+ "what_is_ours": "v2 rebuild (Arabic): five-layer depth-graded flood room with rim-lit 4.5-head figures, water-resistance movement with pinned feet, faceted metal and wood grain textures, and a golden doorway payoff — the source's room redrawn, not traced",
+ "idea": "Action vs Hope: the room floods and only the one who acts escapes",
+ "hook": "A pipe bursts, the room floods, and two men make opposite choices",
+ "cited": [
+  "story-and-hook/L18",
+  "story-and-hook/L17",
+  "story-and-hook/L22",
+  "edit-and-rhythm/L16",
+  "edit-and-rhythm/L9",
+  "movement-and-animation/L1",
+  "drawing-and-colour/L1",
+  "depth-texture-3d/L1",
+  "depth-texture-3d/L3",
+  "depth-texture-3d/L4",
+  "depth-texture-3d/L5",
+  "depth-texture-3d/L6",
+  "depth-texture-3d/L7",
+  "virality-and-algorithm/L18",
+  "sound-and-music/L1",
+  "shorts-playbook/L4"
+ ],
+ "cited_rules": [
+  {
+   "id": "story-and-hook/L18",
+   "skill": "story-and-hook",
+   "discipline": "suspense",
+   "text": "A rising water line is the clock: the same rising level in both panels turns 33.1 s into a countdown, and the payoff lands at 81% when one door opens on light.",
+   "source": "fCuHLv8N8LM",
+   "views": "747520 views"
+  },
+  {
+   "id": "story-and-hook/L17",
+   "skill": "story-and-hook",
+   "discipline": "script",
+   "text": "Comparison film: put both answers in one frame with a label and a counter per panel so the comparison needs no cut; 2 cuts in 14.0 s, verdicts at 75% and 93%, the question to the viewer at 97%.",
+   "source": "EmFCKBm33CU",
+   "views": "32910 views"
+  },
+  {
+   "id": "story-and-hook/L22",
+   "skill": "story-and-hook",
+   "discipline": "script",
+   "text": "The counter comparison is the strongest structure measured in this channel: two stacked panels, one stage, a counter above each that changes at least five times (DAY 5-100, TAKES 1-10 against 2, PAIN, effort in millions), and 0 to 2 hard cuts in the whole film.",
+   "source": "jpj3u8o8pv0",
+   "views": "13911048 views"
+  },
+  {
+   "id": "edit-and-rhythm/L16",
+   "skill": "edit-and-rhythm",
+   "discipline": "edit",
+   "text": "A comparison film needs no cut at all when a counter does the changing: 0 hard cuts in 25.0 s at 13,911,048 views, against 63 cuts in 35.0 s at 471,635 views in the same channel.",
+   "source": "jpj3u8o8pv0",
+   "views": "13911048 views"
+  },
+  {
+   "id": "edit-and-rhythm/L9",
+   "skill": "edit-and-rhythm",
+   "discipline": "edit",
+   "text": "Wordless animation: 34 visual changes in 15.9 s, but only four of them are scene changes (0.97, 3.89, 6.49, 7.09 s, diffs of 61 to 92); the other thirty are character movement against a static background, diffs of 12 to 18. The rhythm comes from movement, not from cutting, so the film never feels fast even though something changes every 0.45 s.",
+   "source": "nh37LqGWfwU",
+   "views": "28M views"
+  },
+  {
+   "id": "movement-and-animation/L1",
+   "skill": "movement-and-animation",
+   "discipline": "motion",
+   "text": "No cut inside a comparison panel: 2 cuts in 14.0 s and 2 cuts in 33.1 s, so all motion happens inside one continuous shot and both sides of the comparison stay in one glance.",
+   "source": "EmFCKBm33CU",
+   "views": "32910 views"
+  },
+  {
+   "id": "drawing-and-colour/L1",
+   "skill": "drawing-and-colour",
+   "discipline": "colour",
+   "text": "One hue per film with the cast in white against it: 22 deg amber (EmFCKBm33CU, 32,910 views), 200 deg blue (fCuHLv8N8LM, 747,520), 124 deg green (7owqvI9foy4, 471,635), 353 deg red on a 74-97% near-black stage (FGbp4MGzWuE, 328,746).",
+   "source": "7owqvI9foy4",
+   "views": "471,635 views"
+  },
+  {
+   "id": "depth-texture-3d/L1",
+   "skill": "depth-texture-3d",
+   "discipline": "depth",
+   "text": "Five depth layers at 1080x1920 — sky, far, mid, action, foreground — each 15% or more apart in grayscale value, foreground darkest and 180px below the feet line, never covering action.",
+   "source": "EmFCKBm33CU",
+   "views": "323054 views"
+  },
+  {
+   "id": "depth-texture-3d/L3",
+   "skill": "depth-texture-3d",
+   "discipline": "texture",
+   "text": "Ground pebbles are texture at radius 3-10px, never over 12px, low contrast and denser toward the camera, plus 30-50 low-contrast brush strokes; big bright dots are the loudest thing in the frame and are refused.",
+   "source": "EmFCKBm33CU",
+   "views": "323054 views"
+  },
+  {
+   "id": "depth-texture-3d/L4",
+   "skill": "depth-texture-3d",
+   "discipline": "figure",
+   "text": "Back limbs 35-40% darker than front limbs, a warm 3px rim light on the sun side only, and an elongated cast shadow plus a dark contact shadow under the feet.",
+   "source": "EmFCKBm33CU",
+   "views": "323054 views"
+  },
+  {
+   "id": "depth-texture-3d/L5",
+   "skill": "depth-texture-3d",
+   "discipline": "prop",
+   "text": "Gold is faceted crystals with light and mid facets and pulsing sparkle glints, and the load is a faceted rock with alternating light and dark facets, never gold balls or a flat box.",
+   "source": "EmFCKBm33CU",
+   "views": "323054 views"
+  },
+  {
+   "id": "depth-texture-3d/L6",
+   "skill": "depth-texture-3d",
+   "discipline": "grade",
+   "text": "Warm sunset grade with blacks 6-14 and whites 240-250, grain in ffmpeg not in the frame loop, vignette only if it focuses the action.",
+   "source": "EmFCKBm33CU",
+   "views": "323054 views"
+  },
+  {
+   "id": "depth-texture-3d/L7",
+   "skill": "depth-texture-3d",
+   "discipline": "qc",
+   "text": "Depth is checked on the encoded frame: grayscale separation of all five layers, a 360px phone test where no pebble is individually visible, and a layer-removal test where every layer matters.",
+   "source": "EmFCKBm33CU",
+   "views": "323054 views"
+  },
+  {
+   "id": "virality-and-algorithm/L18",
+   "skill": "virality-and-algorithm",
+   "discipline": "virality",
+   "text": "Frame 0 must read in under 1s muted, the payoff must land before attention drops, re-hook every 5-8s, end on the payoff or loop to Frame 0, and no dead frames after the payoff, because loops do not count as Engaged Views.",
+   "source": "Metricool-2026",
+   "views": "799718 videos"
+  },
+  {
+   "id": "sound-and-music/L1",
+   "skill": "sound-and-music",
+   "discipline": "sound",
+   "text": "Maintain consistent bed energy under pacing, carving space before payoff transitions rather than letting competing tracks clash.",
+   "source": "AgsHs9AnKvk",
+   "views": "36M views"
+  },
+  {
+   "id": "shorts-playbook/L4",
+   "skill": "shorts-playbook",
+   "discipline": "story-and-hook",
+   "text": "Frame 1 carries three triggers at once: a visual pattern interrupt, an in-media-res curiosity gap, and a 3-5 word safe-zone caption at 5th-grade reading level; no preamble, no greeting, no title card.",
+   "source": "shorts-playbook",
+   "views": "2026-12-11"
+  }
+ ],
+ "library": {
+  "path": "/home/hatch/workspace/shorts-studio/skills/rules.json",
+  "rules_sha256": "b1c9343d377d24d53197af63cdd95f77c93707cb10a9fc76590fba75e6d9c752",
+  "rules_file_sha256": "27fb0c8ac0339b0a1e4a37416a61c5d6b89132b945f5d242c72d70601deafc91",
+  "version": "2026-12-11.12",
+  "generated_at": "2026-12-11 21:33:09",
+  "rule_count": 219
+ },
+ "created_at": "2026-12-11 21:54:57",
+ "details": {
+  "environmental_pressure": "Rising flood water climbing from ankle to chin in both rooms over 26 s, pressing the figures up onto the table and finally draining out of only one room; the water resists every step and drags the swim",
+  "micro_action": "Pipe spray arc with flying droplets, floating bubbles and debris, rippling water surface with specular glints and figure reflections, heel-strike steps with splash rings, two-handed drain-pry strain with body torque, Hope phone check, slumped sit, hands-on-hips stance, trembling praying hands rising with the water",
+  "motif": "The same water line in both panels — one room drains through the floor grate, the other stays flooded; the gold key that is found and lost in the water; five depth layers from dark back wall to bright foreground water"
+ }
+}

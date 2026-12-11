@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-12",
+  "channel": "Closa",
+  "slots": [
+    {"slot": "12:00", "film": "film13", "approved_by": "producer",
+     "verdicts": {"plan": "PASS", "spec": "PASS", "render": "PASS", "density": "PASS", "gate": "PASS"},
+     "wall_time_s": 4800, "window_s": 7200, "posted_at": "12:00"},
+    {"slot": "16:00", "film": "film14", "approved_by": "producer",
+     "verdicts": {"plan": "PASS", "spec": "PASS", "render": "PASS", "density": "REFUSED", "gate": "not run"},
+     "refused": {"gate": "G5 density", "number": "edge_density 0.091 < floor 0.1228", "at": "15:41"},
+     "wall_time_s": 4200, "window_s": 7200, "posted_at": null},
+    {"slot": "20:00", "film": "film15", "approved_by": "producer",
+     "verdicts": {"plan": "PASS", "spec": "PASS", "render": "PASS", "density": "PASS", "gate": "PASS"},
+     "wall_time_s": 5100, "window_s": 7200, "posted_at": "20:00"}
+  ]
+}

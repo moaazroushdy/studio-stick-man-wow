@@ -1,0 +1,72 @@
+{
+ "id": "jVPR4mnGHiw",
+ "title": "مذهل .. مدهش (غناء تامر عاشور و نوران ابو طالب) بنك مصر (رمضان 2025)",
+ "views": 84958652,
+ "views_note": "rounded from the teardown capture 2026-12-10; re-read on the page before citing",
+ "measured_from": "teardowns/jVPR4mnGHiw/data.json + sheets 7",
+ "profile": {
+  "length_s": 157.7,
+  "native": "1280x720",
+  "hard_cuts": 287,
+  "cut_interval_s": 0.55,
+  "cut_times_first20": [
+   1.23,
+   2.51,
+   3.15,
+   3.43,
+   3.71,
+   3.95,
+   4.31,
+   4.91,
+   5.79,
+   6.67,
+   7.83,
+   8.31,
+   8.63,
+   9.11,
+   9.35,
+   9.71,
+   10.79,
+   11.67,
+   12.67,
+   13.43
+  ],
+  "median_motion": 6.53,
+  "biggest_late_changes": [
+   [
+    103.24,
+    91.5,
+    65.5
+   ],
+   [
+    90.48,
+    78.5,
+    57.4
+   ],
+   [
+    87.2,
+    72.0,
+    55.3
+   ]
+  ],
+  "audio_rms_mean": 0.276,
+  "silent_share": 0.01,
+  "panels": "not measured (needs frame pass)",
+  "shared_counter": "not measured (needs frame pass)",
+  "captions": "not measured (needs frame pass)",
+  "first_frame": "not measured (needs frame pass)",
+  "payoff_s": 103.24,
+  "payoff_pct": 65.5,
+  "payoff_note": "biggest late frame change, not necessarily the payoff line; confirm from frames",
+  "end_card": "not measured (needs frame pass)",
+  "sheets": [
+   "teardowns/jVPR4mnGHiw/sheet0.jpg",
+   "teardowns/jVPR4mnGHiw/sheet1.jpg",
+   "teardowns/jVPR4mnGHiw/sheet2.jpg",
+   "teardowns/jVPR4mnGHiw/sheet3.jpg",
+   "teardowns/jVPR4mnGHiw/sheet4.jpg",
+   "teardowns/jVPR4mnGHiw/sheet5.jpg",
+   "teardowns/jVPR4mnGHiw/sheet6.jpg"
+  ]
+ }
+}
