@@ -23,9 +23,9 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | 1. The idea and the script | 7 |
 | 2. The look | 11 |
 | 3. The motion | 1 |
-| 4. The build | 18 |
+| 4. The build | 19 |
 | 5. The cut and the sound | 4 |
-| 6. The verdict | 12 |
+| 6. The verdict | 13 |
 | 7. After the film | 5 |
 | The crew and the line | 6 |
 | Records and library | 14 |
@@ -97,6 +97,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | [`fonts/`](fonts/) | Noto Sans Arabic Black/Bold/Regular and DejaVu Sans Bold, with their licence texts. Arabic shaping needs libraqm plus these. | none → type that shapes Arabic correctly | always. **Not** for: to add a fourth family: one family, two weights is the rule | optional |
 | [`build/camera.py`](build/camera.py) | The one camera model: reads the plan's shot and returns the rows the renderer draws from, and measures the same cues back out of a finished frame. | the plan's camera block, a frame → bar/ground/cast rows, figure height, depth scale; measured cues | every film with a camera block, and every check that measures one. **Not** for: choosing the angle | **mandatory** |
 | [`engine/2d-documentary/`](engine/2d-documentary/) | The working Step 5 engine for the documentary lane: Remotion plus @remotion/three, one 3D set, one cut-out rig with four views and nine expressions, one beat, a floating camera, a stage and camera clearance calculator, and the render commands. | src/beats.json → out/beat01.mp4 (1920x1080, 30 fps) and out/character-sheet.png | proving a beat of a documentary before committing the film to it. **Not** for: a vertical short: it renders 16:9 with a floating camera and no panel machinery | optional |
+| [`build/tunnels1.py`](build/tunnels1.py) | The four-tunnel film: WHO REACHES THE DIAMONDS? Four equal stacked tunnel panels, one locked-off shot, four miners against the same rock at four different rates, a header that flips at 29 s. Pillow frames from build/studio.py + build/cmplib.py, a synthesised synthwave bed and strike foley in numpy, no narration. | nothing: python3 build/tunnels1.py renders, mixes and writes the contact sheet → out/tunnels1.mp4 + .labels.json + .kinematics.json + _contact.jpg + _LISTEN.md | a four-way comparison in one locked-off frame, or a worked example of the vertical lane. **Not** for: a film with a measured source video: it has none, so it runs the written-spec exemption | example |
 
 ## 5. The cut and the sound
 
@@ -112,7 +113,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | file | what it does | inputs → outputs | when / when not | status |
 | --- | --- | --- | --- | --- |
 | [`skills/qa-gate/SKILL.md`](skills/qa-gate/SKILL.md) | The last gate before delivery: run the measured checks on the encoded file, record the review, and refuse to sign a gate that was not actually checked. Thin by design: it names gate.py and check.py. | the encoded mp4, the plan, the build script → a verdict with evidence | before every delivery and after any change. **Not** for: as a summary of intent: a gate with no evidence is a fail | **mandatory** |
-| [`gate.py`](gate.py) | The film's judge. 31 measured checks on the encoded file against its plan, its build script and its source: geometry, captions, loudness, motion parity, spec contract. Exits non-zero and prints REFUSED. | --mp4, --source, --plan → a verdict, a gate json | after the render and the motion audit. **Not** for: to be talked out of a film: if a rule is wrong, change the rule in writing | **mandatory** |
+| [`gate.py`](gate.py) | The film's judge. 31 measured checks on the encoded file against its plan, its build script and its source: geometry, captions, loudness, motion parity, spec contract. A film with no source video runs --exemption <doc>, a named written-spec exemption pinned by sha256 that replaces the missing profile with the spec and re-asks every covered check of it; the verdict is then EXEMPTED and the exit code 3. Prints REFUSED and exits 1 on a fail. | --mp4, --source, --plan, --exemption → a verdict, a gate json | after the render and the motion audit. **Not** for: to be talked out of a film: if a rule is wrong, change the rule in writing | **mandatory** |
 | [`measure.py`](measure.py) | An independent measurement pass on the encoded file, written from scratch so it does not share the builder's code: what is actually in the pixels. | one or more mp4s → measure.json | you do not trust the builder's own numbers. **Not** for: as a replacement for gate.py's checks | optional |
 | [`build/motion_qa.py`](build/motion_qa.py) | The motion audit: knee clearance, foot slip, roll windows, 90-degree asymmetry, panel stalls, plus a strip of frames a human must look at. | --mp4 --strip → pass or refusal, a strip jpg | after every render. **Not** for: density or delivery: those are other gates | **mandatory** |
 | [`build/density_check.py`](build/density_check.py) | The density gate: edge density, palette bins, figure bright-run, character scale and text metrics against the source baseline. Added because three films passed 31/31 while their frames were visibly emptier than the source. | --film, --profile → numbers per axis and a refusal | before packaging, on every film. **Not** for: as a figure measure: char_scale latches onto HUD type, the bright-run is the figure measure | **mandatory** |
@@ -123,6 +124,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | [`skills/qa-gate/check.py`](skills/qa-gate/check.py) | The rhythm and hook gate measured instead of eyeballed: frame energy, first caption time, caption count, emphasis count. Needs only ffmpeg and numpy. | film.mp4 --first-caption --caption-count --emphasis-count → the numbers and an exit code | you want the rhythm numbers without the full gate. **Not** for: as the delivery gate: gate.py is | optional |
 | [`skills/success-factors/SKILL.md`](skills/success-factors/SKILL.md) | A hundred factors that make shorts work, each a rule with the check that proves it, scored by group. A factor that cannot be checked is reported unchecked, never as a pass. | the encoded film → a score by group with failures named by id | planning, and again before delivery. **Not** for: as a substitute for the gate: it is the checklist above it | optional |
 | [`skills/virality-and-algorithm/SKILL.md`](skills/virality-and-algorithm/SKILL.md) | The critic: reads a finished film against measured patterns from videos above 13M and can fail a film the gate and the grader both passed. Every claim about the algorithm needs a named source. | the finished film → a written critique, or a pass | after the technical gate, before packaging. **Not** for: as data: no retention or click-through number is available to us | optional |
+| [`build/exemptions/tunnels1.exemption.json`](build/exemptions/tunnels1.exemption.json) | A named written-spec exemption: why this film has no source video, the spec it derives from pinned by sha256, and which source-parity checks are re-asked of that spec. gate.py refuses a stale exemption, a spec edited after the fact, and any attempt to exempt a check that can be measured off the file. | build/specs/<film>.spec.json → EXEMPT-PASS checks, an EXEMPTED verdict, exit 3 | a film built to the owner's written spec instead of a measured source video. **Not** for: a way to skip a check: a way to name the authority that replaces a missing one | **mandatory** |
 
 ## 7. After the film
 
@@ -176,6 +178,8 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | `skills/frame-layout/SKILL.md` | skills/drawing-and-colour/SKILL.md | drawing-and-colour owns the faces and the mass; frame-layout owns where words sit and how big they get | type scale and body weight were being traded against each other with no rule to arbitrate |
 | `skills/2d-documentary/SKILL.md` | skills/scene-description/SKILL.md | this skill for the documentary lane's beat table and angle list; scene-description for the vertical lane's shot spec | the two lanes have different frame sizes, cameras and gates, and one table for both would hide which rule applies |
 | `engine/2d-documentary/` | build/studio.py | studio.py for the vertical lane's panels and figures; this engine for 3D sets and a floating camera | two different rigs on purpose: a flat panel film and a filmed 3D set do not share geometry |
+| `build/tunnels1.py` | build-cmplib-py | build-cmplib-py | cmplib owns the cast and the drawing; this file owns this film's choreography |
+| `build/exemptions/tunnels1.exemption.json` | gate-py | gate-py | the gate owns the verdict; the exemption document is the evidence it validates |
 
 ## Known gaps
 

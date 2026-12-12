@@ -19,6 +19,74 @@ sys.path.insert(0, str(STUDIO_DIR / "build"))
 import layout_log  # noqa: E402
 import motion_qa   # noqa: E402
 
+# -- a film whose reference is a written spec, not a measured video -----------------------
+# The gate measures parity against a measured source profile. A film built to the owner's
+# written spec has no profile, and inventing one would be the worst kind of pass: a number
+# nobody measured, compared against a film nobody shot. So the missing authority is replaced
+# by a named one. An exemption document says why the source is missing, names the spec it
+# derives from and pins that spec's sha256, and is only allowed to cover the checks that are
+# asked of a source profile. Each covered check is REPLACED by the same question asked of the
+# spec (runtime against the spec's duration, the panels counted off the encoded frame, every
+# declared state change looked for in the pixels, the header read from the draw log, the
+# payoff read as a luma jump). Nothing is dropped: the substituted checks print as
+# EXEMPT-PASS, the verdict reads EXEMPTED rather than PASS, and the gate exits 3 so no script
+# can mistake it for a measured pass. A stale exemption (one that names a check the run did
+# not produce) and a spec edited after the exemption was written are both refusals.
+EXEMPTIBLE = [
+    "length matches the source it replicates",
+    "plan names a proven source video",
+    "lane comparison: panel layout matches the source",
+    "lane comparison: picture changes match the plan's",
+    "lane comparison: the counter carries the argument",
+    "lane comparison: payoff lands where the source's does",
+    "motion at parity with the source",
+]
+
+
+def load_exemption(path, film):
+    """Read and validate a written-spec exemption. Returns (doc, spec, sha, errors)."""
+    errs = []
+    try:
+        doc = json.loads(Path(path).read_text(encoding="utf-8"))
+    except Exception as e:
+        return None, None, None, [f"exemption unreadable: {e}"]
+    for k in ("name", "film", "reason", "derived_from", "exempts"):
+        if not doc.get(k):
+            errs.append(f"exemption has no {k}")
+    if errs:
+        return None, None, None, errs
+    if str(doc["film"]) != film:
+        errs.append(f"exemption is for {doc['film']!r}, this file is {film!r}")
+    if len(str(doc["reason"])) < 40:
+        errs.append("the exemption reason is a label, not a reason")
+    dd = doc["derived_from"] or {}
+    if str(dd.get("kind")) != "written_spec":
+        errs.append(f"derived_from.kind is {dd.get('kind')!r}: only a written spec may replace a source profile")
+    sp = Path(str(dd.get("path") or ""))
+    if not sp.is_absolute():
+        sp = STUDIO_DIR / sp
+    if not sp.exists():
+        return None, None, None, errs + [f"derived_from.path {dd.get('path')!r} does not exist"]
+    sha = hashlib.sha256(sp.read_bytes()).hexdigest()
+    if str(dd.get("sha256") or "") != sha:
+        errs.append(f"the spec changed since the exemption was written: {sha[:12]} != "
+                    f"{str(dd.get('sha256'))[:12]} (re-issue the exemption, do not edit it)")
+    try:
+        spec = json.loads(sp.read_text(encoding="utf-8"))
+    except Exception as e:
+        spec = None
+        errs.append(f"derived spec unreadable: {e}")
+    for ex in doc["exempts"]:
+        c = str(ex.get("check") or "")
+        if not any(c.startswith(pre) for pre in EXEMPTIBLE):
+            errs.append(f"exemption names {c!r}: an exemption may only cover a check that is asked of a "
+                        f"source profile, never one that can be measured off the file")
+        for k in ("why", "would_need", "substitute"):
+            if not str(ex.get(k) or "").strip():
+                errs.append(f"exemption entry {c!r} has no {k}")
+    return doc, spec, sha, errs
+
+
 RULES_PATH = os.environ.get("STUDIO_RULES", str(STUDIO_DIR / "skills" / "rules.json"))
 PLANS = str(STUDIO_DIR / "build" / "plans")
 SPECS = str(STUDIO_DIR / "build" / "specs")
@@ -218,6 +286,9 @@ def main():
     ap.add_argument("--plan", default=None,
                     help=f"plan that cites the library rules this film obeys (default {PLANS}/<file>.plan.json)")
     ap.add_argument("--json-out", default=None)
+    ap.add_argument("--exemption", default=None,
+                    help="named written-spec exemption that replaces a missing source profile; "
+                         "default: <mp4>.exemption.json when one sits beside the film")
     a = ap.parse_args()
 
     base_name = os.path.splitext(os.path.basename(a.mp4))[0]
@@ -236,6 +307,17 @@ def main():
                 plan = json.load(fh)
         except Exception as e:
             plan_err = f"plan unreadable: {e}"
+
+    ex_path = a.exemption
+    if ex_path is None:
+        auto = os.path.splitext(a.mp4)[0] + ".exemption.json"
+        if os.path.exists(auto):
+            ex_path = auto
+    EX = EX_SPEC = EX_SHA = EX_ERR = None
+    if ex_path:
+        EX, EX_SPEC, EX_SHA, _ex_errs = load_exemption(ex_path, base_name)
+        if _ex_errs:
+            EX, EX_SPEC, EX_ERR = None, None, "; ".join(_ex_errs)
 
     # source profile: the calibrated reference the motion checks are measured against
     ref_profile, ref_profile_path = None, None
@@ -285,6 +367,12 @@ def main():
     def chk(name, ok, detail):
         checks.append({"check": name, "pass": bool(ok), "detail": detail})
 
+    def chk_src(name, ok, detail):
+        """A source-profile question. When a written-spec exemption is in force the same question
+        is asked of the spec instead, above, so this one does not run."""
+        if EX_SPEC is None:
+            chk(name, ok, detail)
+
     chk("vertical 9:16, phone-native", r["vertical_9x16"] and p["height"] >= T["min_height_px"],
         f'{p["width"]}x{p["height"]}')
     # A comparison film replicates a source, so its runtime is a parity question against that
@@ -295,7 +383,14 @@ def main():
     # source passed that way (11 Dec). The general 15 s floor is a distribution rule and it does
     # not fit a lane whose sources run 14 s, so this lane has its own floor of 10 s, which is a
     # loosening from 15 taken because the sources are shorter, not because the films are better.
-    if lane == "comparison":
+    if lane == "comparison" and EX_SPEC is not None:
+        _exp = float(EX_SPEC.get("duration_s") or 0.0)
+        _tol = float(T["comparison_length_tolerance_s"])
+        chk(f"length matches the written spec ({_exp - _tol:g}-{_exp + _tol:g}s)",
+            abs(dur - _exp) <= _tol,
+            f"{dur}s vs spec {_exp}s; {os.path.basename(ex_path)} derives from "
+            f"{EX['derived_from']['path']} sha256 {EX_SHA[:12]}")
+    elif lane == "comparison":
         _tol = float(T["comparison_length_tolerance_s"])
         src_len, _no_len = source_length(_src0)
         if src_len is None:
@@ -495,16 +590,27 @@ def main():
 
     src = (plan or {}).get("source_video") or {}
     sv_err = None
-    if not T["plan_requires_source"]:
-        sv_err = None
-    elif not src.get("id"):
-        sv_err = "no source video in the plan: an invented premise is refused"
-    elif not src.get("views"):
-        sv_err = f"source {src.get('id')} has no view count"
-    elif src.get("in_our_teardowns") is not True:
-        sv_err = f"source {src.get('id')} was never measured by us: tear it down first"
-    chk("plan names a proven source video with views", sv_err is None,
-        sv_err or f"{src.get('id')} ({src.get('views')} views) -> {str(src.get('structure'))[:60]}")
+    if EX_SPEC is not None:
+        _ref = (plan or {}).get("reference") or {}
+        _ok = (str(_ref.get("kind")) == "written_spec"
+               and os.path.normpath(str(_ref.get("path") or ""))
+               == os.path.normpath(str(EX["derived_from"]["path"]))
+               and str(_ref.get("sha256") or "") == EX_SHA)
+        sv_err = None if _ok else ("the plan does not name the written spec this exemption derives from "
+                                   f"({EX['derived_from']['path']} sha256 {EX_SHA[:12]})")
+        chk("plan names the written spec it derives from", _ok,
+            sv_err or f"{EX['derived_from']['path']} sha256 {EX_SHA[:12]}; this film has no source video")
+    else:
+        if not T["plan_requires_source"]:
+            sv_err = None
+        elif not src.get("id"):
+            sv_err = "no source video in the plan: an invented premise is refused"
+        elif not src.get("views"):
+            sv_err = f"source {src.get('id')} has no view count"
+        elif src.get("in_our_teardowns") is not True:
+            sv_err = f"source {src.get('id')} was never measured by us: tear it down first"
+        chk("plan names a proven source video with views", sv_err is None,
+            sv_err or f"{src.get('id')} ({src.get('views')} views) -> {str(src.get('structure'))[:60]}")
 
     # -- library checks added in v1.2.0 -------------------------------------
     # details law: the plan names which of the three details the film carries
@@ -714,6 +820,133 @@ def main():
     # rotation is the angle it applied. A mask inferred from the picture is how a harness
     # counted the stone as figure on 11 Dec.
     kin2 = os.path.splitext(a.mp4)[0] + ".kinematics.json"
+
+    # -- the spec-derived questions a written-spec exemption asks instead of a source profile --
+    _ser = {}
+
+    def _band_series():
+        """One decode: mean luma and mean |diff| per band the spec declares, 180x320 at 30 fps."""
+        if "v" in _ser:
+            return _ser["v"]
+        w, h = 180, 320
+        raw = subprocess.run(
+            ["ffmpeg", "-v", "error", "-i", a.mp4, "-vf",
+             f"fps=30,scale={w}:{h}:flags=area,format=gray", "-f", "rawvideo", "-"],
+            capture_output=True).stdout
+        n = len(raw) // (w * h)
+        lay = EX_SPEC.get("layout") or {}
+        bands = [tuple(lay.get("header_px") or [0, 96])] + [tuple(b) for b in (lay.get("panels_px") or [])]
+        if n < 3 or not bands:
+            _ser["v"] = (None, None, bands)
+            return _ser["v"]
+        fr = np.frombuffer(raw[: n * w * h], dtype=np.uint8).reshape(n, h, w).astype(np.float32)
+        rows = [(int(round(b0 / 1920.0 * h)), max(int(round(b0 / 1920.0 * h)) + 1,
+                                                   int(round(b1 / 1920.0 * h)))) for b0, b1 in bands]
+        lum = np.zeros((n, len(rows)), dtype=np.float32)
+        dif = np.zeros((n, len(rows)), dtype=np.float32)
+        for k in range(n):
+            for j, (y0, y1) in enumerate(rows):
+                lum[k, j] = fr[k, y0:y1].mean()
+                if k:
+                    dif[k, j] = np.abs(fr[k, y0:y1] - fr[k - 1, y0:y1]).mean()
+        _ser["v"] = (lum, dif, bands)
+        return _ser["v"]
+
+    def _spec_panels():
+        """Count the equal bands the panel borders cut the encoded frame into."""
+        w, h = 1080, 1920
+        raw = subprocess.run(
+            ["ffmpeg", "-v", "error", "-ss", f"{dur / 2.0:.2f}", "-i", a.mp4, "-frames:v", "1",
+             "-vf", f"scale={w}:{h},format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout
+        if len(raw) < w * h:
+            return None, "could not read a frame to measure the panel borders"
+        fr = np.frombuffer(raw[: w * h], dtype=np.uint8).reshape(h, w)
+        face = fr[:, int(w * 0.46):].mean(axis=1) > 30.0
+        runs, i = [], 0
+        while i < h:
+            if face[i]:
+                j = i
+                while j < h and face[j]:
+                    j += 1
+                if j - i > 40:
+                    runs.append((i, j - 1, j - i))
+                i = j
+            else:
+                i += 1
+        if len(runs) < 2:
+            return None, f"{len(runs)} lit panel face(s) found in the encoded frame: the layout is unmeasured"
+        heights = [r[2] for r in runs]
+        pitch = [runs[k + 1][0] - runs[k][0] for k in range(len(runs) - 1)]
+        return {"heights": heights, "pitch": pitch, "count": len(runs)}, None
+
+    def _spec_beats():
+        """Every state change the spec declares has to be visible in the encoded pixels."""
+        lum, dif, bands = _band_series()
+        items = EX_SPEC.get("state_changes") or []
+        if dif is None:
+            chk("lane comparison: the spec's state changes are visible in the encoded file", False,
+                "the film could not be decoded into bands")
+            return
+        if not items:
+            chk("lane comparison: the spec declares the picture's state changes", False,
+                "the spec declares no state_changes: a film with no declared change has nothing to check")
+            return
+        med = np.median(dif, axis=0)
+        rows = []
+        for it in items:
+            tb = float(it.get("t") or 0.0)
+            pi = int(it.get("panel", 0))
+            bi = 0 if pi < 0 else min(pi + 1, dif.shape[1] - 1)
+            i0 = max(0, int(round((tb - 0.10) * 30.0)))
+            i1 = min(dif.shape[0] - 1, int(round((tb + 0.50) * 30.0)))
+            peak = float(dif[i0:i1 + 1, bi].max()) if i1 >= i0 else 0.0
+            base = max(float(med[bi]), 0.02)
+            rows.append((tb, pi, round(peak / base, 2), str(it.get("what") or "")))
+        bad = [r for r in rows if r[2] < 1.8]
+        worst = min(rows, key=lambda r: r[2])
+        chk("lane comparison: every state change the spec declares is visible in the encoded file",
+            not bad,
+            (f"{len(bad)} not visible: " + "; ".join(f"{r[0]}s panel {r[1]} x{r[2]}" for r in bad[:4]))
+            if bad else
+            f"weakest {worst[0]}s panel {worst[1]} at x{worst[2]} of its panel's median frame change; "
+            f"ratios {[r[2] for r in rows]}")
+
+    def _spec_header():
+        """The header carries the argument, and flips where the spec says it does."""
+        hdr = EX_SPEC.get("header") or {}
+        wa = (str(hdr.get("a") or "").split() or [""])[-1]
+        wb = (str(hdr.get("b") or "").split() or [""])[-1]
+        flip = float(hdr.get("flip_s") if hdr.get("flip_s") is not None else -1.0)
+        lp = os.path.splitext(a.mp4)[0] + ".labels.json"
+        first = {}
+        if os.path.exists(lp):
+            with open(lp, encoding="utf-8") as fh:
+                for fr in json.load(fh):
+                    for it in fr.get("items", []):
+                        if it.get("kind") == "text" and it.get("text") and it["text"] not in first:
+                            first[it["text"]] = fr["t"]
+        ok = (wa in first and first[wa] <= 0.5 and wb in first and flip >= 0
+              and abs(first[wb] - flip) <= 0.4)
+        chk("lane comparison: the header carries the argument and flips where the spec says",
+            ok,
+            f"{wa!r} first seen {first.get(wa)}s (needs <=0.5), {wb!r} first seen {first.get(wb)}s "
+            f"(spec flip {flip}s, tolerance 0.4)")
+
+    def _spec_payoff():
+        """The payoff lands where the spec puts it, read as a luma jump in its own panel."""
+        lum, dif, bands = _band_series()
+        pay = float(EX_SPEC.get("payoff_s") or 0.0)
+        pi = int((EX_SPEC.get("payoff") or {}).get("panel", 0))
+        bi = 0 if pi < 0 else min(pi + 1, (lum.shape[1] - 1) if lum is not None else 0)
+        if lum is None or pay <= 0:
+            chk("lane comparison: the payoff lands where the spec puts it", False,
+                "no decodable bands or no payoff_s in the spec")
+            return
+        before = float(lum[max(0, int((pay - 1.5) * 30)):max(1, int((pay - 0.2) * 30)), bi].mean())
+        after = float(lum[int((pay + 1.2) * 30):int((pay + 2.6) * 30), bi].mean())
+        chk("lane comparison: the payoff lands where the spec puts it", after - before >= 8.0,
+            f"panel {pi} luma {before:.1f} -> {after:.1f} around {pay}s (+{after - before:.1f}, floor +8)")
+
     if lane == "comparison":
         # What a comparison film actually claims: two panels, no cuts, a counter that carries the
         # argument, and a payoff where the source puts it. Measured from the encoded file and the
@@ -730,15 +963,30 @@ def main():
                 _altp = _altp.get("profile") or _altp
                 prof = dict(_altp, **{k: v for k, v in prof.items() if v is not None})
         pnl = (plan or {}).get("panels") or {}
-        src_pnl = prof.get("panels") or {}
-        same_layout = (int(pnl.get("count") or 0) == int(src_pnl.get("count") or 0)
-                       and str(pnl.get("layout") or "") == str(src_pnl.get("layout") or ""))
-        chk("lane comparison: panel layout matches the source", same_layout,
-            f"plan {pnl.get('count')}/{pnl.get('layout')} vs source {src_pnl.get('count')}/{src_pnl.get('layout')}")
+        if EX_SPEC is not None:
+            _want = int(((EX_SPEC.get("panels") or {}).get("count")) or 0)
+            _bands, _berr = _spec_panels()
+            _ok = (_berr is None and _bands["count"] == _want
+                   and (max(_bands["heights"]) - min(_bands["heights"])) <= 3
+                   and (max(_bands["pitch"]) - min(_bands["pitch"])) <= 3)
+            chk("lane comparison: equal stacked panels, counted off the encoded frame", _ok,
+                _berr or f"{_bands['count']} lit panel faces, heights {_bands['heights']}, "
+                         f"pitch {_bands['pitch']} (spec {_want} equal)")
+            _spec_beats()
+            _spec_header()
+            _spec_payoff()
+        else:
+            src_pnl = prof.get("panels") or {}
+            same_layout = (int(pnl.get("count") or 0) == int(src_pnl.get("count") or 0)
+                           and str(pnl.get("layout") or "") == str(src_pnl.get("layout") or ""))
+            chk("lane comparison: panel layout matches the source", same_layout,
+                f"plan {pnl.get('count')}/{pnl.get('layout')} vs source {src_pnl.get('count')}/{src_pnl.get('layout')}")
         declared_cuts = int(((plan or {}).get("hard_cuts")) if (plan or {}).get("hard_cuts") is not None else 0)
         measured_cuts = len(changes)
         _sct = int(T["comparison_state_change_tolerance"])
-        if declared_cuts > 0:
+        if EX_SPEC is not None:
+            pass                       # the state changes, the header and the payoff are measured above
+        elif declared_cuts > 0:
             # a lane that cuts: the change points are cuts, so compare them to the declared count
             chk("lane comparison: cut count matches the source", abs(measured_cuts - declared_cuts) <= 1,
                 f"{measured_cuts} measured change points vs {declared_cuts} declared hard cuts (tolerance 1)")
@@ -773,7 +1021,7 @@ def main():
                         if s not in seen:
                             seen.add(s); times.append(fr["t"])
             lbl = (len(seen), times)
-        chk("lane comparison: the counter carries the argument",
+        chk_src("lane comparison: the counter carries the argument",
             bool(lbl) and lbl[0] >= 5 and (lbl[1][0] if lbl[1] else 99) <= 0.5,
             f"{lbl[0] if lbl else 0} distinct counter states, first at {lbl[1][0] if lbl and lbl[1] else 'n/a'}s")
         if lbl and lbl[1] and prof.get("payoff_pct") is not None:
@@ -795,11 +1043,11 @@ def main():
                     if s_ == final and s_ not in firsts:
                         firsts[s_] = fr["t"]
             cpl = firsts.get(final, lbl[1][-1]) / dur * 100.0
-            chk("lane comparison: payoff lands where the source's does",
+            chk_src("lane comparison: payoff lands where the source's does",
                 abs(cpl - float(prof["payoff_pct"])) <= 3.0,
                 f"counter completes at {cpl:.1f}% vs source {prof['payoff_pct']}% (tolerance 3 points)")
         else:
-            chk("lane comparison: payoff lands where the source's does", False,
+            chk_src("lane comparison: payoff lands where the source's does", False,
                 "no counter completion or no source payoff_pct to compare against")
     if lane == "push" and not os.path.exists(kin2):
         chk("rig geometry: knees, hip, trailing leg, slip, stride, spin", False,
@@ -832,25 +1080,63 @@ def main():
             chk("rig geometry: knees, hip, trailing leg, slip, stride, spin", False,
                 f"pose audit could not run: {_e}")
 
+    # -- the exemption is audited after the fact: it must describe checks this run produced ----
+    if EX is not None:
+        _names = [c["check"] for c in checks]
+        for _ex in EX["exempts"]:
+            if _ex["substitute"] not in _names:
+                chk("written-spec exemption covers checks this run produced", False,
+                    f"the exemption names {_ex['substitute']!r}, which did not run: a stale exemption "
+                    f"is not a pass")
+                break
+        else:
+            for c in checks:
+                if any(c["check"] == _ex["substitute"] for _ex in EX["exempts"]):
+                    c["exempt"] = True
+    if EX_ERR:
+        chk("written-spec exemption is valid", False, EX_ERR)
+
     fails = [c for c in checks if not c["pass"]]
+    exempted = [c for c in checks if c.get("exempt")]
     print(f"\n{os.path.basename(a.mp4)}  {dur}s  {p['width']}x{p['height']}")
     print(f"  library {LIB_INFO['path']} v{LIB_INFO['version']} rules sha256 {LIB_CONTENT[:12]} "
           f"(file {LIB_HASH[:12]}, {LIB_INFO['rule_count']} rules, "
           f"inputs {str(LIB_INFO.get('inputs_sha256'))[:12]})")
     print(f"  plan    {plan_path}" + (f"  cited {', '.join(cited)}" if cited and not plan_err else ""))
+    if EX is not None:
+        print(f"  exemption {EX['name']}: {EX['reason']}")
+        print(f"            derived from {EX['derived_from']['path']} sha256 {EX_SHA[:12]}; "
+              f"{len(exempted)} of {len(checks)} checks were asked of that spec instead of a source "
+              f"profile. This is not a source-parity pass.")
+        for _ex in EX["exempts"]:
+            print(f"            replaces: {_ex['check']}  (would need: {_ex['would_need']})")
+    if EX_ERR:
+        print(f"  exemption invalid: {EX_ERR}")
     for c in checks:
-        print(f'  {"PASS" if c["pass"] else "FAIL"}  {c["check"]:<44} {c["detail"]}')
-    print(f"\n  {len(checks) - len(fails)}/{len(checks)} pass" + ("" if not fails else "  -> REFUSED"))
+        tag = "EXEMPT-PASS" if (c.get("exempt") and c["pass"]) else ("PASS" if c["pass"] else "FAIL")
+        print(f'  {tag:<11} {c["check"]:<44} {c["detail"]}')
+    verdict = "refused" if fails else ("exempted" if exempted else "pass")
+    print(f"\n  {len(checks) - len(fails)}/{len(checks)} pass" + (
+        "  -> REFUSED" if verdict == "refused" else
+        ("  -> EXEMPTED (spec-derived, not a source-parity pass)" if verdict == "exempted" else "")))
     out = {
-        "file": a.mp4, "duration_s": dur, "checks": checks,
+        "file": a.mp4, "duration_s": dur, "checks": checks, "verdict": verdict,
         "passed": len(checks) - len(fails), "total": len(checks), "library": LIB_INFO,
         "plan": {"path": plan_path, "cited": cited, "error": plan_err,
                  "source_video": (plan or {}).get("source_video")},
+        "exemption": None if EX is None else {
+            "path": ex_path, "name": EX["name"], "reason": EX["reason"],
+            "derived_from": EX["derived_from"], "spec_sha256": EX_SHA,
+            "replaces": [e["check"] for e in EX["exempts"]],
+            "substituted": [c["check"] for c in exempted],
+            "error": EX_ERR,
+        },
     }
     dest = a.json_out or os.path.join(os.path.dirname(os.path.abspath(a.mp4)), os.path.basename(a.mp4) + ".gate.json")
     with open(dest, "w", encoding="utf-8") as fh:
         json.dump(out, fh, indent=1, ensure_ascii=False)
-    return 0 if not fails else 1
+    # 0 is a measured pass, 1 a refusal, 3 a spec-derived exemption: never confused by a script
+    return 0 if not fails and not exempted else (1 if fails else 3)
 
 
 if __name__ == "__main__":

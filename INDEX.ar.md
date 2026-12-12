@@ -23,9 +23,9 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | ١. الفكرة والنص | 7 |
 | ٢. الشكل | 11 |
 | ٣. الحركة | 1 |
-| ٤. البناء | 18 |
+| ٤. البناء | 19 |
 | ٥. المونتاج والصوت | 4 |
-| ٦. الحكم | 12 |
+| ٦. الحكم | 13 |
 | ٧. بعد الفيلم | 5 |
 | الطاقم والخط | 6 |
 | السجلات والمكتبة | 14 |
@@ -97,6 +97,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | [`fonts/`](fonts/) | خطوط نوتو عربى وDejaVu بتراخيصها. تشكيل العربى محتاج libraqm ومعاهم. |  | دايمًا | اختياري |
 | [`build/camera.py`](build/camera.py) | موديل الكاميرا الواحد: يقرا اللقطة من الخطة ويرجّع الصفوف، ويقيس نفس الحاجات من الفريم. |  | أى فيلم له بلوك كاميرا | **إلزامي** |
 | [`engine/2d-documentary/`](engine/2d-documentary/) | محرك الخطوة الخامسة للين المستندى: Remotion و @remotion/three، مجموعة واحدة، وريج شخصية بأربع زوايا وتسع تعبيرات، ومشهد واحد، وكاميرا عايمة، وحاسبة مسافات. |  | لإثبات مشهد قبل تصوير الفيلم كله | اختياري |
+| [`build/tunnels1.py`](build/tunnels1.py) | فيلم الأربع أنفاق: أربع لوحات متساوية، كادر واحد ثابت، أربع شخصيات على نفس الصخر بأربع سرعات، وهيدر بيتقلب عند ٢٩ ثانية. رسم Pillow وصوت متولّد بالكود. |  | مقارنة رباعية في كادر واحد | example |
 
 ## ٥. المونتاج والصوت
 
@@ -112,7 +113,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | الملف | بيعمل إيه | المدخلات ← المخرجات | إمتى وإمتى لأ | الحالة |
 | --- | --- | --- | --- | --- |
 | [`skills/qa-gate/SKILL.md`](skills/qa-gate/SKILL.md) | آخر بوابة قبل التسليم: بتشغّل الفحوصات المقاسة على الملف المرمّز وبترفض توقّع بوابة ما اتفحصتش. |  | قبل كل تسليم وبعد أى تعديل | **إلزامي** |
-| [`gate.py`](gate.py) | قاضى الفيلم: ٣١ فحص مقاس على الملف المرمّز. بيطلع REFUSED وكود فشل. |  | بعد الرندر وتدقيق الحركة | **إلزامي** |
+| [`gate.py`](gate.py) | قاضى الفيلم: ٣١ فحص مقاس على الملف المرمّز. الفيلم اللى ملوش فيديو مصدر بيشتغل بـ--exemption: إعفاء مسمّى ومثبّت بالـsha256 بيحل محل البروفايل الغايب بالسبيك، والحكم بيطلع EXEMPTED بكود ٣، وREFUSED بكود ١ لو فيه فشل. |  | بعد الرندر وتدقيق الحركة | **إلزامي** |
 | [`measure.py`](measure.py) | قياس مستقل للملف المرمّز، مكتوب من الأول عشان مايشاركش كود البناء. |  | لما ماتثقش فى أرقام البانى | اختياري |
 | [`build/motion_qa.py`](build/motion_qa.py) | تدقيق الحركة: خلوص الركبة، زحلقة القدم، نوافذ الدوران، تماثل ٩٠°، وسترب فريمات لازم حد يبص عليه. |  | بعد كل رندر | **إلزامي** |
 | [`build/density_check.py`](build/density_check.py) | بوابة الكثافة: كثافة الحواف، ألوان، الخط المضيء فى الجسم، ومقاس الشخصية مقابل الأصل. |  | قبل التغليف على كل فيلم | **إلزامي** |
@@ -123,6 +124,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | [`skills/qa-gate/check.py`](skills/qa-gate/check.py) | بوابة الإيقاع والخطّاف بالأرقام: طاقة الفريم، أول كابشن، عدد الكابشنات. |  | عايز أرقام الإيقاع بدون البوابة الكاملة | اختياري |
 | [`skills/success-factors/SKILL.md`](skills/success-factors/SKILL.md) | مية عامل بينجحوا الشورت، كل واحد قاعدة وفحص، وتقييم بالمجموعات. |  | وقت التخطيط وقبل التسليم | اختياري |
 | [`skills/virality-and-algorithm/SKILL.md`](skills/virality-and-algorithm/SKILL.md) | الناقد: بيقرأ الفيلم النهائى على أنماط مقاسة من فيديوهات فوق ١٣ مليون، ويقدر يرفضه. |  | بعد البوابة الفنية وقبل التغليف | اختياري |
+| [`build/exemptions/tunnels1.exemption.json`](build/exemptions/tunnels1.exemption.json) | إعفاء مسمّى بمثابة سبيك مكتوب: بيقول ليه مفيش فيديو مصدر، وبيثبّت السبيك بالـsha256، وبيحدد الفحوص اللى بتتحول للسبيك. البوابة بترفض الإعفاء القديم أو السبيك المعدّل. |  | فيلم مبني على سبيك مكتوب مش على فيديو مقاس | **إلزامي** |
 
 ## ٧. بعد الفيلم
 
@@ -176,6 +178,8 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | `skills/frame-layout/SKILL.md` | skills/drawing-and-colour/SKILL.md | drawing-and-colour owns the faces and the mass; frame-layout owns where words sit and how big they get | type scale and body weight were being traded against each other with no rule to arbitrate |
 | `skills/2d-documentary/SKILL.md` | skills/scene-description/SKILL.md | this skill for the documentary lane's beat table and angle list; scene-description for the vertical lane's shot spec | the two lanes have different frame sizes, cameras and gates, and one table for both would hide which rule applies |
 | `engine/2d-documentary/` | build/studio.py | studio.py for the vertical lane's panels and figures; this engine for 3D sets and a floating camera | two different rigs on purpose: a flat panel film and a filmed 3D set do not share geometry |
+| `build/tunnels1.py` | build-cmplib-py | build-cmplib-py | cmplib owns the cast and the drawing; this file owns this film's choreography |
+| `build/exemptions/tunnels1.exemption.json` | gate-py | gate-py | the gate owns the verdict; the exemption document is the evidence it validates |
 
 ## ثغرات معروفة
 

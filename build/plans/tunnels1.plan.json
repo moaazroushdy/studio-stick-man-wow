@@ -1,0 +1,109 @@
+{
+ "film": "tunnels1",
+ "lane": "comparison",
+ "reference": {
+  "kind": "written_spec",
+  "path": "build/specs/tunnels1.spec.json",
+  "sha256": "abb0d3e79d4d1e1c53a61d4d558ed43e0917f3eef75e3806ba17f3b1e9355ebb",
+  "owner_words_at": "2026-12-12T03:02"
+ },
+ "source_video": {},
+ "what_is_ours": "Our own four tunnels, our own miner, our own pick, our own synthesised synthwave bed: the written spec supplies the four-way comparison and the beats, and nothing here is copied from a measured video because there is none.",
+ "idea": "Four miners, the same rock, the same diamonds: only the rate and the decision differ, and the diamonds were always reachable.",
+ "hook": "Frame 0: four tunnels already lit, three picks already moving, one figure coiled with the pick cocked and not moving at all.",
+ "cited": [
+  "story-and-hook/L17",
+  "story-and-hook/L27",
+  "story-and-hook/L21",
+  "edit-and-rhythm/L16",
+  "edit-and-rhythm/L15",
+  "movement-and-animation/L1",
+  "drawing-and-colour/L2",
+  "drawing-and-colour/L3"
+ ],
+ "cited_rules": [
+  {
+   "id": "story-and-hook/L17",
+   "skill": "story-and-hook",
+   "discipline": "script",
+   "text": "Comparison film: put both answers in one frame with a label and a counter per panel so the comparison needs no cut; 2 cuts in 14.0 s, verdicts at 75% and 93%, the question to the viewer at 97%.",
+   "source": "EmFCKBm33CU",
+   "views": "32910 views"
+  },
+  {
+   "id": "story-and-hook/L27",
+   "skill": "story-and-hook",
+   "discipline": "staging",
+   "text": "Keep seam text clear of progress bars, keep panel labels clear of props and UI bottom 15%, and place the Overthinker facing left toward his board with his back turned on the untouched right-side stone so zero props overlap.",
+   "source": "jpj3u8o8pv0",
+   "views": "13932201 views"
+  },
+  {
+   "id": "story-and-hook/L21",
+   "skill": "story-and-hook",
+   "discipline": "script",
+   "text": "All 5 films in this channel end on a written verdict of three lines or fewer, and 4 of 5 hold a label or a question at the top of frame through the body; a silent last image is not used once.",
+   "source": "7owqvI9foy4",
+   "views": "471635 views"
+  },
+  {
+   "id": "edit-and-rhythm/L16",
+   "skill": "edit-and-rhythm",
+   "discipline": "edit",
+   "text": "A comparison film needs no cut at all when a counter does the changing: 0 hard cuts in 25.0 s at 13,911,048 views, against 63 cuts in 35.0 s at 471,635 views in the same channel.",
+   "source": "jpj3u8o8pv0",
+   "views": "13911048 views"
+  },
+  {
+   "id": "edit-and-rhythm/L15",
+   "skill": "edit-and-rhythm",
+   "discipline": "edit",
+   "text": "A hold longer than 3 s needs a text change to carry it: 20.9 s with no hard cut (22.2 to 43.1 s) is carried by three beat words on screen, SUCCESS?, OVERTHINKING, STILL STANDING.",
+   "source": "FGbp4MGzWuE",
+   "views": "328746 views"
+  },
+  {
+   "id": "movement-and-animation/L1",
+   "skill": "movement-and-animation",
+   "discipline": "motion",
+   "text": "No cut inside a comparison panel: 2 cuts in 14.0 s and 2 cuts in 33.1 s, so all motion happens inside one continuous shot and both sides of the comparison stay in one glance.",
+   "source": "EmFCKBm33CU",
+   "views": "32910 views"
+  },
+  {
+   "id": "drawing-and-colour/L2",
+   "skill": "drawing-and-colour",
+   "discipline": "staging",
+   "text": "Comparison films hold the same ground band at the same height in both panels and change only the cast's behaviour, so the eye can compare without moving: 2 cuts in 14.0 s (EmFCKBm33CU, 32,910 views) and 2 cuts in 33.1 s (fCuHLv8N8LM, 747,520).",
+   "source": "EmFCKBm33CU",
+   "views": "32,910 views"
+  },
+  {
+   "id": "drawing-and-colour/L3",
+   "skill": "drawing-and-colour",
+   "discipline": "muted",
+   "text": "Near-black stage with one red accent and one white cast still measures 5.2 to 11.2 contrast, so the film reads muted with no ground band drawn at all (74-97% of the frame near black).",
+   "source": "FGbp4MGzWuE",
+   "views": "328,746 views"
+  }
+ ],
+ "library": {
+  "path": "skills/rules.json",
+  "rules_sha256": "fd1aea26e7cf7b1fc5f30a7e96f1a24938a8c0d981aa04d7d718c232e90b42be",
+  "version": "2026-12-12.1",
+  "rule_count": 244
+ },
+ "created_at": "2026-12-12 03:52",
+ "panels": {
+  "count": 4,
+  "layout": "stacked"
+ },
+ "hard_cuts": 0,
+ "state_changes": 10,
+ "details": {
+  "environmental_pressure": "Four identical tunnels of solid rock; the face only opens for the one who keeps hitting it",
+  "micro_action": "Pick cocked back with a tension tremor, chips and boulders off every strike, blood mist, dust drifting",
+  "motif": "The same pickaxe, the same face, the same distance: only the rate and the decision differ",
+  "final_image": "A red-outlined figure holding a glowing diamond over a floor of diamonds"
+ }
+}

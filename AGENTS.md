@@ -69,6 +69,41 @@ One artifact, one owner. Two writers on one file is the most expensive mistake i
 
 Read the refusal, not the summary. `gate.py` names the check and the file it failed against. `build/motion_qa.py` names the joint. `build/density_check.py` names the axis. The gap between our films and their sources is measured in `skills/art-direction/GAP-STUDY.md`; the current guarantee is the top entry of `skills/CHANGELOG.md`.
 
-## 7. Where the rest is
+## 7. When there is no source video: the written-spec exemption
+
+A film built to the owner's written spec instead of a measured video has no profile, and the gate
+does not invent one: a profile is a measurement of a video, and there is no video. `gate.py
+--exemption <doc>` (or `<mp4>.exemption.json` beside the film) takes a named exemption document
+that stands in for the missing profile, and the document has to earn it:
+
+- `name`, `reason` (a sentence, not a label), and `derived_from`: `kind: written_spec`, the spec's
+  path and its sha256. A spec edited after the exemption was written voids the exemption, and the
+  gate says so instead of carrying on.
+- `exempts`: one entry per check, each with `why`, `would_need` and `substitute`. A check may only
+  be covered if it is asked of a source profile (`EXEMPTIBLE` in `gate.py`). Anything measurable off
+  the encoded file - loudness, clipping, letterbox, freezes, contrast, the UI band, label overlaps,
+  the rig audit, the spec contract - cannot be exempted, by construction.
+- Every covered check is **replaced, not removed**: runtime against the spec's `duration_s`, the
+  panels counted off the encoded frame, every `state_changes` entry looked for in the pixels, the
+  header read from the draw log, the payoff read as a luma jump in its own panel. Those print
+  `EXEMPT-PASS`.
+- The verdict is `EXEMPTED (spec-derived, not a source-parity pass)` and the exit code is 3. Exit 0
+  keeps one meaning: measured against a source and passed.
+- A stale exemption - one naming a check the run did not produce - is a refusal.
+
+The record of a run sits in the gate's JSON under `exemption`: the document, its name, the spec and
+its sha256, what it replaced and what replaced it. First user: `build/tunnels1.py`, with
+`build/exemptions/tunnels1.exemption.json` over `build/specs/tunnels1.spec.json`.
+
+## 8. One known limit of the four-panel lane, with its number
+
+`gate.safe_bottom_pct` is 15% and story-and-hook/L27 asks for panel labels clear of the UI bottom
+15%, so in a frame cut into four equal bands the lowest bright subject has to sit above y=1632. In
+`build/tunnels1.py` that puts the figures at 190 px inside a 408 px band, standing on a floor line
+300 px down their panel, with the bottom 192 px of the frame a dark foreground floor. Bigger figures
+in that layout need either five bands or content under the platform UI, and that is the owner's
+call, not the studio's. Do not raise the figures by lowering the band rule.
+
+## 9. Where the rest is
 
 `INDEX.json` is the full list: every entry with what it does, its inputs, its outputs, when to use it and when not, and which one wins where two overlap. `INDEX.md` is the same map for a person, in English; `INDEX.ar.md` in Arabic. `AGENT_PLAYBOOK.md` is the engineering memory behind the rules.

@@ -886,14 +886,14 @@
    "status": "mandatory",
    "file": "gate.py",
    "en": {
-    "what": "The film's judge. 31 measured checks on the encoded file against its plan, its build script and its source: geometry, captions, loudness, motion parity, spec contract. Exits non-zero and prints REFUSED.",
-    "inputs": "--mp4, --source, --plan",
+    "what": "The film's judge. 31 measured checks on the encoded file against its plan, its build script and its source: geometry, captions, loudness, motion parity, spec contract. A film with no source video runs --exemption <doc>, a named written-spec exemption pinned by sha256 that replaces the missing profile with the spec and re-asks every covered check of it; the verdict is then EXEMPTED and the exit code 3. Prints REFUSED and exits 1 on a fail.",
+    "inputs": "--mp4, --source, --plan, --exemption",
     "outputs": "a verdict, a gate json",
     "when": "after the render and the motion audit",
     "not": "to be talked out of a film: if a rule is wrong, change the rule in writing"
    },
    "ar": {
-    "what": "قاضى الفيلم: ٣١ فحص مقاس على الملف المرمّز. بيطلع REFUSED وكود فشل.",
+    "what": "قاضى الفيلم: ٣١ فحص مقاس على الملف المرمّز. الفيلم اللى ملوش فيديو مصدر بيشتغل بـ--exemption: إعفاء مسمّى ومثبّت بالـsha256 بيحل محل البروفايل الغايب بالسبيك، والحكم بيطلع EXEMPTED بكود ٣، وREFUSED بكود ١ لو فيه فشل.",
     "when": "بعد الرندر وتدقيق الحركة"
    },
    "overlaps": []
@@ -1697,6 +1697,56 @@
      "with": "build/studio.py",
      "winner": "studio.py for the vertical lane's panels and figures; this engine for 3D sets and a floating camera",
      "why": "two different rigs on purpose: a flat panel film and a filmed 3D set do not share geometry"
+    }
+   ]
+  },
+  {
+   "id": "build-tunnels1-py",
+   "stage": "build",
+   "kind": "script",
+   "status": "example",
+   "file": "build/tunnels1.py",
+   "en": {
+    "what": "The four-tunnel film: WHO REACHES THE DIAMONDS? Four equal stacked tunnel panels, one locked-off shot, four miners against the same rock at four different rates, a header that flips at 29 s. Pillow frames from build/studio.py + build/cmplib.py, a synthesised synthwave bed and strike foley in numpy, no narration.",
+    "inputs": "nothing: python3 build/tunnels1.py renders, mixes and writes the contact sheet",
+    "outputs": "out/tunnels1.mp4 + .labels.json + .kinematics.json + _contact.jpg + _LISTEN.md",
+    "when": "a four-way comparison in one locked-off frame, or a worked example of the vertical lane",
+    "not": "for a film with a measured source video: it has none, so it runs the written-spec exemption"
+   },
+   "ar": {
+    "what": "فيلم الأربع أنفاق: أربع لوحات متساوية، كادر واحد ثابت، أربع شخصيات على نفس الصخر بأربع سرعات، وهيدر بيتقلب عند ٢٩ ثانية. رسم Pillow وصوت متولّد بالكود.",
+    "when": "مقارنة رباعية في كادر واحد"
+   },
+   "overlaps": [
+    {
+     "with": "build-cmplib-py",
+     "winner": "build-cmplib-py",
+     "why": "cmplib owns the cast and the drawing; this file owns this film's choreography"
+    }
+   ]
+  },
+  {
+   "id": "build-exemptions",
+   "stage": "verdict",
+   "kind": "document",
+   "status": "mandatory",
+   "file": "build/exemptions/tunnels1.exemption.json",
+   "en": {
+    "what": "A named written-spec exemption: why this film has no source video, the spec it derives from pinned by sha256, and which source-parity checks are re-asked of that spec. gate.py refuses a stale exemption, a spec edited after the fact, and any attempt to exempt a check that can be measured off the file.",
+    "inputs": "build/specs/<film>.spec.json",
+    "outputs": "EXEMPT-PASS checks, an EXEMPTED verdict, exit 3",
+    "when": "a film built to the owner's written spec instead of a measured source video",
+    "not": "a way to skip a check: a way to name the authority that replaces a missing one"
+   },
+   "ar": {
+    "what": "إعفاء مسمّى بمثابة سبيك مكتوب: بيقول ليه مفيش فيديو مصدر، وبيثبّت السبيك بالـsha256، وبيحدد الفحوص اللى بتتحول للسبيك. البوابة بترفض الإعفاء القديم أو السبيك المعدّل.",
+    "when": "فيلم مبني على سبيك مكتوب مش على فيديو مقاس"
+   },
+   "overlaps": [
+    {
+     "with": "gate-py",
+     "winner": "gate-py",
+     "why": "the gate owns the verdict; the exemption document is the evidence it validates"
     }
    ]
   }

@@ -1,0 +1,223 @@
+{
+ "film": "tunnels1",
+ "lane": "comparison",
+ "reference": {
+  "kind": "written_spec",
+  "owner": "the owner's message of 12 December 2026, 03:02",
+  "why": "there is no measured source video for this film: the reference is the written spec the owner dictated, so every parity check that would read profiles/<id>.json reads this file instead (gate.py --exemption build/exemptions/tunnels1.exemption.json)"
+ },
+ "duration_s": 32.0,
+ "fps": 30,
+ "canvas": [
+  1080,
+  1920
+ ],
+ "hard_cuts": 0,
+ "layout": {
+  "header_px": [
+   0,
+   96
+  ],
+  "panels_px": [
+   [
+    96,
+    504
+   ],
+   [
+    504,
+    912
+   ],
+   [
+    912,
+    1320
+   ],
+   [
+    1320,
+    1728
+   ]
+  ],
+  "floor_px": [
+   1728,
+   1920
+  ],
+  "border_px": 5
+ },
+ "panels": {
+  "count": 4,
+  "layout": "stacked",
+  "regions": [
+   "anger",
+   "obsession",
+   "discipline",
+   "motivation"
+  ],
+  "equal_height_px": 408,
+  "ground_y_px": [
+   396,
+   804,
+   1212,
+   1620
+  ]
+ },
+ "header": {
+  "a": "WHO REACHES THE DIAMONDS?",
+  "b": "WHICH ONE ARE YOU?",
+  "flip_s": 29.0,
+  "gold_words": [
+   "DIAMONDS?",
+   "YOU?"
+  ]
+ },
+ "payoff_s": 28.0,
+ "payoff": {
+  "panel": 0,
+  "what": "the wall breaks into a radiant cavern and he lifts the diamond",
+  "measured_as": "mean luma of the ANGER panel rises by at least 8 levels between 26.5 s and 30.0 s"
+ },
+ "state_changes": [
+  {
+   "t": 11.0,
+   "panel": 1,
+   "what": "OBSESSION flashes crimson in burnout"
+  },
+  {
+   "t": 12.4,
+   "panel": 2,
+   "what": "DISCIPLINE goes down on one knee"
+  },
+  {
+   "t": 12.6,
+   "panel": 1,
+   "what": "the burnout breaks and the swing restarts"
+  },
+  {
+   "t": 13.4,
+   "panel": 3,
+   "what": "MOTIVATION drops the pickaxe"
+  },
+  {
+   "t": 13.9,
+   "panel": 3,
+   "what": "MOTIVATION turns left and walks into the shadows"
+  },
+  {
+   "t": 18.0,
+   "panel": 0,
+   "what": "ANGER turns red-outlined and flings the pickaxe behind him"
+  },
+  {
+   "t": 20.4,
+   "panel": 0,
+   "what": "the first bare-fisted punch lands on the rock"
+  },
+  {
+   "t": 27.9,
+   "panel": 0,
+   "what": "the wall breaks open into the cavern"
+  },
+  {
+   "t": 29.0,
+   "panel": -1,
+   "what": "the header flips to WHICH ONE ARE YOU?"
+  },
+  {
+   "t": 29.3,
+   "panel": 0,
+   "what": "he lifts the giant cyan diamond"
+  }
+ ],
+ "details_law": {
+  "environmental_pressure": "Four identical tunnels of solid rock: the face only opens for the one who keeps hitting it, and the diamonds are already inches from the one who stops",
+  "micro_actions": "The pick head cocked back with a 2 px tension tremor, chips and boulders off every strike, blood mist off the knuckles, dust drifting through the chamber, the gems pulsing behind the rock",
+  "micro_action": "The pick head cocked back with a 2 px tension tremor, chips off every strike, dust drifting through the chamber",
+  "motif": "The same pickaxe, the same rock face, the same distance: only the rate and the decision differ between the four panels",
+  "final_image": "A red-outlined figure holding a glowing diamond over a floor of diamonds, beside three tunnels still in the dark"
+ },
+ "motion_carriers": [
+  {
+   "panel": "anger",
+   "t0": 0.0,
+   "t1": 17.0,
+   "what": "held pick with a 2 px tension tremor, breathing hip, grit falling through the chamber from frame 0"
+  },
+  {
+   "panel": "anger",
+   "t0": 17.0,
+   "t1": 28.0,
+   "what": "wind-up, the throw, the charge, punches, chips, boulders, blood mist, growing cracks"
+  },
+  {
+   "panel": "anger",
+   "t0": 28.0,
+   "t1": 32.0,
+   "what": "the cavern blooms, the diamonds pulse, the lift"
+  },
+  {
+   "panel": "obsession",
+   "t0": 0.0,
+   "t1": 11.0,
+   "what": "frantic swing at 0.31 s a cycle"
+  },
+  {
+   "panel": "obsession",
+   "t0": 11.0,
+   "t1": 13.2,
+   "what": "crimson burnout flare with the body shaking"
+  },
+  {
+   "panel": "obsession",
+   "t0": 13.2,
+   "t1": 32.0,
+   "what": "grinding swing at 0.62 s a cycle, chipping inches behind"
+  },
+  {
+   "panel": "discipline",
+   "t0": 0.0,
+   "t1": 12.5,
+   "what": "steady swing at 0.95 s a cycle"
+  },
+  {
+   "panel": "discipline",
+   "t0": 12.4,
+   "t1": 15.0,
+   "what": "down to one knee and back up"
+  },
+  {
+   "panel": "discipline",
+   "t0": 14.9,
+   "t1": 32.0,
+   "what": "steady swing to the last frame"
+  },
+  {
+   "panel": "motivation",
+   "t0": 0.0,
+   "t1": 9.8,
+   "what": "slow swing at 1.6 s a cycle, the gems pulsing behind the face"
+  },
+  {
+   "panel": "motivation",
+   "t0": 9.6,
+   "t1": 13.5,
+   "what": "the pause, the pick resting, the gems still pulsing"
+  },
+  {
+   "panel": "motivation",
+   "t0": 13.4,
+   "t1": 32.0,
+   "what": "the pick drops, he walks left into the shadows, the gems keep pulsing"
+  }
+ ],
+ "counter": {
+  "present": false
+ },
+ "end_card": {
+  "present": false
+ },
+ "rolling_props": [],
+ "audio": {
+  "bed": "synthesised synthwave at 122 BPM",
+  "foley": "one crunch per landed strike, per panel",
+  "narration": "none",
+  "target_lufs": -14.0
+ }
+}

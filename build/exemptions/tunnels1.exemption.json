@@ -1,0 +1,49 @@
+{
+ "name": "written-spec-2026-12-12",
+ "film": "tunnels1",
+ "reason": "This film's reference is the owner's written spec of 12 December 2026, 03:02, not a measured video. There is no source film, so there is no profile to measure parity against, and inventing one would put a number nobody measured next to a film nobody shot. The exemption replaces the missing source profile with that written spec, pinned by sha256: every check it covers is re-asked of the spec and measured on the encoded file, and the gate reports EXEMPTED rather than PASS.",
+ "owner_evidence": "the owner's spec as relayed on 12 December 2026 at 03:02: 9:16 vertical, 32 s, one locked-off shot, four equal stacked tunnel panels, thin dark borders, a bold centred header that flips at 29-32 s, four named tunnels with their beats and lines, a high-energy synthwave bed with rock impacts and a cavern bloom, no narration. The spec transcribed to build/specs/tunnels1.spec.json is the authority this exemption derives from.",
+ "derived_from": {
+  "kind": "written_spec",
+  "path": "build/specs/tunnels1.spec.json",
+  "sha256": "abb0d3e79d4d1e1c53a61d4d558ed43e0917f3eef75e3806ba17f3b1e9355ebb"
+ },
+ "exempts": [
+  {
+   "check": "length matches the source it replicates",
+   "substitute": "length matches the written spec (31.4-32.6s)",
+   "why": "there is no source video whose measured length the runtime could replicate; the spec states 32.0 s",
+   "would_need": "a measured profile for a source video, which does not exist for this film"
+  },
+  {
+   "check": "plan names a proven source video",
+   "substitute": "plan names the written spec it derives from",
+   "why": "AGENTS.md step 2 requires a measured source; the owner's brief replaces it with a written spec, and the plan names that spec by path and sha256",
+   "would_need": "a torn-down source video with a view count, which this film does not reuse"
+  },
+  {
+   "check": "lane comparison: panel layout matches the source",
+   "substitute": "lane comparison: equal stacked panels, counted off the encoded frame",
+   "why": "the source profile's panel count is unavailable; the spec declares four equal stacked panels and the gate counts them off the encoded frame instead",
+   "would_need": "a profile that measured the source's panel count"
+  },
+  {
+   "check": "lane comparison: picture changes match the plan's",
+   "substitute": "lane comparison: every state change the spec declares is visible in the encoded file",
+   "why": "the comparison lane's change-point detector is calibrated on a two-panel film with one moving element; on four simultaneously animated panels its count is not a count of state changes. The spec declares the ten changes and the gate looks for each one in the pixels",
+   "would_need": "a source whose own change points were measured, so a count could be compared to something"
+  },
+  {
+   "check": "lane comparison: the counter carries the argument",
+   "substitute": "lane comparison: the header carries the argument and flips where the spec says",
+   "why": "this film has no counter: the argument is carried by a centred header that flips at 29 s, which the spec declares and the gate reads from the draw log",
+   "would_need": "a counter in the film, which the spec does not ask for"
+  },
+  {
+   "check": "lane comparison: payoff lands where the source's does",
+   "substitute": "lane comparison: the payoff lands where the spec puts it",
+   "why": "the payoff position comes from the spec (28.0 s, the wall breaking into the cavern), not from a measured source's payoff_pct; the gate measures the luma jump in the ANGER panel",
+   "would_need": "a source profile with a measured payoff_pct"
+  }
+ ]
+}

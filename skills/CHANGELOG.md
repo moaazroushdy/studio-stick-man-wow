@@ -1,3 +1,29 @@
+## 2026-12-12 (later) - the written-spec exemption: a missing source profile is named, not faked
+
+**What changed.** `gate.py` gained `--exemption <doc>` (auto-found as `<mp4>.exemption.json`). A
+film whose reference is the owner's written spec instead of a measured video now runs a named
+exemption document instead of a profile nobody has. The document must state the reason, name the
+spec it derives from with a sha256, and may only cover the checks that are asked of a source
+profile (`EXEMPTIBLE`). Every covered check is **re-asked of the spec and measured on the encoded
+file**: runtime against the spec's duration, the panels counted off the frame (four lit faces,
+heights 296/296/296/296, pitch 408/408/408), each declared state change looked for in the pixels,
+the header read from the draw log, the payoff read as a luma jump in its own panel.
+
+**What did not move.** No threshold. No rule. The exempted checks print `EXEMPT-PASS`, the verdict
+reads `EXEMPTED (spec-derived, not a source-parity pass)`, and the gate exits **3**, so 0 still
+means "measured against a source and passed". A stale exemption (one naming a check the run did
+not produce), a spec edited after the exemption was written, and any attempt to exempt a check
+that can be measured off the file are all refusals.
+
+**Why.** The alternative was to invent a profile: a number nobody measured, compared against a
+film nobody shot. That is the exact failure this repo exists to refuse. The exemption keeps the
+question and swaps the authority, in writing, where a reviewer can check it.
+
+**First user.** `build/tunnels1.py` (WHO REACHES THE DIAMONDS?), four equal stacked tunnel panels
+in one locked-off shot, 32.0 s, no source video: 31/31 checks, 6 of them spec-derived, verdict
+EXEMPTED, exit 3. Render cost on this machine: 960 frames at 1080x1920 from Pillow plus the numpy
+mix in 72 s including the mix, the gate in 19 s.
+
 ## 2026-12-12 - plan.md integrated, diff-first: two new skills, two new rules, twelve engine methods
 
 **What changed.** The `plan.md` bundle was diffed file by file against the tree
