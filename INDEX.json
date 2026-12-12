@@ -215,6 +215,25 @@
    "overlaps": []
   },
   {
+   "id": "attention-and-curiosity",
+   "stage": "idea",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/attention-and-curiosity/SKILL.md",
+   "en": {
+    "what": "Why a stranger stops, stays and finishes: curiosity as an information gap, Frame 0 and first-1.5s hook construction, mid-film re-hooks, open loops, payoff timing and loop design, with a per-film gate checklist. Every rule evidence-labelled measured, practitioner or folklore.",
+    "inputs": "the idea and beat sheet, then the rendered film",
+    "outputs": "a hook and re-hook map that passes the attention checklist, or named fixes",
+    "when": "at idea and beat-sheet stage beside story-and-hook, and again as a critic before packaging",
+    "not": "as algorithm data: no threshold here is YouTube-published"
+   },
+   "ar": {
+    "what": "ليه الغريب بيقف ويكمل لآخر الفيديو: الفضول كفجوة معلومات، خطاف أول ثانية ونص، إعادة خطاف في النص، حلقات مفتوحة، وتوقيت المكافأة، مع تشيك ليست لكل فيلم.",
+    "when": "وقت الفكرة وخطة المشاهد، ومرة تانية كناقد قبل التغليف"
+   },
+   "overlaps": []
+  },
+  {
    "id": "creative-script",
    "stage": "idea",
    "kind": "skill",
