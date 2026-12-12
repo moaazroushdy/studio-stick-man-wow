@@ -1,0 +1,62 @@
+{
+ "film": "film_diamonds_ar",
+ "spec_path": "build/specs/film_diamonds_ar.spec.json",
+ "spec_sha256": "02a325e5ef3071a795f2494a86820631d32967f7f1276b000e2fd37a99fd1708",
+ "script_path": "build/film_diamonds.py",
+ "script_sha256": "dc8e611da5dd6c9b8062dcf851c5c4e7d3869827fb1d2883f5ea9e6460ad1e83",
+ "profile_sha256": "14b54c813110728ea4d5601377754d85d83249c86ccc62e76532d7bad90c0a8e",
+ "passed": true,
+ "checks": [
+  {
+   "check": "duration in 10..60s (comparison lane)",
+   "pass": true,
+   "detail": "32.0s"
+  },
+  {
+   "check": "canvas 1080x1920",
+   "pass": true,
+   "detail": "[1080, 1920]"
+  },
+  {
+   "check": "Details Law & Final Image Rule",
+   "pass": true,
+   "detail": "all 4 concrete visual anchors present"
+  },
+  {
+   "check": "profile length parity",
+   "pass": true,
+   "detail": "spec=32.0s vs source=32.0s"
+  },
+  {
+   "check": "hard cuts parity",
+   "pass": true,
+   "detail": "spec=0 vs source=0"
+  },
+  {
+   "check": "panel layout parity",
+   "pass": true,
+   "detail": "spec=4/stacked vs source=4/stacked"
+  },
+  {
+   "check": "payoff timing parity",
+   "pass": true,
+   "detail": "spec=87.5% vs source=87.5%"
+  },
+  {
+   "check": "end card parity",
+   "pass": true,
+   "detail": "spec=False vs source=False"
+  },
+  {
+   "check": "per-panel continuous motion carriers",
+   "pass": true,
+   "detail": "100% coverage across ['anger', 'obsession', 'discipline', 'motivation'] for 0..32.0s"
+  },
+  {
+   "check": "script syntax & studio API signatures",
+   "pass": true,
+   "detail": "film_diamonds.py AST & kwargs clean"
+  }
+ ],
+ "checked_at": "2026-12-12 01:19:54"
+}

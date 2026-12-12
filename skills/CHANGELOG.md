@@ -1,3 +1,20 @@
+## 2026-12-12 (thumbnail v2) - viral-thumbnail-design skill: priority order, contradictions resolved, elite workflow
+
+**What changed.** New skill `skills/viral-thumbnail-design/SKILL.md`, registered in
+`INDEX.json` (stage: after; overlaps marketing-and-distribution, image vs words split
+declared). Built from deep research plus the owner's playbook, then restructured after
+two external reviews: order of work up front (hook + Frame 0, title, custom thumbnail,
+beauty polish), a core 10 rules before the reference sections, one governing safe-zone
+definition (the pixel box; the center 4:5 window is an approximation, not identical),
+one headline-placement rule (phi-anchored; top-center is for lane labels/counters), the
+lane exception to the golden-ratio rule stated once, and element counting that treats
+lane labels/counters as a quiet data layer. VVSA >=70% is relabelled an internal
+target, not evidence. Added: minimum-sample rule for performance conclusions, niche
+variants (motivation vs sales psychology), competitor intelligence, audience
+psychology, a pre-production scoring rubric, and a lessons bloat guard. Every rule
+keeps its evidence label (a/b/c/internal target); Test & Compare stays long-form only,
+Shorts excluded. Seven teardown lessons compile as `viral-thumbnail-design/L1..L7`.
+
 ## 2026-12-12 (later) - the written-spec exemption: a missing source profile is named, not faked
 
 **What changed.** `gate.py` gained `--exemption <doc>` (auto-found as `<mp4>.exemption.json`). A

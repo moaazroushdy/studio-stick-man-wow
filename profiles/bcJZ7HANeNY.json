@@ -1,0 +1,184 @@
+{
+ "id": "bcJZ7HANeNY",
+ "title": "Motivation vs Discipline vs Obsession vs Anger: The Mine",
+ "views": 26152308,
+ "views_measured": "2026-12-12",
+ "likes": 386478,
+ "upload_date": "20261115",
+ "channel": "MindFrame Animation",
+ "measured_from": "/home/hatch/workspace/research/refs/bcJZ7HANeNY.mp4",
+ "profile": {
+  "length_s": 32.0,
+  "native": "608x1080",
+  "hard_cuts": 0,
+  "panels": {
+   "count": 4,
+   "layout": "stacked",
+   "same_stage": true,
+   "seam_y_1080": [
+    545,
+    905,
+    1265
+   ],
+   "panel_y_1080": [
+    [
+     195,
+     535
+    ],
+    [
+     555,
+     895
+    ],
+    [
+     915,
+     1255
+    ],
+    [
+     1275,
+     1615
+    ]
+   ],
+   "note": "Detector reported count 2 with seams [726, 1110]; corrected from frame inspection 2026-12-12 (those ys fall inside panels 2 and 3). The video is 4 stacked tunnel panels; all calibrated_motion numbers are untouched."
+  },
+  "calibrated_motion": {
+   "calibrated_from": "/home/hatch/workspace/research/refs/bcJZ7HANeNY.mp4",
+   "scale_and_filter": "270x480 area+boxblur=1:1 @ 10fps",
+   "motion_energy": 1.503,
+   "min_sec_motion": 0.4,
+   "longest_still_s": 0.0,
+   "first_3s_motion": 1.863,
+   "verdict_window_motion": 1.683,
+   "per_sec_motion": [
+    2.197,
+    1.618,
+    1.774,
+    1.892,
+    1.921,
+    2.099,
+    2.067,
+    1.642,
+    1.342,
+    1.251,
+    1.202,
+    1.22,
+    0.968,
+    1.055,
+    1.289,
+    0.948,
+    1.1,
+    1.459,
+    1.759,
+    1.543,
+    1.618,
+    1.535,
+    1.463,
+    1.445,
+    1.416,
+    1.653,
+    1.616,
+    2.302,
+    2.905,
+    0.854,
+    0.43,
+    0.4
+   ],
+   "panels": {
+    "top": {
+     "motion_energy": 2.023,
+     "longest_still_s": 0.1,
+     "longest_still_at_s": 31.8,
+     "first_3s_motion": 1.898,
+     "verdict_window_motion": 2.857
+    },
+    "seam": {
+     "motion_energy": 1.377,
+     "longest_still_s": 0.5,
+     "longest_still_at_s": 15.7,
+     "first_3s_motion": 1.521,
+     "verdict_window_motion": 1.131
+    },
+    "bottom": {
+     "motion_energy": 1.508,
+     "longest_still_s": 0.0,
+     "longest_still_at_s": 0.0,
+     "first_3s_motion": 2.776,
+     "verdict_window_motion": 0.954
+    }
+   },
+   "moving_share": 0.0312,
+   "excess_energy": 0.838,
+   "moving_share_panels": {
+    "top": 0.0416,
+    "seam": 0.0339,
+    "bottom": 0.0304
+   },
+   "moving_share_per_sec": [
+    0.0479,
+    0.0303,
+    0.0333,
+    0.0361,
+    0.0376,
+    0.0417,
+    0.0418,
+    0.0321,
+    0.0281,
+    0.0232,
+    0.0242,
+    0.0232,
+    0.0196,
+    0.021,
+    0.0261,
+    0.0187,
+    0.0226,
+    0.0305,
+    0.0345,
+    0.0295,
+    0.0348,
+    0.0324,
+    0.0321,
+    0.0308,
+    0.0324,
+    0.0349,
+    0.0361,
+    0.0519,
+    0.0731,
+    0.0188,
+    0.0083,
+    0.0081
+   ],
+   "grain_sigma": 2.986,
+   "grain_thr": 8.96
+  },
+  "shared_counter": {
+   "present": false,
+   "changes": 0,
+   "unit": "none",
+   "range": [
+    0,
+    0
+   ],
+   "visible_from_s": 0.0,
+   "progression_window_s": [
+    0.0,
+    32.0
+   ]
+  },
+  "captions": {
+   "lines": 8
+  },
+  "first_frame": {
+   "text_on_frame_0": true
+  },
+  "payoff_pct": 87.5,
+  "end_card": {
+   "text": "",
+   "present": false
+  },
+  "palette": {
+   "contrast_ratio": [
+    2.5,
+    14.0
+   ]
+  }
+ }
+}

@@ -26,7 +26,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | ٤. البناء | 19 |
 | ٥. المونتاج والصوت | 4 |
 | ٦. الحكم | 13 |
-| ٧. بعد الفيلم | 5 |
+| ٧. بعد الفيلم | 6 |
 | الطاقم والخط | 6 |
 | السجلات والمكتبة | 14 |
 
@@ -131,6 +131,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | الملف | بيعمل إيه | المدخلات ← المخرجات | إمتى وإمتى لأ | الحالة |
 | --- | --- | --- | --- | --- |
 | [`skills/marketing-and-distribution/SKILL.md`](skills/marketing-and-distribution/SKILL.md) | التغليف: العنوان، فريم الثمبنيل، الوصف، الهاشتاج. كل قاعدة مستندة على تيرداون بالـid. |  | بعد المونتاج وقبل أى رفع | **إلزامي** |
+| [`skills/viral-thumbnail-design/SKILL.md`](skills/viral-thumbnail-design/SKILL.md) | تصميم الثمبنيل والتغليف بترتيب أولويات (الهوك وفريم صفر، العنوان، الثمبنيل المخصص، ثم الجمال): ١٠ قواعد أساسية ومرجع مصنّف بالأدلة، اختبارات فجوة الفضول، قاعدة العناصر الثلاثة، صندوق أمان واحد حاكم، خطوط sticker-lift، اختبارات الطابع والأبيض والأسود، حرفة النسبة الذهبية، وقياس صحيح حسب الصيغة (Test & Compare للطويل فقط). |  | قبل كتابة السكربت أو الرندر، ومرة تانية وقت التغليف | **إلزامي** |
 | [`workflows/shorts-systems-2026/SKILL.md`](workflows/shorts-systems-2026/SKILL.md) | اللى بيحصل للشورت بعد الرندر: ست أنظمة، كل واحدة متوسمة إما مؤكدة بمصدر أو كلام بتاعنا، وتلات موديولات مرفوضة فى الآخر. |  | وقت تخطيط التوزيع | اختياري |
 | [`skills/titan-business-growth/SKILL.md`](skills/titan-business-growth/SKILL.md) | بريف بيزنس بيتحوّل لخطة تسويق وخطة فيلم: سوق، عرض، سعر، اعتراضات، سرد، خطّافات، صفحة هبوط. |  | بيزنس محتاج تمركز وعروض مسعّرة | اختياري |
 | [`skills/titan-business-growth/generate.py`](skills/titan-business-growth/generate.py) | بيولّد خطة التسويق من البريف، والـCI بيشغّله بـ--check عشان أى انحراف يفشّل البيلد. |  | البريف اتغيّر | اختياري |
@@ -174,6 +175,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | `skills/creative-script/SKILL.md` | story-and-hook | creative-script للفكرة وصياغتها، وstory-and-hook للبنية والتوقيت | الاتنين بيوصفوا الفكرة فى سطر؛ creative-script شايلة قانون المصدر اللى الخطة والبوابة بيفرضوه، وstory-and-hook شايلة الإيقاع والبيتات. |
 | `skills/depth-texture-3d/SKILL.md` | lighting | depth-texture-3d for layer values and rim light; lighting for the key direction and softness per scene | both touch light on the figure, but depth-texture-3d owns the depth stack and lighting owns the key |
 | `skills/depth-texture-3d/SKILL.md` | colour-and-grade | depth-texture-3d for per-layer saturation; colour-and-grade for the final warm grade and black/white points | layer saturation is set while drawing; the grade is applied after |
+| `skills/viral-thumbnail-design/SKILL.md` | marketing-and-distribution | viral-thumbnail-design for the thumbnail, cover and Frame 0 poster design and audit; marketing-and-distribution for title, description, tags, handle and the package as a whole | both touch packaging, but the image has one owner and the words around it have another |
 | `skills/camera-angles/SKILL.md` | skills/cinematography/SKILL.md | cinematography chooses the angle and the move; camera-angles reads the source's angle, writes it as numbers and holds the render to them | a shot can be well chosen and still be drawn from the wrong side, which is what happened to film10 for three runs |
 | `skills/frame-layout/SKILL.md` | skills/drawing-and-colour/SKILL.md | drawing-and-colour owns the faces and the mass; frame-layout owns where words sit and how big they get | type scale and body weight were being traded against each other with no rule to arbitrate |
 | `skills/2d-documentary/SKILL.md` | skills/scene-description/SKILL.md | this skill for the documentary lane's beat table and angle list; scene-description for the vertical lane's shot spec | the two lanes have different frame sizes, cameras and gates, and one table for both would hide which rule applies |

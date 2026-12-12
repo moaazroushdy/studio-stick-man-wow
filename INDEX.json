@@ -1108,6 +1108,31 @@
    "overlaps": []
   },
   {
+   "id": "viral-thumbnail-design",
+   "stage": "after",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/viral-thumbnail-design/SKILL.md",
+   "en": {
+    "what": "Thumbnail and packaging design with a priority order (hook and Frame 0, title, custom thumbnail, beauty polish), a core 10 rules and evidence-labelled reference: curiosity-gap tests, the 3-element rule, one governing safe-zone pixel box, sticker-lift typography, stamp and grayscale tests, golden-ratio craft, niche variants for motivation and sales psychology, a pre-production scoring rubric, and format-correct measurement (Test & Compare is long-form only; Shorts are excluded).",
+    "inputs": "the cut film, its title, and the niche shelf",
+    "outputs": "the Frame 0 poster, the custom thumbnail, and the audit verdict",
+    "when": "before scripting or rendering, so packaging drives the video; again at packaging time",
+    "not": "for publishing: nothing publishes without his go-ahead"
+   },
+   "ar": {
+    "what": "تصميم الثمبنيل والتغليف بترتيب أولويات (الهوك وفريم صفر، العنوان، الثمبنيل المخصص، ثم الجمال): ١٠ قواعد أساسية ومرجع مصنّف بالأدلة، اختبارات فجوة الفضول، قاعدة العناصر الثلاثة، صندوق أمان واحد حاكم، خطوط sticker-lift، اختبارات الطابع والأبيض والأسود، حرفة النسبة الذهبية، وقياس صحيح حسب الصيغة (Test & Compare للطويل فقط).",
+    "when": "قبل كتابة السكربت أو الرندر، ومرة تانية وقت التغليف"
+   },
+   "overlaps": [
+    {
+     "with": "marketing-and-distribution",
+     "winner": "viral-thumbnail-design for the thumbnail, cover and Frame 0 poster design and audit; marketing-and-distribution for title, description, tags, handle and the package as a whole",
+     "why": "both touch packaging, but the image has one owner and the words around it have another"
+    }
+   ]
+  },
+  {
    "id": "shorts-systems-2026",
    "stage": "after",
    "kind": "workflow",

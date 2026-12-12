@@ -51,6 +51,7 @@ Thresholds are not copied here, because a copy drifts. The authority is `skills/
 | the cut and the sound | `skills/edit-and-rhythm`, `skills/sound-and-music`, `skills/voice-and-captions-sync`, `skills/audio-synthesis-foley` |
 | the verdict | `skills/qa-gate/SKILL.md`, `gate.py`, `build/density_check.py`, `build/score.py` |
 | the packaging | `skills/marketing-and-distribution/SKILL.md` |
+| the thumbnail, cover and Frame 0 poster | `skills/viral-thumbnail-design/SKILL.md` |
 | the crew | `agents/README.md`, `workflows/studio-pipeline/PIPELINE.md`, `workflows/studio-pipeline/GATES.md` |
 
 One artifact, one owner. Two writers on one file is the most expensive mistake in this repo.
