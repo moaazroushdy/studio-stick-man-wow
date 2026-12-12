@@ -31,6 +31,8 @@ export type CharacterProps = {
   mouthOpen: number;
   blink: boolean;
   look: Look;
+  faceless?: boolean;
+  pickaxeAngle?: number | null;
 };
 
 const shadowTex = (() => {
@@ -59,7 +61,16 @@ export const Character: React.FC<CharacterProps> = (p) => {
   const camXZ: [number, number] = [camera.position.x, camera.position.z];
   const {view, mirrored} = chooseView(p.facing, [p.x, p.z], camXZ);
 
-  const key = JSON.stringify([view, p.expression, p.pose, Math.round(p.mouthOpen * 20), p.blink, p.look]);
+  const key = JSON.stringify([
+    view,
+    p.expression,
+    p.pose,
+    Math.round(p.mouthOpen * 20),
+    p.blink,
+    p.look,
+    p.faceless ? 1 : 0,
+    p.pickaxeAngle === null || p.pickaxeAngle === undefined ? 'x' : Math.round(p.pickaxeAngle),
+  ]);
   useMemo(() => {
     if (slot.key === key) return;
     slot.key = key;
@@ -72,6 +83,8 @@ export const Character: React.FC<CharacterProps> = (p) => {
       mouthOpen: p.mouthOpen,
       blink: p.blink,
       look: p.look,
+      faceless: p.faceless,
+      pickaxeAngle: p.pickaxeAngle,
     });
     slot.texture.needsUpdate = true;
   }, [key]);

@@ -365,6 +365,13 @@
    "unit": "x",
    "skill": "voice-and-captions-sync",
    "why": "Never speed up spoken voiceover past 1.08x to force fit a visual beat."
+  },
+  {
+   "id": "gate.documentary_spec_reference",
+   "value": true,
+   "unit": "flag",
+   "skill": "2d-documentary",
+   "why": "A film in the 2D documentary lane is gated against its approved written spec instead of a measured source video: in this lane the spec is the reference. This is a named exemption, not a bypass. It derives from the spec's own words - 'The workflow: five steps, seven gates ... Stop at every gate and wait for the user's answer', where the gate is the user's answer on the title, the script, the voice-over, the character sheet and the beat table - and from 'Check before delivering - pull a frame every second or so into a contact sheet and actually look at it', which is the measurement this lane is held to instead of a source profile. It applies to no other lane; a vertical short still needs a measured source it can name."
   }
  ]
 }

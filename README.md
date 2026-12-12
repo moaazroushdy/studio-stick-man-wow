@@ -71,12 +71,12 @@ The live page, at [moaazroushdy.github.io/shorts-studio](https://moaazroushdy.gi
 
 | | |
 |---|---|
-| rules in the library | 244 |
-| thresholds a film has to clear | 49 |
+| rules in the library | 245 |
+| thresholds a film has to clear | 50 |
 | lessons, each tied to the teardown that produced it | 195 |
-| skills | 32 |
+| skills | 33 |
 | library version | 2026-12-12.1 |
-| library content digest | `fd1aea26e7cf` |
+| library content digest | `b5a26a172d2a` |
 | gate | not run in this tree: `python3 studio demo` writes `out/film7_en.gate.json` |
 
 <!-- stats:end -->

@@ -92,3 +92,18 @@ What is wrong with it, so nobody has to find out the hard way:
 - **No black text card, no title card, no dolly-through, no whip-pan, no punch-in.** Those are in the
   spec and not in this engine yet.
 - **The mouths are driven by a placeholder curve, not by audio.** `src/lib/loudness.ts` says so.
+
+## The 32 s four-tunnel film (version A)
+
+`src/film/` is a second composition on the same engine: four stacked 1080x480 tunnels, one locked-off
+camera each, one world. It is the proof that the panels are four views of real 3D space rather than
+four paintings - the chamber is black because it is unlit, the cavern glows because a point light is
+inside it, and the boulders are geometry.
+
+```
+npm run film         # out/diamonds_film.mp4, 1080x1920, 30 fps, 32 s
+npm run score         # out/score.wav, synthesised: no samples
+```
+
+Render it in 100-frame chunks with `--sequence` and join the frames; at 1.15 s per 1080x1920 frame
+the whole film is about 18 minutes on one vCPU with no graphics card.

@@ -19,7 +19,7 @@ export type Expression =
   | 'deadpan'
   | 'panic';
 export type Pose = 'idle' | 'talking' | 'pointing' | 'holding' | 'walking' | 'cheering' | 'shrugging';
-export type HairStyle = 'beanie' | 'side-part' | 'long' | 'bun' | 'hard-hat';
+export type HairStyle = 'beanie' | 'side-part' | 'long' | 'bun' | 'hard-hat' | 'none';
 
 export type Look = {
   skin: string;
@@ -40,6 +40,10 @@ export type PaintOpts = {
   mouthOpen: number;
   blink: boolean;
   look: Look;
+  /** A faceless figure: the spec's white stickman in the tunnel film has no eyes and no mouth. */
+  faceless?: boolean;
+  /** A pickaxe held in the right hand, at this angle in degrees (0 = level, -90 = overhead). */
+  pickaxeAngle?: number | null;
 };
 
 export const CARD_W = 420;
@@ -323,6 +327,10 @@ function drawHair(ctx: CanvasRenderingContext2D, o: PaintOpts): void {
   const style = o.look.style;
   const colour = o.look.hair;
 
+  if (style === 'none') {
+    return;
+  }
+
   if (style === 'long') {
     ctx.fillStyle = colour;
     for (const side of [-1, 1] as const) {
@@ -581,6 +589,46 @@ function drawFace(ctx: CanvasRenderingContext2D, o: PaintOpts): void {
   }
 }
 
+function drawPickaxe(ctx: CanvasRenderingContext2D, o: PaintOpts): void {
+  if (o.pickaxeAngle === null || o.pickaxeAngle === undefined) {
+    return;
+  }
+  const gripX = CX + 58;
+  const gripY = 268;
+  const a = (o.pickaxeAngle * Math.PI) / 180;
+  const len = 150;
+  const tipX = gripX + Math.cos(a) * len;
+  const tipY = gripY + Math.sin(a) * len;
+
+  ctx.strokeStyle = '#6E4726';
+  ctx.lineWidth = 13;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(gripX, gripY);
+  ctx.lineTo(tipX, tipY);
+  ctx.stroke();
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  // The steel head: a curved bar across the end of the handle.
+  ctx.save();
+  ctx.translate(tipX, tipY);
+  ctx.rotate(a);
+  ctx.beginPath();
+  ctx.moveTo(-9, -52);
+  ctx.quadraticCurveTo(40, -21, 28, 0);
+  ctx.quadraticCurveTo(40, 21, -9, 52);
+  ctx.quadraticCurveTo(3, 0, -9, -52);
+  ctx.closePath();
+  ctx.fillStyle = '#CBD5DB';
+  ctx.fill();
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  ctx.restore();
+}
+
 export function paintCharacter(ctx: CanvasRenderingContext2D, o: PaintOpts): void {
   ctx.save();
   ctx.lineJoin = 'round';
@@ -589,7 +637,10 @@ export function paintCharacter(ctx: CanvasRenderingContext2D, o: PaintOpts): voi
   drawArms(ctx, o);
   drawHead(ctx, o);
   drawHair(ctx, o);
-  drawFace(ctx, o);
+  if (!o.faceless) {
+    drawFace(ctx, o);
+  }
+  drawPickaxe(ctx, o);
   ctx.restore();
 }
 

@@ -8,7 +8,9 @@
     "beat": "node tools/render.mjs Beat01 out/beat01.mp4",
     "sheet": "node tools/still.mjs CharacterSheet out/character-sheet.png",
     "contact": "bash tools/contact-sheet.sh out/beat01.mp4 out/contact-sheet.jpg",
-    "studio": "remotion studio src/index.ts"
+    "studio": "remotion studio src/index.ts",
+    "film": "node tools/render.mjs DiamondsFilm out/diamonds_silent.mp4",
+    "score": "python3 tools/synth_score.py out/score.wav"
   },
   "dependencies": {
     "@react-three/fiber": "8.17.10",
