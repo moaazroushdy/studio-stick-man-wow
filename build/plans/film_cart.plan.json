@@ -1,0 +1,192 @@
+{
+ "film": "film_cart",
+ "source_video": {
+  "id": "WtvBlN9HfLw",
+  "views": "3164394",
+  "structure": "counter comparison: two stacked lanes on one dark stage, 0 hard cuts, frozen counter during the fix, overtake at 74%, verdict HE HAD NO TIME TO SAVE TIME at 85%, hard loop",
+  "in_our_teardowns": true
+ },
+ "what_is_ours": "original animation and synthesized audio, EN+AR versions, depth dust and floor glow on the obsidian stage",
+ "idea": "Two men pull identical crate carts on square wheels; one never stops and mocks the other, who stops to carve his wheels round and rockets past him 745 M to 165 M",
+ "hook": "DISTANCE 6 M vs 6 M: identical square-wheeled carts, one man stops to fix his wheels",
+ "cited": [
+  "story-and-hook/L37",
+  "video-deconstruction/L1",
+  "video-deconstruction/L2",
+  "video-deconstruction/L6",
+  "video-deconstruction/L7",
+  "story-and-hook/L17",
+  "story-and-hook/L22",
+  "edit-and-rhythm/L16",
+  "movement-and-animation/L1",
+  "depth-texture-3d/L1",
+  "depth-texture-3d/L4",
+  "virality-and-algorithm/L4",
+  "virality-and-algorithm/L18",
+  "sound-and-music/L1",
+  "audio-synthesis-foley/L1",
+  "shorts-playbook/L4"
+ ],
+ "cited_rules": [
+  {
+   "id": "story-and-hook/L37",
+   "skill": "story-and-hook",
+   "discipline": "script",
+   "text": "Two-lane counter comparison on one obsidian stage: KEEPS PUSHING vs STOPS TO FIX pull identical crate carts on square wheels, distance counters tied 6 M to 6 M at frame 0, the fixer counter frozen at 30 M for 5 s while he kneels and carves both wheels round under mockery (HA, NO TIME), overtake at 10.0 s (140 M vs 139 M, 74%), verdict HE HAD NO TIME TO SAVE TIME at 11 s, final counters 165 M vs 745 M with the winner off-screen. 0 hard cuts in 13.5 s, motion 3.139 with first 3 s 2.642 and verdict window 2.184, longest still 0.0 s, grain sigma 1.476.",
+   "source": "WtvBlN9HfLw",
+   "views": "3164394 views"
+  },
+  {
+   "id": "video-deconstruction/L1",
+   "skill": "video-deconstruction",
+   "discipline": "deconstruct",
+   "text": "A reference analysis is not done until its telemetry lands in artifacts: profile JSON, spec JSON, and plan rule IDs. A number that lives only in prose is not a calibration and the next film cannot be gated against it.",
+   "source": "jpj3u8o8pv0",
+   "views": "13932201 views"
+  },
+  {
+   "id": "video-deconstruction/L2",
+   "skill": "video-deconstruction",
+   "discipline": "story",
+   "text": "The But/Therefore causal chain is the story test: beats joined by \"and then\" are a list the viewer scrolls past, beats joined by \"but\" or \"therefore\" carry a turn. Every beat in the matrix must name the turn it causes.",
+   "source": "jpj3u8o8pv0",
+   "views": "13932201 views"
+  },
+  {
+   "id": "video-deconstruction/L6",
+   "skill": "video-deconstruction",
+   "discipline": "motion",
+   "text": "Every panel needs an active motion carrier in 0.0-3.0s, in holds, and in the verdict window. A panel that goes static while the other works is dead air, and the analysis must name its carrier per panel per window.",
+   "source": "jpj3u8o8pv0",
+   "views": "13932201 views"
+  },
+  {
+   "id": "video-deconstruction/L7",
+   "skill": "video-deconstruction",
+   "discipline": "text",
+   "text": "Verbatim text is telemetry: exact string, emphasis color, screen coordinates inside the UI-safe zone, and in/out times. A paraphrased line cannot be drawn and cannot be checked.",
+   "source": "EmFCKBm33CU",
+   "views": "323054 views"
+  },
+  {
+   "id": "story-and-hook/L17",
+   "skill": "story-and-hook",
+   "discipline": "script",
+   "text": "Comparison film: put both answers in one frame with a label and a counter per panel so the comparison needs no cut; 2 cuts in 14.0 s, verdicts at 75% and 93%, the question to the viewer at 97%.",
+   "source": "EmFCKBm33CU",
+   "views": "32910 views"
+  },
+  {
+   "id": "story-and-hook/L22",
+   "skill": "story-and-hook",
+   "discipline": "script",
+   "text": "The counter comparison is the strongest structure measured in this channel: two stacked panels, one stage, a counter above each that changes at least five times (DAY 5-100, TAKES 1-10 against 2, PAIN, effort in millions), and 0 to 2 hard cuts in the whole film.",
+   "source": "jpj3u8o8pv0",
+   "views": "13911048 views"
+  },
+  {
+   "id": "edit-and-rhythm/L16",
+   "skill": "edit-and-rhythm",
+   "discipline": "edit",
+   "text": "A comparison film needs no cut at all when a counter does the changing: 0 hard cuts in 25.0 s at 13,911,048 views, against 63 cuts in 35.0 s at 471,635 views in the same channel.",
+   "source": "jpj3u8o8pv0",
+   "views": "13911048 views"
+  },
+  {
+   "id": "movement-and-animation/L1",
+   "skill": "movement-and-animation",
+   "discipline": "motion",
+   "text": "No cut inside a comparison panel: 2 cuts in 14.0 s and 2 cuts in 33.1 s, so all motion happens inside one continuous shot and both sides of the comparison stay in one glance.",
+   "source": "EmFCKBm33CU",
+   "views": "32910 views"
+  },
+  {
+   "id": "depth-texture-3d/L1",
+   "skill": "depth-texture-3d",
+   "discipline": "depth",
+   "text": "Five depth layers at 1080x1920 — sky, far, mid, action, foreground — each 15% or more apart in grayscale value, foreground darkest and 180px below the feet line, never covering action.",
+   "source": "EmFCKBm33CU",
+   "views": "323054 views"
+  },
+  {
+   "id": "depth-texture-3d/L4",
+   "skill": "depth-texture-3d",
+   "discipline": "figure",
+   "text": "Back limbs 35-40% darker than front limbs, a warm 3px rim light on the sun side only, and an elongated cast shadow plus a dark contact shadow under the feet.",
+   "source": "EmFCKBm33CU",
+   "views": "323054 views"
+  },
+  {
+   "id": "virality-and-algorithm/L4",
+   "skill": "virality-and-algorithm",
+   "discipline": "virality",
+   "text": "Counter comparison with visible physical transformation and zero cuts holds muted strangers across borders, delivering payoff at 80-86% before blurring into the end card.",
+   "source": "jpj3u8o8pv0",
+   "views": "13932201 views"
+  },
+  {
+   "id": "virality-and-algorithm/L18",
+   "skill": "virality-and-algorithm",
+   "discipline": "virality",
+   "text": "Frame 0 must read in under 1s muted, the payoff must land before attention drops, re-hook every 5-8s, end on the payoff or loop to Frame 0, and no dead frames after the payoff, because loops do not count as Engaged Views.",
+   "source": "Metricool-2026",
+   "views": "799718 videos"
+  },
+  {
+   "id": "sound-and-music/L1",
+   "skill": "sound-and-music",
+   "discipline": "sound",
+   "text": "Maintain consistent bed energy under pacing, carving space before payoff transitions rather than letting competing tracks clash.",
+   "source": "AgsHs9AnKvk",
+   "views": "36M views"
+  },
+  {
+   "id": "audio-synthesis-foley/L1",
+   "skill": "audio-synthesis-foley",
+   "discipline": "sound",
+   "text": "Sync rhythmic musical pulse and contact foley directly to picture beats while ducking before payoff transitions, normalizing final output to -14 LUFS without clipping.",
+   "source": "AgsHs9AnKvk",
+   "views": "36485928 views"
+  },
+  {
+   "id": "shorts-playbook/L4",
+   "skill": "shorts-playbook",
+   "discipline": "story-and-hook",
+   "text": "Frame 1 carries three triggers at once: a visual pattern interrupt, an in-media-res curiosity gap, and a 3-5 word safe-zone caption at 5th-grade reading level; no preamble, no greeting, no title card.",
+   "source": "shorts-playbook",
+   "views": "2026-12-11"
+  }
+ ],
+ "library": {
+  "path": "skills/rules.json",
+  "rules_sha256": "c5f160e8bb95d7c30ec594b2da033712770db5fd041bc45073c02bb4e9204f96",
+  "rules_file_sha256": "460c03ca2d0c06d61b7578c5d7651e9706f4e1739244d3799fddfd65821747f4",
+  "version": "2026-12-12.1",
+  "inputs_sha256": "988eddccc392b599b3d3aadf245d0b6d3fead7431cd0f82f4b03fa05d6132e1b",
+  "rule_count": 288
+ },
+ "created_at": "2026-12-12 11:40:49",
+ "first_payoff": {
+  "t_s": 3.0,
+  "what": "mockery HA begins while fixer carves front wheel"
+ },
+ "closing_question": {
+  "where": "pinned_comment",
+  "text": "Which one are you — still pushing, or stopping to fix? 👇"
+ },
+ "frame1": {
+  "counters_from_frame1": true
+ },
+ "details": {
+  "environmental_pressure": "Square diamond wheels clunking against glossy obsidian stage floor in both lanes",
+  "micro_action": "Cart jolts each step, kneeling hands chip wheel corners with sparks, counter frozen 30 M, speed-dust trail after launch",
+  "motif": "Glossy floor reflection under both ground lines, distance counters as judge, dust trail in empty lane"
+ },
+ "lane": "comparison",
+ "panels": {
+  "count": 2,
+  "layout": "stacked"
+ },
+ "state_changes": 12,
+ "hard_cuts": 0
+}

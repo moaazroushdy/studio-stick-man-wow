@@ -1,0 +1,100 @@
+{
+ "id": "WtvBlN9HfLw",
+ "title": "WtvBlN9HfLw",
+ "views": 3164394,
+ "measured_from": "/home/hatch/workspace/research/refs/WtvBlN9HfLw.mp4",
+ "profile": {
+  "length_s": 13.5,
+  "native": "608x1080",
+  "hard_cuts": 1,
+  "panels": {
+   "count": 2,
+   "layout": "stacked",
+   "same_stage": true,
+   "seam_y_1080": [
+    840,
+    1110
+   ]
+  },
+  "calibrated_motion": {
+   "calibrated_from": "/home/hatch/workspace/research/refs/WtvBlN9HfLw.mp4",
+   "scale_and_filter": "270x480 area+boxblur=1:1 @ 10fps",
+   "motion_energy": 3.139,
+   "min_sec_motion": 1.131,
+   "longest_still_s": 0.0,
+   "first_3s_motion": 2.642,
+   "verdict_window_motion": 2.184,
+   "per_sec_motion": [
+    2.276,
+    2.739,
+    2.912,
+    1.919,
+    3.008,
+    2.977,
+    3.843,
+    3.432,
+    2.373,
+    1.979,
+    6.555,
+    1.131,
+    2.887,
+    10.092
+   ],
+   "panels": {
+    "top": {
+     "motion_energy": 2.5,
+     "longest_still_s": 0.0,
+     "longest_still_at_s": 0.0,
+     "first_3s_motion": 2.128,
+     "verdict_window_motion": 3.213
+    },
+    "seam": {
+     "motion_energy": 2.047,
+     "longest_still_s": 0.2,
+     "longest_still_at_s": 0.6,
+     "first_3s_motion": 1.639,
+     "verdict_window_motion": 1.565
+    },
+    "bottom": {
+     "motion_energy": 5.896,
+     "longest_still_s": 1.7,
+     "longest_still_at_s": 11.2,
+     "first_3s_motion": 4.952,
+     "verdict_window_motion": 1.919
+    }
+   },
+   "moving_share": 0.0761,
+   "excess_energy": 2.67,
+   "moving_share_panels": {
+    "top": 0.0723,
+    "seam": 0.0537,
+    "bottom": 0.1248
+   },
+   "moving_share_per_sec": [
+    0.0639,
+    0.0758,
+    0.0623,
+    0.0573,
+    0.0738,
+    0.0777,
+    0.0869,
+    0.085,
+    0.0707,
+    0.073,
+    0.1176,
+    0.034,
+    0.0682,
+    0.183
+   ],
+   "grain_sigma": 1.476,
+   "grain_thr": 4.43
+  },
+  "payoff_pct": 74.0,
+  "shared_counter": true,
+  "counter_changes": 12,
+  "captions": 4,
+  "end_card": false,
+  "hard_cuts_measured": 1
+ },
+ "views_measured": 3164394
+}

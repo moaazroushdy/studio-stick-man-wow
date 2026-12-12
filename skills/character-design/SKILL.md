@@ -46,3 +46,4 @@ When a film uses the dark-stage comparison grammar (`jpj3u8o8pv0`, 13.9M views),
 
 ## Lessons from teardowns
 - [character] Use a faceless 3D-shaded capsule mannequin (dark outline, directional highlight, darker back limbs, oval shoes, IK-pinned hands) instead of thin 1-line cartoon stick figures for dark-stage comparison films. (source: jpj3u8o8pv0, 13932201 views)
+- [character] Trait-roster ensemble: recurring trait characters with known dynamics (Motivation impulsive and quits early, Discipline steady and methodical, Obsession unhinged and breaks its own body to win) so returning viewers read the cast before a word appears; keep each trait's silhouette, color and behavior consistent across films. (source: MindFrame-case-study, pasted by user 2026-12-12; creator-reported evidence b)

@@ -41,6 +41,19 @@ def main():
     ap.add_argument("--source-views", required=True, help="that video's view count, as measured")
     ap.add_argument("--source-structure", default="",
                     help="the idea structure being reused: the turn, the payoff shape")
+    # MindFrame playbook declarations (2026-12-12): gate.py checks these.
+    # Optional here so old plans still build; undeclared is a gate refusal.
+    ap.add_argument("--first-payoff-s", type=float, default=None,
+                    help="second the first payoff/dropout lands (gate: <=5s or <=15%% of runtime)")
+    ap.add_argument("--first-payoff-what", default="",
+                    help="what the first payoff beat is, one line")
+    ap.add_argument("--closing-question", default="",
+                    help="the comment-bait closing question, with its question mark")
+    ap.add_argument("--closing-question-where", default="verdict",
+                    choices=("verdict", "description", "pinned_comment"),
+                    help="where the closing question lives")
+    ap.add_argument("--frame1-counters", action="store_true",
+                    help="counters/trait labels are live from frame 1")
     ap.add_argument("--out", default=PLANS)
     a = ap.parse_args()
 
@@ -150,6 +163,13 @@ def main():
         },
         "created_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
     }
+    if a.first_payoff_s is not None:
+        plan["first_payoff"] = {"t_s": a.first_payoff_s, "what": a.first_payoff_what.strip()}
+    if a.closing_question.strip():
+        plan["closing_question"] = {"where": a.closing_question_where,
+                                    "text": a.closing_question.strip()}
+    if a.frame1_counters:
+        plan["frame1"] = {"counters_from_frame1": True}
     os.makedirs(a.out, exist_ok=True)
     dest = os.path.join(a.out, a.film + ".plan.json")
     # Re-running the plan for a film that already has one must not destroy what the plan does not

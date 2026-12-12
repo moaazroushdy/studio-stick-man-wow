@@ -131,6 +131,10 @@ NEEDED = [
     "gate.stone_rot_min_deg", "gate.stone_rot_rate_deg_s", "gate.stone_turns_min",
     "gate.roll_window_s", "gate.roll_window_dead_deg", "gate.walk_step_span_px",
     "gate.ar_ai_tells_file",
+    # MindFrame playbook checks (2026-12-12, case study evidence b): first payoff,
+    # caption word count, frame-1 counters/labels. Required so they cannot pass vacuously.
+    "gate.first_payoff_max_s", "gate.first_payoff_max_pct",
+    "gate.caption_max_words", "gate.frame1_text_max_s",
 ]
 MISSING = [i for i in NEEDED if i not in RULES]
 if MISSING:
@@ -566,6 +570,74 @@ def main():
         over = [(i + 1, len(c[2])) for i, c in enumerate(caps) if len(c[2]) > T["caption_max_chars"]]
         chk("no caption line absurdly long for one line", not over,
             f"over {T['caption_max_chars']} chars: {over}" if over else f"longest line {max(len(c[2]) for c in caps)} chars")
+
+    # -- MindFrame playbook checks (2026-12-12) --------------------------------
+    # Distilled from a user-pasted case study of @mindframeanim, evidence (b)
+    # creator-reported, not measured by us. Each check names its evidence:
+    # measured off the file where pixels can answer, plan-declared where the
+    # fact is a story decision. Undeclared is a refusal, never a pass.
+    _fp = (plan or {}).get("first_payoff") or {}
+    _fp_t = _fp.get("t_s")
+    _fp_what = str(_fp.get("what") or "").strip()
+    _fp_cap = max(float(T["first_payoff_max_s"]), float(T["first_payoff_max_pct"]) / 100.0 * dur)
+    if _fp_t is None or not _fp_what:
+        chk("first payoff lands early (plan-declared)", False,
+            "plan declares no first_payoff {t_s, what}: the first reward beat is unnamed, "
+            "which is not a pass (declare it in build/plan.py --first-payoff-s/--first-payoff-what)")
+    else:
+        chk(f"first payoff lands early (<= {_fp_cap:.1f}s: max of {T['first_payoff_max_s']}s, "
+            f"{T['first_payoff_max_pct']}% of runtime)",
+            float(_fp_t) <= _fp_cap,
+            f"plan-declared first payoff at {float(_fp_t):g}s: {_fp_what[:70]}")
+
+    if caps:
+        _long_caps = [(i + 1, len(c[2].split()), c[2]) for i, c in enumerate(caps)
+                      if len(c[2].split()) > int(T["caption_max_words"])]
+        chk(f"captions are thoughts, not sentences (<= {int(T['caption_max_words'])} words)",
+            not _long_caps,
+            f"over {int(T['caption_max_words'])} words: {[(i, n) for i, n, _ in _long_caps]} "
+            f"e.g. \"{_long_caps[0][2]}\"" if _long_caps
+            else f"longest parsed caption {max(len(c[2].split()) for c in caps)} words "
+                 f"across {len(caps)} captions parsed from the build source")
+    else:
+        chk(f"captions are thoughts, not sentences (<= {int(T['caption_max_words'])} words)", True,
+            "no captions parsed from the build source: nothing to count (the caption "
+            "schedule check above carries the no-captions verdict)")
+
+    _cq = (plan or {}).get("closing_question") or {}
+    _cq_text = str(_cq.get("text") or "").strip()
+    _cq_where = str(_cq.get("where") or "").strip().lower()
+    _cq_ok = bool(_cq_text) and ("?" in _cq_text or "\u061f" in _cq_text) \
+        and _cq_where in ("verdict", "description", "pinned_comment")
+    chk("closing comment-bait question declared (plan-declared)", _cq_ok,
+        f"{_cq_where}: {_cq_text[:80]}" if _cq_ok else
+        "plan declares no closing_question {where: verdict|description|pinned_comment, "
+        "text with a question mark}: the comment engine is unnamed, which is not a pass")
+
+    _f1_cap = float(T["frame1_text_max_s"])
+    _f1_first = None
+    _lp1 = os.path.splitext(a.mp4)[0] + ".labels.json"
+    if os.path.exists(_lp1):
+        try:
+            with open(_lp1, encoding="utf-8") as fh:
+                for fr in json.load(fh):
+                    if any(it.get("kind") == "text" and it.get("text") for it in fr.get("items", [])):
+                        _f1_first = fr["t"]
+                        break
+        except Exception:
+            _f1_first = None
+    if _f1_first is not None:
+        chk(f"counters/labels live from frame 1 (first text <= {_f1_cap}s, measured)",
+            _f1_first <= _f1_cap,
+            f"first text in the draw log at {_f1_first}s")
+    else:
+        _f1_decl = (plan or {}).get("frame1") or {}
+        _f1_ok = _f1_decl.get("counters_from_frame1") is True or bool(_f1_decl.get("labels"))
+        chk(f"counters/labels live from frame 1 (first text <= {_f1_cap}s)", _f1_ok,
+            "plan-declared frame1 counters/labels (no draw log beside the film to measure)"
+            if _f1_ok else
+            "no draw log to measure and plan declares no frame1 counters/labels: "
+            "frame-1 packaging unmeasured, which is not a pass")
 
     cited = (plan or {}).get("cited") or []
     if plan and not plan_err:

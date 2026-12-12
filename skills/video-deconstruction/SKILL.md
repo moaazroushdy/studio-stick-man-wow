@@ -220,6 +220,36 @@ Present the final response cleanly in these **4 sections**:
      facing (`side profile`, `from behind`, `3/4`, `front`), camera
      motion, lighting/3D textures, and text overlays.
 
+## Creator-playbook lens (added 2026-12-12, MindFrame case study, evidence b)
+
+Beside the 8 modules, name the proven creator rules the reference is
+applying and the second each one fires. The checklist, distilled from a
+user-pasted case study of MindFrame Animation (@mindframeanim) and
+labelled creator-reported (b), not measured by us:
+
+- **One-sentence packaging** (MrBeast): frame 1 explains itself - black
+  stage, white figures, one-word trait labels, one shared obstacle,
+  counters ticking from frame 1.
+- **Compressed retention** (MrBeast): 0-1s immediate delivery, first
+  payoff/dropout by ~5s, mid-film twist on a music beat drop.
+- **Three promises** (Stokes Twins): emotional, topic, structural -
+  all honored, no deviation from the advertised premise.
+- **Zero dialogue** (KIMPRO): body language + live counters +
+  single-word tags; one music track; no language barrier.
+- **One-second gamification** (Alejo Igoa): viewer picks a side in
+  second 1 and stays to verify the prediction.
+- **Serialized archetypes** (Alan Chikin Chow): underdog parables with
+  sequels beside the trait races.
+- **Visceral metaphor** (Mark Rober): invisible psychology drawn as
+  physical cost; the lesson disguised as a race.
+- **Comment-bait close** (IShowSpeed rhythm): 2s hook, escalation by
+  ~8s, closing question with an ambiguous winner.
+
+A teardown that copies the picture without naming the mechanism
+produces a replica of one film; naming the mechanism produces a
+format the studio can rotate. Record the lens verdict in the analysis
+and cite the compiled lessons in the plan.
+
 ## Lessons from teardowns
 - [deconstruct] A reference analysis is not done until its telemetry lands in artifacts: profile JSON, spec JSON, and plan rule IDs. A number that lives only in prose is not a calibration and the next film cannot be gated against it. (source: jpj3u8o8pv0, 13932201 views)
 - [story] The But/Therefore causal chain is the story test: beats joined by "and then" are a list the viewer scrolls past, beats joined by "but" or "therefore" carry a turn. Every beat in the matrix must name the turn it causes. (source: jpj3u8o8pv0, 13932201 views)
@@ -229,3 +259,4 @@ Present the final response cleanly in these **4 sections**:
 - [motion] Every panel needs an active motion carrier in 0.0-3.0s, in holds, and in the verdict window. A panel that goes static while the other works is dead air, and the analysis must name its carrier per panel per window. (source: jpj3u8o8pv0, 13932201 views)
 - [text] Verbatim text is telemetry: exact string, emphasis color, screen coordinates inside the UI-safe zone, and in/out times. A paraphrased line cannot be drawn and cannot be checked. (source: EmFCKBm33CU, 323054 views)
 - [prompts] Two reproduction prompts come out of one analysis: a deterministic shorts-studio directive (specs, coordinates, solve_knee_ik, scroll_at, gate, score) and a shot-by-shot AI video generator prompt (facing, camera, light, texture, overlays). One without the other leaves half the reproduction unexecutable. (source: jpj3u8o8pv0, 13932201 views)
+- [deconstruct] Add a creator-playbook lens to every teardown: name which proven creator rule the reference is applying (one-sentence packaging, three promises, zero-dialogue stagecraft, one-second gamification, comment-bait close) and where in the timeline each rule fires, so the reproduction copies the mechanism, not only the picture. (source: MindFrame-case-study, pasted by user 2026-12-12; creator-reported evidence b)

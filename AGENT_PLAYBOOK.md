@@ -102,6 +102,69 @@ Before saying ANY film is finished:
 6. `python3 build/score.py --profile profiles/<id>.json --film out/<film>.mp4 ...` returns `CLEAN`.
 ---
 
+## 5. The MindFrame playbook: packaging, rotation, cadence, funnel (2026-12-12)
+
+Distilled from a user-pasted case study of MindFrame Animation
+(@mindframeanim). Evidence label **(b) creator-reported/observed** -
+its subscriber and view numbers are the case study's claims, not
+measurements of ours. The compiled lessons live in the skills
+(story-and-hook, frame-layout, depth-texture-3d, shorts-playbook,
+marketing-and-distribution, character-design, sound-and-music,
+virality-and-algorithm, creative-script, edit-and-rhythm,
+video-deconstruction); this section is the pipeline order they impose.
+
+**Packaging first, before the plan locks.** Frame 1 must explain the
+film in one sentence: black stage, white figures, one-word trait
+labels, one shared obstacle, counters ticking from frame 1. Title,
+thumbnail/Frame 0 and opening second are one package. If the premise
+needs a second sentence, simplify the premise, not the explanation.
+
+**Three-promises check before render** (plan stage, alongside the
+details law): emotional promise (the stakes the title signals are
+really in the film), topic promise (100% of the runtime inside the
+advertised premise), structural promise (the countdown/elimination
+bracket the viewer expects is delivered cleanly). A film that breaks
+one is re-planned, not rendered.
+
+**Retention shape.** 0-1s immediate delivery, first payoff or dropout
+by ~5s (declared in the plan as `first_payoff`, gated), readable
+2-3s beats, thoughts of 2-6 words with one word red, chapter markers,
+mid-film twist on a music beat drop, closing comment-bait question
+with an ambiguous winner (declared as `closing_question`, gated).
+Zero narration: body language, counters and single-word tags carry
+information; music carries emotion.
+
+**Trait roster.** Motivation, Discipline, Obsession, Anger and kin
+are recurring cast with known dynamics, not new characters per film.
+Keep silhouette, color and behavior consistent so returning viewers
+read the cast in frame 1.
+
+**Format rotation.** Never the exact format back-to-back: rotate arena
+and premise, alternate trait races with standalone underdog parables
+(40-48s serialized moral dramas). Two title lanes: X vs Y matchups
+and tabloid curiosity sentences.
+
+**Cadence and iteration.** Precision over spam: quality cadence
+(case study: median ~1 day apart), not a 2-3/day grind. Flops are
+test runs (Super Mario Effect): re-run variations of proven winners,
+data-first, instead of pivoting away from the engine.
+
+**Funnel, not orphans.** Every film names its next tap: remixed
+challenge, sequel (Pt. 2), or the parable the race audience binges
+next. Hits pull viewers to the channel tab; the catalogue is the
+retention device.
+
+**Gaps we plan around.** A 100%-Shorts catalogue has a monetization
+ceiling - the long-form lane is a later, deliberate step. Minimalist
+stickman formats are cheap to clone; the moat is deeper narrative
+parables plus the channel's balance philosophy, which no clone
+carries. Stakes are drawn as physical cost, never as gore decoration:
+the blood-drop tabloid signal in the case study is rejected for this
+channel - the philosophy touch (virtue between two extremes) is the
+stakes marker instead.
+
+---
+
 ## 6. The crew and the pipeline
 
 Every role in this studio has one prompt and one skill in `agents/<role>/`, and every role hands off

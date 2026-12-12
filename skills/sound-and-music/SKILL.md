@@ -60,3 +60,5 @@ Because automated pipelines cannot hear, measure audio stems numerically:
 ## Lessons from teardowns
 - [sound] Maintain consistent bed energy under pacing, carving space before payoff transitions rather than letting competing tracks clash. (source: AgsHs9AnKvk, 36M views)
 - [sound-and-music] Transcripts are cached as .srt next to the output and reused when newer than the source; an empty cache is deleted and the source is re-transcribed, never trusted. (source: ai-shorts-gen, 2026-12-11)
+- [sound] Put the music beat drop on the turning point: the mid-video twist or time jump lands on a drop, so the ear marks the escalation the eye is watching; a drop anywhere else is decoration. (source: MindFrame-case-study, pasted by user 2026-12-12; creator-reported evidence b)
+- [sound] Zero narration is a distribution feature: body language, live counters and single-word trait tags carry the information and one music track carries the emotion, so the film crosses language borders with no dubbing and no subtitles. (source: MindFrame-case-study, pasted by user 2026-12-12; creator-reported evidence b)

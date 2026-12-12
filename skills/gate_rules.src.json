@@ -372,6 +372,34 @@
    "unit": "flag",
    "skill": "2d-documentary",
    "why": "A film in the 2D documentary lane is gated against its approved written spec instead of a measured source video: in this lane the spec is the reference. This is a named exemption, not a bypass. It derives from the spec's own words - 'The workflow: five steps, seven gates ... Stop at every gate and wait for the user's answer', where the gate is the user's answer on the title, the script, the voice-over, the character sheet and the beat table - and from 'Check before delivering - pull a frame every second or so into a contact sheet and actually look at it', which is the measurement this lane is held to instead of a source profile. It applies to no other lane; a vertical short still needs a measured source it can name."
+  },
+  {
+   "id": "gate.first_payoff_max_s",
+   "value": 5.0,
+   "unit": "s",
+   "skill": "story-and-hook",
+   "why": "MindFrame playbook (case study pasted by user 2026-12-12, evidence b): the first payoff or dropout lands by about 5s, rewarding the viewer before the swipe decision. Plan-declared (first_payoff.t_s + what) because which beat is the payoff is a story fact pixels cannot name; undeclared is a refusal, not a pass."
+  },
+  {
+   "id": "gate.first_payoff_max_pct",
+   "value": 15.0,
+   "unit": "% of runtime",
+   "skill": "story-and-hook",
+   "why": "Proportional reading of the same rule for longer films: first payoff within the first 15% of runtime satisfies the check when 5s would be tighter than the format allows. The gate accepts t_s <= max(5s, 15% of duration)."
+  },
+  {
+   "id": "gate.caption_max_words",
+   "value": 6,
+   "unit": "words",
+   "skill": "story-and-hook",
+   "why": "Internal thoughts are 2-6 words with one word emphasised (MindFrame case study, evidence b). Measured from the caption schedule parsed out of the build source; a caption longer than 6 words is a sentence the muted viewer must read instead of watch."
+  },
+  {
+   "id": "gate.frame1_text_max_s",
+   "value": 0.5,
+   "unit": "s",
+   "skill": "frame-layout",
+   "why": "Counters and trait labels are live from frame 1 (one-sentence packaging, MindFrame case study, evidence b). Measured from the labels draw log when one exists (first text at or before 0.5s); otherwise the plan must declare frame1 counters/labels, and the detail says which evidence decided."
   }
  ]
 }

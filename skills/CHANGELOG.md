@@ -1,3 +1,52 @@
+## 2026-12-12 (MindFrame playbook) - case-study lessons into pipeline, skills and gate
+
+**What changed.** A user-pasted case study of MindFrame Animation
+(@mindframeanim) was distilled into 28 compiled lessons across
+story-and-hook (7), shorts-playbook (6), marketing-and-distribution
+(3), frame-layout (2), sound-and-music (2), virality-and-algorithm
+(2), creative-script (2), depth-texture-3d (1), character-design (1),
+edit-and-rhythm (1) and video-deconstruction (1, plus a
+creator-playbook lens section), one lesson in the custom
+viral-thumbnails skill, and a new AGENT_PLAYBOOK.md section 5
+(packaging first, three-promises check before render, format
+rotation, precision cadence, funnel-not-orphans, trait roster).
+Evidence is labelled (b) creator-reported throughout: the case
+study's subscriber/view numbers are its claims, not our measurements,
+and no lesson presents them as verified.
+
+**Gate.** Four new checks, thresholds in gate_rules.src.json
+(gate.first_payoff_max_s 5.0, gate.first_payoff_max_pct 15.0,
+gate.caption_max_words 6, gate.frame1_text_max_s 0.5), all required
+in gate.py NEEDED so none can pass vacuously:
+- first payoff lands early - plan-declared first_payoff {t_s, what},
+  t_s <= max(5s, 15% of runtime); undeclared refuses.
+- captions are thoughts, not sentences - measured word count over the
+  caption schedule parsed from the build source.
+- closing comment-bait question declared - plan-declared
+  closing_question {where: verdict|description|pinned_comment, text}.
+- counters/labels live from frame 1 - measured first text in the
+  labels draw log when one exists, else plan-declared frame1; the
+  detail names which evidence decided.
+build/plan.py gained optional --first-payoff-s/--first-payoff-what,
+--closing-question/--closing-question-where and --frame1-counters so
+new films declare these at plan time.
+
+**What did not move.** No existing threshold was lowered or removed.
+Every pre-existing plan lacks first_payoff and closing_question
+declarations, so every existing film newly refuses those two checks
+until its plan declares them - that is the honest state, recorded
+here rather than grandfathered. The case study's blood-drop stakes
+signal is rejected for this channel (stakes are physical cost plus
+the balance philosophy, not gore decoration), and its flat-black
+stage is reconciled with depth-texture-3d as a readability floor:
+depth serves the white-on-black silhouette or it comes out.
+
+**Why.** The lessons are the operating system behind the references
+this studio already replicates; leaving them in a pasted document
+would make them taste. Compiled into skills and gated where
+measurable, they bind the next film - starting with the cart film -
+the same way every other rule here binds.
+
 ## 2026-12-12 (thumbnail v2) - viral-thumbnail-design skill: priority order, contradictions resolved, elite workflow
 
 **What changed.** New skill `skills/viral-thumbnail-design/SKILL.md`, registered in
