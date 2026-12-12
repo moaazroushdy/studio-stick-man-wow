@@ -20,7 +20,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | stage | entries |
 | --- | --- |
 | Start here | 6 |
-| 1. The idea and the script | 7 |
+| 1. The idea and the script | 8 |
 | 2. The look | 11 |
 | 3. The motion | 1 |
 | 4. The build | 19 |
@@ -47,6 +47,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | --- | --- | --- | --- | --- |
 | [`skills/studio-standard/SKILL.md`](skills/studio-standard/SKILL.md) | The house bar. The clarity bar in his own words, the five craft standards C1-C5, the ten non-negotiables, the crew table (which role skill to load when), the conflict rules, and the file layout a film is built in. Every other skill defers to it. | none → the bar a film is judged against | first, before any other studio skill. **Not** for: craft detail: it names the role skill to load instead | **mandatory** |
 | [`skills/story-and-hook/SKILL.md`](skills/story-and-hook/SKILL.md) | The writer and first director: the one-line idea, the first-second hook, but/therefore structure, beat timings for 20-60 s, caption line rules, and episode writing for a series. | a measured source and its structure → idea line, hook, beat sheet, caption script | before any asset exists. **Not** for: where the premise comes from: that is creative-script's source law | **mandatory** |
+| [`skills/attention-and-curiosity/SKILL.md`](skills/attention-and-curiosity/SKILL.md) | Why a stranger stops, stays and finishes: curiosity as an information gap, Frame 0 and first-1.5s hook construction, mid-film re-hooks, open loops, payoff timing and loop design, with a per-film gate checklist. Every rule evidence-labelled measured, practitioner or folklore. | the idea and beat sheet, then the rendered film → a hook and re-hook map that passes the attention checklist, or named fixes | at idea and beat-sheet stage beside story-and-hook, and again as a critic before packaging. **Not** for: as algorithm data: no threshold here is YouTube-published | **mandatory** |
 | [`skills/creative-script/SKILL.md`](skills/creative-script/SKILL.md) | Where the premise comes from and how the line is said: the source law (a named, measured video, never an invented premise), the structure table taken from teardowns, and the Egyptian Arabic line. | a torn-down source video id and views → the premise, the structure to reuse, the line | the film is new and has no premise yet. **Not** for: beats, timings and captions: story-and-hook owns those | optional |
 | [`skills/scene-description/SKILL.md`](skills/scene-description/SKILL.md) | The shot spec: one JSON object per shot with every number in frames and every object in coordinates, written before the build file, so nothing is improvised at the keyboard. | the script and the plan → build/specs/<film>.spec.json | after the plan, before the render. **Not** for: prose description: a spec that needs a guess is not finished | **mandatory** |
 | [`skills/studio-standard/references/brand-context.md`](skills/studio-standard/references/brand-context.md) | The standing brief, owned by studio-standard: the two lanes, his bar in his words, what he keeps and what he never gets, and the voice. | none → a brief a film can contradict or obey | before writing a line or choosing a frame. **Not** for: the Arabic tells list, which is separate | **mandatory** |
