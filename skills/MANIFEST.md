@@ -6,21 +6,22 @@ Changelog: `skills/CHANGELOG.md`
 Path: `skills/<name>/SKILL.md`, relative to the repository root. This is the only copy of the skills.
 Every lesson inside carries its source video id and view count. A rule with no source is not a rule.
 
-Manifest generated 2026-12-12 11:47 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
+Manifest generated 2026-12-12 15:58 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
 
-**Library digest: `e025965d54f6de1ab015e3d887a7ea9a3fac27a1e69bd9e673a48dd42ab27b48`**
+**Library digest: `34c42d743630a63e23fdf7dbd3bbaed6e2696af48c58eeb0271424434186921d`**
 
-Digest = sha256 over the sorted `<path> <sha256>` lines of the 90 files below. It changes whenever any file in the library changes. A gate verdict that cites a different digest was gated on a different library.
+Digest = sha256 over the sorted `<path> <sha256>` lines of the 91 files below. It changes whenever any file in the library changes. A gate verdict that cites a different digest was gated on a different library.
 
 Every file in every skill directory is hashed, helper scripts included (`qa-gate/check.py` and anything beside it). Compiled artifacts (`__pycache__/`, `*.pyc`) are skipped.
 
-## Skills (36)
+## Skills (37)
 
 | skill | files | lines | skill sha256 | last changed | what it covers |
 | --- | --- | --- | --- | --- | --- |
 | 2d-documentary | 5 | 879 | `859c59d17533` | 2026-12-12 11:04 | Make a 16:9 stick-figure documentary video in code, start to finish: researched title ideas, length, script, voice-over sync, character sheets, visual |
 | agent-design | 1 | 78 | `f5bf1fb86dea` | 2026-12-11 15:31 | Design the production crew as agents: who owns what artifact, in what order, with what input and output format, and how the work is checked between st |
 | art-direction | 5 | 1148 | `-` | 2026-12-11 22:41 |  |
+| attention-and-curiosity | 1 | 242 | `3c985baf5ed1` | 2026-12-12 15:58 | Why a stranger stops, stays, and finishes a stickman Short: the science of curiosity (information gap), attention mechanics, Frame 0 / first-1.5s hook |
 | audio-synthesis-foley | 1 | 17 | `2926a7c9d828` | 2026-12-11 23:15 | Procedurally synthesize 100% original music beds (pop-funk, synthwave, tense pulse) and material foley (wood creaks, heavy thuds, lightbulb dings, whe |
 | auto-reframe | 1 | 47 | `90452efef226` | 2026-12-11 15:16 | Reframe real footage to 9:16 by tracking the largest face with a smoothed window. Real footage only — code-rendered films are already 9:16 and never p |
 | camera-angles | 1 | 55 | `f292d18562f9` | 2026-12-11 22:41 | Read the camera angle off a source film, write it into the plan as numbers, and refuse a shot whose rendered frame does not match it. Load it before a |
@@ -46,7 +47,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | scene-description | 1 | 85 | `b7df3fb36256` | 2026-12-11 15:31 | The shot spec. Write every shot so a renderer or another person can build it without guessing: what is on screen, where every figure and prop is, the  |
 | shorts-playbook | 1 | 67 | `74c89fc11400` | 2026-12-12 11:46 | The six Shorts modules as one connected assembly line — algorithm gate, hook formula, pacing, engagement, titles/thumbnails, upload strategy — and how |
 | sound-and-music | 3 | 148 | `185dbc856cd0` | 2026-12-12 11:46 | Design the sound of a film: the bed, the foley on every visible action, the silences, and the mix levels. Load it for every film with sound, and when  |
-| story-and-hook | 4 | 283 | `04273bf08656` | 2026-12-12 11:46 | Write the idea, the hook, the beat sheet and the caption script for a short film, and rewrite a film that a viewer did not understand. Load it before  |
+| story-and-hook | 4 | 295 | `2ed1841bc22e` | 2026-12-12 15:58 | Write the idea, the hook, the beat sheet and the caption script for a short film, and rewrite a film that a viewer did not understand. Load it before  |
 | studio-standard | 4 | 211 | `6a433ff986a6` | 2026-12-11 22:41 | The house bar for every video this studio makes, for any topic, length or channel. Load it first, before any other studio skill. It holds the clarity  |
 | success-factors | 3 | 229 | `6160df84f974` | 2026-12-11 15:31 | The hundred factors that make short videos succeed, each written as a rule with the check that proves it. Load it when planning a film and again befor |
 | titan-business-growth | 12 | 2007 | `689604fc43cb` | 2026-12-11 22:41 | Turn a business brief into a marketing plan and the film plan that goes with it. Runs five phases in order - market and business model, offer architec |
@@ -63,7 +64,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | build_rules.py | 114 | `a851c77778bfaa0c8768db8135d2e52f27109a35340e46ea7a196cff58cbdc0a` | 2026-12-11 22:41 |
 | build_manifest.py | 154 | `14d42e70d9e9662e09f646eb294e884fded0d3f97687402e6dbadd37ab44ef98` | 2026-12-11 22:41 |
 | gate_rules.src.json | 405 | `fbb5fc8de22f650f81f84c44a3927e33fa27fb93be2ef27e74baab85ee33ca57` | 2026-12-12 11:47 |
-| rules.json | 2953 | `460c03ca2d0c06d61b7578c5d7651e9706f4e1739244d3799fddfd65821747f4` | 2026-12-12 11:47 |
+| rules.json | 3169 | `e3bc59c4855c272231bbb9a43f05bcfa058c35d5d989a1c973f454135be9e611` | 2026-12-12 15:58 |
 
 ## Every file, with its hash
 
@@ -81,6 +82,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | art-direction/references/proportions.json | 590 | 14365 | `cdcf31be6db96d19c9476154175e004d04583d81a22f7db58f88367fedee810d` | 2026-12-11 22:41 |
 | art-direction/references/proportions.md | 298 | 18460 | `d7e82929a138cfe6689868d1d24a14a072e3f9a5511125363b8c9c3b667d5b00` | 2026-12-11 22:41 |
 | art-direction/references/proportions.svg | 52 | 6437 | `109acc66b022ae6ef9913f40d0f329081a3913fb6528d27be92ebf748d8a0f54` | 2026-12-11 22:41 |
+| attention-and-curiosity/SKILL.md | 242 | 17641 | `3c985baf5ed119d0a0d1d35b738eae98a54c7f1582c00fd5e90031b1e2382c96` | 2026-12-12 15:58 |
 | audio-synthesis-foley/SKILL.md | 17 | 1827 | `2926a7c9d828498bd6dbfd529bcdd6de541cdc7fbb1d2a793f33c8de4f1c7909` | 2026-12-11 23:15 |
 | auto-reframe/SKILL.md | 47 | 4219 | `90452efef226ec95eab8a63c132499183238256328c358980e5e2c897c75aa90` | 2026-12-11 15:16 |
 | build_manifest.py | 154 | 6386 | `14d42e70d9e9662e09f646eb294e884fded0d3f97687402e6dbadd37ab44ef98` | 2026-12-11 22:41 |
@@ -123,13 +125,13 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | qa-gate/references/readability-tests.md | 31 | 1934 | `6ca857506c198489474ce2c7c070f8bbb902ee2a3ba1b48952cb2253b20a338d` | 2026-12-11 15:31 |
 | references/README.md | 35 | 2308 | `ba4aea1b8bb1d1476717b1aa0f0321227ae34a9238714c785bdca65d1aae0f40` | 2026-12-11 22:41 |
 | render-pipeline/SKILL.md | 94 | 4229 | `da0db949324aa871fdea6f29385424b88e0c5f0574743883f71bcccb4ce3c30c` | 2026-12-11 15:31 |
-| rules.json | 2953 | 132695 | `460c03ca2d0c06d61b7578c5d7651e9706f4e1739244d3799fddfd65821747f4` | 2026-12-12 11:47 |
+| rules.json | 3169 | 149176 | `e3bc59c4855c272231bbb9a43f05bcfa058c35d5d989a1c973f454135be9e611` | 2026-12-12 15:58 |
 | scene-description/SKILL.md | 85 | 6938 | `b7df3fb36256584e4cb80b9b78aec67d0a7f6cf27c5255f9501048c0f026e190` | 2026-12-11 15:31 |
 | shorts-playbook/SKILL.md | 67 | 13587 | `74c89fc11400eb1f076d2a625a440f72b2cfe9be234fda48039366f0e54b930d` | 2026-12-12 11:46 |
 | sound-and-music/SKILL.md | 64 | 5688 | `185dbc856cd0a2253b8366dc90940764b13026123cf60c273f655d9016fce457` | 2026-12-12 11:46 |
 | sound-and-music/evals/evals.json | 24 | 1002 | `79e1fb1def6d73fc49eeae0244414f7725265439329533146ec74287e53c866e` | 2026-12-11 15:31 |
 | sound-and-music/references/audio-by-number.md | 60 | 2897 | `a45e32a1f0dd6fb30f673099a4c8c13ad1bfdb0959da2025dd49748f249b5d29` | 2026-12-11 15:31 |
-| story-and-hook/SKILL.md | 173 | 29996 | `04273bf08656c92b90eee9d757650263cb4a80f99c4bb6cb37a951bed3631f11` | 2026-12-12 11:46 |
+| story-and-hook/SKILL.md | 185 | 40758 | `2ed1841bc22ecc04d8714df7341bd95fb11bcf759c7f565c18d790466db0ac5e` | 2026-12-12 15:58 |
 | story-and-hook/evals/evals.json | 24 | 1028 | `52d8367dca855e70a06e538936b145656ccf2b2cdcd1a0033478ec65fd9d0585` | 2026-12-11 15:31 |
 | story-and-hook/references/hooks-and-titles.md | 57 | 2852 | `c3431bedac295cc82bd857e43b76a143bbf4a1c762319f389eb3242ed2000058` | 2026-12-11 15:31 |
 | story-and-hook/references/turn-test.md | 29 | 1689 | `8fb44bc6fc08274906fc5a692cb2cbffe250277613ec64f9dbab3220fcd59aa1` | 2026-12-11 15:31 |
