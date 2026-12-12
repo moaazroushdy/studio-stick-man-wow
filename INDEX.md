@@ -20,10 +20,10 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | stage | entries |
 | --- | --- |
 | Start here | 6 |
-| 1. The idea and the script | 6 |
+| 1. The idea and the script | 7 |
 | 2. The look | 11 |
 | 3. The motion | 1 |
-| 4. The build | 17 |
+| 4. The build | 18 |
 | 5. The cut and the sound | 4 |
 | 6. The verdict | 12 |
 | 7. After the film | 5 |
@@ -51,6 +51,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | [`skills/scene-description/SKILL.md`](skills/scene-description/SKILL.md) | The shot spec: one JSON object per shot with every number in frames and every object in coordinates, written before the build file, so nothing is improvised at the keyboard. | the script and the plan → build/specs/<film>.spec.json | after the plan, before the render. **Not** for: prose description: a spec that needs a guess is not finished | **mandatory** |
 | [`skills/studio-standard/references/brand-context.md`](skills/studio-standard/references/brand-context.md) | The standing brief, owned by studio-standard: the two lanes, his bar in his words, what he keeps and what he never gets, and the voice. | none → a brief a film can contradict or obey | before writing a line or choosing a frame. **Not** for: the Arabic tells list, which is separate | **mandatory** |
 | [`skills/creative-script/references/ar-ai-tells.md`](skills/creative-script/references/ar-ai-tells.md) | The Egyptian Arabic AI-tell blacklist, owned by creative-script, and the machine copy the gate reads (creative-script/references/ar-ai-tells.src.json, named by gate.ar_ai_tells_file). House craft, not teardown evidence, so it is never cited as a numbered lesson. | an Arabic line → a rewrite or a pass | every caption, title and on-screen line. **Not** for: as evidence with a view count | **mandatory** |
+| [`skills/2d-documentary/SKILL.md`](skills/2d-documentary/SKILL.md) | The 16:9 stick-figure documentary lane: five steps, seven gates, the script DNA, 2D cut-out characters in real Three.js 3D sets, the floating camera and the approved angle list, the staging clearances, the effects budgets, and the delivery QA. Split into four references by concern. | a topic, or a script, or a voice-over, depending on where the user arrives → a gated 1920x1080 MP4 in one fixed house style | any documentary, business or news explainer that is not a vertical short. **Not** for: a 9:16 short: that is the vertical lane (skills/story-and-hook, build/film7.py) | optional |
 
 ## 2. The look
 
@@ -95,6 +96,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | [`audio-library/`](audio-library/) | Eight starter sounds and a bed, CC0, generated for this repo, plus aliases.json mapping production paths onto them so a fresh clone renders. | none → sound a new clone can use | rendering without a production library. **Not** for: the production mix: point STUDIO_AUDIO_LIB at the real library | optional |
 | [`fonts/`](fonts/) | Noto Sans Arabic Black/Bold/Regular and DejaVu Sans Bold, with their licence texts. Arabic shaping needs libraqm plus these. | none → type that shapes Arabic correctly | always. **Not** for: to add a fourth family: one family, two weights is the rule | optional |
 | [`build/camera.py`](build/camera.py) | The one camera model: reads the plan's shot and returns the rows the renderer draws from, and measures the same cues back out of a finished frame. | the plan's camera block, a frame → bar/ground/cast rows, figure height, depth scale; measured cues | every film with a camera block, and every check that measures one. **Not** for: choosing the angle | **mandatory** |
+| [`engine/2d-documentary/`](engine/2d-documentary/) | The working Step 5 engine for the documentary lane: Remotion plus @remotion/three, one 3D set, one cut-out rig with four views and nine expressions, one beat, a floating camera, a stage and camera clearance calculator, and the render commands. | src/beats.json → out/beat01.mp4 (1920x1080, 30 fps) and out/character-sheet.png | proving a beat of a documentary before committing the film to it. **Not** for: a vertical short: it renders 16:9 with a floating camera and no panel machinery | optional |
 
 ## 5. The cut and the sound
 
@@ -172,6 +174,8 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | `skills/depth-texture-3d/SKILL.md` | colour-and-grade | depth-texture-3d for per-layer saturation; colour-and-grade for the final warm grade and black/white points | layer saturation is set while drawing; the grade is applied after |
 | `skills/camera-angles/SKILL.md` | skills/cinematography/SKILL.md | cinematography chooses the angle and the move; camera-angles reads the source's angle, writes it as numbers and holds the render to them | a shot can be well chosen and still be drawn from the wrong side, which is what happened to film10 for three runs |
 | `skills/frame-layout/SKILL.md` | skills/drawing-and-colour/SKILL.md | drawing-and-colour owns the faces and the mass; frame-layout owns where words sit and how big they get | type scale and body weight were being traded against each other with no rule to arbitrate |
+| `skills/2d-documentary/SKILL.md` | skills/scene-description/SKILL.md | this skill for the documentary lane's beat table and angle list; scene-description for the vertical lane's shot spec | the two lanes have different frame sizes, cameras and gates, and one table for both would hide which rule applies |
+| `engine/2d-documentary/` | build/studio.py | studio.py for the vertical lane's panels and figures; this engine for 3D sets and a floating camera | two different rigs on purpose: a flat panel film and a filmed 3D set do not share geometry |
 
 ## Known gaps
 

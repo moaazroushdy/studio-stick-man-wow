@@ -20,10 +20,10 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | المرحلة | عدد المداخل |
 | --- | --- |
 | ابدأ من هنا | 6 |
-| ١. الفكرة والنص | 6 |
+| ١. الفكرة والنص | 7 |
 | ٢. الشكل | 11 |
 | ٣. الحركة | 1 |
-| ٤. البناء | 17 |
+| ٤. البناء | 18 |
 | ٥. المونتاج والصوت | 4 |
 | ٦. الحكم | 12 |
 | ٧. بعد الفيلم | 5 |
@@ -51,6 +51,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | [`skills/scene-description/SKILL.md`](skills/scene-description/SKILL.md) | مواصفة اللقطة: JSON لكل لقطة بأرقام بالإطارات وإحداثيات، بتتكتب قبل كود البناء. |  | بعد الخطة وقبل الرندر | **إلزامي** |
 | [`skills/studio-standard/references/brand-context.md`](skills/studio-standard/references/brand-context.md) | البريف الدائم، ملك studio-standard: المسارين، سقفه بكلامه، اللى بيحتفظ بيه واللى عمره ما بياخده، والصوت. |  | قبل أى سطر أو أى فريم | **إلزامي** |
 | [`skills/creative-script/references/ar-ai-tells.md`](skills/creative-script/references/ar-ai-tells.md) | بلاك ليست علامات الذكاء الاصطناعى فى المصرى، ملك creative-script، والنسخة اللى البوابة بتقراها جوه نفس المجلد. |  | كل كابشن وعنوان وسطر على الشاشة | **إلزامي** |
+| [`skills/2d-documentary/SKILL.md`](skills/2d-documentary/SKILL.md) | لين المستندى 16:9: خمس خطوات وسبع بوابات، وحوار الشخصيات المقطوعة 2D جوه مجموعات Three.js 3D حقيقية، وكاميرا عايمة، وقياسات الأمان، وميزانيات المؤثرات، وفحص التسليم. |  | أى فيلم مستندى أو شرح مش رأسي | اختياري |
 
 ## ٢. الشكل
 
@@ -95,6 +96,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | [`audio-library/`](audio-library/) | ٨ أصوات وبيد CC0، وaliases.json بيوصّل مسارات الإنتاج بيها عشان الكلون النضيف يرندر. |  | رندر بدون مكتبة إنتاج | اختياري |
 | [`fonts/`](fonts/) | خطوط نوتو عربى وDejaVu بتراخيصها. تشكيل العربى محتاج libraqm ومعاهم. |  | دايمًا | اختياري |
 | [`build/camera.py`](build/camera.py) | موديل الكاميرا الواحد: يقرا اللقطة من الخطة ويرجّع الصفوف، ويقيس نفس الحاجات من الفريم. |  | أى فيلم له بلوك كاميرا | **إلزامي** |
+| [`engine/2d-documentary/`](engine/2d-documentary/) | محرك الخطوة الخامسة للين المستندى: Remotion و @remotion/three، مجموعة واحدة، وريج شخصية بأربع زوايا وتسع تعبيرات، ومشهد واحد، وكاميرا عايمة، وحاسبة مسافات. |  | لإثبات مشهد قبل تصوير الفيلم كله | اختياري |
 
 ## ٥. المونتاج والصوت
 
@@ -172,6 +174,8 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | `skills/depth-texture-3d/SKILL.md` | colour-and-grade | depth-texture-3d for per-layer saturation; colour-and-grade for the final warm grade and black/white points | layer saturation is set while drawing; the grade is applied after |
 | `skills/camera-angles/SKILL.md` | skills/cinematography/SKILL.md | cinematography chooses the angle and the move; camera-angles reads the source's angle, writes it as numbers and holds the render to them | a shot can be well chosen and still be drawn from the wrong side, which is what happened to film10 for three runs |
 | `skills/frame-layout/SKILL.md` | skills/drawing-and-colour/SKILL.md | drawing-and-colour owns the faces and the mass; frame-layout owns where words sit and how big they get | type scale and body weight were being traded against each other with no rule to arbitrate |
+| `skills/2d-documentary/SKILL.md` | skills/scene-description/SKILL.md | this skill for the documentary lane's beat table and angle list; scene-description for the vertical lane's shot spec | the two lanes have different frame sizes, cameras and gates, and one table for both would hide which rule applies |
+| `engine/2d-documentary/` | build/studio.py | studio.py for the vertical lane's panels and figures; this engine for 3D sets and a floating camera | two different rigs on purpose: a flat panel film and a filmed 3D set do not share geometry |
 
 ## ثغرات معروفة
 

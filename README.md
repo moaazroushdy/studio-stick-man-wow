@@ -170,6 +170,11 @@ python3 -m pip install -r requirements.txt
 python3 studio doctor
 ```
 
+The one exception is the documentary lane. `engine/2d-documentary/` renders 3D sets with Remotion,
+so it needs **Node 20 or newer** and its own `npm install` in that folder; its packages are pinned in
+`engine/2d-documentary/package.json`, not in `requirements.txt`, because they are not Python. The
+vertical pipeline above still needs nothing but Python and ffmpeg.
+
 Fonts and a starter sound set ship in the clone. `fonts/` carries Noto Sans Arabic and DejaVu Sans
 with their licence files; `audio-library/` carries eight synthesised CC0 sounds and a bed. The rig
 prefers a system font when one is installed and falls back to the bundled file when none is, and the

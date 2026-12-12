@@ -1649,6 +1649,56 @@
     "when": "أى فيلم فيه كلام على الشاشة"
    },
    "overlaps": []
+  },
+  {
+   "id": "2d-documentary",
+   "stage": "idea",
+   "kind": "skill",
+   "status": "optional",
+   "file": "skills/2d-documentary/SKILL.md",
+   "en": {
+    "what": "The 16:9 stick-figure documentary lane: five steps, seven gates, the script DNA, 2D cut-out characters in real Three.js 3D sets, the floating camera and the approved angle list, the staging clearances, the effects budgets, and the delivery QA. Split into four references by concern.",
+    "inputs": "a topic, or a script, or a voice-over, depending on where the user arrives",
+    "outputs": "a gated 1920x1080 MP4 in one fixed house style",
+    "when": "any documentary, business or news explainer that is not a vertical short",
+    "not": "for a 9:16 short: that is the vertical lane (skills/story-and-hook, build/film7.py)"
+   },
+   "ar": {
+    "what": "لين المستندى 16:9: خمس خطوات وسبع بوابات، وحوار الشخصيات المقطوعة 2D جوه مجموعات Three.js 3D حقيقية، وكاميرا عايمة، وقياسات الأمان، وميزانيات المؤثرات، وفحص التسليم.",
+    "when": "أى فيلم مستندى أو شرح مش رأسي"
+   },
+   "overlaps": [
+    {
+     "with": "skills/scene-description/SKILL.md",
+     "winner": "this skill for the documentary lane's beat table and angle list; scene-description for the vertical lane's shot spec",
+     "why": "the two lanes have different frame sizes, cameras and gates, and one table for both would hide which rule applies"
+    }
+   ]
+  },
+  {
+   "id": "engine-2d-documentary",
+   "stage": "build",
+   "kind": "script",
+   "status": "optional",
+   "file": "engine/2d-documentary/",
+   "en": {
+    "what": "The working Step 5 engine for the documentary lane: Remotion plus @remotion/three, one 3D set, one cut-out rig with four views and nine expressions, one beat, a floating camera, a stage and camera clearance calculator, and the render commands.",
+    "inputs": "src/beats.json",
+    "outputs": "out/beat01.mp4 (1920x1080, 30 fps) and out/character-sheet.png",
+    "when": "proving a beat of a documentary before committing the film to it",
+    "not": "for a vertical short: it renders 16:9 with a floating camera and no panel machinery"
+   },
+   "ar": {
+    "what": "محرك الخطوة الخامسة للين المستندى: Remotion و @remotion/three، مجموعة واحدة، وريج شخصية بأربع زوايا وتسع تعبيرات، ومشهد واحد، وكاميرا عايمة، وحاسبة مسافات.",
+    "when": "لإثبات مشهد قبل تصوير الفيلم كله"
+   },
+   "overlaps": [
+    {
+     "with": "build/studio.py",
+     "winner": "studio.py for the vertical lane's panels and figures; this engine for 3D sets and a floating camera",
+     "why": "two different rigs on purpose: a flat panel film and a filmed 3D set do not share geometry"
+    }
+   ]
   }
  ],
  "gaps": [

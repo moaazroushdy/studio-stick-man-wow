@@ -1,0 +1,27 @@
+{
+  "name": "2d-documentary-engine",
+  "private": true,
+  "version": "0.1.0",
+  "description": "The Step 5 engine for skills/2d-documentary: 2D cut-out characters inside a real Three.js set, filmed by a floating camera, rendered with Remotion.",
+  "scripts": {
+    "check": "node tools/stage-check.mjs",
+    "beat": "node tools/render.mjs Beat01 out/beat01.mp4",
+    "sheet": "node tools/still.mjs CharacterSheet out/character-sheet.png",
+    "contact": "bash tools/contact-sheet.sh out/beat01.mp4 out/contact-sheet.jpg",
+    "studio": "remotion studio src/index.ts"
+  },
+  "dependencies": {
+    "@react-three/fiber": "8.17.10",
+    "@remotion/cli": "4.0.404",
+    "@remotion/three": "4.0.404",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.404",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "@types/three": "0.170.0",
+    "typescript": "5.6.3"
+  }
+}

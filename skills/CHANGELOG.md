@@ -300,3 +300,15 @@ byte-identical.
 
 **One guard.** The gate raised a TypeError instead of returning a verdict when it was run without
 `--source` and the Arabic-tell list existed. It now fails that check.
+
+## v1.1.13
+
+- **New lane: `skills/2d-documentary`.** The 16:9 stick-figure documentary: five steps, seven gates,
+  the script DNA, 2D cut-out characters inside real Three.js sets, the floating camera and the
+  approved angle list, the staging clearances, the effects budgets, the delivery QA. Split into four
+  references by concern. Two of its systems are marked in the skill as written but not yet tuned on a
+  finished video: the environmental effects system and the Fast pace toolkit.
+- **New engine: `engine/2d-documentary/`.** Remotion plus `@remotion/three`, one set, one rig, one
+  beat, and a stage-clearance calculator that checks every character's distance to a wall and to its
+  neighbours by calculation rather than by eye. It renders a 6 s proof beat; it does not gate a film.
+- The vertical lane is unchanged: this adds a lane beside it, and nothing in the gate moved.
