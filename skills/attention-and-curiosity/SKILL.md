@@ -230,6 +230,32 @@ Post-publish, log stayed-to-watch, average percentage viewed, and the
 retention graph's steepest drop second in the analytics log, and append what
 the numbers proved as a lesson below. Measured beats remembered.
 
+## 7. Update 2026-12-13 (user-supplied revision, merged)
+- **[measured]** First half second: scene gist ~50ms, human figure detected
+  faster than most categories, emotional content outranks raw salience in
+  first fixations (Potter 2008; JOV 2015, as cited in the revision). Rule:
+  Frame 0 = person or live object already in motion, first text within
+  0.5s, first sound is a change not a fade-in (acoustic novelty orienting,
+  Escera 1998).
+- **[measured]** Retention timing: median curve 1.05 at 3s, 0.93 at 5s,
+  0.49 at 10s, below half at 9.9s (Asendify 2026, n=176-183). The big
+  loss is 5-10s: promise made then not advanced. Rule: a visible state
+  change on the promised thing inside every 5-10s window; a caption change
+  is not a state change. Drop-off in the 10-20% runtime window went with
+  ~39% fewer views/day on promise channels (Ribeiro 2026, N=1,734).
+- **[measured]** Gap with edges: curiosity needs a felt, reachable gap
+  (Loewenstein 1994; Golman & Loewenstein); uncertainty then resolution is
+  net positive (Ruan, Hsee & Lu 2018, seven studies); confusion lowers
+  felt value of continuing (Frontiers 2019). Stranger test: if a stranger
+  can state the film's question at the end it was a loop; "I didn't get
+  it" was confusion. Answer before the last 10%, same vocabulary.
+- **[ethics]** Suspense withholds the outcome, a con withholds the premise.
+  Hook promises exactly the delivered payoff; nothing needed to follow
+  may be withheld for effect; no invented real-person loss.
+- Mechanical gate version: first motion <=0.5s, state change inside every
+  7s and inside the 5-10s loss window, counter/label live from frame 1,
+  plus the human stranger test at review.
+
 ## Lessons from teardowns
 - [attention] Curiosity is a deprivation state from a perceived information gap, so Frame 0 must make the contest legible and withhold only the answer, never the question (source: Loewenstein-1994, Psychological Bulletin 116-1)
 - [attention] Curiosity peaks near 50 percent confidence, so rival counters must keep the winner guessable but unsure until late in the film (source: Kang-2009, Psychological Science 20-8)
@@ -240,3 +266,33 @@ the numbers proved as a lesson below. Measured beats remembered.
 - [attention] Hook, Retain, Reward: curiosity is sustained by lists, steps and stories, and an open loop without payoff burns trust and future clicks (source: Hormozi-MoziMedia, Acquisition.com read 2026-12-12)
 - [attention] Variable reward holds checking longer than predictable reward, so deliver the payoff in the promised kind but not exactly as guessed (source: Eyal-Hooked-2014, Hook Model)
 - [measurement] YouTube publishes Shorts signal groups but no weights or thresholds, so any exact stayed-to-watch pass mark is a hypothesis and the channel's own median is the benchmark (source: YouTube-Help, read 2026-12-12)
+- [hook] Frame 0 must contain a person or a live object already in motion: scene gist is available in about 50 ms and a human figure is detected faster than almost any other category, so a static composed poster frame has already lost the reflex race (source: Potter-2008, 50 ms scene gist)
+- [hook] The first fixation is pulled by emotional and human content ahead of raw visual salience, so one person with one readable expression beats a busier frame with more objects (source: JOV-2015, eye-tracking, emotional vs salient)
+- [hook] The first acoustic event must be a change, not a fade: acoustic novelty triggers an involuntary orienting response measurable as MMN and novelty-P3 (source: Escera-1998, ERP review)
+- [hook] The first text lands within 0.5 s and is a question, a number or a claim; a greeting, a channel name or "in this video" is dead time in the only window where the viewer has already decided (source: story-and-hook-L32, 33024038 views)
+- [hook] By 3 s a muted viewer must be able to state the question in one sentence, because the measured median retention curve is still 1.05 at 3 s and 0.93 at 5 s: the three-second hook mostly holds on its own (source: Asendify-2026, 183 Shorts)
+- [hold] The three-second point is not where films die: the median Short first falls below half its audience at 9.9 s (source: Asendify-2026, 176 Shorts)
+- [hold] The single biggest early loss sits between 5 and 10 s, where median retention falls from 0.93 to 0.49, so the ten-second problem is a stalled promise rather than a weak opening (source: Asendify-2026, 183 Shorts)
+- [hold] Drop-off landing in the 10-20% of runtime window is associated with about 39% fewer views per day on promise channels (partial r = -0.28, N = 1,734), while losing viewers in the first moments was associated with more views (source: Ribeiro-2026, 2597 Shorts)
+- [hold] A visible state change must land inside every 5-10 s window and must be on the thing the promise is about; a caption change is not a state change (source: Ribeiro-2026, 2597 Shorts)
+- [hold] Adding 10 s to a Short added about 1 s of average watch time while the share watched fell about 6 points, so length buys almost nothing on its own (source: Asendify-2026, 213 Shorts)
+- [hold] 20-29 s Shorts kept a median 45.0% of their length against 39.1% for 30-39 s, which is why this studio ships 20-40 s films and not longer ones (source: Asendify-2026, 213 Shorts)
+- [curiosity] Curiosity is a response to a felt gap between what is known and what is wanted, and the gap must have edges the viewer can sense, or there is nothing to want (source: Loewenstein-1994, 2700+ citations)
+- [curiosity] The gap has to be reachable: an information gap far outside what the viewer can almost grasp produces no pull, because the utility of the missing knowledge is part of the mechanism (source: Golman-2015, information gap as the driver of curiosity)
+- [curiosity] Creating an uncertainty and then resolving it produces a net positive experience across seven studies, so the resolution is part of the device and not an afterthought (source: Ruan-2018, 7 studies)
+- [curiosity] An unresolved loop is a debt: the viewer who never gets the answer does not remember the tension, they remember being cheated (source: Ruan-2018, 7 studies)
+- [curiosity] Surprise, curiosity and confusion all raise exploration, but confusion also lowers the felt value of continuing, so pace cannot rescue a film whose premise the viewer never had (source: Frontiers-2019, epistemic-emotions)
+- [curiosity] Difficulty can read as novelty and raise interest, or as failure and lower it, depending on whether the viewer believes they can resolve it: the same disfluency is a hook or a wall (source: Sung-2022, fluency studies)
+- [curiosity] The separating test is the question test: a stranger who can state the question at the end was given a loop, a stranger who says "I didn't get what was happening" was given confusion (source: story-and-hook, the idea-in-one-line test)
+- [curiosity] Every film declares its question in the plan and answers it before the last 10% of runtime, in the same vocabulary it was asked in (source: story-and-hook-L1, 40M views)
+- [curiosity] A counter comparison holds a muted stranger because it is a gap with visible edges: two numbers that must diverge, no words needed (source: story-and-hook-L22, 13911048 views)
+- [curiosity] Three parallel counters on one locked stage carry a 50 s story with no narration, because the picture argues the case before the film asks its question in words (source: story-and-hook-L35, 33M views)
+- [stills] A thumbnail should be one person plus one readable element: fixation counts concentrate on the human subject and the headline, and decorative elements are ignored (source: JOV-2015, eye-tracking posters)
+- [text] Readers scan text in an F-shaped pattern, a long first pass, a shorter second, then down the left edge, so the first line and the left edge carry the load (source: NNg-F-pattern, eyetracking)
+- [text] A caption is read in one fixation or not at all: our ceiling is 6 words and the working range is 3-5, and a longer line is a wall the eye skips (source: gate-rules, caption ceiling)
+- [sound] Silence followed by a hit is a stronger attention device than continuous music, because the orienting response answers change and ignores wallpaper (source: Escera-1998, ERP review)
+- [ethics] A hook that promises a payoff the film does not deliver is a trick, and the cost is paid at the moment of the cheat, not later (source: story-and-hook, hook section)
+- [ethics] Suspense withholds the outcome; a con withholds the premise. Withholding a fact the viewer needs in order to follow is not suspense (source: Loewenstein-1994, information gap)
+- [ethics] A real person's real loss is not ours to invent: on the story lane no person, employer, number or outcome may be invented, and the source URL is cited on screen (source: story-lane-rule, 12 Dec 2026)
+- [gate] The mechanical version of this skill is four measured checks plus one human one: first motion inside 0.5 s, a state change inside every 7 s, a state change inside the 5-10 s loss window, and a counter or label live from frame 1; the stranger test stays a review, judged by eye (source: gate-wiring, attention-and-curiosity checks)
+- [hook] Frame 0 in this lane is the hook already on screen or a body already in motion, never a title: the quote film has its hook line up by 0.26 s on a still frame, the handheld film opens on the girl mid-motion, and the street film opens on a hand reaching into an empty street with a kid on a scooter. (source: 2wkZJBU308U, 7,356,671 views; 0JASK0tGhbM 4,123,409; V-yHcgYqV_w 32,150,097 - read on the page 13 Dec 2026)
