@@ -1983,25 +1983,6 @@
     "when": "من الـ brief لحد النشر"
    },
    "overlaps": []
-  },
-  {
-   "id": "evidence-tags",
-   "stage": "idea",
-   "kind": "reference",
-   "status": "mandatory",
-   "file": "skills/studio-standard/references/evidence-tags.md",
-   "en": {
-    "what": "The three evidence marks every rule carries ([مصدر] source, [ممارسة] practice, [فرضية] hypothesis), how they map onto the [measured] and [folklore] marks attention-and-curiosity already uses, the rule that a hypothesis never becomes a gate threshold, and the paragraph about a rule naming what it is a rule about.",
-    "inputs": "none",
-    "outputs": "a mark on every rule, and a registered list of what is not proven",
-    "when": "writing or reviewing any rule, threshold or claim",
-    "not": "for the unproven claims themselves: those are in UNVERIFIED.md"
-   },
-   "ar": {
-    "what": "التلات علامات اللى كل قاعدة بتشيلها، وإزاى بتتحوّل من [measured] و[folklore] اللى فى attention-and-curiosity، وإن الفرضية ما بتبقاش رقم بوابة.",
-    "when": "وقت كتابة أو مراجعة أى قاعدة أو رقم"
-   },
-   "overlaps": []
   }
  ],
  "gaps": [
