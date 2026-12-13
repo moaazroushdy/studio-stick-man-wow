@@ -11,12 +11,12 @@ Execute these exact 7 stages in order:
 
 ```
 1. Deconstruct Source  (skills/video-deconstruction/SKILL.md + build/deconstruct.py + 12+ frames inspected)
-2. Lock Plan           (build/plan.py)
+2. Lock Plan           (build/plan.py + skills/attention-and-curiosity/SKILL.md: declare the one-sentence question, Frame 0 gap, re-hook map, payoff promise)
 3. Author Spec JSON    (build/specs/<film>.spec.json)
 4. Pre-Render Gate     (build/spec_check.py --spec ... --profile ... --script ...)  [MUST PASS]
 5. Render              (build/<film>.py)
 6. Motion & Strip QA   (build/motion_qa.py out/<film>.mp4 --strip + visual strip inspection)
-7. Gate & Score        (gate.py + build/score.py)
+7. Gate & Score        (gate.py + build/score.py + attention-and-curiosity checklist section 6/7 incl. stranger test)
 ```
 
 ---
@@ -91,6 +91,14 @@ When given a reference `.mp4` or teardown/mindframe capture (`data.json` + `shee
 - Frameworks are doctrine, not measurement: no invented market size, competitor price, follower count or revenue projection. Every claim is labelled verified, assumed or hypothesis, and a verified claim carries its URL.
 
 ---
+
+## 3G. Attention & Curiosity (mandatory, every film)
+Load `skills/attention-and-curiosity/SKILL.md` at packaging/plan stage and
+again at gate. Non-negotiables: Frame 0 person/live object in motion, first
+text <=0.5s, question stateable by 3s, visible state change in every 5-10s
+window on the promised thing, counter/label live from frame 1, answer before
+last 10% in the question's vocabulary, stranger test at review. Any No in its
+section 6 checklist is a fix or a written waiver.
 
 ## 4. Mandatory Pre-Render & Post-Render Self-Check Protocol
 Before saying ANY film is finished:
