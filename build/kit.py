@@ -12,7 +12,7 @@ def hud(c, fn, *a, **k):
 def counter(c, value, y=300, label="طلب", color=INK):
     def _d(c):
         s = str(int(value))
-        c.text(540, y, s, size=132, color=color, font=S.F_LAT, maxw=640)
+        c.text(540, y, s, size=132, color=color, font=S.F_LAT, maxw=640, tag="number")
         c.text(540, y+92, label, size=42, color=SUPPORT, font=S.F_ARB)
         c.line([(430, y+142), (650, y+142)], w=5, color=ACCENT, jitter=0.5, seed="cl")
     hud(c, _d)

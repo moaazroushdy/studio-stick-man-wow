@@ -168,6 +168,10 @@ Needs Python 3.10+ and `ffmpeg`/`ffprobe` on the path. Nothing else.
 ```
 python3 -m pip install -r requirements.txt
 python3 studio doctor
+
+**Install the commit hook once per clone:** `git config core.hooksPath .githooks`. It refuses a commit
+that changes a file under `skills/` without regenerating `skills/MANIFEST.md`, which is how this repo
+twice shipped a manifest that did not match its own skills.
 ```
 
 The one exception is the documentary lane. `engine/2d-documentary/` renders 3D sets with Remotion,

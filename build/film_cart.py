@@ -548,6 +548,13 @@ def _render_lowmem(draw_fn, out_path, wav_path, lang):
     if res.returncode != 0:
         raise RuntimeError(f"ffmpeg encode failed: {res.stderr[-2000:]}")
     print(f"{out_path}: {n} frames, {os.path.getsize(out_path) / 1e6:.1f} MB")
+    # This film encodes its own frame sequence instead of going through studio.render(), so the cues
+    # file is written here, from the same draw log, right after the mp4 it describes exists.
+    import cues as _cues
+    _cpath, _creal, _cnull = _cues.write(out_path, lframes, FPS, (W, H))
+    print(f"cues: {_cpath}")
+    print(f"      real: {', '.join(_creal) or 'nothing beyond the file identity'}"
+          f"  |  null: {', '.join(_cnull) or 'none'}")
     return out_path
 
 

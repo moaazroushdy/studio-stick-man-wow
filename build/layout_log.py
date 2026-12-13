@@ -43,14 +43,14 @@ def _install(S):
         item["id"] = prop_id
         self.kin_props.append(item)
 
-    def text(self, x, y, s, size=64, color=S.INK, anchor="mm", font=S.F_AR, maxw=None, cam=True):
+    def text(self, x, y, s, size=64, color=S.INK, anchor="mm", font=S.F_AR, maxw=None, cam=True, tag=""):
         p = _text(self, x, y, s, size=size, color=color, anchor=anchor, font=font, maxw=maxw, cam=cam)
         try:
             px = max(10, int(round(self.cam.l(size) if cam else size)))
             f = S._font(font, px) if hasattr(S, "_font") else ImageFont.truetype(font, px)
             kw = dict(direction="rtl", language="ar") if (getattr(S, "HAS_RAQM", True) and _has_arabic(s)) else {}
             b = self.d.textbbox(p, s, font=f, anchor=anchor, **kw)
-            rec(self, "text", s, b)
+            rec(self, "text", s, b, tag=tag)
         except Exception:
             pass
         return p
@@ -66,10 +66,11 @@ def _install(S):
         return r
 
     def plate(self, x, y, w, h, *a, **k):
+        tag = k.get("tag", "")
         r = _plate(self, x, y, w, h, *a, **k)
         p0 = self.cam.p(x, y)
         p1 = self.cam.p(x + w, y + h)
-        rec(self, "plate", "", (*p0, *p1))
+        rec(self, "plate", "", (*p0, *p1), tag=tag)
         return r
 
     def circle(self, x, y, r, *a, **k):

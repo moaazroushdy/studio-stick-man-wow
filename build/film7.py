@@ -671,6 +671,11 @@ def draw(t, lang="ar"):
     txt = COPY[lang]
     c = S.Canvas(S.Cam(), paper=False)
     c.set_base(_BASE_STAGE)
+    # The two panel regions this film draws into, declared as they are drawn so the cues file can
+    # carry them. Without this the film's cues would say panel_rect: null, and a null that the
+    # render could have known is worse than no cues file at all.
+    c.log_box("panel", "panel", 0, 0, W, SEAM[0])
+    c.log_box("panel", "panel", 0, SEAM[1], W, H - SEAM[1])
 
     draw_doer_panel(c, t, txt)
 

@@ -606,7 +606,7 @@ class Canvas:
             self.line([(x1, y1), (x1 - head * math.cos(a - 0.5 * s), y1 - head * math.sin(a - 0.5 * s))],
                       w=w, color=color, jitter=0, seed=seed + 1)
 
-    def text(self, x, y, s, size=64, color=INK, anchor="mm", font=F_AR, maxw=None, cam=True):
+    def text(self, x, y, s, size=64, color=INK, anchor="mm", font=F_AR, maxw=None, cam=True, tag=""):
         use_rtl = HAS_RAQM and has_arabic(s)
         kw = dict(direction="rtl", language="ar") if use_rtl else {}
         if maxw:
@@ -627,7 +627,7 @@ class Canvas:
         kw = dict(direction="rtl", language="ar") if (HAS_RAQM and has_arabic(s)) else {}
         return self.d.textlength(_shape_ar(s), font=f, **kw) / self.cam.z
 
-    def plate(self, x, y, w, h, color=INK, r=26, alpha=235):
+    def plate(self, x, y, w, h, color=INK, r=26, alpha=235, tag=""):
         p0 = self.cam.p(x, y)
         p1 = self.cam.p(x + w, y + h)
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -1092,11 +1092,12 @@ def caption(c, line, em=None, alpha=1.0, y=CAP_Y, size=62, wmax=920, font=F_AR, 
     sp = c.textw("ا ا", size, font) - 2 * c.textw("ا", size, font)
     pad = 38
     yy = y - (1 - alpha) * 40 + rise
-    c.plate((W - (total + pad * 2)) / 2, yy, total + pad * 2, CAP_H, color=INK, r=36, alpha=int(240 * alpha))
+    c.plate((W - (total + pad * 2)) / 2, yy, total + pad * 2, CAP_H, color=INK, r=36,
+            alpha=int(240 * alpha), tag="caption")
     x = W / 2 + total / 2
     for w, wd in zip(words, ws):
         col = ACCENT if (em and w == em) else CREAM
-        c.text(x, yy + CAP_H / 2, w, size=size, color=col, anchor="rm", font=font)
+        c.text(x, yy + CAP_H / 2, w, size=size, color=col, anchor="rm", font=font, tag="caption")
         x -= wd + sp
     c.cam = _cam
 
@@ -1156,6 +1157,14 @@ def render(draw_fn, duration, out_path, fps=30, audio=None, crf=19, contact=None
     if p.returncode != 0:
         raise RuntimeError(f"ffmpeg render failed with exit code {p.returncode}")
     layout_log.dump(lframes, os.path.splitext(out_path)[0] + ".labels.json")
+    # The cues file is written here, from the draw log of the frames that were just encoded, so it
+    # records the boxes the render actually drew instead of a description written later. Fields this
+    # film never declared come out null and are named on the next line.
+    import cues
+    cues_path, cues_real, cues_null = cues.write(out_path, lframes, fps, (W, H))
+    print(f"cues: {cues_path}")
+    print(f"      real: {', '.join(cues_real) or 'nothing beyond the file identity'}"
+          f"  |  null: {', '.join(cues_null) or 'none'}")
     if kframes:
         layout_log.dump(kframes, os.path.splitext(out_path)[0] + ".kinematics.json")
     if contact and shots:

@@ -49,7 +49,7 @@ LINE = SUPPORT
 
 
 def panel(c, y0, y1):
-    c.rect(24, y0, W - 48, y1 - y0, fill=PAPER_GREY, outline=LINE, width=5, r=28)
+    c.rect(24, y0, W - 48, y1 - y0, fill=PAPER_GREY, outline=LINE, width=5, r=28, tag="panel")
 
 
 def ground(c, gy):

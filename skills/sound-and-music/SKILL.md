@@ -1,6 +1,6 @@
 ---
 name: sound-and-music
-description: Design the sound of a film: the bed, the foley on every visible action, the silences, and the mix levels. Load it for every film with sound, and when a film feels cheap, flat or exhausting. It owns the cue map, the -14 LUFS target and the rule that sound leads the cut.
+description: Design the sound of a film: the bed, the foley on every visible action, the silences, and the mix levels. Load it for every film with sound, and when a film feels cheap, flat or exhausting. It owns the cue map, the -14 LUFS aim and the rule that sound leads the cut.
 ---
 # Sound and music
 Sound is half the film. In a muted-first format it is still the half that makes the picture feel real: a box that lands without a thud looks like a shape moving.
@@ -31,7 +31,7 @@ Rules:
 - **Two sound-led transitions**: bring the next scene's sound in early, or let the last scene's sound run over the cut.
 - **Do not put a pop on every caption.** Two or three accents per film, on meaning.
 ## 3. Mix numbers
-- Integrated loudness: **-14 LUFS** (phone platforms), true peak **≤ -1 dBTP**.
+- Integrated loudness: **about -14 LUFS**, true peak **≤ -1 dBTP**. That -14 is the observed point where YouTube turns loud audio down, not a published target: YouTube publishes no loudness figure at all (support.google.com/youtube/answer/16619284 describes automatic audio enhancement without a number), and independent measurements of the turn-down converge on about -14. Quiet audio is left alone, so mastering louder than -14 buys nothing and costs the peaks. Anyone quoting a platform number here is quoting an observation, and this record says which it is.
 - Measure with `ffmpeg -af loudnorm=print_format=json` on the final mix, two-pass if the first pass is off by more than 1 LU.
 - Music under speech or under the caption's reading level: **18-20dB** below.
 - Foley: **6dB** below the primary element; a single impact may touch the primary for one frame, no more.

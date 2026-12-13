@@ -1171,6 +1171,13 @@ def main():
     fails = [c for c in checks if not c["pass"]]
     exempted = [c for c in checks if c.get("exempt")]
     print(f"\n{os.path.basename(a.mp4)}  {dur}s  {p['width']}x{p['height']}")
+    # Reported, never gated. There is no size rule in the library and this is not one: a 15 MiB
+    # ceiling was removed from ENCODING.md on 13 Dec 2026 because it could not name a platform, a
+    # measurement or a person behind it. The size is printed so a delivery limit that ever bites
+    # leaves an event to cite instead of a remembered figure.
+    size_bytes = os.path.getsize(a.mp4)
+    size_mib = size_bytes / 1048576.0
+    print(f"  size    {size_mib:.2f} MiB, {size_bytes} bytes at {dur}s  (reported, not gated)")
     print(f"  library {LIB_INFO['path']} v{LIB_INFO['version']} rules sha256 {LIB_CONTENT[:12]} "
           f"(file {LIB_HASH[:12]}, {LIB_INFO['rule_count']} rules, "
           f"inputs {str(LIB_INFO.get('inputs_sha256'))[:12]})")
@@ -1192,7 +1199,10 @@ def main():
         "  -> REFUSED" if verdict == "refused" else
         ("  -> EXEMPTED (spec-derived, not a source-parity pass)" if verdict == "exempted" else "")))
     out = {
-        "file": a.mp4, "duration_s": dur, "checks": checks, "verdict": verdict,
+        "file": a.mp4, "duration_s": dur,
+        "reported": {"bytes": size_bytes, "mib": round(size_mib, 2), "duration_s": dur,
+                     "note": "size is reported, not gated: the library declares no size cap"},
+        "checks": checks, "verdict": verdict,
         "passed": len(checks) - len(fails), "total": len(checks), "library": LIB_INFO,
         "plan": {"path": plan_path, "cited": cited, "error": plan_err,
                  "source_video": (plan or {}).get("source_video")},

@@ -22,7 +22,8 @@ CFG = {
     "push_hip_min_px": 120.0,
     "trailing_leg_ext": [0.90, 0.95],
     "trailing_knee_clearance_px": 36.0,
-    "foot_slip_max_px": 6.0,
+    # Default agrees with the planted-foot line in build/plans/film10.plan.json.
+    "foot_slip_max_px": 6.5,
     "stone_rot_min_deg": 360.0,
     "stone_rot_rate_deg_s": [75.0, 110.0],
     "stone_turns_min": 2.5,
