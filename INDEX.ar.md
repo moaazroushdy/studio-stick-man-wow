@@ -20,12 +20,12 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | المرحلة | عدد المداخل |
 | --- | --- |
 | ابدأ من هنا | 6 |
-| ١. الفكرة والنص | 8 |
-| ٢. الشكل | 11 |
-| ٣. الحركة | 1 |
-| ٤. البناء | 19 |
-| ٥. المونتاج والصوت | 4 |
-| ٦. الحكم | 13 |
+| ١. الفكرة والنص | 12 |
+| ٢. الشكل | 12 |
+| ٣. الحركة | 2 |
+| ٤. البناء | 20 |
+| ٥. المونتاج والصوت | 6 |
+| ٦. الحكم | 14 |
 | ٧. بعد الفيلم | 6 |
 | الطاقم والخط | 6 |
 | السجلات والمكتبة | 14 |
@@ -53,6 +53,10 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | [`skills/studio-standard/references/brand-context.md`](skills/studio-standard/references/brand-context.md) | البريف الدائم، ملك studio-standard: المسارين، سقفه بكلامه، اللى بيحتفظ بيه واللى عمره ما بياخده، والصوت. |  | قبل أى سطر أو أى فريم | **إلزامي** |
 | [`skills/creative-script/references/ar-ai-tells.md`](skills/creative-script/references/ar-ai-tells.md) | بلاك ليست علامات الذكاء الاصطناعى فى المصرى، ملك creative-script، والنسخة اللى البوابة بتقراها جوه نفس المجلد. |  | كل كابشن وعنوان وسطر على الشاشة | **إلزامي** |
 | [`skills/2d-documentary/SKILL.md`](skills/2d-documentary/SKILL.md) | لين المستندى 16:9: خمس خطوات وسبع بوابات، وحوار الشخصيات المقطوعة 2D جوه مجموعات Three.js 3D حقيقية، وكاميرا عايمة، وقياسات الأمان، وميزانيات المؤثرات، وفحص التسليم. |  | أى فيلم مستندى أو شرح مش رأسي | اختياري |
+| [`skills/hollywood-story-craft/SKILL.md`](skills/hollywood-story-craft/SKILL.md) | حرفة هوليوود: القصة الأول، الجاذبية، رغبة الشخصية وعيبها. |  | وقت كتابة القصة قبل أي رسم | اختياري |
+| [`skills/kids-story-structure/SKILL.md`](skills/kids-story-structure/SKILL.md) | بنية حلقة الأطفال ٣-١٠: خطاف، أمان، سؤال وسكتة، منعطف قصير، هبوط هادي. |  | مع حرفة هوليوود في حلقة أطفال | اختياري |
+| [`skills/masha-engagement-deconstruction/SKILL.md`](skills/masha-engagement-deconstruction/SKILL.md) | تشريح ماشا والدب: ليه الطفل بيتعلق بيها وإزاي ناخد الشدة للقيم. |  | في كتابة القصة ومراجعتها | اختياري |
+| [`skills/virtues-golden-mean/SKILL.md`](skills/virtues-golden-mean/SKILL.md) | الفضائل كوسط بين طرفين، والأخلاق كنتيجة محسوسة مش خطبة. |  | في كتابة القصة ومراجعتها | اختياري |
 
 ## ٢. الشكل
 
@@ -69,12 +73,14 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | [`skills/camera-angles/SKILL.md`](skills/camera-angles/SKILL.md) | اقرا زاوية الكاميرا من المصدر، اكتبها فى الخطة كأرقام، وارفض أى لقطة مش مطابقة. |  | قبل تخطيط اللقطة، أو لما الشكل يبقى غلط وهو أصله كاميرا | **إلزامي** |
 | [`skills/frame-layout/SKILL.md`](skills/frame-layout/SKILL.md) | حط العدادات والعناوين والحكم والنداء على قواعد مقاسة: نطاقات، مسافات، ومقاس يتظبط على العمود. |  | لما الخط يبقى صغير أو حاجتين يتلخبطوا | **إلزامي** |
 | [`build/frame_layout.py`](build/frame_layout.py) | حلّال التوزيع: أعمدة أو صفوف، ومقاسات تتظبط على العمود، وقياس التلخبط. |  | أى فيلم فيه كلام على الشاشة | **إلزامي** |
+| [`skills/kids-colour/SKILL.md`](skills/kids-colour/SKILL.md) | ألوان وتباين الأطفال وإيه اللي بيتعبهم، وقواعد إمكانية الوصول. |  | في التصميم والجريد لشغل الأطفال | اختياري |
 
 ## ٣. الحركة
 
 | الملف | بيعمل إيه | المدخلات ← المخرجات | إمتى وإمتى لأ | الحالة |
 | --- | --- | --- | --- | --- |
 | [`skills/movement-and-animation/SKILL.md`](skills/movement-and-animation/SKILL.md) | حركة جسم يقدر يعملها: من وضع لوضع، تلامس، وزن، تباطؤ، واستباق. |  | أى حاجة بتتحرك | **إلزامي** |
+| [`skills/performance-and-emotion/SKILL.md`](skills/performance-and-emotion/SKILL.md) | التمثيل والإيموشن من غير حوار: وش وعين وحواجب وخط جسم وتوقيت. |  | لما تكتب اللقطات وفي المراجعة | اختياري |
 
 ## ٤. البناء
 
@@ -99,6 +105,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | [`build/camera.py`](build/camera.py) | موديل الكاميرا الواحد: يقرا اللقطة من الخطة ويرجّع الصفوف، ويقيس نفس الحاجات من الفريم. |  | أى فيلم له بلوك كاميرا | **إلزامي** |
 | [`engine/2d-documentary/`](engine/2d-documentary/) | محرك الخطوة الخامسة للين المستندى: Remotion و @remotion/three، مجموعة واحدة، وريج شخصية بأربع زوايا وتسع تعبيرات، ومشهد واحد، وكاميرا عايمة، وحاسبة مسافات. |  | لإثبات مشهد قبل تصوير الفيلم كله | اختياري |
 | [`build/tunnels1.py`](build/tunnels1.py) | فيلم الأربع أنفاق: أربع لوحات متساوية، كادر واحد ثابت، أربع شخصيات على نفس الصخر بأربع سرعات، وهيدر بيتقلب عند ٢٩ ثانية. رسم Pillow وصوت متولّد بالكود. |  | مقارنة رباعية في كادر واحد | example |
+| [`skills/3d-to-ai-pipeline/SKILL.md`](skills/3d-to-ai-pipeline/SKILL.md) | تثبيت الشخصية والوضعية والكاميرا في 3D قبل التوليد بالذكاء الاصطناعي. |  | في كل لقطة قبل التوليد | اختياري |
 
 ## ٥. المونتاج والصوت
 
@@ -108,6 +115,8 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | [`skills/sound-and-music/SKILL.md`](skills/sound-and-music/SKILL.md) | تلات طبقات (بيد، فولى، نقطة)، خريطة الكيو من توقيتات الحركة، والصمت كأداة، و-١٤ LUFS. |  | أى فيلم فيه صوت | اختياري |
 | [`skills/voice-and-captions-sync/SKILL.md`](skills/voice-and-captions-sync/SKILL.md) | تعليق صوتى بالذكاء الاصطناعى مع توقيتات الكلمات، وسقف سرعة 1.08x، وكابشن عربى صحيح الاتجاه. |  | لما الفيلم فيه سرد أو كابشن متزامن مع الكلام | اختياري |
 | [`skills/audio-synthesis-foley/SKILL.md`](skills/audio-synthesis-foley/SKILL.md) | موسيقى ومؤثرات صوتية أصلية 100% مولّدة برمجياً بدون أصول خارجية. |  | لما الفيلم محتاج موسيقى أو مؤثرات ومفيش أصل مرخّص | اختياري |
+| [`skills/quran-and-hadith/SKILL.md`](skills/quran-and-hadith/SKILL.md) | الآية بصوت الشيخ مشاري راشد العفاسي بتحقق، والحديث بنص ومصدر. |  | في مرحلة الصوت وقبل الـ QA | اختياري |
+| [`skills/voice-casting-and-narration/SKILL.md`](skills/voice-casting-and-narration/SKILL.md) | اختيار أصوات مختلفة فعلاً بدل راوي واحد مسطح، وفحصها بأرقام. |  | في مرحلة الصوت وقبل المونتاج | اختياري |
 
 ## ٦. الحكم
 
@@ -126,6 +135,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | [`skills/success-factors/SKILL.md`](skills/success-factors/SKILL.md) | مية عامل بينجحوا الشورت، كل واحد قاعدة وفحص، وتقييم بالمجموعات. |  | وقت التخطيط وقبل التسليم | اختياري |
 | [`skills/virality-and-algorithm/SKILL.md`](skills/virality-and-algorithm/SKILL.md) | الناقد: بيقرأ الفيلم النهائى على أنماط مقاسة من فيديوهات فوق ١٣ مليون، ويقدر يرفضه. |  | بعد البوابة الفنية وقبل التغليف | اختياري |
 | [`build/exemptions/tunnels1.exemption.json`](build/exemptions/tunnels1.exemption.json) | إعفاء مسمّى بمثابة سبيك مكتوب: بيقول ليه مفيش فيديو مصدر، وبيثبّت السبيك بالـsha256، وبيحدد الفحوص اللى بتتحول للسبيك. البوابة بترفض الإعفاء القديم أو السبيك المعدّل. |  | فيلم مبني على سبيك مكتوب مش على فيديو مقاس | **إلزامي** |
+| [`skills/safety-and-ethics/SKILL.md`](skills/safety-and-ethics/SKILL.md) | الأمان النفسي والتصميم الأخلاقي: مفيش تخويف ولا إدمان مقصود. |  | من الـ brief لحد النشر | اختياري |
 
 ## ٧. بعد الفيلم
 
