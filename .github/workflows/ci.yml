@@ -34,6 +34,19 @@ jobs:
         working-directory: skills
         run: python3 build_manifest.py --check
 
+      - name: The generated numbers may only move with their inputs
+        # A generated file may only change when something it is generated from changed. A guard that
+        # fails on its own blindness and one that passes on its own blindness are the same fault.
+        if: github.event_name == 'push'
+        run: |
+          python3 build/stats_guard.py \
+            --base "${{ github.event.before }}" --head "${{ github.sha }}" \
+            --repo "${{ github.repository }}" --token "${{ github.token }}" \
+            --run-id "${{ github.run_id }}"
+
+      - name: Library fields in the numbers match (no render needed)
+        run: python3 build/make_stats.py --inputs-only --check
+
       - name: The package can reproduce its own verdict
         # A package missing a module still imports on the machine that built it and
         # fails on the machine that receives it. This is what caught build/fidelity.py.

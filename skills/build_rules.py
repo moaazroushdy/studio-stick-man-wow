@@ -23,6 +23,32 @@ BAD_PREFIX = re.compile(r"^- \[[^\]]+\]\s+-\s*\[")
 LESSON = re.compile(r"^- \[([^\]]+)\]\s+(.*?)\s+\(source:\s*([A-Za-z0-9_-]+),\s*([^)]+)\)\s*$")
 
 
+EVIDENCE_LEGEND = {
+    "source": "[مصدر]",
+    "practice": "[ممارسة]",
+    "untagged": "[غير مصنّف]",
+}
+
+
+def classify(rule):
+    """The evidence mark a threshold carries, read off its own stated reason.
+
+    Never invented: a rule whose reason names a standard is [مصدر] with that standard; a rule whose
+    reason says it was measured here, or set by the owner, is [ممارسة]; anything else is left
+    [غير مصنّف] and counted at build so the debt is visible instead of assumed away.
+    See skills/studio-standard/references/evidence-tags.md.
+    """
+    why = rule.get("why", "") or ""
+    m = re.search(r"WCAG[^.]*", why)
+    if m:
+        return EVIDENCE_LEGEND["source"], m.group(0).strip()
+    if re.search(r"[Mm]easured|read from|read off|profiles/", why):
+        return EVIDENCE_LEGEND["practice"], "measured here"
+    if re.search(r"user's|his own|he rejected|user rejected|on 11 Dec|on 10 Dec|on 12 Dec", why):
+        return EVIDENCE_LEGEND["practice"], "set by the owner"
+    return EVIDENCE_LEGEND["untagged"], "no basis stated in its own reason"
+
+
 def sha(s):
     return hashlib.sha256(s.encode("utf-8")).hexdigest()
 
@@ -31,7 +57,14 @@ def main():
     with open(SRC, "r", encoding="utf-8") as fh:
         src_text = fh.read()
     src = json.loads(src_text)
-    rules = list(src["rules"])
+    rules = []
+    for r in src["rules"]:
+        r = dict(r)
+        if "evidence" not in r:
+            mark, note = classify(r)
+            r["evidence"] = mark
+            r["evidence_note"] = note
+        rules.append(r)
     library = []
     lessons = 0
     for name in sorted(os.listdir(ROOT)):
@@ -81,6 +114,8 @@ def main():
                 "source": m.group(3),
                 "views": m.group(4),
                 "kind": "lesson",
+                "evidence": EVIDENCE_LEGEND["practice"],
+                "evidence_note": f"one observed film, source {m.group(3)}",
             })
     content = hashlib.sha256(json.dumps(rules, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
     # What the file was built FROM, not when or where it was built: two machines building the same
@@ -103,6 +138,15 @@ def main():
         fh.write(body + "\n")
     gate_rules = sum(1 for r in rules if r["id"].startswith("gate."))
     print(f"rules.json written: {len(rules)} rules ({gate_rules} gate thresholds, {lessons} lessons from {len(library)} skills)")
+    counts = {}
+    for r in rules:
+        k = r.get("evidence", EVIDENCE_LEGEND["untagged"])
+        counts[k] = counts.get(k, 0) + 1
+    print("evidence marks: " + ", ".join(f"{k} {v}" for k, v in sorted(counts.items())))
+    untagged = [r["id"] for r in rules if r.get("evidence") == EVIDENCE_LEGEND["untagged"]]
+    print(f"untagged, and visible in rules.json: {len(untagged)}")
+    for i in untagged:
+        print("  " + i)
     with open(OUT, "rb") as fh:
         f_sha = hashlib.sha256(fh.read()).hexdigest()
     print(f"file sha256  {f_sha}")

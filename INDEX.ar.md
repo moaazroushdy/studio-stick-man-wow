@@ -20,7 +20,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | المرحلة | عدد المداخل |
 | --- | --- |
 | ابدأ من هنا | 6 |
-| ١. الفكرة والنص | 12 |
+| ١. الفكرة والنص | 13 |
 | ٢. الشكل | 12 |
 | ٣. الحركة | 2 |
 | ٤. البناء | 20 |
@@ -57,6 +57,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | [`skills/kids-story-structure/SKILL.md`](skills/kids-story-structure/SKILL.md) | بنية حلقة الأطفال ٣-١٠: خطاف، أمان، سؤال وسكتة، منعطف قصير، هبوط هادي. |  | مع حرفة هوليوود في حلقة أطفال | اختياري |
 | [`skills/masha-engagement-deconstruction/SKILL.md`](skills/masha-engagement-deconstruction/SKILL.md) | تشريح ماشا والدب: ليه الطفل بيتعلق بيها وإزاي ناخد الشدة للقيم. |  | في كتابة القصة ومراجعتها | اختياري |
 | [`skills/virtues-golden-mean/SKILL.md`](skills/virtues-golden-mean/SKILL.md) | الفضائل كوسط بين طرفين، والأخلاق كنتيجة محسوسة مش خطبة. |  | في كتابة القصة ومراجعتها | اختياري |
+| [`skills/studio-standard/references/evidence-tags.md`](skills/studio-standard/references/evidence-tags.md) | التلات علامات اللى كل قاعدة بتشيلها، وإزاى بتتحوّل من [measured] و[folklore] اللى فى attention-and-curiosity، وإن الفرضية ما بتبقاش رقم بوابة. |  | وقت كتابة أو مراجعة أى قاعدة أو رقم | **إلزامي** |
 
 ## ٢. الشكل
 

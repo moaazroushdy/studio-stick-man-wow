@@ -89,6 +89,15 @@ Scope: the live-action Arabic sales lane only. Three films measured (V-yHcgYqV_w
 3. **Source-calibrated grain-free motion truth (`build/deconstruct.py` + `build/spec_check.py`):** Calibrate motion energy, first-3s opening energy, verdict-window energy, and per-panel still ceilings directly against the measured source profile (`profiles/<id>.json`); never rely on invented constants or allow any panel to stall during `[0..3s]` or `[counter_end..end_card]`.
 4. **Multi-frame motion strip:** Every build must inspect `<film>_motion_strip.jpg` (12 frames across `0..dur`), never a single frame.
 5. **Post-publish calibration (`mindframe/RETRO_LOG.md`):** Log blind prediction before upload and 72-hour `VVSA` (`Viewed vs. Swiped Away`) + `Engaged Views` after upload.
+## 11. Evidence tags
+Every rule in this studio carries one of three marks: **[مصدر]** a named source with a link and the date it was read, **[ممارسة]** a working rule measured here or asked for by the owner, **[فرضية]** a guess written down so it can be tested. A rule with no mark is not ready.
+Three consequences, and they are the point of the whole thing:
+1. **A `[فرضية]` never becomes a gate threshold.** A gate refuses a film on a `[مصدر]` or a `[ممارسة]` measured here, or it refuses nothing.
+2. **A borrowed number keeps its borrow.** Measured on another channel, on adults, or on news articles is `[ممارسة]` at best, and it names what it was measured on.
+3. **What is not proven is registered, not deleted.** It goes in `/UNVERIFIED.md` with the file it appears in and what would settle it.
+**A rule can also lose the thing it is a rule about.** Three times in two nights (11-12 Dec 2026): a pace constant quoted without the lane it was measured in, a 3.5 s shot floor stated without the population it was measured on, and a generated stats file edited by hand without its generator. Each sentence was true where it was written and false where it was read. So a rule names its subject in the same sentence as its number, and a file that is generated says so at the top and is never written by hand.
+The `[measured]` and `[folklore]` marks in `attention-and-curiosity` are the same idea in older clothes; the mapping, and how the three marks apply to each file type, is in `references/evidence-tags.md`.
+
 ## Lessons from teardowns
 - [presentation] Burn the captions at face height, centred, 3 to 6 words per line, one sentence fragment per caption, about 1 to 1.5 s each, no highlight colour, small white sans. Keep a handle or channel name at the top for the whole video. Desaturate mixed footage to black and white so cuts between two cameras look like one piece. (source: 8TRNiaYDchM, 40M views)
 - [presentation] Text only where it earns it: the headline for the first 3 s, then none. Channel handle small at the bottom for the whole video. One flat grey-green palette with a single warm accent on the actor (the orange in the mosquito), thick outlines, big eyes on the actor so the face carries the emotion. 13% of audio samples were silent, so sound effects carry the gag, not a bed of music. (source: ipxkqTZj6P8, 55M views)

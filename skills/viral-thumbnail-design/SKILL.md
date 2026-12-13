@@ -177,6 +177,17 @@ rule conflicts with a core rule, the core wins.
     4:5 / 2:3 — another reason the pixel box (rule 6) governs.
     **(b/c)**
 
+## The Shorts cover is a 405 px column, not the whole canvas
+
+A cover designed across the full 1280×720 canvas looked correct as a file and went out clipped on a live
+film: the title block was sliced on both edges. YouTube renders a Short's thumbnail as a vertical band
+down the middle of the 16:9 canvas, so a full-width design is cropped to that band and its type is cut.
+Measured on the published video: the band runs **x 437 to 830** on a 1280×720 canvas, and the tile the
+grid actually loads is **405×720**. Design inside that column and treat everything outside it as fill:
+the same frame enlarged, blurred and dimmed hard. YouTube re-generates that fill itself, so only the
+column has to be right, and the column is the only part worth looking at before you publish.
+**(a) measured on 7rE_cpSPc6k, a published Closa Short, 0:20, read 13 Dec 2026.**
+
 ## Reference: text & typography (sticker-lift legibility)
 
 18. Single-digit numbers (`$1`, `100`, `2x`) and contrast verbs
@@ -451,7 +462,10 @@ daily analytics log:
 4. **Safe-zone mask clean:** Shorts critical content inside the pixel
    box (x=120…1800, y=320…3040 at 2160×3840), nothing critical in
    bottom third/right rail; long-form bottom-right 15–20% and bottom
-   edge 6% clear? **(b/c)**
+   edge 6% clear? **(b/c)** For a **Shorts cover**, this is the 405 px
+   column at x 437–830 on a 1280×720 canvas: any type or subject
+   outside it is cut on export, and a cover that looked right as a file
+   can still publish clipped. **(a)**
 5. **Expression/pose check:** authentic closed-mouth focus or, for
    stickmen, pose carrying the emotion — no forced open-mouth
    caricature? **(a/b)**

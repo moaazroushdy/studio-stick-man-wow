@@ -207,7 +207,27 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--gate-json", default=None, help="gate.py --json-out file to take the verdict from")
     ap.add_argument("--check", action="store_true", help="compare with what is committed, write nothing")
+    ap.add_argument("--inputs-only", action="store_true",
+                    help="check only the fields derived from the rule library, no gate json needed: "
+                         "this is the check that can run before the render, in seconds")
     a = ap.parse_args()
+
+    if a.inputs_only:
+        # The rules block and the manifest digest come from the library, not from a render, so this half
+        # of the drift check costs seconds. It names a hand-edited site/stats.json before the render
+        # rather than after it.
+        fresh = {"rules": rules_block(), "manifest_digest": manifest_digest()}
+        committed = json.load(open(STATS, encoding="utf-8")) if os.path.isfile(STATS) else {}
+        problems = [p for p in diff({k: committed.get(k) for k in fresh}, fresh, "site/stats.json")
+                    if "gate" not in p]
+        if problems:
+            print("stats: STALE (library fields only, no render needed)")
+            for p in problems:
+                print("  -", p)
+            print("\n  Run: python3 build/make_stats.py --gate-json out/<film>_en.gate.json")
+            return 1
+        print("stats: the library fields match. The gate block needs a render and is checked later.")
+        return 0
 
     stats = build(a.gate_json)
     block = readme_block(stats)
@@ -240,6 +260,12 @@ def main():
         print("stats: clean. counts, digests and the gate verdict all match the artifacts.")
         return 0
 
+    if a.gate_json and not stats.get("gate"):
+        # A null gate beside a real gate json is how a generated file gets hand-edited to hide a refused
+        # film. Refuse instead: a refused film is recorded as refused, not erased from the numbers.
+        print("make_stats: refusing to write a null gate: --gate-json was given, so a verdict exists.\n"
+              "  A refused film is recorded as refused; it is not erased from the numbers.", file=sys.stderr)
+        return 2
     os.makedirs(os.path.dirname(STATS), exist_ok=True)
     with open(STATS, "w", encoding="utf-8") as fh:
         fh.write(body)

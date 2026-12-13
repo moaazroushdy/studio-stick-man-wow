@@ -20,7 +20,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | stage | entries |
 | --- | --- |
 | Start here | 6 |
-| 1. The idea and the script | 12 |
+| 1. The idea and the script | 13 |
 | 2. The look | 12 |
 | 3. The motion | 2 |
 | 4. The build | 20 |
@@ -57,6 +57,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | [`skills/kids-story-structure/SKILL.md`](skills/kids-story-structure/SKILL.md) | Short episode structure for ages 3-10: hook, safety, question and pause, short turn, calm landing. Imported from animation-studio. | the film brief and beat sheet → named checks and fixes for this lane | with hollywood-story-craft on a kids episode. **Not** for: as a measured threshold: adapt to the studio gate first | optional |
 | [`skills/masha-engagement-deconstruction/SKILL.md`](skills/masha-engagement-deconstruction/SKILL.md) | Why Masha and the Bear hooks a child: relationship, comic rhythm, near-silence, sound, repetition, escalation, and how to take that pull to golden-mean values. Imported from animation-studio. | the film brief and beat sheet → named checks and fixes for this lane | at story writing and story review. **Not** for: as a measured threshold: adapt to the studio gate first | optional |
 | [`skills/virtues-golden-mean/SKILL.md`](skills/virtues-golden-mean/SKILL.md) | Virtues as the mean between two extremes (Aristotle, Miskawayh, al-Ghazali), a virtue table a child understands, ethics shown as a felt consequence not a sermon. Imported from animation-studio. | the film brief and beat sheet → named checks and fixes for this lane | at story writing and story review. **Not** for: as a measured threshold: adapt to the studio gate first | optional |
+| [`skills/studio-standard/references/evidence-tags.md`](skills/studio-standard/references/evidence-tags.md) | The three evidence marks every rule carries ([مصدر] source, [ممارسة] practice, [فرضية] hypothesis), how they map onto the [measured] and [folklore] marks attention-and-curiosity already uses, the rule that a hypothesis never becomes a gate threshold, and the paragraph about a rule naming what it is a rule about. | none → a mark on every rule, and a registered list of what is not proven | writing or reviewing any rule, threshold or claim. **Not** for: the unproven claims themselves: those are in UNVERIFIED.md | **mandatory** |
 
 ## 2. The look
 
