@@ -20,12 +20,12 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | stage | entries |
 | --- | --- |
 | Start here | 6 |
-| 1. The idea and the script | 8 |
-| 2. The look | 11 |
-| 3. The motion | 1 |
-| 4. The build | 19 |
-| 5. The cut and the sound | 4 |
-| 6. The verdict | 13 |
+| 1. The idea and the script | 12 |
+| 2. The look | 12 |
+| 3. The motion | 2 |
+| 4. The build | 20 |
+| 5. The cut and the sound | 6 |
+| 6. The verdict | 14 |
 | 7. After the film | 6 |
 | The crew and the line | 6 |
 | Records and library | 14 |
@@ -53,6 +53,10 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | [`skills/studio-standard/references/brand-context.md`](skills/studio-standard/references/brand-context.md) | The standing brief, owned by studio-standard: the two lanes, his bar in his words, what he keeps and what he never gets, and the voice. | none → a brief a film can contradict or obey | before writing a line or choosing a frame. **Not** for: the Arabic tells list, which is separate | **mandatory** |
 | [`skills/creative-script/references/ar-ai-tells.md`](skills/creative-script/references/ar-ai-tells.md) | The Egyptian Arabic AI-tell blacklist, owned by creative-script, and the machine copy the gate reads (creative-script/references/ar-ai-tells.src.json, named by gate.ar_ai_tells_file). House craft, not teardown evidence, so it is never cited as a numbered lesson. | an Arabic line → a rewrite or a pass | every caption, title and on-screen line. **Not** for: as evidence with a view count | **mandatory** |
 | [`skills/2d-documentary/SKILL.md`](skills/2d-documentary/SKILL.md) | The 16:9 stick-figure documentary lane: five steps, seven gates, the script DNA, 2D cut-out characters in real Three.js 3D sets, the floating camera and the approved angle list, the staging clearances, the effects budgets, and the delivery QA. Split into four references by concern. | a topic, or a script, or a voice-over, depending on where the user arrives → a gated 1920x1080 MP4 in one fixed house style | any documentary, business or news explainer that is not a vertical short. **Not** for: a 9:16 short: that is the vertical lane (skills/story-and-hook, build/film7.py) | optional |
+| [`skills/hollywood-story-craft/SKILL.md`](skills/hollywood-story-craft/SKILL.md) | How Pixar/Disney build an animated film: story first, appeal, character want and flaw, story reel and Braintrust. Imported from animation-studio. | the film brief and beat sheet → named checks and fixes for this lane | at story writing, before any drawing. **Not** for: as a measured threshold: adapt to the studio gate first | optional |
+| [`skills/kids-story-structure/SKILL.md`](skills/kids-story-structure/SKILL.md) | Short episode structure for ages 3-10: hook, safety, question and pause, short turn, calm landing. Imported from animation-studio. | the film brief and beat sheet → named checks and fixes for this lane | with hollywood-story-craft on a kids episode. **Not** for: as a measured threshold: adapt to the studio gate first | optional |
+| [`skills/masha-engagement-deconstruction/SKILL.md`](skills/masha-engagement-deconstruction/SKILL.md) | Why Masha and the Bear hooks a child: relationship, comic rhythm, near-silence, sound, repetition, escalation, and how to take that pull to golden-mean values. Imported from animation-studio. | the film brief and beat sheet → named checks and fixes for this lane | at story writing and story review. **Not** for: as a measured threshold: adapt to the studio gate first | optional |
+| [`skills/virtues-golden-mean/SKILL.md`](skills/virtues-golden-mean/SKILL.md) | Virtues as the mean between two extremes (Aristotle, Miskawayh, al-Ghazali), a virtue table a child understands, ethics shown as a felt consequence not a sermon. Imported from animation-studio. | the film brief and beat sheet → named checks and fixes for this lane | at story writing and story review. **Not** for: as a measured threshold: adapt to the studio gate first | optional |
 
 ## 2. The look
 
@@ -69,12 +73,14 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | [`skills/camera-angles/SKILL.md`](skills/camera-angles/SKILL.md) | Read the camera angle off a source, write it into the plan as azimuth, elevation, lens, height and framing, and refuse a shot whose rendered frame does not match it. | the source film's frames → a camera block in the plan, and a measured camera_angle verdict | before a shot is planned, or when the figures look wrong in a way that is really the camera. **Not** for: the story, the look, or the lens language | **mandatory** |
 | [`skills/frame-layout/SKILL.md`](skills/frame-layout/SKILL.md) | Place the counters, labels, verdict and call to action on measured rules: bands, gutters, fit-to-column, and a collision check on the draw log. | the film's words and the camera's bands → a layout that cannot overlap, and a layout_collision verdict | when type is small, two texts collide, or a call to action is being added. **Not** for: the words themselves or the typeface | **mandatory** |
 | [`build/frame_layout.py`](build/frame_layout.py) | The layout solver: equal columns or a stacked leaderboard, text fitted to its column above the type floors, and the box-collision measure the check uses. | the texts, the band, the floors → boxes and sizes that cannot collide | any film with on-screen type. **Not** for: the words | **mandatory** |
+| [`skills/kids-colour/SKILL.md`](skills/kids-colour/SKILL.md) | Colour and contrast children 3-6 and 6-10 actually respond to, what tires or confuses them, and accessibility rules. Imported from animation-studio. | the film brief and beat sheet → named checks and fixes for this lane | at design and grade on kids work. **Not** for: as a measured threshold: adapt to the studio gate first | optional |
 
 ## 3. The motion
 
 | file | what it does | inputs → outputs | when / when not | status |
 | --- | --- | --- | --- | --- |
 | [`skills/movement-and-animation/SKILL.md`](skills/movement-and-animation/SKILL.md) | Motion that a body could do: pose to pose, contacts, weight, easing, anticipation, follow-through, and the idle. | the poses and the timing → motion with no float and no slide | whenever something moves in the film. **Not** for: the cut (edit-and-rhythm) | **mandatory** |
+| [`skills/performance-and-emotion/SKILL.md`](skills/performance-and-emotion/SKILL.md) | Acting and emotion without dialogue: face, eyes, brows, body line, pose, timing and holds, anticipation and follow-through, appeal. Imported from animation-studio. | the film brief and beat sheet → named checks and fixes for this lane | when writing shots and at review. **Not** for: as a measured threshold: adapt to the studio gate first | optional |
 
 ## 4. The build
 
@@ -99,6 +105,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | [`build/camera.py`](build/camera.py) | The one camera model: reads the plan's shot and returns the rows the renderer draws from, and measures the same cues back out of a finished frame. | the plan's camera block, a frame → bar/ground/cast rows, figure height, depth scale; measured cues | every film with a camera block, and every check that measures one. **Not** for: choosing the angle | **mandatory** |
 | [`engine/2d-documentary/`](engine/2d-documentary/) | The working Step 5 engine for the documentary lane: Remotion plus @remotion/three, one 3D set, one cut-out rig with four views and nine expressions, one beat, a floating camera, a stage and camera clearance calculator, and the render commands. | src/beats.json → out/beat01.mp4 (1920x1080, 30 fps) and out/character-sheet.png | proving a beat of a documentary before committing the film to it. **Not** for: a vertical short: it renders 16:9 with a floating camera and no panel machinery | optional |
 | [`build/tunnels1.py`](build/tunnels1.py) | The four-tunnel film: WHO REACHES THE DIAMONDS? Four equal stacked tunnel panels, one locked-off shot, four miners against the same rock at four different rates, a header that flips at 29 s. Pillow frames from build/studio.py + build/cmplib.py, a synthesised synthwave bed and strike foley in numpy, no narration. | nothing: python3 build/tunnels1.py renders, mixes and writes the contact sheet → out/tunnels1.mp4 + .labels.json + .kinematics.json + _contact.jpg + _LISTEN.md | a four-way comparison in one locked-off frame, or a worked example of the vertical lane. **Not** for: a film with a measured source video: it has none, so it runs the written-spec exemption | example |
+| [`skills/3d-to-ai-pipeline/SKILL.md`](skills/3d-to-ai-pipeline/SKILL.md) | 3D-to-AI block-out: lock character, pose, camera and light in 3D first, then generate guided by the block-out, with an honest list of what runs here today. Imported from animation-studio. | the film brief and beat sheet → named checks and fixes for this lane | on every shot before generation. **Not** for: as a measured threshold: adapt to the studio gate first | optional |
 
 ## 5. The cut and the sound
 
@@ -108,6 +115,8 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | [`skills/sound-and-music/SKILL.md`](skills/sound-and-music/SKILL.md) | Three layers (bed, foley, punctuation), the cue map built from the animation's action timestamps, silence as a tool, and -14 LUFS. | the animation timing → a cue map and a mix | every film with sound. **Not** for: a silent film: silence is inside his range | optional |
 | [`skills/voice-and-captions-sync/SKILL.md`](skills/voice-and-captions-sync/SKILL.md) | Neural voiceover audio with word-boundary timestamps using edge-tts (Egyptian Arabic and English), auto-ducked music, the 1.08x voice speed ceiling, and RTL-correct highlighted captions inside the UI safe zone. | the film's script and cue map → a mixed stem at -14 LUFS with word-timed captions | whenever a short includes narration or spoken word-timed captions. **Not** for: as a substitute for the mix the sound-and-music skill designs | optional |
 | [`skills/audio-synthesis-foley/SKILL.md`](skills/audio-synthesis-foley/SKILL.md) | Procedurally synthesized 100% original music beds and material foley in pure NumPy, so every render is copyright-safe and passes the -14 LUFS gate without external asset downloads. | the film's script and cue map → original stereo WAV stems, no external assets | when a film needs a bed or foley and no licensed asset is available. **Not** for: as a substitute for the mix the sound-and-music skill designs | optional |
+| [`skills/quran-and-hadith/SKILL.md`](skills/quran-and-hadith/SKILL.md) | Mandatory step for any verse or hadith: verse heard in Sheikh Mishary Rashid Alafasy's voice, file verified, text on screen, credit shown, ambience ducked; hadith with text and source. Imported from animation-studio. | the film brief and beat sheet → named checks and fixes for this lane | at sound stage and before QA. **Not** for: as a measured threshold: adapt to the studio gate first | optional |
+| [`skills/voice-casting-and-narration/SKILL.md`](skills/voice-casting-and-narration/SKILL.md) | Casting genuinely different voices instead of one flat narrator, narrating for ages 3-10, and checking it with numbers not taste. Imported from animation-studio. | the film brief and beat sheet → named checks and fixes for this lane | at sound stage and before edit. **Not** for: as a measured threshold: adapt to the studio gate first | optional |
 
 ## 6. The verdict
 
@@ -126,6 +135,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | [`skills/success-factors/SKILL.md`](skills/success-factors/SKILL.md) | A hundred factors that make shorts work, each a rule with the check that proves it, scored by group. A factor that cannot be checked is reported unchecked, never as a pass. | the encoded film → a score by group with failures named by id | planning, and again before delivery. **Not** for: as a substitute for the gate: it is the checklist above it | optional |
 | [`skills/virality-and-algorithm/SKILL.md`](skills/virality-and-algorithm/SKILL.md) | The critic: reads a finished film against measured patterns from videos above 13M and can fail a film the gate and the grader both passed. Every claim about the algorithm needs a named source. | the finished film → a written critique, or a pass | after the technical gate, before packaging. **Not** for: as data: no retention or click-through number is available to us | optional |
 | [`build/exemptions/tunnels1.exemption.json`](build/exemptions/tunnels1.exemption.json) | A named written-spec exemption: why this film has no source video, the spec it derives from pinned by sha256, and which source-parity checks are re-asked of that spec. gate.py refuses a stale exemption, a spec edited after the fact, and any attempt to exempt a check that can be measured off the file. | build/specs/<film>.spec.json → EXEMPT-PASS checks, an EXEMPTED verdict, exit 3 | a film built to the owner's written spec instead of a measured source video. **Not** for: a way to skip a check: a way to name the authority that replaces a missing one | **mandatory** |
+| [`skills/safety-and-ethics/SKILL.md`](skills/safety-and-ethics/SKILL.md) | Psychological safety and ethical design: no scaring, no deliberate addiction, viewing limits, child privacy. Imported from animation-studio. | the film brief and beat sheet → named checks and fixes for this lane | from brief to publish. **Not** for: as a measured threshold: adapt to the studio gate first | optional |
 
 ## 7. After the film
 
