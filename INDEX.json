@@ -1793,6 +1793,196 @@
      "why": "the gate owns the verdict; the exemption document is the evidence it validates"
     }
    ]
+  },
+  {
+   "id": "hollywood-story-craft",
+   "stage": "idea",
+   "kind": "skill",
+   "status": "optional",
+   "file": "skills/hollywood-story-craft/SKILL.md",
+   "en": {
+    "what": "How Pixar/Disney build an animated film: story first, appeal, character want and flaw, story reel and Braintrust. Imported from animation-studio.",
+    "inputs": "the film brief and beat sheet",
+    "outputs": "named checks and fixes for this lane",
+    "when": "at story writing, before any drawing",
+    "not": "as a measured threshold: adapt to the studio gate first"
+   },
+   "ar": {
+    "what": "حرفة هوليوود: القصة الأول، الجاذبية، رغبة الشخصية وعيبها.",
+    "when": "وقت كتابة القصة قبل أي رسم"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "kids-story-structure",
+   "stage": "idea",
+   "kind": "skill",
+   "status": "optional",
+   "file": "skills/kids-story-structure/SKILL.md",
+   "en": {
+    "what": "Short episode structure for ages 3-10: hook, safety, question and pause, short turn, calm landing. Imported from animation-studio.",
+    "inputs": "the film brief and beat sheet",
+    "outputs": "named checks and fixes for this lane",
+    "when": "with hollywood-story-craft on a kids episode",
+    "not": "as a measured threshold: adapt to the studio gate first"
+   },
+   "ar": {
+    "what": "بنية حلقة الأطفال ٣-١٠: خطاف، أمان، سؤال وسكتة، منعطف قصير، هبوط هادي.",
+    "when": "مع حرفة هوليوود في حلقة أطفال"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "masha-engagement-deconstruction",
+   "stage": "idea",
+   "kind": "skill",
+   "status": "optional",
+   "file": "skills/masha-engagement-deconstruction/SKILL.md",
+   "en": {
+    "what": "Why Masha and the Bear hooks a child: relationship, comic rhythm, near-silence, sound, repetition, escalation, and how to take that pull to golden-mean values. Imported from animation-studio.",
+    "inputs": "the film brief and beat sheet",
+    "outputs": "named checks and fixes for this lane",
+    "when": "at story writing and story review",
+    "not": "as a measured threshold: adapt to the studio gate first"
+   },
+   "ar": {
+    "what": "تشريح ماشا والدب: ليه الطفل بيتعلق بيها وإزاي ناخد الشدة للقيم.",
+    "when": "في كتابة القصة ومراجعتها"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "performance-and-emotion",
+   "stage": "motion",
+   "kind": "skill",
+   "status": "optional",
+   "file": "skills/performance-and-emotion/SKILL.md",
+   "en": {
+    "what": "Acting and emotion without dialogue: face, eyes, brows, body line, pose, timing and holds, anticipation and follow-through, appeal. Imported from animation-studio.",
+    "inputs": "the film brief and beat sheet",
+    "outputs": "named checks and fixes for this lane",
+    "when": "when writing shots and at review",
+    "not": "as a measured threshold: adapt to the studio gate first"
+   },
+   "ar": {
+    "what": "التمثيل والإيموشن من غير حوار: وش وعين وحواجب وخط جسم وتوقيت.",
+    "when": "لما تكتب اللقطات وفي المراجعة"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "virtues-golden-mean",
+   "stage": "idea",
+   "kind": "skill",
+   "status": "optional",
+   "file": "skills/virtues-golden-mean/SKILL.md",
+   "en": {
+    "what": "Virtues as the mean between two extremes (Aristotle, Miskawayh, al-Ghazali), a virtue table a child understands, ethics shown as a felt consequence not a sermon. Imported from animation-studio.",
+    "inputs": "the film brief and beat sheet",
+    "outputs": "named checks and fixes for this lane",
+    "when": "at story writing and story review",
+    "not": "as a measured threshold: adapt to the studio gate first"
+   },
+   "ar": {
+    "what": "الفضائل كوسط بين طرفين، والأخلاق كنتيجة محسوسة مش خطبة.",
+    "when": "في كتابة القصة ومراجعتها"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "kids-colour",
+   "stage": "look",
+   "kind": "skill",
+   "status": "optional",
+   "file": "skills/kids-colour/SKILL.md",
+   "en": {
+    "what": "Colour and contrast children 3-6 and 6-10 actually respond to, what tires or confuses them, and accessibility rules. Imported from animation-studio.",
+    "inputs": "the film brief and beat sheet",
+    "outputs": "named checks and fixes for this lane",
+    "when": "at design and grade on kids work",
+    "not": "as a measured threshold: adapt to the studio gate first"
+   },
+   "ar": {
+    "what": "ألوان وتباين الأطفال وإيه اللي بيتعبهم، وقواعد إمكانية الوصول.",
+    "when": "في التصميم والجريد لشغل الأطفال"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "3d-to-ai-pipeline",
+   "stage": "build",
+   "kind": "skill",
+   "status": "optional",
+   "file": "skills/3d-to-ai-pipeline/SKILL.md",
+   "en": {
+    "what": "3D-to-AI block-out: lock character, pose, camera and light in 3D first, then generate guided by the block-out, with an honest list of what runs here today. Imported from animation-studio.",
+    "inputs": "the film brief and beat sheet",
+    "outputs": "named checks and fixes for this lane",
+    "when": "on every shot before generation",
+    "not": "as a measured threshold: adapt to the studio gate first"
+   },
+   "ar": {
+    "what": "تثبيت الشخصية والوضعية والكاميرا في 3D قبل التوليد بالذكاء الاصطناعي.",
+    "when": "في كل لقطة قبل التوليد"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "quran-and-hadith",
+   "stage": "cut",
+   "kind": "skill",
+   "status": "optional",
+   "file": "skills/quran-and-hadith/SKILL.md",
+   "en": {
+    "what": "Mandatory step for any verse or hadith: verse heard in Sheikh Mishary Rashid Alafasy's voice, file verified, text on screen, credit shown, ambience ducked; hadith with text and source. Imported from animation-studio.",
+    "inputs": "the film brief and beat sheet",
+    "outputs": "named checks and fixes for this lane",
+    "when": "at sound stage and before QA",
+    "not": "as a measured threshold: adapt to the studio gate first"
+   },
+   "ar": {
+    "what": "الآية بصوت الشيخ مشاري راشد العفاسي بتحقق، والحديث بنص ومصدر.",
+    "when": "في مرحلة الصوت وقبل الـ QA"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "voice-casting-and-narration",
+   "stage": "cut",
+   "kind": "skill",
+   "status": "optional",
+   "file": "skills/voice-casting-and-narration/SKILL.md",
+   "en": {
+    "what": "Casting genuinely different voices instead of one flat narrator, narrating for ages 3-10, and checking it with numbers not taste. Imported from animation-studio.",
+    "inputs": "the film brief and beat sheet",
+    "outputs": "named checks and fixes for this lane",
+    "when": "at sound stage and before edit",
+    "not": "as a measured threshold: adapt to the studio gate first"
+   },
+   "ar": {
+    "what": "اختيار أصوات مختلفة فعلاً بدل راوي واحد مسطح، وفحصها بأرقام.",
+    "when": "في مرحلة الصوت وقبل المونتاج"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "safety-and-ethics",
+   "stage": "verdict",
+   "kind": "skill",
+   "status": "optional",
+   "file": "skills/safety-and-ethics/SKILL.md",
+   "en": {
+    "what": "Psychological safety and ethical design: no scaring, no deliberate addiction, viewing limits, child privacy. Imported from animation-studio.",
+    "inputs": "the film brief and beat sheet",
+    "outputs": "named checks and fixes for this lane",
+    "when": "from brief to publish",
+    "not": "as a measured threshold: adapt to the studio gate first"
+   },
+   "ar": {
+    "what": "الأمان النفسي والتصميم الأخلاقي: مفيش تخويف ولا إدمان مقصود.",
+    "when": "من الـ brief لحد النشر"
+   },
+   "overlaps": []
   }
  ],
  "gaps": [
