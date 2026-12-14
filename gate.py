@@ -135,6 +135,9 @@ NEEDED = [
     # caption word count, frame-1 counters/labels. Required so they cannot pass vacuously.
     "gate.first_payoff_max_s", "gate.first_payoff_max_pct",
     "gate.caption_max_words", "gate.frame1_text_max_s",
+    # Legendary ads merger (2026-12-14): hook timing, packaging trio bounds.
+    "gate.hook_max_s", "gate.title_min_chars", "gate.title_max_chars",
+    "gate.thumbnail_hook_max_words",
 ]
 MISSING = [i for i in NEEDED if i not in RULES]
 if MISSING:
@@ -639,6 +642,64 @@ def main():
             "no draw log to measure and plan declares no frame1 counters/labels: "
             "frame-1 packaging unmeasured, which is not a pass")
 
+
+    # -- Legendary ads merger checks (2026-12-14, evidence b) ------------------
+    # ads-legendary x stickman (skills/legendary-viral-shorts/SKILL.md section 8).
+    # Plan-declared story/packaging facts, mechanically bounded where numbers
+    # exist. Undeclared is a refusal, never a pass.
+    _leg = (plan or {}).get("legendary") or {}
+    _hk = _leg.get("hook") or {}
+    _hk_t, _hk_text = _hk.get("t_s"), str(_hk.get("text") or "").strip()
+    _hk_mech = str(_hk.get("mechanism") or "").strip().lower()
+    _hk_ok = (_hk_t is not None and float(_hk_t) <= float(T["hook_max_s"])
+              and bool(_hk_text)
+              and _hk_mech in ("pain", "enemy", "identity", "number",
+                               "curiosity", "contrast", "story"))
+    chk(f"legendary hook declared and lands by {T['hook_max_s']}s (plan-declared)",
+        _hk_ok,
+        f"hook at {float(_hk_t):g}s [{_hk_mech}]: {_hk_text[:70]}" if _hk_ok else
+        "plan declares no legendary.hook {t_s<=1.5, text, mechanism in "
+        "pain|enemy|identity|number|curiosity|contrast|story}: the ad hook is "
+        "unnamed, which is not a pass")
+    _gap = _leg.get("curiosity_gap") or {}
+    _gap_q = str(_gap.get("question") or "").strip()
+    _gap_w = str(_gap.get("withheld") or "").strip()
+    _gap_ok = bool(_gap_w) and ("?" in _gap_q or "\u061f" in _gap_q)
+    chk("curiosity gap declared: question visible, answer withheld (plan-declared)",
+        _gap_ok,
+        f"{_gap_q[:60]} -> withheld: {_gap_w[:60]}" if _gap_ok else
+        "plan declares no legendary.curiosity_gap {question with ?, withheld}: "
+        "hide the answer, never the question")
+    _pkg = _leg.get("packaging") or {}
+    _title = str(_pkg.get("title") or "").strip()
+    _thumb = str(_pkg.get("thumbnail_hook") or "").strip()
+    _frame0 = str(_pkg.get("frame0") or "").strip()
+    _norm = lambda s: {w.strip("?!.,#").lower() for w in s.split() if len(w.strip("?!.,#")) > 2}
+    _dup = _norm(_title) & _norm(_thumb)
+    _pkg_ok = (int(T["title_min_chars"]) <= len(_title) <= int(T["title_max_chars"])
+               and 0 < len(_thumb.split()) <= int(T["thumbnail_hook_max_words"])
+               and bool(_frame0) and not _dup)
+    chk("packaging trio declared: title/thumbnail/Frame 0, zero duplication (plan-declared)",
+        _pkg_ok,
+        f"title {len(_title)} chars, thumbnail hook {len(_thumb.split())} words, "
+        f"duplicated words: {sorted(_dup) if _dup else 'none'}" if _pkg_ok else
+        f"legendary.packaging incomplete or out of bounds: title {len(_title)} chars "
+        f"(want {int(T['title_min_chars'])}-{int(T['title_max_chars'])}), thumbnail hook "
+        f"{len(_thumb.split())} words (want 1-{int(T['thumbnail_hook_max_words'])}), "
+        f"frame0 {'declared' if _frame0 else 'missing'}, duplicated words {sorted(_dup)}")
+    _cta = _leg.get("cta_offer") or {}
+    _cta_ok = bool(str(_cta.get("cta") or "").strip()) and bool(str(_cta.get("offer") or "").strip())
+    chk("CTA and entry offer declared: one verb, one next tap (plan-declared)",
+        _cta_ok,
+        f"{str(_cta.get('cta'))[:50]} -> {str(_cta.get('offer'))[:60]}" if _cta_ok else
+        "plan declares no legendary.cta_offer {cta, offer}: the next tap is unnamed")
+    _comp = _leg.get("competitor") or {}
+    _comp_ok = all(str(_comp.get(k) or "").strip() for k in ("reference", "mechanism", "gap"))
+    chk("competitor reference logged: mechanism reused, gap taken, never clone (plan-declared)",
+        _comp_ok,
+        f"{str(_comp.get('reference'))[:50]}: {str(_comp.get('mechanism'))[:60]}" if _comp_ok else
+        "plan declares no legendary.competitor {reference, mechanism, gap}")
+
     cited = (plan or {}).get("cited") or []
     if plan and not plan_err:
         # The user cancelled the library hash as a blocker: a plan written against an older
@@ -654,7 +715,7 @@ def main():
                 plan_err = f"plan cites rule ids not in the library: {unknown}"
             else:
                 sk = {RULES[c]["skill"] for c in cited}
-                lack = [s for s in ("story-and-hook", "edit-and-rhythm") if s not in sk]
+                lack = [s for s in ("story-and-hook", "edit-and-rhythm", "legendary-viral-shorts") if s not in sk]
                 if lack:
                     plan_err = f"plan cites nothing from {', '.join(lack)}"
     chk("plan cites the library rules it used", plan_err is None,

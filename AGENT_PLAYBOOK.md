@@ -181,3 +181,17 @@ for the fourteen stages and the three-a-day cadence, and `workflows/studio-pipel
 each gate measures. The density gate (`build/density_check.py`) exists because three films passed 31/31
 on 2026-12-11 while their frames were emptier than the source: a gate that cannot see density will keep
 passing films that a viewer can see are thin.
+
+
+## 7. Legendary ads merger: every film is an ad (2026-12-14)
+User order: merge ads-legendary (all 20 sub-skills) into the stickman
+system. The compiled skill is skills/legendary-viral-shorts/SKILL.md
+and it is MANDATORY at four stages: idea (audience moment, desire
+step, competitor log), packaging (hook law, packaging trio, SEO
+message match), plan (legendary declarations via build/plan.py flags,
+at least one legendary-viral-shorts lesson cited), and gate (five
+legendary checks in gate.py plus the 7/7 QC in the skill). Paid-media
+mechanics do not transfer to organic Shorts except creative-testing
+logic; the skill names that line explicitly. Nothing here lowers an
+existing rule: undeclared legendary fields refuse, exactly like
+first_payoff / closing_question / frame1.

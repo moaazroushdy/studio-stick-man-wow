@@ -1,3 +1,30 @@
+## 2026-12-14 (legendary ads merger) - ads-legendary x stickman
+
+**What changed.** User order: merge ads-legendary with all 20 of its
+legendary sub-skills into the stickman system. New mandatory skill
+skills/legendary-viral-shorts/SKILL.md maps every sub-skill to its
+pipeline stage, distils hook law, desire ladder, offer/CTA
+architecture, visual direction, directing beats, competitor teardown,
+SEO packaging, distribution cadence, campaign analysis and
+cross-upload A/B measurement, and names what does not transfer
+(paid budgets/CPM/CPA/pixel, lead scraping, pressure closes).
+Cross-refs appended to story-and-hook, attention-and-curiosity and
+shorts-playbook; AGENT_PLAYBOOK.md section 7 wires it at idea,
+packaging, plan and gate stages. Worked packaging example in
+skills/legendary-viral-shorts/EXAMPLE.md (example only, not a build).
+
+**Gate.** Five new plan-declared checks, thresholds in
+gate_rules.src.json (gate.hook_max_s 1.5, gate.title_min_chars 35,
+gate.title_max_chars 50, gate.thumbnail_hook_max_words 4), all
+required in gate.py NEEDED so none can pass vacuously: legendary
+hook declared and lands by 1.5s with a named mechanism; curiosity
+gap declared (question visible, answer withheld); packaging trio
+declared with title/thumbnail bounds and zero duplication; CTA and
+entry offer declared; competitor reference logged with mechanism and
+gap. Plans must now cite at least one legendary-viral-shorts lesson
+(build/plan.py + gate.py). No existing rule lowered; older films
+refuse the new checks until re-planned, recorded not faked.
+
 ## 2026-12-12 (MindFrame playbook) - case-study lessons into pipeline, skills and gate
 
 **What changed.** A user-pasted case study of MindFrame Animation

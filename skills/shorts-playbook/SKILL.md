@@ -65,3 +65,13 @@ Shorts earn roughly 31% of the comments per view that long-form earns (playbook 
 - [marketing-and-distribution] Precision over spam: the case-study channel spaced uploads a median of about a day apart and let quality carry reach, against grind channels posting 2-3 a day; cadence is a quality budget, not a quota. (source: MindFrame-case-study, pasted by user 2026-12-12; creator-reported evidence b)
 - [virality-and-algorithm] Super Mario Effect: flops are test runs, not verdicts - re-run variations of proven winners and adapt the winning format again instead of pivoting away, and let the numbers, not embarrassment, decide what gets a second take. (source: MindFrame-case-study, pasted by user 2026-12-12; creator-reported evidence b)
 - [marketing-and-distribution] Two structural gaps to plan around from day one: a 100%-Shorts catalogue has a monetization ceiling (plan the long-form lane later), and minimalist stickman formats are cheap to clone, so the moat is deeper narrative parables plus a philosophy only this channel carries. (source: MindFrame-case-study, pasted by user 2026-12-12; creator-reported evidence b)
+
+
+## Legendary ads merger (2026-12-14)
+Mandatory companion: skills/legendary-viral-shorts/SKILL.md — all 20
+ads-legendary sub-skills distilled into this pipeline (hook law,
+desire ladder, offer/CTA, visual direction, directing, competitor
+teardown, SEO packaging, distribution, cross-upload measurement).
+Load it at idea, packaging, plan and gate stages; its declarations
+(legendary.hook / curiosity_gap / packaging / cta_offer / competitor)
+are gate-checked and undeclared is a refusal.

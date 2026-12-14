@@ -497,6 +497,34 @@
    "skill": "story-and-hook",
    "kind": "declaration",
    "why": "The character each declared format runs, keyed by the same format ids gate.length_s_by_lane declares, so a format id never names a person. Added 13 Dec 2026 when the baseline lane arrived as the format id 'story-maryam': Maryam's identity is open (the studio bible closes the cast at three and contains no Maryam), and a format id carrying her name would have to be renamed across the gate, the bands and every record the moment that question was answered. Only the story lane's cast is declared, because it is the only one known; a format with no entry runs no declared character and nothing here invents one."
+  },
+  {
+   "id": "gate.hook_max_s",
+   "value": 1.5,
+   "unit": "s",
+   "skill": "legendary-viral-shorts",
+   "why": "Ads-legendary merger (user order 2026-12-14, evidence b): hook lands by 1.5s and reads muted in under 1s. Plan-declared legendary.hook {t_s, text, mechanism}; undeclared is a refusal, not a pass."
+  },
+  {
+   "id": "gate.title_min_chars",
+   "value": 35,
+   "unit": "chars",
+   "skill": "legendary-viral-shorts",
+   "why": "Packaging trio (ads-seo + viral-thumbnail-design): title 35-50 chars, search phrase plus curiosity. Plan-declared legendary.packaging.title, gate-measured."
+  },
+  {
+   "id": "gate.title_max_chars",
+   "value": 50,
+   "unit": "chars",
+   "skill": "legendary-viral-shorts",
+   "why": "Upper bound of the same title rule: past 50 chars the curiosity half truncates on the card. Plan-declared, gate-measured."
+  },
+  {
+   "id": "gate.thumbnail_hook_max_words",
+   "value": 4,
+   "unit": "words",
+   "skill": "legendary-viral-shorts",
+   "why": "Thumbnail hook overlay is 0-4 words with zero duplication against the title (viral-thumbnail-design, ads visual-direction). Plan-declared, gate-measured."
   }
  ]
 }

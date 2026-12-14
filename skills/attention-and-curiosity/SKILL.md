@@ -296,3 +296,13 @@ the numbers proved as a lesson below. Measured beats remembered.
 - [ethics] A real person's real loss is not ours to invent: on the story lane no person, employer, number or outcome may be invented, and the source URL is cited on screen (source: story-lane-rule, 12 Dec 2026)
 - [gate] The mechanical version of this skill is four measured checks plus one human one: first motion inside 0.5 s, a state change inside every 7 s, a state change inside the 5-10 s loss window, and a counter or label live from frame 1; the stranger test stays a review, judged by eye (source: gate-wiring, attention-and-curiosity checks)
 - [hook] Frame 0 in this lane is the hook already on screen or a body already in motion, never a title: the quote film has its hook line up by 0.26 s on a still frame, the handheld film opens on the girl mid-motion, and the street film opens on a hand reaching into an empty street with a kid on a scooter. (source: 2wkZJBU308U, 7,356,671 views; 0JASK0tGhbM 4,123,409; V-yHcgYqV_w 32,150,097 - read on the page 13 Dec 2026)
+
+
+## Legendary ads merger (2026-12-14)
+Mandatory companion: skills/legendary-viral-shorts/SKILL.md — all 20
+ads-legendary sub-skills distilled into this pipeline (hook law,
+desire ladder, offer/CTA, visual direction, directing, competitor
+teardown, SEO packaging, distribution, cross-upload measurement).
+Load it at idea, packaging, plan and gate stages; its declarations
+(legendary.hook / curiosity_gap / packaging / cta_offer / competitor)
+are gate-checked and undeclared is a refusal.
