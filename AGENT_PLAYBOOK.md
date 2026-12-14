@@ -195,3 +195,24 @@ mechanics do not transfer to organic Shorts except creative-testing
 logic; the skill names that line explicitly. Nothing here lowers an
 existing rule: undeclared legendary fields refuse, exactly like
 first_payoff / closing_question / frame1.
+
+## 8. Emotional voice storytelling: the voice feels it (2026-12-14)
+User order: add a very important skill so the voice interacts
+emotionally with the storytelling, describing the character's
+emotions while speaking for total listener immersion, first second
+to last. The compiled skill is
+skills/emotional-voice-storytelling/SKILL.md (best 20 storytellers +
+best 20 storytelling books, evidence-labelled) and it is MANDATORY
+at script, plan, audio and gate stages: emotion-arc mapping per
+beat, character-emotion description while speaking (inner state,
+body, breath, pace, pitch, volume, pauses, one emphasis word), a
+voice-direction sheet per film, brain-immersion mechanics and a
+7/7 QC. Scope vs section 5 zero narration: that is a distribution
+lesson for trait-race Shorts, not a voice ban; silent films carry
+the same arc through captions, music and foley (carrier column),
+VO/dialogue films carry it in the throat. Gate: three plan-declared
+checks (voice lane + emotion arc with one peak and real contrast,
+voice-direction sheet file, peak emotion matching the arc maximum)
+plus a required emotional-voice-storytelling citation. Undeclared
+refuses, exactly like first_payoff / legendary. Nothing here lowers
+an existing rule.

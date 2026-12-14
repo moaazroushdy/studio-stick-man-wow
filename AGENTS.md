@@ -48,7 +48,7 @@ Thresholds are not copied here, because a copy drifts. The authority is `skills/
 | the frame, the cast, the set, the camera, the light | `skills/drawing-and-colour`, `character-design`, `production-design`, `cinematography`, `lighting`, `colour-and-grade` |
 | motion | `skills/movement-and-animation/SKILL.md` |
 | the code path | `skills/render-pipeline/SKILL.md`, `build/studio.py`, `build/cmplib.py` |
-| the cut and the sound | `skills/edit-and-rhythm`, `skills/sound-and-music`, `skills/voice-and-captions-sync`, `skills/audio-synthesis-foley` |
+| the cut and the sound | `skills/edit-and-rhythm`, `skills/sound-and-music`, `skills/voice-and-captions-sync`, `skills/audio-synthesis-foley`, `skills/emotional-voice-storytelling` |
 | the verdict | `skills/qa-gate/SKILL.md`, `gate.py`, `build/density_check.py`, `build/score.py` |
 | the packaging | `skills/marketing-and-distribution/SKILL.md` |
 | the thumbnail, cover and Frame 0 poster | `skills/viral-thumbnail-design/SKILL.md` |

@@ -525,6 +525,27 @@
    "unit": "words",
    "skill": "legendary-viral-shorts",
    "why": "Thumbnail hook overlay is 0-4 words with zero duplication against the title (viral-thumbnail-design, ads visual-direction). Plan-declared, gate-measured."
+  },
+  {
+   "id": "gate.voice_peak_min_intensity",
+   "value": 8,
+   "unit": "intensity 0-10",
+   "skill": "emotional-voice-storytelling",
+   "why": "Emotional voice storytelling (user order 2026-12-14, evidence b): the declared emotion arc must reach a real peak (intensity >=8) exactly once. Plan-declared voice.emotion_arc; undeclared is a refusal, not a pass."
+  },
+  {
+   "id": "gate.voice_arc_min_range",
+   "value": 3,
+   "unit": "intensity points",
+   "skill": "emotional-voice-storytelling",
+   "why": "Contrast is the emotion: arc max-min intensity must span at least 3 points or the voice is flat however emotional each line claims to be. Plan-declared, gate-measured."
+  },
+  {
+   "id": "gate.voice_sheet_min_bytes",
+   "value": 400,
+   "unit": "bytes",
+   "skill": "emotional-voice-storytelling",
+   "why": "A voice-direction sheet (inner state, body/breath, pace, pitch, volume, pause, emphasis per beat) must exist as a real file, not a token. Plan-declared voice.sheet path, gate checks existence and size."
   }
  ]
 }

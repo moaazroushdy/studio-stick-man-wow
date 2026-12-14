@@ -16,3 +16,13 @@ Speech and captions share one deterministic timestamp log (`voice.words.json`), 
 
 ## Lessons from teardowns
 - [caption] Keep spoken captions concise (1-5 words per chunk), anchored above the bottom 15% platform UI margin with high-contrast backing and semantic word emphasis synced to delivery. (source: UwMS0J2eTXE, 13383502 views)
+
+## Emotional voice storytelling (2026-12-14)
+Mandatory companion: skills/emotional-voice-storytelling/SKILL.md — the
+voice reacts with feeling while telling the story: emotion-arc mapping
+per beat, character-emotion description while speaking (inner state,
+body, breath, pace, pitch, volume, pauses, emphasis), voice-direction
+sheet, brain-immersion mechanics, 7/7 QC. Load it at script, plan,
+audio and gate stages; its declarations (voice.lane / voice.emotion_arc /
+voice.sheet / voice.peak) are gate-checked and undeclared is a refusal.
+Silent films carry the same arc through captions, music and foley.

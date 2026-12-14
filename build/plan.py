@@ -26,7 +26,8 @@ STUDIO_DIR = Path(__file__).resolve().parent.parent
 SKILLS = str(STUDIO_DIR / "skills")
 RULES = os.environ.get("STUDIO_RULES", os.path.join(SKILLS, "rules.json"))
 PLANS = str(STUDIO_DIR / "build" / "plans")
-REQUIRED_SKILLS = ("story-and-hook", "edit-and-rhythm", "legendary-viral-shorts")
+REQUIRED_SKILLS = ("story-and-hook", "edit-and-rhythm", "legendary-viral-shorts",
+                   "emotional-voice-storytelling")
 
 
 def main():
@@ -67,6 +68,14 @@ def main():
     ap.add_argument("--competitor-ref", default="", help="proven reference logged (id/url + measured views)")
     ap.add_argument("--competitor-mechanism", default="", help="mechanism reused from the reference")
     ap.add_argument("--competitor-gap", default="", help="gap taken that the reference does not cover")
+    ap.add_argument("--voice-lane", default="", choices=["", "vo", "silent", "mixed"],
+                    help="emotional-voice lane: vo, silent (captions/music/foley), or mixed")
+    ap.add_argument("--emotion-arc", default="",
+                    help="ordered emotion:intensity beats, e.g. fear:7,shame:8,defiance:9,hope:6")
+    ap.add_argument("--voice-sheet", default="",
+                    help="path to the voice-direction sheet (build/plans/<film>.voice.md)")
+    ap.add_argument("--peak-emotion", default="", help="the arc peak emotion name")
+    ap.add_argument("--peak-at-s", type=float, default=None, help="peak beat start second")
     ap.add_argument("--out", default=PLANS)
     a = ap.parse_args()
 
@@ -201,6 +210,28 @@ def main():
                               "gap": a.competitor_gap.strip()}
     if _leg:
         plan["legendary"] = _leg
+    _voice = {}
+    if a.voice_lane:
+        _voice["lane"] = a.voice_lane
+    if a.emotion_arc.strip():
+        _beats = []
+        for _part in a.emotion_arc.split(","):
+            _part = _part.strip()
+            if not _part:
+                continue
+            _name, _, _inten = _part.partition(":")
+            try:
+                _beats.append({"emotion": _name.strip().lower(),
+                               "intensity": float(_inten)})
+            except ValueError:
+                sys.exit(f"plan: --emotion-arc beat {_part!r} is not emotion:intensity")
+        _voice["emotion_arc"] = _beats
+    if a.voice_sheet.strip():
+        _voice["sheet"] = a.voice_sheet.strip()
+    if a.peak_emotion.strip() or a.peak_at_s is not None:
+        _voice["peak"] = {"emotion": a.peak_emotion.strip().lower(), "t_s": a.peak_at_s}
+    if _voice:
+        plan["voice"] = _voice
     os.makedirs(a.out, exist_ok=True)
     dest = os.path.join(a.out, a.film + ".plan.json")
     # Re-running the plan for a film that already has one must not destroy what the plan does not

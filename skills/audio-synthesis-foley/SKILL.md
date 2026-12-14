@@ -15,3 +15,13 @@ Under YouTube's originality rules and clean open-source distribution, every film
 
 ## Lessons from teardowns
 - [sound] Sync rhythmic musical pulse and contact foley directly to picture beats while ducking before payoff transitions, normalizing final output to -14 LUFS without clipping. (source: AgsHs9AnKvk, 36485928 views)
+
+## Emotional voice storytelling (2026-12-14)
+Mandatory companion: skills/emotional-voice-storytelling/SKILL.md — the
+voice reacts with feeling while telling the story: emotion-arc mapping
+per beat, character-emotion description while speaking (inner state,
+body, breath, pace, pitch, volume, pauses, emphasis), voice-direction
+sheet, brain-immersion mechanics, 7/7 QC. Load it at script, plan,
+audio and gate stages; its declarations (voice.lane / voice.emotion_arc /
+voice.sheet / voice.peak) are gate-checked and undeclared is a refusal.
+Silent films carry the same arc through captions, music and foley.

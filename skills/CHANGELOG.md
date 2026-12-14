@@ -1,3 +1,35 @@
+## 2026-12-14 (emotional voice storytelling) - voice that feels the story
+
+**What changed.** User order: add a very important skill so the voice
+interacts emotionally with storytelling, with tips from the best 20
+storytellers and best 20 storytelling books, character-emotion
+description while speaking, and total listener immersion first second
+to last, on all video repos. New mandatory skill
+skills/emotional-voice-storytelling/SKILL.md (+ EXAMPLE.md worked
+Diamonds sheet): 20 storytellers and 20 books tables with citations
+and evidence grades, brain-immersion mechanics (curiosity gap,
+prediction error, neural coupling, transportation with the oxytocin
+claim labelled contested, peak-end, Zeigarnik caution, re-hooks,
+silence), emotion-arc mapping, emotion-to-voice defaults, Arabic VO
+note, voice-direction sheet format for TTS/VO/synth and its silent-lane
+translation, full-immersion checklist and 7/7 QC. Cross-refs appended
+to creative-script, sound-and-music, voice-and-captions-sync,
+voice-casting-and-narration, audio-synthesis-foley,
+performance-and-emotion and hollywood-story-craft; AGENT_PLAYBOOK.md
+section 8 wires it at script, plan, audio and gate stages.
+
+**Gate.** Three new plan-declared checks, thresholds in
+gate_rules.src.json (gate.voice_peak_min_intensity 8,
+gate.voice_arc_min_range 3, gate.voice_sheet_min_bytes 400), all
+required in gate.py NEEDED so none can pass vacuously: voice lane
+(vo/silent/mixed) plus emotion arc with at least 3 beats, exactly one
+peak and real contrast; voice-direction sheet file exists and is
+non-trivial; peak emotion declared and matching the arc maximum.
+build/plan.py flags --voice-lane/--emotion-arc/--voice-sheet/
+--peak-emotion/--peak-at-s; emotional-voice-storytelling joins
+REQUIRED_SKILLS citations. Old plans without voice declarations refuse
+the new checks, recorded not faked. No existing rule lowered.
+
 ## 2026-12-14 (legendary ads merger) - ads-legendary x stickman
 
 **What changed.** User order: merge ads-legendary with all 20 of its

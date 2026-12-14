@@ -138,6 +138,9 @@ NEEDED = [
     # Legendary ads merger (2026-12-14): hook timing, packaging trio bounds.
     "gate.hook_max_s", "gate.title_min_chars", "gate.title_max_chars",
     "gate.thumbnail_hook_max_words",
+    # Emotional voice storytelling (2026-12-14): arc peak/range, sheet floor.
+    "gate.voice_peak_min_intensity", "gate.voice_arc_min_range",
+    "gate.voice_sheet_min_bytes",
 ]
 MISSING = [i for i in NEEDED if i not in RULES]
 if MISSING:
@@ -700,6 +703,57 @@ def main():
         f"{str(_comp.get('reference'))[:50]}: {str(_comp.get('mechanism'))[:60]}" if _comp_ok else
         "plan declares no legendary.competitor {reference, mechanism, gap}")
 
+    # -- Emotional voice storytelling checks (2026-12-14, evidence b) ---------
+    # skills/emotional-voice-storytelling/SKILL.md section 9. Plan-declared
+    # emotion arc + voice-direction sheet; undeclared is a refusal.
+    _voice = (plan or {}).get("voice") or {}
+    _arc = _voice.get("emotion_arc") or []
+    _ints = []
+    _arc_ok = len(_arc) >= 3 and _voice.get("lane") in ("vo", "silent", "mixed")
+    if _arc_ok:
+        try:
+            _ints = [float(b.get("intensity")) for b in _arc]
+            _arc_ok = (all(0 <= i <= 10 for i in _ints)
+                       and max(_ints) >= float(T["voice_peak_min_intensity"])
+                       and _ints.count(max(_ints)) == 1
+                       and (max(_ints) - min(_ints)) >= float(T["voice_arc_min_range"]))
+        except (TypeError, ValueError, AttributeError):
+            _arc_ok = False
+    chk("emotion arc declared: lane, >=3 beats, one peak, real contrast (plan-declared)",
+        _arc_ok,
+        (f"lane {_voice.get('lane')}, arc "
+         + "->".join(f"{b.get('emotion')}:{float(b.get('intensity')):g}" for b in _arc))
+        if _arc_ok else
+        "plan declares no valid voice {lane vo|silent|mixed, emotion_arc >=3 beats, "
+        f"one peak >={T['voice_peak_min_intensity']}, range >={T['voice_arc_min_range']}}}: "
+        "a film with no declared feeling arc has events, not immersion")
+    _sheet = str(_voice.get("sheet") or "").strip()
+    _sheet_ok = False
+    _sheet_detail = "plan declares no voice.sheet path"
+    if _sheet:
+        for _cand in (_sheet, os.path.join(os.path.dirname(os.path.abspath(__file__)), _sheet)):
+            if os.path.isfile(_cand):
+                _sz = os.path.getsize(_cand)
+                _sheet_ok = _sz >= int(T["voice_sheet_min_bytes"])
+                _sheet_detail = f"{_sheet} {_sz} bytes (want >={T['voice_sheet_min_bytes']})"
+                break
+        else:
+            _sheet_detail = f"voice sheet not found: {_sheet}"
+    chk("voice-direction sheet exists: inner state/body/pace/pitch/volume/pause/emphasis per beat",
+        _sheet_ok, _sheet_detail)
+    _peak = _voice.get("peak") or {}
+    _peak_ok = False
+    if _arc and _ints:
+        _peak_beat = _arc[_ints.index(max(_ints))]
+        _peak_ok = (str(_peak.get("emotion") or "").strip().lower()
+                    == str(_peak_beat.get("emotion") or "").strip().lower()
+                    and _peak.get("t_s") is not None)
+    chk("peak emotion declared and matches the arc maximum (plan-declared)",
+        _peak_ok,
+        f"peak {_peak.get('emotion')} at {_peak.get('t_s')}s" if _peak_ok else
+        "plan declares no voice.peak {emotion matching arc maximum, t_s}: "
+        "the peak-end moment is unnamed")
+
     cited = (plan or {}).get("cited") or []
     if plan and not plan_err:
         # The user cancelled the library hash as a blocker: a plan written against an older
@@ -715,7 +769,8 @@ def main():
                 plan_err = f"plan cites rule ids not in the library: {unknown}"
             else:
                 sk = {RULES[c]["skill"] for c in cited}
-                lack = [s for s in ("story-and-hook", "edit-and-rhythm", "legendary-viral-shorts") if s not in sk]
+                lack = [s for s in ("story-and-hook", "edit-and-rhythm", "legendary-viral-shorts",
+                                "emotional-voice-storytelling") if s not in sk]
                 if lack:
                     plan_err = f"plan cites nothing from {', '.join(lack)}"
     chk("plan cites the library rules it used", plan_err is None,

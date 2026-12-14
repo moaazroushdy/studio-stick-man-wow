@@ -1983,6 +1983,25 @@
     "when": "من الـ brief لحد النشر"
    },
    "overlaps": []
+  },
+  {
+   "id": "emotional-voice-storytelling",
+   "stage": "cut",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/emotional-voice-storytelling/SKILL.md",
+   "en": {
+    "what": "Emotional voice storytelling (2026-12-14): best 20 storytellers + best 20 storytelling books, emotion-arc mapping per beat, character-emotion description while speaking (inner state, body, breath, pace, pitch, volume, pauses, emphasis), voice-direction sheet for TTS/VO/synth and silent-lane translation, brain-immersion mechanics, 7/7 QC. Mandatory at script, plan, audio and gate; three gate-checked declarations.",
+    "inputs": "script beats, character inner states, lane (vo/silent/mixed)",
+    "outputs": "voice plan declarations, voice-direction sheet, 7/7 QC verdict",
+    "when": "every film, beside creative-script, performance-and-emotion and sound-and-music",
+    "not": "naming feelings the picture already shows; oxytocin as proven magic (labelled contested)"
+   },
+   "ar": {
+    "what": "حكي صوتي بمشاعر (2026-12-14): أفضل 20 حكواتي و20 كتاب حكي، خريطة قوس المشاعر لكل نبضة، توصيف مشاعر الشخصية وهى بتتكلم (حالة داخلية، جسم، نفس، سرعة، حدة، حجم، وقفات، تأكيد)، ورقة توجيه صوت، وآليات اندماج الدماغ. إلزامي في السكريبت والخطة والصوت والبوابة.",
+    "when": "كل فيلم، جنب creative-script وperformance-and-emotion وsound-and-music"
+   },
+   "overlaps": []
   }
  ],
  "gaps": [

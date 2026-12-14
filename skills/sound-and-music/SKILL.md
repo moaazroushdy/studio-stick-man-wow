@@ -62,3 +62,13 @@ Because automated pipelines cannot hear, measure audio stems numerically:
 - [sound-and-music] Transcripts are cached as .srt next to the output and reused when newer than the source; an empty cache is deleted and the source is re-transcribed, never trusted. (source: ai-shorts-gen, 2026-12-11)
 - [sound] Put the music beat drop on the turning point: the mid-video twist or time jump lands on a drop, so the ear marks the escalation the eye is watching; a drop anywhere else is decoration. (source: MindFrame-case-study, pasted by user 2026-12-12; creator-reported evidence b)
 - [sound] Zero narration is a distribution feature: body language, live counters and single-word trait tags carry the information and one music track carries the emotion, so the film crosses language borders with no dubbing and no subtitles. (source: MindFrame-case-study, pasted by user 2026-12-12; creator-reported evidence b)
+
+## Emotional voice storytelling (2026-12-14)
+Mandatory companion: skills/emotional-voice-storytelling/SKILL.md — the
+voice reacts with feeling while telling the story: emotion-arc mapping
+per beat, character-emotion description while speaking (inner state,
+body, breath, pace, pitch, volume, pauses, emphasis), voice-direction
+sheet, brain-immersion mechanics, 7/7 QC. Load it at script, plan,
+audio and gate stages; its declarations (voice.lane / voice.emotion_arc /
+voice.sheet / voice.peak) are gate-checked and undeclared is a refusal.
+Silent films carry the same arc through captions, music and foley.

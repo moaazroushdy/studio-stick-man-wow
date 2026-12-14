@@ -42,3 +42,13 @@ python3 tools/voice_check.py voice.wav --lines lines.json
 ---
 
 > **Attribution / المصدر:** Imported 2026-12-13 from `Roushdy-Hegazy/animation-studio` (`07-voice-and-sound/skills/voice-casting-and-narration/SKILL.md`), forked to `moaazroushdy/animation-studio`, at the owner's instruction to take the skills missing from this studio. Content preserved as authored there; adapt to this studio's measured gate before treating any rule as a threshold.
+
+## Emotional voice storytelling (2026-12-14)
+Mandatory companion: skills/emotional-voice-storytelling/SKILL.md — the
+voice reacts with feeling while telling the story: emotion-arc mapping
+per beat, character-emotion description while speaking (inner state,
+body, breath, pace, pitch, volume, pauses, emphasis), voice-direction
+sheet, brain-immersion mechanics, 7/7 QC. Load it at script, plan,
+audio and gate stages; its declarations (voice.lane / voice.emotion_arc /
+voice.sheet / voice.peak) are gate-checked and undeclared is a refusal.
+Silent films carry the same arc through captions, music and foley.

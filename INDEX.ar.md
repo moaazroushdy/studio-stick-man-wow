@@ -20,11 +20,11 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | المرحلة | عدد المداخل |
 | --- | --- |
 | ابدأ من هنا | 6 |
-| ١. الفكرة والنص | 13 |
+| ١. الفكرة والنص | 12 |
 | ٢. الشكل | 12 |
 | ٣. الحركة | 2 |
 | ٤. البناء | 20 |
-| ٥. المونتاج والصوت | 6 |
+| ٥. المونتاج والصوت | 7 |
 | ٦. الحكم | 14 |
 | ٧. بعد الفيلم | 6 |
 | الطاقم والخط | 6 |
@@ -57,7 +57,6 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | [`skills/kids-story-structure/SKILL.md`](skills/kids-story-structure/SKILL.md) | بنية حلقة الأطفال ٣-١٠: خطاف، أمان، سؤال وسكتة، منعطف قصير، هبوط هادي. |  | مع حرفة هوليوود في حلقة أطفال | اختياري |
 | [`skills/masha-engagement-deconstruction/SKILL.md`](skills/masha-engagement-deconstruction/SKILL.md) | تشريح ماشا والدب: ليه الطفل بيتعلق بيها وإزاي ناخد الشدة للقيم. |  | في كتابة القصة ومراجعتها | اختياري |
 | [`skills/virtues-golden-mean/SKILL.md`](skills/virtues-golden-mean/SKILL.md) | الفضائل كوسط بين طرفين، والأخلاق كنتيجة محسوسة مش خطبة. |  | في كتابة القصة ومراجعتها | اختياري |
-| [`skills/studio-standard/references/evidence-tags.md`](skills/studio-standard/references/evidence-tags.md) | التلات علامات اللى كل قاعدة بتشيلها، وإزاى بتتحوّل من [measured] و[folklore] اللى فى attention-and-curiosity، وإن الفرضية ما بتبقاش رقم بوابة. |  | وقت كتابة أو مراجعة أى قاعدة أو رقم | **إلزامي** |
 
 ## ٢. الشكل
 
@@ -118,6 +117,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | [`skills/audio-synthesis-foley/SKILL.md`](skills/audio-synthesis-foley/SKILL.md) | موسيقى ومؤثرات صوتية أصلية 100% مولّدة برمجياً بدون أصول خارجية. |  | لما الفيلم محتاج موسيقى أو مؤثرات ومفيش أصل مرخّص | اختياري |
 | [`skills/quran-and-hadith/SKILL.md`](skills/quran-and-hadith/SKILL.md) | الآية بصوت الشيخ مشاري راشد العفاسي بتحقق، والحديث بنص ومصدر. |  | في مرحلة الصوت وقبل الـ QA | اختياري |
 | [`skills/voice-casting-and-narration/SKILL.md`](skills/voice-casting-and-narration/SKILL.md) | اختيار أصوات مختلفة فعلاً بدل راوي واحد مسطح، وفحصها بأرقام. |  | في مرحلة الصوت وقبل المونتاج | اختياري |
+| [`skills/emotional-voice-storytelling/SKILL.md`](skills/emotional-voice-storytelling/SKILL.md) | حكي صوتي بمشاعر (2026-12-14): أفضل 20 حكواتي و20 كتاب حكي، خريطة قوس المشاعر لكل نبضة، توصيف مشاعر الشخصية وهى بتتكلم (حالة داخلية، جسم، نفس، سرعة، حدة، حجم، وقفات، تأكيد)، ورقة توجيه صوت، وآليات اندماج الدماغ. إلزامي في السكريبت والخطة والصوت والبوابة. |  | كل فيلم، جنب creative-script وperformance-and-emotion وsound-and-music | **إلزامي** |
 
 ## ٦. الحكم
 

@@ -24,7 +24,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | 2. The look | 12 |
 | 3. The motion | 2 |
 | 4. The build | 20 |
-| 5. The cut and the sound | 6 |
+| 5. The cut and the sound | 7 |
 | 6. The verdict | 14 |
 | 7. After the film | 6 |
 | The crew and the line | 6 |
@@ -117,6 +117,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | [`skills/audio-synthesis-foley/SKILL.md`](skills/audio-synthesis-foley/SKILL.md) | Procedurally synthesized 100% original music beds and material foley in pure NumPy, so every render is copyright-safe and passes the -14 LUFS gate without external asset downloads. | the film's script and cue map → original stereo WAV stems, no external assets | when a film needs a bed or foley and no licensed asset is available. **Not** for: as a substitute for the mix the sound-and-music skill designs | optional |
 | [`skills/quran-and-hadith/SKILL.md`](skills/quran-and-hadith/SKILL.md) | Mandatory step for any verse or hadith: verse heard in Sheikh Mishary Rashid Alafasy's voice, file verified, text on screen, credit shown, ambience ducked; hadith with text and source. Imported from animation-studio. | the film brief and beat sheet → named checks and fixes for this lane | at sound stage and before QA. **Not** for: as a measured threshold: adapt to the studio gate first | optional |
 | [`skills/voice-casting-and-narration/SKILL.md`](skills/voice-casting-and-narration/SKILL.md) | Casting genuinely different voices instead of one flat narrator, narrating for ages 3-10, and checking it with numbers not taste. Imported from animation-studio. | the film brief and beat sheet → named checks and fixes for this lane | at sound stage and before edit. **Not** for: as a measured threshold: adapt to the studio gate first | optional |
+| [`skills/emotional-voice-storytelling/SKILL.md`](skills/emotional-voice-storytelling/SKILL.md) | Emotional voice storytelling (2026-12-14): best 20 storytellers + best 20 storytelling books, emotion-arc mapping per beat, character-emotion description while speaking (inner state, body, breath, pace, pitch, volume, pauses, emphasis), voice-direction sheet for TTS/VO/synth and silent-lane translation, brain-immersion mechanics, 7/7 QC. Mandatory at script, plan, audio and gate; three gate-checked declarations. | script beats, character inner states, lane (vo/silent/mixed) → voice plan declarations, voice-direction sheet, 7/7 QC verdict | every film, beside creative-script, performance-and-emotion and sound-and-music. **Not** for: naming feelings the picture already shows; oxytocin as proven magic (labelled contested) | **mandatory** |
 
 ## 6. The verdict
 
