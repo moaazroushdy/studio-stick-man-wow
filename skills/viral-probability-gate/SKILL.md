@@ -365,3 +365,32 @@ Measured pacing/production 4 · Distribution/context 4.
 - **Boss vs Leader 63 → 64:** visual emotion (red aura anger vs calm
   discipline) is its strongest channel; no voice/words channel to align,
   so ceiling is structural. Fix remains Frame-0 change + quotable line.
+
+## 8. Arabic speech correctness — HARD GATE (user order 2026-12-15 05:32)
+
+User: tashkeel/voice Arabic must be exact; distorted letters or broken
+Arabic close the viewer. This is not points — it is a veto, linked to
+arabic-ai-voice-pronunciation + arabic-video-typography.
+
+- **Zero meaning-changing errors** in spoken Arabic: wrong tashkeel that
+  changes word/meaning, distorted/missing letters, wrong dialect word,
+  garbled brand/person name (ميباتندو/ميبابل/الحاج محمود), numbers/prices
+  misread — any one = **REJECT regardless of total score**, fix and
+  re-listen before publish or spend. A 90-point video with one broken
+  sentence is a rejected video; the viewer hears the error, not the score.
+- Method (from arabic-ai-voice-pronunciation): selective tashkeel on
+  ambiguous words/names/shadda only (full tashkeel robotises and forces
+  MSA); voice.txt spoken spelling separate from captions.srt correct
+  spelling; repair ladder per wrong word; pronunciation lexicon for
+  brands/names; verification = transcribe generated audio back and diff
+  against intended text + human listen to first 3s, hook line, payoff
+  line, brand/price line, last line.
+- On-screen Arabic same veto: broken ligatures, □ glyph boxes, reversed
+  or letter-spaced Arabic, unreadable disclaimer = reject
+  (arabic-video-typography + platform-text-safe-zones).
+- Non-Arabic videos: equivalent veto = mispronounced names/claims in the
+  target language.
+- Rescore note: Mepatendo 76 / Mepapple 75 stand ONLY if final render
+  passes this listen gate; Flow-generated dialogue not yet
+  transcription-verified = verdict "publish pending Arabic gate", never
+  unconditional publish. Boss (no Arabic speech) unaffected.
