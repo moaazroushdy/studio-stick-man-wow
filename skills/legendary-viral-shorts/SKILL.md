@@ -275,3 +275,7 @@ Verdict line: `Film: [name/angle] | G1..G7 | LAUNCH (7/7) / FIX gate [n]`
 - [testing] One variable per test with the metric and sample floor written before publish, and an underpowered result reported as directional signal, never as proven lift (source: ads-legendary, practitioner consensus b)
 - [distribution] Creative is the targeting: angle diversity beats audience micro-targeting, winners are scaled with sequels and losers killed fast by swipe-away and hold rate (source: ads-legendary, practitioner consensus b)
 - [ethics] Certainty transfer yes, pressure no: any tactic that only works when the viewer is confused, rushed or ashamed is banned regardless of who taught it (source: ads-legendary, ethical filter b)
+
+## Stuck-at-1K diagnosis (2026-12-15)
+
+When a Short stalls (~1K or below channel norm), run `shorts-stuck-diagnosis`: shown-in-feed → VVSA → engaged views → APV/curve shape → satisfaction; fix exactly one variable in the next film. Mandatory in daily analytics loop.
