@@ -66,6 +66,12 @@ One artifact, one owner. Two writers on one file is the most expensive mistake i
 - **Never edit generated files by hand:** `skills/rules.json`, `skills/MANIFEST.md`, `INDEX.md`, `INDEX.ar.md`, the README stats block, `site/stats.json`.
 - **Nothing publishes.** No upload, no post, no message to a client without the owner's word.
 - **No number without a measurement**, and no claim of "matches" before the measurement exists.
+- **Before every push, whatever you changed:** `python3 build/stats_guard.py --base origin/main --head HEAD`.
+  It is not a `skills/` check and it is not filed under any folder, which is how it gets missed: it
+  refuses any commit that moves `site/stats.json` while nothing it is generated from moved, and it runs
+  on every push in CI as "The generated numbers may only move with their inputs". Its inputs are
+  `skills/`, `build/make_stats.py` and `build/gates/`, so a commit that records a verdict moves the
+  verdict into `build/gates/` and passes honestly.
 
 ## 6. When something fails
 

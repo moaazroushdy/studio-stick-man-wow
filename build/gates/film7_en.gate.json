@@ -1,0 +1,284 @@
+{
+ "file": "/home/runner/work/studio-stick-man-wow/studio-stick-man-wow/out/film7_en.mp4",
+ "duration_s": 25.0,
+ "reported": {
+  "bytes": 7796884,
+  "mib": 7.44,
+  "duration_s": 25.0,
+  "note": "size is reported, not gated: the library declares no size cap"
+ },
+ "checks": [
+  {
+   "check": "vertical 9:16, phone-native",
+   "pass": true,
+   "detail": "1080x1920"
+  },
+  {
+   "check": "length 15-60s",
+   "pass": true,
+   "detail": "25.0s"
+  },
+  {
+   "check": "picture moving within 0.5s",
+   "pass": true,
+   "detail": "first motion 0.0s"
+  },
+  {
+   "check": "no still picture over 3.0s",
+   "pass": true,
+   "detail": "longest still 0.0s at 0.0s; moving area inside that window 0.0 (still = under 0.005)"
+  },
+  {
+   "check": "motion at parity with the source, grain-thresholded (ratio >= 1.0)",
+   "pass": false,
+   "detail": "moving area film 0.0679 vs source 0.1129 = ratio 0.6 (top 0.54, bottom 0.87); mean-energy ratio 0.47 (grain-inflated, not the verdict); parity line 1.0; panel stills top 0.0s/bottom 0.4s (<= 2.0s); reference jpj3u8o8pv0_cleanref.json"
+  },
+  {
+   "check": "frame 0 is not an empty stage",
+   "pass": true,
+   "detail": "61.5% of the frame carries content at t=0"
+  },
+  {
+   "check": "captions clear of the platform UI band",
+   "pass": true,
+   "detail": "caption pill bottom 17.7% up from the frame bottom"
+  },
+  {
+   "check": "subject separates from the stage",
+   "pass": true,
+   "detail": "best non-background contrast against the stage 17.72:1"
+  },
+  {
+   "check": "loudness in band",
+   "pass": true,
+   "detail": "-14.0 LUFS, peak -1.1 dBFS"
+  },
+  {
+   "check": "no clipping",
+   "pass": true,
+   "detail": "clipped share 0.0, peak -1.1 dBFS"
+  },
+  {
+   "check": "every picture change is heard",
+   "pass": true,
+   "detail": "1/1 changes carry an accent (median ratio 4.3)"
+  },
+  {
+   "check": "not letterboxed: black bars under 35.0% of the frame height",
+   "pass": true,
+   "detail": "median top+bottom black bars 16.9% of height, near-black pixels 61.2%"
+  },
+  {
+   "check": "freezedetect: no whole-frame freeze over 2.5s",
+   "pass": true,
+   "detail": "none"
+  },
+  {
+   "check": "picture-only (caption band excluded) no freeze over 2.5s",
+   "pass": true,
+   "detail": "none"
+  },
+  {
+   "check": "no label/text overlap or prop collision",
+   "pass": true,
+   "detail": "0 overlaps across 125 sampled frames"
+  },
+  {
+   "check": "kinematic + 3s roll window + encoded-MP4 asymmetry",
+   "pass": true,
+   "detail": "0 kinematic defects across 125 sampled frames"
+  },
+  {
+   "check": "pre-render spec contract and studio call signatures",
+   "pass": true,
+   "detail": "film7.spec.json verified"
+  },
+  {
+   "check": "caption schedule",
+   "pass": true,
+   "detail": "no captions declared for this film (the source carries none): the four caption checks have nothing to read"
+  },
+  {
+   "check": "first payoff lands early (plan-declared)",
+   "pass": false,
+   "detail": "plan declares no first_payoff {t_s, what}: the first reward beat is unnamed, which is not a pass (declare it in build/plan.py --first-payoff-s/--first-payoff-what)"
+  },
+  {
+   "check": "captions are thoughts, not sentences (<= 6 words)",
+   "pass": true,
+   "detail": "no captions parsed from the build source: nothing to count (the caption schedule check above carries the no-captions verdict)"
+  },
+  {
+   "check": "closing comment-bait question declared (plan-declared)",
+   "pass": false,
+   "detail": "plan declares no closing_question {where: verdict|description|pinned_comment, text with a question mark}: the comment engine is unnamed, which is not a pass"
+  },
+  {
+   "check": "counters/labels live from frame 1 (first text <= 0.5s, measured)",
+   "pass": true,
+   "detail": "first text in the draw log at 0.0s"
+  },
+  {
+   "check": "legendary hook declared and lands by 1.5s (plan-declared)",
+   "pass": false,
+   "detail": "plan declares no legendary.hook {t_s<=1.5, text, mechanism in pain|enemy|identity|number|curiosity|contrast|story}: the ad hook is unnamed, which is not a pass"
+  },
+  {
+   "check": "curiosity gap declared: question visible, answer withheld (plan-declared)",
+   "pass": false,
+   "detail": "plan declares no legendary.curiosity_gap {question with ?, withheld}: hide the answer, never the question"
+  },
+  {
+   "check": "packaging trio declared: title/thumbnail/Frame 0, zero duplication (plan-declared)",
+   "pass": false,
+   "detail": "legendary.packaging incomplete or out of bounds: title 0 chars (want 35-50), thumbnail hook 0 words (want 1-4), frame0 missing, duplicated words []"
+  },
+  {
+   "check": "CTA and entry offer declared: one verb, one next tap (plan-declared)",
+   "pass": false,
+   "detail": "plan declares no legendary.cta_offer {cta, offer}: the next tap is unnamed"
+  },
+  {
+   "check": "competitor reference logged: mechanism reused, gap taken, never clone (plan-declared)",
+   "pass": false,
+   "detail": "plan declares no legendary.competitor {reference, mechanism, gap}"
+  },
+  {
+   "check": "emotion arc declared: lane, >=3 beats, one peak, real contrast (plan-declared)",
+   "pass": false,
+   "detail": "plan declares no valid voice {lane vo|silent|mixed, emotion_arc >=3 beats, one peak >=8, range >=3}: a film with no declared feeling arc has events, not immersion"
+  },
+  {
+   "check": "voice-direction sheet exists: inner state/body/pace/pitch/volume/pause/emphasis per beat",
+   "pass": false,
+   "detail": "plan declares no voice.sheet path"
+  },
+  {
+   "check": "peak emotion declared and matches the arc maximum (plan-declared)",
+   "pass": false,
+   "detail": "plan declares no voice.peak {emotion matching arc maximum, t_s}: the peak-end moment is unnamed"
+  },
+  {
+   "check": "plan cites the library rules it used",
+   "pass": false,
+   "detail": "plan cites nothing from legendary-viral-shorts, emotional-voice-storytelling"
+  },
+  {
+   "check": "plan names a proven source video with views",
+   "pass": true,
+   "detail": "jpj3u8o8pv0 (13937251 views) -> counter comparison: two stacked panels on one dark stage, sh"
+  },
+  {
+   "check": "plan names what is ours that the source does not have",
+   "pass": true,
+   "detail": "Our own subject and drawing: a man who spends a hundred days chipping a stone he will never move against one who plans a hundred days and never lifts one, drawn on this studio's own rig, board and stage; the source's counter comparison structure is borrowed, none of its content."
+  },
+  {
+   "check": "plan carries the details law",
+   "pass": true,
+   "detail": "A heavy square stone under + Braced two-handed push, we + Ground rubble accumulating"
+  },
+  {
+   "check": "on-screen Arabic passes the AI-tell list",
+   "pass": true,
+   "detail": "8 Arabic line(s) clean"
+  },
+  {
+   "check": "LISTEN.md carries three timestamps",
+   "pass": true,
+   "detail": "3 timestamps with what was heard"
+  },
+  {
+   "check": "rolling object turns about its own axis",
+   "pass": true,
+   "detail": "measured 149 deg over 2.0s, expected 228 deg for 418px travel (corr 20.86)"
+  },
+  {
+   "check": "principal pose matches the source",
+   "pass": true,
+   "detail": "no source pose declared in the plan"
+  },
+  {
+   "check": "figure pushes: both hands on the prop, head leading",
+   "pass": true,
+   "detail": "no push_pose declared in the plan"
+  },
+  {
+   "check": "knees stay off the ground",
+   "pass": true,
+   "detail": "37.4 px, floor 24.0"
+  },
+  {
+   "check": "hip height while pushing",
+   "pass": true,
+   "detail": "125.5 px, floor 120.0"
+  },
+  {
+   "check": "trailing leg drives out to 90-95% of reach",
+   "pass": true,
+   "detail": "0.915 of reach (want 0.9-0.95)"
+  },
+  {
+   "check": "trailing knee clearance",
+   "pass": true,
+   "detail": "37.4 px, floor 36.0"
+  },
+  {
+   "check": "planted foot does not skate",
+   "pass": true,
+   "detail": "1.8 px on 116 stance samples, cap 6.5"
+  },
+  {
+   "check": "legs alternate, never frozen",
+   "pass": true,
+   "detail": "11 lead changes, longest frozen 0.0s (measured while the ground travels; the braced chipping stance is planted by design)"
+  },
+  {
+   "check": "stone spins a full turn while rolling",
+   "pass": true,
+   "detail": "1189.4 deg cumulative, floor 360.0"
+  },
+  {
+   "check": "stone turns in every 3 s window of the roll",
+   "pass": true,
+   "detail": "4 sub-windows, rates 28-109 deg/s, band 75.0-110.0, none dead"
+  },
+  {
+   "check": "stone turns at least two and a half times",
+   "pass": true,
+   "detail": "3.30 turns, floor 2.5"
+  }
+ ],
+ "verdict": "refused",
+ "passed": 36,
+ "total": 48,
+ "library": {
+  "path": "/home/runner/work/studio-stick-man-wow/studio-stick-man-wow/skills/rules.json",
+  "sha256": "db18c6c7f8a91b7112cf4aa15e70d3defdead78f014971ffc83412ea7a44a779",
+  "content_sha256": "bb6d4ca99a30a105dc36882cb4cc9e2a72f644d3a45a70e0698258ea0b78630b",
+  "version": "2026-12-13.4",
+  "inputs_sha256": "f25d37f867f19c5cdeb20395f57faffc463f30afde3895d398160a8a8afdd7a5",
+  "rule_count": 386
+ },
+ "plan": {
+  "path": "/home/runner/work/studio-stick-man-wow/studio-stick-man-wow/build/plans/film7.plan.json",
+  "cited": [
+   "story-and-hook/L22",
+   "story-and-hook/L17",
+   "story-and-hook/L21",
+   "edit-and-rhythm/L16",
+   "edit-and-rhythm/L13",
+   "drawing-and-colour/L1",
+   "movement-and-animation/L1"
+  ],
+  "error": "plan cites nothing from legendary-viral-shorts, emotional-voice-storytelling",
+  "source_video": {
+   "id": "jpj3u8o8pv0",
+   "views": 13937251,
+   "structure": "counter comparison: two stacked panels on one dark stage, shared day counter in the seam changing 10 times, no cut inside a panel, verdict at 88%, end card in the last 4%",
+   "in_our_teardowns": true,
+   "views_read_at": "2026-12-11 15:12 Cairo (13:12Z), read from the watch page's ytInitialPlayerResponse"
+  }
+ },
+ "exemption": null
+}

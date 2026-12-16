@@ -64,6 +64,10 @@ jobs:
         run: python3 studio demo --lang en
 
       - name: Regenerate the numbers and fail on drift
+        # Deliberately the FRESH render, not the committed verdict. site/stats.json cites
+        # build/gates/<film>.gate.json, so if a fresh render disagrees with the record this step fails
+        # and someone commits the new verdict on purpose, rather than the check comparing a file with
+        # itself.
         run: python3 build/make_stats.py --gate-json out/film7_en.gate.json --check
 
       - name: Upload the gate's output

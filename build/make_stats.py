@@ -2,8 +2,13 @@
 """make_stats.py - the one place the published numbers come from.
 
     python3 build/make_stats.py                                  # regenerate site/stats.json and the README block
-    python3 build/make_stats.py --gate-json out/film7_en.gate.json
+    python3 build/make_stats.py --gate-json build/gates/film7_en.gate.json
     python3 build/make_stats.py --check                          # exit 1 if either file is stale
+
+A verdict is evidence, so it lives at a tracked path: `build/gates/<film>.gate.json`.
+`python3 studio demo` writes one to `out/`, which is gitignored, and the operator
+commits that file into `build/gates/`. With no --gate-json and exactly one verdict
+there, this script uses it and names it in the output.
 
 Nothing in this repository types a rule count, a check count or a gate verdict by
 hand. This script reads the artifacts that already exist and writes them twice:
@@ -15,7 +20,11 @@ Sources, all in this tree:
   skills/rules.json        rule counts, library version, content digest
   skills/MANIFEST.md       library digest over every hashed file
   build/plans/<film>.json  the source video the gated film cites (id, views, read date)
-  <gate json>              the gate verdict, from gate.py --json-out (optional)
+  build/gates/<film>.gate.json
+                           the committed verdict: the record the published numbers cite
+  out/<film>.gate.json     a fresh render. Never a record on its own: out/ is
+                           gitignored, so a verdict there exists on one machine until
+                           someone commits it
 
 --check compares two things, and each has one owner:
 
@@ -154,7 +163,8 @@ def readme_block(stats):
             rows.append(("the source it is measured against",
                          f'{g["source"]["id"]}, {g["source"]["views"]:,} views, read {g["source"]["views_read_at"]}'))
     else:
-        rows.append(("gate", "not run in this tree: `python3 studio demo` writes `out/film7_en.gate.json`"))
+        rows.append(("gate", "no committed verdict: `python3 studio demo` writes `out/<film>.gate.json`, "
+                             "and it is committed to `build/gates/` to become the record"))
     out = [BEGIN, "", "| | |", "|---|---|"]
     out += [f"| {a} | {b} |" for a, b in rows]
     out += ["", END]
@@ -203,14 +213,37 @@ def diff(committed, fresh, where):
     return out
 
 
+def tracked_gate():
+    """The committed verdicts in build/gates/, sorted.
+
+    A verdict is evidence on the record, so it lives at a tracked path. `out/` is gitignored: a
+    verdict there exists on one machine until someone commits it into build/gates/.
+    """
+    d = os.path.join(ROOT, "build", "gates")
+    if not os.path.isdir(d):
+        return []
+    return [os.path.join(d, f) for f in sorted(os.listdir(d)) if f.endswith(".gate.json")]
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--gate-json", default=None, help="gate.py --json-out file to take the verdict from")
+    ap.add_argument("--gate-json", default=None, help="the verdict to take the gate block from, normally "
+                                                      "build/gates/<film>.gate.json")
     ap.add_argument("--check", action="store_true", help="compare with what is committed, write nothing")
     ap.add_argument("--inputs-only", action="store_true",
                     help="check only the fields derived from the rule library, no gate json needed: "
                          "this is the check that can run before the render, in seconds")
     a = ap.parse_args()
+
+    if not a.gate_json and not a.inputs_only:
+        found = tracked_gate()
+        if len(found) == 1:
+            a.gate_json = found[0]
+            print("gate: using the tracked verdict %s" % os.path.relpath(a.gate_json, ROOT))
+        elif len(found) > 1:
+            print("make_stats: %d tracked verdicts in build/gates (%s); name one with --gate-json"
+                  % (len(found), ", ".join(os.path.basename(f) for f in found)), file=sys.stderr)
+            return 2
 
     if a.inputs_only:
         # The rules block and the manifest digest come from the library, not from a render, so this half

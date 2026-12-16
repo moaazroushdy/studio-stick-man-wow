@@ -12,7 +12,8 @@ whether the file had any right to change. If site/stats.json moved and none of i
 was edited rather than generated, and the commit is refused with the reason named.
 
 Inputs, from make_stats.py: the rule library (skills/, which is where rules.json, the manifest and the
-skills live) and the generator itself.
+skills live), the generator itself, and the committed verdicts in build/gates/. A verdict is evidence,
+so committing one is a change its input made; a verdict left in the gitignored out/ is not.
 """
 import argparse
 import io
@@ -24,7 +25,7 @@ import zipfile
 
 MARKER = "stats guard: SKIPPED"
 
-INPUTS = ("skills/", "build/make_stats.py")
+INPUTS = ("skills/", "build/make_stats.py", "build/gates/")
 
 
 def git(*args):

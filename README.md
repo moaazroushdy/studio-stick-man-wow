@@ -77,7 +77,21 @@ The live page, at [moaazroushdy.github.io/shorts-studio](https://moaazroushdy.gi
 | skills | 57 |
 | library version | 2026-12-13.4 |
 | library content digest | `bb6d4ca99a30` |
-| gate | not run in this tree: `python3 studio demo` writes `out/film7_en.gate.json` |
+| gate on `out/film7_en.mp4` | 36 of 48 checks passed, **REFUSED** |
+| the check it fails | motion at parity with the source, grain-thresholded (ratio >= 1.0) |
+| the check it fails | first payoff lands early (plan-declared) |
+| the check it fails | closing comment-bait question declared (plan-declared) |
+| the check it fails | legendary hook declared and lands by 1.5s (plan-declared) |
+| the check it fails | curiosity gap declared: question visible, answer withheld (plan-declared) |
+| the check it fails | packaging trio declared: title/thumbnail/Frame 0, zero duplication (plan-declared) |
+| the check it fails | CTA and entry offer declared: one verb, one next tap (plan-declared) |
+| the check it fails | competitor reference logged: mechanism reused, gap taken, never clone (plan-declared) |
+| the check it fails | emotion arc declared: lane, >=3 beats, one peak, real contrast (plan-declared) |
+| the check it fails | voice-direction sheet exists: inner state/body/pace/pitch/volume/pause/emphasis per beat |
+| the check it fails | peak emotion declared and matches the arc maximum (plan-declared) |
+| the check it fails | plan cites the library rules it used |
+| the motion measurement behind that verdict | moving area 0.0679 of the picture against the source's 0.1129, ratio 0.6, top panel 0.54, bottom panel 0.87 |
+| the source it is measured against | jpj3u8o8pv0, 13,937,251 views, read 2026-12-11 15:12 Cairo (13:12Z), read from the watch page's ytInitialPlayerResponse |
 
 <!-- stats:end -->
 
