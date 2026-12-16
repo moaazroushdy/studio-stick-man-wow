@@ -124,3 +124,6 @@ python3 workflows/studio-pipeline/check_pipeline.py --slate workflows/studio-pip
 - It does not publish. Posting is a separate, explicit act with its own authority.
 - It does not replace the strip inspection at S8. The strip is a human read of twelve frames; the
   pipeline schedules it and records that it happened.
+
+## Symptom→Cause→Fix wiring (2026-12-16)
+Mandatory skill: `skills/symptom-cause-fix-diagnostics/SKILL.md`. Before render/upload: declare primary intended response and score Promise/Tension/Know/Teach/Feel Seen/Yourself/Past Results 0/1/2; primary row must be 2, zeroes justified or fixed. After publish: denominator + comparable median, earliest broken funnel stage, rival causes, one-variable SEQUEL/REWORK/KILL/INCONCLUSIVE-SAMPLE. Winner/loser analysis is matched by channel/platform/format/period/traffic; median and hit rate beat outlier worship.
