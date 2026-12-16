@@ -151,3 +151,6 @@ proven, and the user has already paid once for a rule that looked settled and wa
 - Facts about real people and companies are sourced; satire lives in skits and metaphors, never in
   invented facts or invented quotes.
 - No sponsor segment unless the user supplies the copy and says where it goes.
+
+## Symptom→Cause→Fix documentary diagnostics (2026-12-16)
+Mandatory reference: `symptom-cause-fix-diagnostics`. Promise = governing question in title/thumbnail/opening; Tension = real evidence conflict; Know = exact viewer and prior belief; Teach = reusable framework/ledger; Feel Seen = named receiver and identity sentence; Yourself = series voice/fingerprint/next-episode promise; Past Results = sources, documents, and proof shown on screen. Judge CTR, AVD/chapter drop-off, saves/shares per 1k, returning viewers, and follow conversion at 72h/7d against comparable median. Earliest broken stage first; rival causes; one-variable sequel/rework/kill/inconclusive decision.
