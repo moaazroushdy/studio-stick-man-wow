@@ -4,12 +4,12 @@
   "total": 386,
   "thresholds": 69,
   "lessons": 317,
-  "skills": 49,
+  "skills": 57,
   "version": "2026-12-13.4",
   "content_sha256": "bb6d4ca99a30a105dc36882cb4cc9e2a72f644d3a45a70e0698258ea0b78630b",
-  "file_sha256": "229cf02ad61f2e8ee027bb60a0ec246b24006ff06a70627bbead40208e255c18",
-  "inputs_sha256": "5b581e01f94a731987584db57134dbe23f4aee4e0d81c6e197fa1ab0fecd8082"
+  "file_sha256": "a02f31fa7a411bbbc1dba721dc59c0ad45983e46c4233b02d3755ec090be580d",
+  "inputs_sha256": "1957540d84b74378266cb0a201f4bc01b0f04e85441f3af93edd7ae092043adb"
  },
- "manifest_digest": "e03d96ed00d11b79b492f6c4751e5dbffaffb6e3e925f7572640dafb9009e6f1",
+ "manifest_digest": "86885f4ff10de0c1e30052283729517403e55ac30769e50dd5f1943ad3865e22",
  "gate": null
 }

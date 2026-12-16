@@ -42,3 +42,9 @@ channel and the rule gets `[ممارسة]` with the read date.
 
 8. **No house threshold exists for retention, watch time or click-through.** Three films with recorded
    3-day numbers is the price of the first one.
+
+10. **Search demand raises views on this channel.** `skills/search-demand` chooses the subject from
+    what people type into YouTube and Google. That the subject's demand moves the channel's views is
+    **[فرضية]**: not measured here, and not a gate. What *is* measured is the pull itself (a phrase was
+    returned by a named endpoint at a named time, with the date in the file). Settled by: one film
+    chosen this way, tracked against the channel's median views at 3 days.

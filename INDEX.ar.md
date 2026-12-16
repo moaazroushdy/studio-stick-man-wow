@@ -20,7 +20,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | المرحلة | عدد المداخل |
 | --- | --- |
 | ابدأ من هنا | 6 |
-| ١. الفكرة والنص | 12 |
+| ١. الفكرة والنص | 13 |
 | ٢. الشكل | 12 |
 | ٣. الحركة | 2 |
 | ٤. البناء | 20 |
@@ -49,6 +49,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | [`skills/story-and-hook/SKILL.md`](skills/story-and-hook/SKILL.md) | الكاتب والمخرج الأول: الفكرة فى سطر، الخطّاف فى أول ثانية، البيت شيت، وقواعد الكابشن. |  | قبل أى أصل | **إلزامي** |
 | [`skills/attention-and-curiosity/SKILL.md`](skills/attention-and-curiosity/SKILL.md) | ليه الغريب بيقف ويكمل لآخر الفيديو: الفضول كفجوة معلومات، خطاف أول ثانية ونص، إعادة خطاف في النص، حلقات مفتوحة، وتوقيت المكافأة، مع تشيك ليست لكل فيلم. |  | وقت الفكرة وخطة المشاهد، ومرة تانية كناقد قبل التغليف | **إلزامي** |
 | [`skills/creative-script/SKILL.md`](skills/creative-script/SKILL.md) | منين جت الفكرة وإزاى تتقال: قانون المصدر (فيديو مسمى ومقاس، مفيش فكرة مخترعة) والسطر بالمصرى. |  | فيلم جديد ولسه مفيش فكرة | اختياري |
+| [`skills/search-demand/SKILL.md`](skills/search-demand/SKILL.md) | منين يجي الموضوع لما مفيش حد بيدور عليه: سحب بتاريخ من اقتراحات يوتيوب وجوجل وتريندز مصر، والجدول اللى الـbrief بيختار منه الموضوع، والعبارة اللى العنوان بيبدأ بيها، وفحص بيثبت إن كلام العنوان الأول اتقاس فعلاً. مجاني، بدون مفتاح. |  | قبل ما تتكتب فكرة الفيلم، وقبل ما يتحدد العنوان | **إلزامي** |
 | [`skills/scene-description/SKILL.md`](skills/scene-description/SKILL.md) | مواصفة اللقطة: JSON لكل لقطة بأرقام بالإطارات وإحداثيات، بتتكتب قبل كود البناء. |  | بعد الخطة وقبل الرندر | **إلزامي** |
 | [`skills/studio-standard/references/brand-context.md`](skills/studio-standard/references/brand-context.md) | البريف الدائم، ملك studio-standard: المسارين، سقفه بكلامه، اللى بيحتفظ بيه واللى عمره ما بياخده، والصوت. |  | قبل أى سطر أو أى فريم | **إلزامي** |
 | [`skills/creative-script/references/ar-ai-tells.md`](skills/creative-script/references/ar-ai-tells.md) | بلاك ليست علامات الذكاء الاصطناعى فى المصرى، ملك creative-script، والنسخة اللى البوابة بتقراها جوه نفس المجلد. |  | كل كابشن وعنوان وسطر على الشاشة | **إلزامي** |
@@ -185,6 +186,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | --- | --- | --- | --- |
 | `skills/studio-standard/SKILL.md` | workflows/studio-pipeline/GATES.md | كل واحد بيملك ليسته: studio-standard للسقف (C1-C5)، وGATES.md لللى بيتنفّذ (G0-G8) | كانوا بيتشاركوا حروف G، والـG4 كان يعنى الحرفة فى ملف وتدقيق الحركة فى التانى. studio-standard بقى بيرقّم معاييره C1-C5 وبيقولها، فالحرف بقى معناه واحد. |
 | `skills/creative-script/SKILL.md` | story-and-hook | creative-script للفكرة وصياغتها، وstory-and-hook للبنية والتوقيت | الاتنين بيوصفوا الفكرة فى سطر؛ creative-script شايلة قانون المصدر اللى الخطة والبوابة بيفرضوه، وstory-and-hook شايلة الإيقاع والبيتات. |
+| `skills/search-demand/SKILL.md` | creative-script | search-demand للطلب والعنوان، وcreative-script للفكرة وصياغتها | creative-script بتاخد الفكرة من فيديو مقاس، وده معناه إن فيلم نجح مش إن في ناس بتدور على الموضوع. search-demand النص التاني للقرار. |
 | `skills/depth-texture-3d/SKILL.md` | lighting | depth-texture-3d for layer values and rim light; lighting for the key direction and softness per scene | both touch light on the figure, but depth-texture-3d owns the depth stack and lighting owns the key |
 | `skills/depth-texture-3d/SKILL.md` | colour-and-grade | depth-texture-3d for per-layer saturation; colour-and-grade for the final warm grade and black/white points | layer saturation is set while drawing; the grade is applied after |
 | `skills/viral-thumbnail-design/SKILL.md` | marketing-and-distribution | viral-thumbnail-design for the thumbnail, cover and Frame 0 poster design and audit; marketing-and-distribution for title, description, tags, handle and the package as a whole | both touch packaging, but the image has one owner and the words around it have another |

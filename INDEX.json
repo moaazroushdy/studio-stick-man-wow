@@ -261,6 +261,33 @@
    ]
   },
   {
+   "id": "search-demand",
+   "stage": "idea",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/search-demand/SKILL.md",
+   "en": {
+    "what": "Where the subject comes from when nobody is searching for it: a dated pull of YouTube autocomplete, Google autocomplete and Google Trends for Egypt, the ranking table the brief chooses a topic from, the phrase the title leads with, and a check that proves the title's leading words were actually measured. Free, no key, standard library only.",
+    "inputs": "8-15 seed phrases in the viewer's words, or an existing pull file",
+    "outputs": "build/search-demand/<film>-<date>.json, a ## Demand block in the plan, and a PASS/FAIL on the title phrase",
+    "when": "at step 2 beside creative-script before the idea line, and at step 10 before the title is set",
+    "not": "for the hook, the first frame or the story: it raises the odds the subject is wanted and names it in words people type, and it makes no film get watched"
+   },
+   "ar": {
+    "what": "منين يجي الموضوع لما مفيش حد بيدور عليه: سحب بتاريخ من اقتراحات يوتيوب وجوجل وتريندز مصر، والجدول اللى الـbrief بيختار منه الموضوع، والعبارة اللى العنوان بيبدأ بيها، وفحص بيثبت إن كلام العنوان الأول اتقاس فعلاً. مجاني، بدون مفتاح.",
+    "when": "قبل ما تتكتب فكرة الفيلم، وقبل ما يتحدد العنوان"
+   },
+   "overlaps": [
+    {
+     "with": "creative-script",
+     "winner": "search-demand owns the demand evidence and the title phrase, creative-script owns the premise and the wording",
+     "why": "creative-script takes the premise from a measured source video; that says a film worked, not that anybody is looking for this subject. search-demand is the second half of the same decision.",
+     "winner_ar": "search-demand للطلب والعنوان، وcreative-script للفكرة وصياغتها",
+     "why_ar": "creative-script بتاخد الفكرة من فيديو مقاس، وده معناه إن فيلم نجح مش إن في ناس بتدور على الموضوع. search-demand النص التاني للقرار."
+    }
+   ]
+  },
+  {
    "id": "scene-description",
    "stage": "idea",
    "kind": "skill",

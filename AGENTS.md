@@ -44,6 +44,7 @@ Thresholds are not copied here, because a copy drifts. The authority is `skills/
 | the bar | `skills/studio-standard/SKILL.md` |
 | idea, hook, beats, captions | `skills/story-and-hook/SKILL.md` |
 | where the premise comes from | `skills/creative-script/SKILL.md` |
+| the subject, and the phrase the title leads with | `skills/search-demand/SKILL.md` |
 | the shot spec | `skills/scene-description/SKILL.md` |
 | the frame, the cast, the set, the camera, the light | `skills/drawing-and-colour`, `character-design`, `production-design`, `cinematography`, `lighting`, `colour-and-grade` |
 | motion | `skills/movement-and-animation/SKILL.md` |
