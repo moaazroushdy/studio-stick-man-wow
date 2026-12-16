@@ -160,3 +160,6 @@ Report as `group: passed/total`, then list every failure by ID with the frame or
 
 ## Lessons from teardowns
 - [verdict] Do not rank structures by views in this sample: one channel spans 32,910 views (14.0 s, published the same day) to 747,520 (33.1 s, six days old). Age and length differ, so the numbers show construction, not causation. (source: fCuHLv8N8LM, 747520 views)
+
+## Symptom→Cause→Fix success/failure coding (2026-12-16)
+Code every winner and loser with `symptom-cause-fix-diagnostics` rows (Promise, Tension, Know, Teach, Feel Seen, Yourself, Past Results) 0/1/2, blind to outcome when feasible. Compare matched videos only; report denominator, ratio to comparable median, earliest broken stage, rival causes, and the one-variable next test. A symptom names a hypothesis, not proof of its board cause.
