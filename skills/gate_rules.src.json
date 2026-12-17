@@ -573,6 +573,33 @@
       "why": "Animated motion/state reset at least every ~2 seconds in Closa videos.",
       "evidence": "[أمر مستخدم]",
       "evidence_note": "standing user order"
+    },
+    {
+          "id": "character.beauty_rubric_min_avg",
+          "value": 8,
+          "unit": "rubric avg 0-10",
+          "skill": "fine-arts-character-drawing",
+          "why": "User conditional order 2026-12-17, condition met (v3 art Sami ~8.8 / Leila ~8.9): character sheet beauty rubric average must be >=8 before render/publish.",
+          "evidence": "[أمر مستخدم]",
+          "evidence_note": "standing user order, condition met 2026-12-17"
+    },
+    {
+          "id": "character.beauty_rubric_min_axis",
+          "value": 7,
+          "unit": "rubric axis 0-10",
+          "skill": "fine-arts-character-drawing",
+          "why": "No beauty-rubric axis (appeal/anatomy/silhouette/expression/color/consistency) below 7; one weak axis fails the character-art QC gate.",
+          "evidence": "[أمر مستخدم]",
+          "evidence_note": "standing user order, condition met 2026-12-17"
+    },
+    {
+          "id": "character.kindergarten_figure_banned",
+          "value": true,
+          "unit": "bool",
+          "skill": "fine-arts-character-drawing",
+          "why": "Kindergarten Figure ban: crude code-drawn figures banned as final art; generated/painted art at the beauty bar is mandatory.",
+          "evidence": "[أمر مستخدم]",
+          "evidence_note": "standing user order, condition met 2026-12-17"
     }
   ],
   "closa_layers": {
