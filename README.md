@@ -316,3 +316,7 @@ Skill: `skills/animated-story-studio/SKILL.md` + `skills/viral-stickman-shorts/S
 
 ## Closa Animation-Only (standing rule, added 2026-12-17)
 Skill: `skills/closa-animation-only/SKILL.md` — user order: ALL Closa Studio videos are animation. Character animation in every shot, motion reset ~2s, no static slides/talking-head-only/text-card-only, style lock per series, animation QC gate (muted-readable story, longest still <=3s, no style drift). Pipeline: idea/script (seeable animated beats) -> plan/look (style+cast locks) -> render (animated lanes only) -> QC/gate (`closa.animation_required`, `closa.max_still_s`, `closa.motion_reset_s` in `skills/gate_rules.src.json`) -> publish. Never lowers existing rules.
+
+
+## Closa Layers & Character Motion (2026-12-17)
+Skill: `skills/closa-layers-character-motion/SKILL.md` — layered scenes (background/mid/character-rig/foreground-FX/text), parallax, rigged beat-synced character movement, professional drawing standard, Closa gold/black fingerprint leads, storytelling skills (roblox-story-system, animated-story-studio, viral-stickman-shorts, emotional-voice) employed per directing stage. Gate: layers+parallax+rig+beat-sync required.
