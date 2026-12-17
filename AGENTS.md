@@ -115,3 +115,6 @@ call, not the studio's. Do not raise the figures by lowering the band rule.
 ## 9. Where the rest is
 
 `INDEX.json` is the full list: every entry with what it does, its inputs, its outputs, when to use it and when not, and which one wins where two overlap. `INDEX.md` is the same map for a person, in English; `INDEX.ar.md` in Arabic. `AGENT_PLAYBOOK.md` is the engineering memory behind the rules.
+
+## Closa Animation-Only (standing rule, added 2026-12-17)
+Skill: `skills/closa-animation-only/SKILL.md` — user order: ALL Closa Studio videos are animation. Character animation in every shot, motion reset ~2s, no static slides/talking-head-only/text-card-only, style lock per series, animation QC gate (muted-readable story, longest still <=3s, no style drift). Pipeline: idea/script (seeable animated beats) -> plan/look (style+cast locks) -> render (animated lanes only) -> QC/gate (`closa.animation_required`, `closa.max_still_s`, `closa.motion_reset_s` in `skills/gate_rules.src.json`) -> publish. Never lowers existing rules.
