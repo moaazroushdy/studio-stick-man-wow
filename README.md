@@ -311,3 +311,5 @@ down why - do not lower it to let a film through.
 
 ## Roblox Story System (added 2026-12-17)
 Skill: `skills/roblox-story-system/SKILL.md` — channel brand kit + 4-niche formula library (In This Town / Huss Huss Huss / Stand / Karma), uniqueness engine, idea-prompt and upload-package rules. Pipeline: idea (niche+uniqueness gate) -> script (hook sentence 1, <=4 characters/places, seeable beats) -> packaging (5 counted titles, pinned comment) -> publish checklist. Gate additions never lower existing rules: hook <=3s, rule visible Frame 0, twist/callback ending, no "Roblox" in name/handle/logo.
+
+Skill: `skills/animated-story-studio/SKILL.md` + `skills/viral-stickman-shorts/SKILL.md` — Money Degree true-story Shorts systems (flat cel caricature / hand-drawn stickman in 3D world), 2-source fact check, narrator-only, Style/Cast/Place locks, ~2s shot rhythm. Pipeline: idea (true-story hunt + uniqueness) -> script (hook sentence 1, voice-timed beats) -> plan/look (locks word-for-word) -> render (shot <=3s, calm prompts) -> QC/gate (style-drift redo, lessons feed rules.json) -> publish (counted titles, pinned comment). Gate additions never lower existing rules.
