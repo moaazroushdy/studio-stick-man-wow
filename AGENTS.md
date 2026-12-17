@@ -63,6 +63,7 @@ One artifact, one owner. Two writers on one file is the most expensive mistake i
 - **After any change inside `skills/`:** `python3 skills/build_rules.py` then `python3 skills/build_manifest.py`. CI runs `build_manifest.py --check` and fails on a stale manifest.
 - **After anything that changes a count:** `python3 build/make_stats.py` (it writes `site/stats.json` and the README block; `--check` fails CI on drift).
 - **After adding, renaming or removing a skill, workflow, script or doc:** update `INDEX.json`, then `python3 docs/build_index.py`.
+- **A green run does not prove the generators were run.** On a push to `main`, ci runs `build/regen.py` before the manifest check and commits the generated files itself when they are stale, so a push that forgot them still ends green - the evidence is the warning annotation on that run and the `regen:` commit naming the commit it repaired.
 - **Never edit generated files by hand:** `skills/rules.json`, `skills/MANIFEST.md`, `INDEX.md`, `INDEX.ar.md`, the README stats block, `site/stats.json`.
 - **Nothing publishes.** No upload, no post, no message to a client without the owner's word.
 - **No number without a measurement**, and no claim of "matches" before the measurement exists.
