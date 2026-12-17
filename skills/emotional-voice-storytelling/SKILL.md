@@ -293,3 +293,18 @@ Worked example: `skills/emotional-voice-storytelling/EXAMPLE.md`
 - [voice] Re-hook equals emotion turn every 2-5s: hope to doubt to defiance, a visual reset with no valence or arousal change is decoration (source: emotional-voice-storytelling, practitioner consensus b)
 - [voice] Emphasis is one word per line: the stressed verb carries the turn, stressing everything stresses nothing (source: emotional-voice-storytelling, practitioner consensus b)
 - [voice] The ask comes after transportation: wisdom, slogan and CTA land in the afterglow key once tension has resolved, never before the peak (source: emotional-voice-storytelling, practitioner consensus b)
+
+## 10. Adoption phase B merge (2026-12-17, awesome-video-skills shorts-story + editing-music)
+- Narration follows `narration-measured-cuts`: watch timestamped contact
+  sheets before writing, voice never repeats picture/dialogue, narration
+  blocks alternate with original-audio peaks, whole-script continuous TTS,
+  picture cut to measured voice duration, never time-stretch.
+- Every line carries `display_text` + `spoken_text` (selective tashkeel,
+  separated numbers, one emphasis word) and its emotion tag; channel
+  isolation stops original-voice bleed under narration/dub.
+- Tightening preserves laughs and comic pauses; emotion-matched
+  music/voice/font choices come from the declared arc, one peak only.
+- EN<->AR versions follow `dub-localize-en-ar`: translate the beat, re-cut
+  to measured dubbed duration, RTL word-exact captions, Arabic hard veto,
+  no synthetic CTA end-card on supplement ads. Sections 1-9 and the 7/7
+  gates remain mandatory, unlowered.
