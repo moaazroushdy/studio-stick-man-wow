@@ -308,3 +308,6 @@ down why - do not lower it to let a film through.
 - It does not replicate a source's content, subject or script, and should not be used that way.
 - It does not handle publishing, uploads, or accounts. It renders a file.
 - It has no test suite beyond the gate itself. The gate is the test.
+
+## Roblox Story System (added 2026-12-17)
+Skill: `skills/roblox-story-system/SKILL.md` — channel brand kit + 4-niche formula library (In This Town / Huss Huss Huss / Stand / Karma), uniqueness engine, idea-prompt and upload-package rules. Pipeline: idea (niche+uniqueness gate) -> script (hook sentence 1, <=4 characters/places, seeable beats) -> packaging (5 counted titles, pinned comment) -> publish checklist. Gate additions never lower existing rules: hook <=3s, rule visible Frame 0, twist/callback ending, no "Roblox" in name/handle/logo.
