@@ -1,0 +1,75 @@
+---
+name: dub-localize-en-ar
+description: EN to AR and AR to EN dubbing/localisation stage for owned films, ads and explainers - transcribe, translate for meaning and emotion not word order, spoken_text pronunciation layer, natural adopted voice, re-cut picture to measured dubbed duration, RTL word-exact captions in safe zones, and the Arabic hard veto. No synthetic CTA end-card on supplement ads; genuine-addition and rights rules unchanged.
+---
+
+# Dub Localize EN-AR
+
+Consolidated 2026-12-17 from the awesome-video-skills study
+(editing-music ADOPT row JimLiu/baocut + shorts-story merges).
+Original writing; no code copied.
+
+## Attribution and licence boundary
+- JimLiu/baocut (NOASSERTION): transcribe/subtitle/translate/dub on
+  an editable timeline - method only, never code or assets.
+- HibaBenzahra/HibAi-Editing-Studio merge: Arabic/Darija word-by-word
+  caption RTL validation case. Melvynx translate lane: duplicate,
+  not adopted. All NOASSERTION/AGPL sources: ideas only.
+
+## 1. Rights and source lock
+Dub only owned or licensed material. Lock the source version,
+transcript with word timestamps, and shot table before translating;
+a dub against a moving edit never converges.
+
+## 2. Translate the beat, not the sentence
+- Each line keeps its job: hook, turn, proof, payoff, CTA. Egyptian
+  Arabic for audience-facing lines where the channel lane is
+  Egyptian; MSA only where the format demands it. Idioms are
+  re-created, not transliterated.
+- Numbers, names, and claims are checked against the source;
+  supplement lines carry no dose/cure claim the source did not
+  carry, and none the regulations do not allow.
+- Title, hook text, and thumbnail are re-packaged per language
+  (zero duplication across surfaces), not translated word-for-word.
+
+## 3. spoken_text and voice
+Display text and spoken_text are separate strings
+(narration-measured-cuts contract): selective tashkeel, separated
+numbers, one emphasis word, pause before verdict/brand, pitch
+falls at close (egyptian-golden-announcer-voice). Natural adopted
+voice only, no pitch-shifting. Emotion arc is re-declared for the
+dub; a flat dub of an emotional original fails emotional-voice 7/7.
+
+## 4. Re-cut to measured duration
+Dubbed lines run longer or shorter than the source. Measure the
+real dubbed block, then re-cut picture/B-roll to it - never
+time-stretch voice, never speed-ramp faces to fit. Original-audio
+peaks and budgeted silences are re-placed on the new grid
+(beat-sync-editing where music-led). Channel isolation: no source
+voice bleed under the dub.
+
+## 5. Captions RTL
+Word-exact captions, RTL word-only splitting (never character
+splitting - Arabic ligatures), inside platform safe zones,
+arabic-video-typography rules. Captions carry meaning when a
+spoken line is intentionally omitted only as a labelled workaround
+with a regeneration plan, never as a silent pass.
+
+## 6. Ads boundary (unchanged user rules)
+No appended end card, no synthetic CTA voice on supplement ads;
+share/comment triggers are natural correct Egyptian Arabic inside
+scene and captions. Real product reference and natural pack size
+in every product shot. Garbled Arabic pronunciation or broken
+Arabic text vetoes the dub regardless of score.
+
+## 7. QC and contract
+Hard errors: mistranslated claim/number, garbled Arabic, bleed,
+stretched voice, caption outside safe zone, missing spoken line.
+Pairwise-judge the dub against the source on hook/emotion/payoff
+(pairwise-qa-gate); a dub that wins on accuracy but loses the hook
+is re-translated at the hook, not shipped.
+```json
+{"source":"<owned film>","from":"en","to":"ar-EG","lines":0,
+ "spoken_text_sheet":"<path>","measured_blocks":[0.0],
+ "captions":"rtl-word-exact","arabic_veto":"pass|fail"}
+```

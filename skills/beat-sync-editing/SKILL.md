@@ -1,0 +1,82 @@
+---
+name: beat-sync-editing
+description: Beat-grid editing for Shorts, ads, lyric and dance videos - analyse beat/energy/onsets, lock cuts to onsets, place function-first SFX on the exact spoken word, run beat-synced lyric captions inside safe zones, match music/voice/font to emotion, and keep frame as a deterministic function of song time. Arabic text and voice vetoes unchanged; licensed or original music only.
+---
+
+# Beat-Sync Editing
+
+Consolidated 2026-12-17 from the awesome-video-skills study
+(shorts-story + editing-music, ADOPT+MERGE rows). Original writing;
+no code copied.
+
+## Attribution and licence boundary
+- ZiadAbdelkarim/beat-synced-edit (ADOPT row): beat/energy/scene
+  analysis to a ready beat cut - adopted as method.
+- 0xpratzyy/subtle (NOASSERTION): beat-synced lyric captions, method
+  only. BusyBee3333/viral-video-edit-skills: onset-locking,
+  audio-reactive FX, delivery QA. TheMarco/claude-music-video:
+  beat grid + own/archive footage sourcing.
+- hassancs91/claude-youtube-editor (MIT): function-first SFX on the
+  exact word from a growing library. Barty-Bart/motion-graphics
+  (MIT): measured real SFX timed to beat, CC0-safe sourcing.
+- EGSECDA/vocaloid-style-mv-pipeline (MIT): frame = pure function of
+  song time t, native 16:9 and re-laid-out 9:16.
+- FireRedTeam/FireRed-OpenStoryline (Apache-2.0): emotion to
+  music/voice/font matching; save edit logic as a reusable style.
+
+## 1. Music rights first
+Original, licensed, or platform-library music only; record the
+basis per film. A trending sound is used through the platform's own
+audio route, never ripped. No rights basis = no beat edit.
+
+## 2. Beat grid before picture
+Analyse and write down: BPM, beat times, downbeats, onsets,
+energy curve, lyric word times. The grid is a file beside the plan:
+```json
+{"bpm":0,"beats":[0.0],"downbeats":[0.0],"onsets":[0.0],
+ "lyrics":[{"word":"...","t":0.0}],"energy":[{"t":0.0,"v":0.0}]}
+```
+Cuts land on onsets/downbeats chosen in the shot table
+(agent-storyboard-gate), not wherever the clip happened to end.
+Energy peaks carry payoff/reveal; energy valleys carry setup or
+the budgeted silence before the peak (emotional-voice rule).
+
+## 3. Determinism
+Frame is a function of song time: same t, same frame, every render.
+Lyric motion, camera, and effects read t from the grid, never from
+wall-clock or accumulated deltas. 9:16 is re-laid-out (type, focal
+point, safe zones), never centre-cropped from 16:9 and hoped.
+
+## 4. SFX on word, function first
+- Every SFX has a named function (impact, reveal, whoosh-as-reset,
+  payoff thud/pop) and lands on the exact spoken/lyric word it
+  punctuates - measured, not eyeballed.
+- Library-first: reuse a measured, rights-clean SFX library before
+  synthesising new sounds; log source/licence per sound. CC0 or
+  owned only for commercial ads.
+- Thuds/pops only on payoffs; SFX on every cut is noise and fails
+  the muted/eyes-closed checks. Preserve laughs/comic pauses;
+  beat-tightening never amputates an emotional breath.
+- Loudness target stays the studio standard (-14 LUFS lane);
+  beat energy is not an excuse to ship hot or crushed audio.
+
+## 5. Lyric and word captions
+Word-by-word lyric captions timed to the grid, inside platform
+safe zones, hook text != title. Arabic lyrics/captions: RTL
+word-only splitting (never character splitting), arabic-video-
+typography rules, listening veto on sung/spoken Arabic. Kinetic
+type serves the word being sung; type that moves on its own
+schedule is decoration and is cut.
+
+## 6. Emotion matching and style capture
+Music, voice register, and font weight are chosen from the declared
+emotion arc, one peak only. When a beat edit works, save its logic
+(grid rules, SFX map, caption style) as a named reusable style page
+with a demo - style capture, not a one-off project file.
+
+## 7. Delivery QA
+Check: cuts on grid (sampled frames), SFX on word (waveform +
+transcript), captions in safe zone at phone size, loop point clean
+for Shorts, muted test still reads, eyes-closed test still feels
+the arc. Fail = fix that layer only, re-check. Studio gate and
+viral-probability gate unchanged.
