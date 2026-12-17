@@ -13,6 +13,8 @@ on:
 
 jobs:
   gate:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -29,6 +31,60 @@ jobs:
 
       - name: Install python packages
         run: python3 -m pip install -r requirements.txt
+
+      - name: Rebuild the generated files if this push left them stale
+        # Only on a push to main: a pull request from a fork has a read-only token, and
+        # there the honest outcome is a red manifest check naming the command.
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        # Why this exists: the tool that pushes to this repo adds skills and does not run
+        # the generators. Four times on 17 Dec that arrived as a stale manifest, this job
+        # failed at the step below, and everything after it never ran - including the render
+        # and the gate. The class heals itself here now, and the commit says what it did.
+        # It may only ever touch the four generated files: anything else is a content change
+        # and fails this step instead of being committed.
+        run: |
+          set -e
+          digest() { grep -o 'Library digest: `[0-9a-f]*`' skills/MANIFEST.md 2>/dev/null || true; }
+          before_digest="$(digest)"
+          cp skills/rules.json /tmp/rules.before
+          cp site/stats.json /tmp/stats.before
+          python3 build/regen.py
+          if [ "$before_digest" = "$(digest)" ] && cmp -s /tmp/rules.before skills/rules.json && cmp -s /tmp/stats.before site/stats.json; then
+            echo "the generated files were already current; nothing to commit"
+            git checkout -- .
+            exit 0
+          fi
+          echo "this push left the generated files stale; the regenerated diff is:"
+          git status --porcelain
+          allowed=" skills/MANIFEST.md skills/rules.json site/stats.json README.md "
+          bad=0
+          for p in $(git status --porcelain | cut -c4-); do
+            case "$allowed" in
+              *" $p "*) ;;
+              *) echo "::error::build/regen.py changed $p, which is not a generated file. Refusing to commit it."; bad=1 ;;
+            esac
+          done
+          if [ "$bad" != "0" ]; then
+            echo "Nothing was committed. A change outside the generated files is a content change and belongs to whoever pushed it."
+            exit 1
+          fi
+          git config user.name "Instinct Agent"
+          git config user.email "agent@instinct.com"
+          git add -A
+          git commit -q -m "regen: rebuild the generated files ${GITHUB_SHA:0:7} left stale" \
+            -m "Pushed without running build/regen.py, so the manifest, the rules, the numbers and the README block were behind the library. This commit is the output of the repo's own generators, made by ci. No skill content, rule, threshold or verdict is touched; the counts that moved are in the log for ${GITHUB_SHA}."
+          if git push; then
+            echo "::warning::this push left the generated files stale. ci committed them as $(git rev-parse --short HEAD) and the checks below run against that tree. Whoever pushed should run python3 build/regen.py first."
+          else
+            echo "push rejected, retrying once after a short wait"
+            sleep 10
+            if git push; then
+              echo "::warning::committed after one retry as $(git rev-parse --short HEAD)"
+            else
+              echo "::error::push rejected twice. The generated files stay stale in the pushed commit. Nothing was forced and nothing was committed anywhere; push again or re-run this job."
+              exit 1
+            fi
+          fi
 
       - name: Rule library manifest
         working-directory: skills
