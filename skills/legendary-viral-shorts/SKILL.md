@@ -275,7 +275,38 @@ Verdict line: `Film: [name/angle] | G1..G7 | LAUNCH (7/7) / FIX gate [n]`
 - [testing] One variable per test with the metric and sample floor written before publish, and an underpowered result reported as directional signal, never as proven lift (source: ads-legendary, practitioner consensus b)
 - [distribution] Creative is the targeting: angle diversity beats audience micro-targeting, winners are scaled with sequels and losers killed fast by swipe-away and hold rate (source: ads-legendary, practitioner consensus b)
 - [ethics] Certainty transfer yes, pressure no: any tactic that only works when the viewer is confused, rushed or ashamed is banned regardless of who taught it (source: ads-legendary, ethical filter b)
+- [diagnosis] Stuck views = read graph shape before blaming algorithm: sharp early drop = hook/Frame-0 failure, gradual decline = pacing too loose; retention % target scales with duration (~130% avg viewed at 15s, lower for longer films); fix one variable per upload (source: NextByte Insights teardown 2026-12-15, practitioner b; consistent with channel LOG Anger 69.1% stayed / Boss 125% viewed / They Tried 36% cliff)
 
 ## Stuck-at-1K diagnosis (2026-12-15)
 
-When a Short stalls (~1K or below channel norm), run `shorts-stuck-diagnosis`: shown-in-feed → VVSA → engaged views → APV/curve shape → satisfaction; fix exactly one variable in the next film. Mandatory in daily analytics loop.
+When a Short stalls (~1K or below channel norm), do NOT guess:
+run `shorts-stuck-diagnosis` — shown-in-feed → VVSA → engaged views →
+APV/curve shape → satisfaction, classify by its diagnosis tree, and
+fix exactly one variable in the next film. Mandatory in the daily
+analytics loop; our measured bottleneck is swipe-stop, not retention.
+
+## 12. Loa Vert / @artgrowthclub system (teardown 2026-12-16, 49 videos + 155-reel audit)
+- Retention by action (mandatory brief field): hero performs an unresolved physical task (push/carry/build/balance) parallel to the idea; object and idea resolve in the same final beat. No destruction bait.
+- Contrast-proof Frame 0: same premise, two outcomes, numbers visible muted <1s; counters ours/sourced/labelled only.
+- Search-question mining feeds ideas: 10-15 niche keywords -> exact viewer questions -> answer on-screen + caption.
+- Fingerprint lock: white figure, trait colour, red/orange glow, verdict + slogan recognisable without channel name.
+- One next step only: one choice question OR one keyword in pinned comment, matched to channel promise.
+- Portfolio discipline: ~1 in 5 hits 2x median is normal; sequel winners one-variable, kill/rework losers, reuse winning format not caption. No virality promises.
+
+## 13. Adoption phase B merge (2026-12-17, awesome-video-skills shorts-story + editing-music)
+- Packaging/hook candidates (title, thumbnail, Frame 0) and ad variants are
+  pairwise-judged with swapped positions and must win both before replacing
+  an incumbent (`pairwise-qa-gate`); absolute scores never justify a ship.
+- Proven-story imitation stays structure-not-footage with genuine addition:
+  reference pacing/shots/transitions rebuilt as original animation, hook/
+  beats/CTA deconstructed then rebuilt around our subject, explicit
+  adaptation declared (study merges: reelmimic, beatra, ninestonelee,
+  style-short rule extraction). Clone-a-channel/autopilot and dedup-evasion
+  tools are banned.
+- Own long assets become Shorts only through `own-asset-clipper` (rights
+  gate, five-dimension score, approval table, boundary snapping, logged
+  results into symptom-cause-fix).
+- Beat-led films declare a beat grid and SFX-on-word map
+  (`beat-sync-editing`); dance films follow `anime-dance-route` (original
+  character/music rights, clean loop). Persona, viral-probability, Arabic
+  veto and all sections above remain mandatory, unlowered.
