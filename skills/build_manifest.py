@@ -145,7 +145,11 @@ if "--check" in sys.argv:
     if not m:
         print("MANIFEST.md carries no digest"); sys.exit(1)
     if m.group(1) != digest:
-        print(f"MISMATCH: manifest {m.group(1)[:12]} vs disk {digest[:12]}"); sys.exit(1)
+        print(f"MISMATCH: manifest {m.group(1)[:12]} vs disk {digest[:12]}")
+        print("The library changed and the generated files were not rebuilt with it.")
+        print("Run: python3 build/regen.py   (from the repo root)")
+        print("That runs rules -> manifest -> stats in order. Do not hand-edit the generated files.")
+        sys.exit(1)
     print(f"OK: {len(files)} files match, digest {digest[:12]}")
     sys.exit(0)
 
