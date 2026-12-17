@@ -546,6 +546,33 @@
    "unit": "bytes",
    "skill": "emotional-voice-storytelling",
    "why": "A voice-direction sheet (inner state, body/breath, pace, pitch, volume, pause, emphasis per beat) must exist as a real file, not a token. Plan-declared voice.sheet path, gate checks existence and size."
+  },
+  {
+   "id": "closa.animation_required",
+   "value": true,
+   "unit": "bool",
+   "skill": "closa-animation-only",
+   "why": "User order 2026-12-17: all Closa Studio videos are character animation; no static slides, talking-head-only, or text-card-only.",
+   "evidence": "[أمر مستخدم]",
+   "evidence_note": "standing user order"
+  },
+  {
+   "id": "closa.max_still_s",
+   "value": 3.0,
+   "unit": "s",
+   "skill": "closa-animation-only",
+   "why": "Longest still shot allowed in a Closa animated video.",
+   "evidence": "[أمر مستخدم]",
+   "evidence_note": "standing user order"
+  },
+  {
+   "id": "closa.motion_reset_s",
+   "value": 2.0,
+   "unit": "s",
+   "skill": "closa-animation-only",
+   "why": "Animated motion/state reset at least every ~2 seconds in Closa videos.",
+   "evidence": "[أمر مستخدم]",
+   "evidence_note": "standing user order"
   }
  ]
 }
