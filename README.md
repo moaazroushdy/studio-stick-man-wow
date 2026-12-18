@@ -320,3 +320,7 @@ Skill: `skills/closa-animation-only/SKILL.md` — user order: ALL Closa Studio v
 
 ## Closa Layers & Character Motion (2026-12-17)
 Skill: `skills/closa-layers-character-motion/SKILL.md` — layered scenes (background/mid/character-rig/foreground-FX/text), parallax, rigged beat-synced character movement, professional drawing standard, Closa gold/black fingerprint leads, storytelling skills (roblox-story-system, animated-story-studio, viral-stickman-shorts, emotional-voice) employed per directing stage. Gate: layers+parallax+rig+beat-sync required.
+
+
+## Presentation Opening Gate (owner 2026-12-18)
+Mandatory `presentation-opening-video`: first 2 seconds muted stranger knows topic+stakes+open question. No title/logo/agenda first. Gates G-OPEN-1..6.
