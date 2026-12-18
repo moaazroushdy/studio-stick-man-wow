@@ -33,18 +33,39 @@ jobs:
         run: python3 -m pip install -r requirements.txt
 
       - name: Rebuild the generated files if this push left them stale
-        # Only on a push to main: a pull request from a fork has a read-only token, and
-        # there the honest outcome is a red manifest check naming the command.
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         # Why this exists: the tool that pushes to this repo adds skills and does not run
         # the generators. Four times on 17 Dec that arrived as a stale manifest, this job
         # failed at the step below, and everything after it never ran - including the render
         # and the gate. The class heals itself here now, and the commit says what it did.
         # It may only ever touch the four generated files: anything else is a content change
         # and fails this step instead of being committed.
+        # Only on a push to main: a pull request from a fork has a read-only token, and
+        # there the honest outcome is a red manifest check naming the command.
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           set -e
+          allowed=" skills/MANIFEST.md skills/rules.json site/stats.json README.md "
           digest() { grep -o 'Library digest: `[0-9a-f]*`' skills/MANIFEST.md 2>/dev/null || true; }
+
+          check_paths() {
+            bad=0
+            for p in $(git status --porcelain | cut -c4-); do
+              case "$allowed" in
+                *" $p "*) ;;
+                *) echo "::error::build/regen.py changed $p, which is not a generated file. Refusing to commit it."; bad=1 ;;
+              esac
+            done
+            [ "$bad" = "0" ]
+          }
+
+          commit_regen() {
+            git config user.name "Instinct Agent"
+            git config user.email "agent@instinct.com"
+            git add -A
+            git commit -q -m "regen: rebuild the generated files ${GITHUB_SHA:0:7} left stale" \
+              -m "Pushed without running build/regen.py, so the manifest, the rules, the numbers and the README block were behind the library. This commit is the output of the repo's own generators, made by ci. No skill content, rule, threshold or verdict is touched; the counts that moved are in the log for ${GITHUB_SHA}."
+          }
+
           before_digest="$(digest)"
           cp skills/rules.json /tmp/rules.before
           cp site/stats.json /tmp/stats.before
@@ -56,34 +77,42 @@ jobs:
           fi
           echo "this push left the generated files stale; the regenerated diff is:"
           git status --porcelain
-          allowed=" skills/MANIFEST.md skills/rules.json site/stats.json README.md "
-          bad=0
-          for p in $(git status --porcelain | cut -c4-); do
-            case "$allowed" in
-              *" $p "*) ;;
-              *) echo "::error::build/regen.py changed $p, which is not a generated file. Refusing to commit it."; bad=1 ;;
-            esac
-          done
-          if [ "$bad" != "0" ]; then
+          if ! check_paths; then
             echo "Nothing was committed. A change outside the generated files is a content change and belongs to whoever pushed it."
             exit 1
           fi
-          git config user.name "Instinct Agent"
-          git config user.email "agent@instinct.com"
-          git add -A
-          git commit -q -m "regen: rebuild the generated files ${GITHUB_SHA:0:7} left stale" \
-            -m "Pushed without running build/regen.py, so the manifest, the rules, the numbers and the README block were behind the library. This commit is the output of the repo's own generators, made by ci. No skill content, rule, threshold or verdict is touched; the counts that moved are in the log for ${GITHUB_SHA}."
+          commit_regen
+
           if git push; then
             echo "::warning::this push left the generated files stale. ci committed them as $(git rev-parse --short HEAD) and the checks below run against that tree. Whoever pushed should run python3 build/regen.py first."
+            exit 0
+          fi
+
+          # A burst arrives as several pushes seconds apart, so several runs regenerate at once
+          # and only the first push wins. That is a race, not a content problem: drop our own
+          # unpushed commit, take the newer main, rebuild the repair on top of it and try once
+          # more. Never a force-push.
+          echo "push rejected: another push landed first. Rebuilding the repair on the newer main."
+          sleep 5
+          git fetch -q origin +refs/heads/main:refs/remotes/origin/main
+          git reset --hard -q origin/main
+          python3 build/regen.py
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "the newer main already carries current generated files; nothing to push"
+            exit 0
+          fi
+          echo "the newer main still needs the repair; the regenerated diff is:"
+          git status --porcelain
+          if ! check_paths; then
+            echo "Nothing was committed. A change outside the generated files is a content change and belongs to whoever pushed it."
+            exit 1
+          fi
+          commit_regen
+          if git push; then
+            echo "::warning::another push landed first. This run rebuilt the repair on the newer main and committed as $(git rev-parse --short HEAD)."
           else
-            echo "push rejected, retrying once after a short wait"
-            sleep 10
-            if git push; then
-              echo "::warning::committed after one retry as $(git rev-parse --short HEAD)"
-            else
-              echo "::error::push rejected twice. The generated files stay stale in the pushed commit. Nothing was forced and nothing was committed anywhere; push again or re-run this job."
-              exit 1
-            fi
+            echo "::error::push rejected twice. The generated files stay stale in the pushed commit. Nothing was forced and nothing was committed anywhere; push again or re-run this job."
+            exit 1
           fi
 
       - name: Rule library manifest
