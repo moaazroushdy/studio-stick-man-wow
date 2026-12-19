@@ -8,6 +8,7 @@ Nine gates. Each one measures an artifact and returns a number or a refusal. A g
 | G0 | S1 | development-producer | the source is measured, not remembered | `build/deconstruct.py` |
 | G1 | S2 | development-producer | plan cites a measured source and the details law | `check_pipeline.py --plan` |
 | G2 | S3-S6 | director | AST, signatures, carriers, counter sync, caption limits, dead air | `build/spec_check.py` |
+| G2.5 | S4.5 | director | start frame shown to owner and approved before any generation/render | plan `start_frame.state == approved` |
 | G3 | S7 | lighting-render | the render exists, probes correctly and is reproducible | `build/<film>.py` + ffprobe |
 | G4 | S8 | storyboard-previz | knees, slip, roll windows, asymmetry, panel stalls, and a human strip read | `build/motion_qa.py --strip` |
 | G5 | S11 | production-designer | edge density, palette, character scale against the source baseline | `build/density_check.py` |
@@ -210,3 +211,17 @@ silence per row fill. Bounded hill-climb tournament on list title, row
 order, fill timing; measure stayed/VVSA, APV/completion, rewatch, share/save
 vs comparable work, one variable per test. Evidence: Logan Forsyth breakdown
 (8.3M -> 43.9M creator-reported repost example, not controlled proof).
+
+
+## G2.5 - start-frame approval (owner order 2026-12-19)
+
+**Measures:** that the film's start image was generated (3-5 candidates,
+bounded hill-climb, beauty rubric avg>=8/no axis<7, 168px/grayscale/safe
+zones), shown to the owner with one alternative, and explicitly approved
+before any clip generation or render. Change-requested loops back to
+regeneration of the named lever only.
+
+**Pass:** plan/spec records `start_frame: {state: approved, file, rubric,
+owner_verdict}`. **Refusal:** state missing, `shown`/`change-requested`
+without later approval, or generation/render artifacts predating approval.
+Skill: `skills/pixar-grade-motion-craft/SKILL.md` §1.

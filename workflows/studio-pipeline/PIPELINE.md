@@ -45,6 +45,7 @@ The slate file is the record of the day: `slate/<date>.json`, owned by the first
 | S2 | plan | development-producer | `build/plans/<film>.plan.json` | G1 |
 | S3 | script and captions | screenwriter | captions block in `build/specs/<film>.spec.json` | G2 |
 | S4 | spec and shot list | director | `build/specs/<film>.spec.json` | G2 |
+| S4.5 | **start frame approval (owner gate)** | director | `build/start-frames/<film>/` candidates + approval record in plan | G2.5 |
 | S5 | set, light, wardrobe | production-designer | set and lighting blocks in the spec | G2 |
 | S6 | motion | animation-director | motion curves in `build/<film>.py` | G2 |
 | S7 | render | lighting-render | `out/<film>.mp4` | G3 |

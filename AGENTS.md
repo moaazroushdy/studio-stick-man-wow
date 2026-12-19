@@ -15,6 +15,7 @@ One idea, one line, one source. A film is built from a measured reference video:
 | 1 | measure the source | `python3 build/deconstruct.py --mp4 <ref>.mp4 --id <id> --scaffold-spec build/specs/<film>.spec.json --film <film>` | `profiles/<id>.json` exists with `views`, `views_measured`, `length_s` |
 | 2 | plan | `python3 build/plan.py --film <film> --idea "..." --hook "..." --source-video <id> --source-views <n> --source-structure "..." --cite <skill>/L<n>,...` | `build/plans/<film>.plan.json` names a measured source and the rule ids it used |
 | 3 | author the spec | write `build/specs/<film>.spec.json` (see `skills/scene-description/SKILL.md`) | every shot has every number; nothing left to improvise |
+| 3.5 | **start frame approval (owner gate)** | generate 3-5 start-frame candidates, show winner + alternative to the owner | owner approves; change-requested = regenerate, no generation/render before approval (`skills/pixar-grade-motion-craft/SKILL.md` §1) |
 | 4 | check the spec | `python3 build/spec_check.py --spec build/specs/<film>.spec.json --profile profiles/<id>.json --script build/<film>.py` | 0 errors |
 | 5 | render | `python3 build/<film>.py --lang ar` | `out/<film>_ar.mp4` exists |
 | 6 | audit motion | `python3 build/motion_qa.py out/<film>.mp4 --strip` | 0 knee/slip/roll/asymmetry/stall errors, and you looked at the strip |
@@ -169,3 +170,17 @@ silence per row fill. Bounded hill-climb tournament on list title, row
 order, fill timing; measure stayed/VVSA, APV/completion, rewatch, share/save
 vs comparable work, one variable per test. Evidence: Logan Forsyth breakdown
 (8.3M -> 43.9M creator-reported repost example, not controlled proof).
+
+
+## Pixar-grade motion craft + start-frame approval gate (owner order 2026-12-19)
+Mandatory for every film: `skills/pixar-grade-motion-craft/SKILL.md` —
+Disney/Pixar-grade drawing and excellent motion graphics learned from
+reference teardown 44k7PGuYbL0 (measured style bible: 5 HEX colours, line,
+shadow, head ratio, set density; character lock; one shot = one motion;
+walk foot-plant physics; ease-in/settle-out; slow push-in camera; colour
+isolation; contact-sheet QC before any owner view). **START_FRAME_
+APPROVAL_REQUIRED:** the pipeline generates the start image first, shows it
+to the owner (winner + one alternative, rubric stated), and continues only
+after his approval; if he says change it, regenerate that lever and show
+again — no clip generation or render before approval. States:
+generated -> shown -> approved | change-requested -> regenerate.
