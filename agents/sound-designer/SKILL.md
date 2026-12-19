@@ -72,3 +72,13 @@ Core mechanics: [skills/bounded-hill-climbing/SKILL.md](../../skills/bounded-hil
 - **Final whole:** verify the whole flow in the real browser/device sizes, including empty/error/loading states; then run the repo final-whole climb before ship/publish.
 - **Ledger:** record candidate, lever, evidence, score, gates, cost, keep/revert/beam decision, and next hypothesis in the repo hill-climb ledger.
 - **Viral Front Gate:** before production, this skill inherits Stage 0 seed/persona, demand, one promise, packaging/opening, retention, share/save, emotion, and score/gate; no script/render before pass or logged owner override.
+
+## First-Time-Right Art (owner order 2026-12-19)
+Mandatory before any art/visual production in this repo: read and apply
+`docs/FIRST_TIME_RIGHT_ART.md` — style bible + proof frame, 5–8 art-direction
+candidates screened to beam 3, blind pairwise finalists, beauty rubric
+avg>=8/no axis<7, Docker-terminal golden anchor, no full render/build before
+proof frame passes, predicted-vs-owner-verdict ledger. Openings: 5–8 candidates,
+muted first-2s topic+stakes+open question. Every transition declares intentional
+SFX or deliberate silence with reason in the SFX ledger; QC fails missing declarations.
+Stickman guard: white-figure identity kept; glossy 3D-kid thumbnails; process-first/seed/presentation-opening mandatory. NOTE: skills/ files intentionally not edited here to avoid stale generated rules/manifest; wiring lives in pipeline/gates/agents/docs.
