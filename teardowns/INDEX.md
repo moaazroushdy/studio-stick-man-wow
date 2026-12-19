@@ -12,3 +12,18 @@ Format: date-time Cairo | video id | views at capture | length | skills changed
 2026-12-10 19:51 | uwitWUcnC7U | 88.7M (88,685,290) | 9.8s | studio-standard, edit-and-rhythm, story-and-hook, marketing-and-distribution (text-led, one shot)
 2026-12-10 19:52 | fHyQSQd6fQ4 | 20.5M (20,543,478) | 13.3s | studio-standard, edit-and-rhythm, story-and-hook (illustrated, zero cuts)
 2026-12-10 19:53 | jWFAWvPGqt4 | 27.3M (27,281,445) | 25.0s | story-and-hook, edit-and-rhythm, studio-standard (talking head, numbered list, zero cuts)
+
+<!-- incomplete-list-open-loop:v1 -->
+## Incomplete-List Open Loop (owner order 2026-12-19)
+Where a list/table/checklist genuinely fits, consider the empty-table
+retention pattern (`skills/incomplete-list-open-loop/SKILL.md`): Frame 0
+shows a titled incomplete table/list/scale with named rows, muted-readable
+(topic + stakes + open question in 2s, presentation-opening and
+process-first compatible); rows fill one by one on beats, strongest/verdict
+row last, completed table held at the end. Adaptation here: verdict/evidence table fills on story beats; strongest row last.
+Declare row count + fill times in the brief/plan; every promised row paid
+off, no fake/padded rows, safe-zone/168px readability, SFX or deliberate
+silence per row fill. Bounded hill-climb tournament on list title, row
+order, fill timing; measure stayed/VVSA, APV/completion, rewatch, share/save
+vs comparable work, one variable per test. Evidence: Logan Forsyth breakdown
+(8.3M -> 43.9M creator-reported repost example, not controlled proof).

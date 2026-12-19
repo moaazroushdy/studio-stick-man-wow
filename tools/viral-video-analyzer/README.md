@@ -288,3 +288,18 @@ python3 tools/viral-video-analyzer/analyze_viral_video.py --local-file /path/to/
 ```
 
 The `--file` spelling is also accepted. Add `--skip-transcribe` only when a transcript is not needed. Otherwise install the requirements and ffmpeg, then use `--whisper-model tiny` for a smaller first-run model or keep the default `turbo` for higher accuracy. The first Whisper run downloads its model. Output is written outside the checkout under the sibling `analysis/<repository-name>/<video-id>/` directory so frames and audio do not get committed with the tool. Local-file mode records only metadata it can establish from the file; views, uploader and upload date remain unknown. The output contains source evidence and a fillable analysis template, not an automatically generated explanation of why a video went viral. If Whisper returns no words, the command prints an explicit no-speech status and records it in the metadata and summary; it does not treat empty transcript files as a transcript.
+
+<!-- incomplete-list-open-loop:v1 -->
+## Incomplete-List Open Loop (owner order 2026-12-19)
+Where a list/table/checklist genuinely fits, consider the empty-table
+retention pattern (`skills/incomplete-list-open-loop/SKILL.md`): Frame 0
+shows a titled incomplete table/list/scale with named rows, muted-readable
+(topic + stakes + open question in 2s, presentation-opening and
+process-first compatible); rows fill one by one on beats, strongest/verdict
+row last, completed table held at the end. Adaptation here: verdict/evidence table fills on story beats; strongest row last.
+Declare row count + fill times in the brief/plan; every promised row paid
+off, no fake/padded rows, safe-zone/168px readability, SFX or deliberate
+silence per row fill. Bounded hill-climb tournament on list title, row
+order, fill timing; measure stayed/VVSA, APV/completion, rewatch, share/save
+vs comparable work, one variable per test. Evidence: Logan Forsyth breakdown
+(8.3M -> 43.9M creator-reported repost example, not controlled proof).
