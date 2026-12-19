@@ -178,3 +178,18 @@ silence per row fill. Bounded hill-climb tournament on list title, row
 order, fill timing; measure stayed/VVSA, APV/completion, rewatch, share/save
 vs comparable work, one variable per test. Evidence: Logan Forsyth breakdown
 (8.3M -> 43.9M creator-reported repost example, not controlled proof).
+
+<!-- sound-library-sfx:v1 -->
+## Sound Library SFX — مكتبة الأصوات (owner order 2026-12-19)
+Audio stage MUST load `skills/sound-library-sfx/SKILL.md`: any sound
+(خطوات footsteps, دقة ساعة clock tick, whoosh, paper/printer, conveyor,
+stamp, SMS, ambience, cartoon movement) resolved core-library (96 CC0) →
+synthesise → approved external (Kenney CC0 / Openverse cc0,by / Freesound
+CC0-BY / Pixabay manual / Sonniss local; BBC + CC BY-NC banned), mixed as
+separate layers beside narration (A voice / B element foley / C transition /
+D ambience / E music only when ordered), peak-aligned to event frames,
+ducked under voice, -14 LUFS / <=-1.5 dBTP measured, SFX ledger with
+deliberate-silence reasons. QC hard-fails missing ledger/licence rows.
+Central library: ~/workspace/custom-skills/sound-library-sfx/library/
+(regenerate: scripts/synth_library.py; search Arabic/English:
+scripts/search_sounds.py خطوات).

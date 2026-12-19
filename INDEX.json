@@ -929,6 +929,44 @@
    "overlaps": []
   },
   {
+   "id": "sound-library-sfx",
+   "stage": "cut",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/sound-library-sfx/SKILL.md",
+   "en": {
+    "what": "Comprehensive sound library skill: fetch/select/synthesise any sound (footsteps, clock ticks, whoosh, paper, conveyor, stamp, SMS, ambience, cartoon) from a 96-sound CC0 core plus approved licensed sources, mixed as separate layers beside narration.",
+    "inputs": "storyboard/SFX ledger cue list with sync words/frames",
+    "outputs": "layered mix (voice/foley/transition/ambience), -14 LUFS measured, licence ledger",
+    "when": "every film audio stage, before final render/QC",
+    "not": "as a substitute for narration voice quality gates"
+   },
+   "ar": {
+    "what": "مكتبة أصوات شاملة: أي صوت (خطوات، دقة ساعة، انتقالات، ورق، سير، ختم، رسايل، أجواء) من مكتبة CC0 ومصادر مرخصة، في ليرز منفصلة جنب صوت الراوي.",
+    "when": "في مرحلة الصوت لكل فيلم قبل الرندر النهائي"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "montage-editing",
+   "stage": "cut",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/montage-editing/SKILL.md",
+   "en": {
+    "what": "Montage editing mastery: story-first EDL, Murch Rule of Six, Eisenstein montage types, cut on action, J/L cuts, continuity, pacing curves, transitions with meaning, ALL audio layers together (never drop narration or sounds to save the other), measured QC.",
+    "inputs": "script, storyboard, rendered shots, narration + SFX ledger",
+    "outputs": "EDL + assembled cut, layered mix -14 LUFS, QC evidence (frame strip, loudness, silence audit)",
+    "when": "every film edit/cut stage, before final render/QC",
+    "not": "as a substitute for character animation or voice quality gates"
+   },
+   "ar": {
+    "what": "مونتاج احترافي: قائمة قرارات قص قصصية، قاعدة ميرش الستة، أنواع مونتاج آيزنشتاين، قص على الحركة، J/L cuts، إيقاع، وكل طبقات الصوت مع بعض من غير حذف الراوي أو الأصوات.",
+    "when": "في مرحلة المونتاج لكل فيلم قبل الرندر النهائي"
+   },
+   "overlaps": []
+  },
+  {
    "id": "qa-gate",
    "stage": "verdict",
    "kind": "skill",
@@ -2049,6 +2087,139 @@
    "ar": {
     "what": "حكي صوتي بمشاعر (2026-12-14): أفضل 20 حكواتي و20 كتاب حكي، خريطة قوس المشاعر لكل نبضة، توصيف مشاعر الشخصية وهى بتتكلم (حالة داخلية، جسم، نفس، سرعة، حدة، حجم، وقفات، تأكيد)، ورقة توجيه صوت، وآليات اندماج الدماغ. إلزامي في السكريبت والخطة والصوت والبوابة.",
     "when": "كل فيلم، جنب creative-script وperformance-and-emotion وsound-and-music"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "explainer-motion-graphics",
+   "stage": "build",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/explainer-motion-graphics/SKILL.md",
+   "en": {
+    "what": "Explainer + motion-graphics adapter (2026-12-19): storytelling-explainer pipeline + motion-graphics numeric language merged into wow — Stage 0 explainer rubric, start-frame proof gate, L0-L4 layers, 2.5D camera, golden voice, multi-layer element SFX ledger. Mandatory for any 16:9 explainer/teaching film in this repo.",
+    "inputs": "topic, recurring character identity reference, baseline film",
+    "outputs": "V0 + climb contract, script, storyboard, SFX ledger, proof frames, gated render",
+    "when": "any explainer film, before script/render",
+    "not": "vertical stickman shorts (story-and-hook lane)"
+   },
+   "ar": {
+    "what": "أدابتر الشرح والموشن جرافكس (2026-12-19): بايبلاين storytelling-explainer + لغة الموشن الرقمية مدموجين في wow — بوابة Stage 0 للشرح، بوابة اعتماد صورة البداية، طبقات L0-L4، كاميرا 2.5D، صوت ذهبي، ودفتر أصوات عناصر متعدد الطبقات. إلزامي لأي فيلم شرح 16:9.",
+    "when": "أي فيلم شرح، قبل السكربت والرندر"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "character-rigging",
+   "stage": "build",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/character-rigging/SKILL.md",
+   "en": {
+    "what": "Comprehensive 2D character rigging (2026-12-19): stickman skeleton + character skin + professional wardrobe layers, synthesised from Rive/DragonBones/Spine/Lottie/GSAP/Live2D/Synfig/OpenToonz mechanics; GSAP+SVG deterministic runtime; FULL ANIMATION only — pose plates/moving stills/Ken Burns banned; rig diagram + pose sheet + motion proof clip gates.",
+    "inputs": "character identity reference, wardrobe lock, action list",
+    "outputs": "rigged character, rig diagram, pose sheet, proof clip, gated render",
+    "when": "any recurring character must act, before render",
+    "not": "bare stick figures or static cutouts"
+   },
+   "ar": {
+    "what": "ريج شخصيات شامل (2026-12-19): هيكل استيك مان + جلد الشخصية + طبقات تلبيس احترافي، متجمع من أفضل ميكانيكا Rive/DragonBones/Spine/Lottie/GSAP/Live2D/Synfig/OpenToonz؛ أنيميشن كامل فقط — الصور المتحركة ممنوعة؛ بوابات مخطط الريغ وورقة الأوضاع وكليب إثبات الحركة.",
+    "when": "أي شخصية متكررة لازم تمثّل، قبل الرندر"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "scene-composition",
+   "stage": "look",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/scene-composition/SKILL.md",
+   "en": {
+    "what": "Scene composition / السين (2026-12-19): three-plane staging FG/MG/BG, thirds + leading lines, hero placement/scale vs props, crowd cast, continuity, 16:9+9:16 framing, 168px silent-read hard gate.",
+    "inputs": "script, cast, location",
+    "outputs": "staging plan, proof frame, silent-read verdict",
+    "when": "storyboard/proof-frame stage of every film",
+    "not": "the set art itself (background-art) or ambient loops (background-motion)"
+   },
+   "ar": {
+    "what": "تكوين السين (2026-12-19): ثلاث طبقات عمق، قاعدة الأثلاث وخطوط قيادة، مكان البطل ومقاسه، الكراود، الاستمرارية، واختبار القراءة الصامتة.",
+    "when": "مرحلة الستوري بورد وفريم الإثبات"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "background-art",
+   "stage": "look",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/background-art/SKILL.md",
+   "en": {
+    "what": "Background art / الخلفية (2026-12-19): perspective architecture, story props (clock/board/posters/trophies), warm light palette HEX system, texture/grain, L0/L1 parallax separation, Arabic signage in render layer, focus discipline.",
+    "inputs": "location, palette, prop list",
+    "outputs": "layered background set, palette lock, proof frame",
+    "when": "look stage, before render",
+    "not": "staging (scene-composition) or ambient motion (background-motion)"
+   },
+   "ar": {
+    "what": "رسم الخلفية (2026-12-19): منظور، بروبس بتحكي القصة، باليت دافية مقفولة، فصل طبقات بارالاكس، لافتات عربي في طبقة الرندر.",
+    "when": "مرحلة الشكل قبل الرندر"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "background-motion",
+   "stage": "motion",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/background-motion/SKILL.md",
+   "en": {
+    "what": "Background motion / حركة حاجات الخلفية (2026-12-19): clock tick steps, fan, bunting sway, paper plane, plants, dust, crowd idle — numeric periods/easing/phase, subtlety budget, SFX sync hooks for sound layers.",
+    "inputs": "background set, storyboard beats",
+    "outputs": "ambient loop table, SFX ledger hooks, motion-QA evidence",
+    "when": "motion design stage of every scene",
+    "not": "hero action (character-rigging/movement-and-animation)"
+   },
+   "ar": {
+    "what": "حركة الخلفية (2026-12-19): دقة الساعة، المروحة، الأعلام، طيارة الورق، حياة الكراود — أرقام وميزانية هدوء وربط بالصوت.",
+    "when": "مرحلة تصميم الحركة"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "faces-expressions",
+   "stage": "motion",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/faces-expressions/SKILL.md",
+   "en": {
+    "what": "Faces & expressions / الوشوش (2026-12-19): black round-head face system + illustrated hero facial rig; HARD invariants — head-neck attachment zero gap, gaze saccade before head turn, blink 120-180ms every 2-4s, body-first emotion; expression sheet gate.",
+    "inputs": "cast identity, emotion arc per line",
+    "outputs": "expression sheet, neck crops, gaze/blink test clip",
+    "when": "character design + every acting beat",
+    "not": "body rig (character-rigging)"
+   },
+   "ar": {
+    "what": "الوشوش (2026-12-19): وش الاستيك مان الأسود + ريغ وش البطل؛ رقبة لاصقة بدون فجوة، العين تتحرك قبل الراس، رمشة كل ٢-٤ ثواني.",
+    "when": "تصميم الشخصية وكل بيت تمثيل"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "element-distribution",
+   "stage": "look",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/element-distribution/SKILL.md",
+   "en": {
+    "what": "Element distribution / spatial layout (2026-12-19): every element where it belongs in the real place — classroom/exam desk grid rows x columns with aisles + perspective scale, layout sketch gate before art, collision/sightline/hierarchy checks. Flat side-by-side row for a grid place = reject.",
+    "inputs": "location, cast, prop list",
+    "outputs": "layout sketch, grid overlay, proof frame",
+    "when": "storyboard/look stage of every scene",
+    "not": "camera staging (scene-composition) or set look (background-art)"
+   },
+   "ar": {
+    "what": "توزيع العناصر (2026-12-19): كل عنصر في مكانه الصح في المكان الحقيقي — لجنة الامتحان صفوف بالطول والعرض وممرات ومنظور، مخطط توزيع قبل الرسم، فحص تصادم وخطوط نظر.",
+    "when": "مرحلة الستوري بورد والشكل"
    },
    "overlaps": []
   }

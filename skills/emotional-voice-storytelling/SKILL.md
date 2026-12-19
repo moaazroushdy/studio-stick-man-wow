@@ -338,3 +338,37 @@ silence per row fill. Bounded hill-climb tournament on list title, row
 order, fill timing; measure stayed/VVSA, APV/completion, rewatch, share/save
 vs comparable work, one variable per test. Evidence: Logan Forsyth breakdown
 (8.3M -> 43.9M creator-reported repost example, not controlled proof).
+
+
+## EGYPTIAN-ONLY GATE — Gulf/Khaleeji = VETO (owner order 2026-12-19)
+
+Owner verdict (Kafka v3 proof): «مش عايز اللي بيتكلم دا واحد خليجي،
+عايزه مصري بلهجة مصرية». Golden negative example: deep/clean Arabic
+that is not Egyptian FAILS like garbled/fusha. Never substitute
+Gulf/fusha silently; blocked Egyptian route = declared blocker +
+audition-ready package.
+
+- Identity: Egyptian male announcer, Cairo dialect as spoken; must
+  read Egyptian in first 3s. Reject Gulf markers: hard ق/ga in daily
+  words, ج=/dʒ/ or /j/, fusha ذ/ث/ظ, Gulf lexicon (شلون، وايد،
+  الحين، أبغى، زين), Gulf sentence melody, pan-Arab neutral.
+- Required Egyptian markers: ق→همزة spoken (دقيقة→دِئيئة، قدام→أُدّام)،
+  ج hard g (بييجي، جنيه)، ده/كده/تلاتة/كتير، negation ما…ش، lexicon
+  عايز/كده/دلوقتي/علشان/لسه/برضه/أوي/إزاي، present بـ / future هـ,
+  falling verdict endings.
+- Audition hardest line FIRST for every candidate voice (dialect
+  traps + numbers + technical terms + verdict); score marker
+  checklist; transcribe-back + recorded dialect verdict
+  (Egyptian ✓ / Gulf ✗ / fusha ✗) before full narration. Owner ear
+  is final judge; ASR cannot pass dialect identity.
+- Phonetic spelling «اكتبوها زي ما بتتنطق»: two columns always —
+  display text (correct spelling, captions) | TTS phonetic text.
+  همزة for spoken ق, شدّة for meaning/rhythm (سجلّ، مرتّبة)، سكون to
+  kill wrong vowels, selective tashkeel on ambiguous letters ONLY
+  (never every letter), numbers as spoken words separated, technical
+  terms as said at work (كافكا، بروديوسر، توبيك، بارتيشنز، كونسيومر،
+  أوفست) or Latin only if audition proves clean code-switching.
+  Conversions: دقيقة→دِئيئة · قدامك→أُدّامك · الوقت→الوأت · قال→آل ·
+  فوق→فوء · ذهب→دهب · ثانية→تانية · ثلاثة→تلاتة · الآن→دلوقتي ·
+  يريد→عايز · هكذا→كده · لأن→علشان. Protect learned ق (القاهرة،
+  قرار، قانون، تقنية) — audition decides.
