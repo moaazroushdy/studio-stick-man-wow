@@ -50,3 +50,18 @@ Hands the stage states and the prop list to cinematography (framing per state) a
 - [staging] Use five distinct value bands plus continuous ground-scroll debris/marks synced to character stride so locked-off comparison scenes convey real physical travel. (source: jpj3u8o8pv0, 13932201 views)
 - [production-design] Classify a long-form source before mining: podcast, interview, tutorial, lecture, commentary, debate, vlog, other; plus density low/medium/high. The classification tunes the mining prompt, it never changes the gate. (source: ai-shorts-gen, 2026-12-11)
 - [production-design] Chunk long sources: videos over 30 minutes are mined in 20-minute windows with 60 seconds of overlap so a highlight crossing a boundary is not missed; re-apply global dedupe across chunks. (source: ai-shorts-gen, 2026-12-11)
+
+<!-- bounded-hill-climbing:v1 -->
+## Bounded Hill-Climb Contract
+
+Core mechanics: [skills/bounded-hill-climbing/SKILL.md](../bounded-hill-climbing/SKILL.md). Apply them to **production-design** — Build the world of the film: the set, the props, the scale, the layout and where the eye lands. Load it after the script and before the shot list, and when a frame looks empty, cluttered, or the viewer cannot tell what t
+- **Candidates:** generate diverse design candidates differing by concept, hierarchy, layout, type/colour, density, component states, and motion; screen cheaply before expensive production/judging.
+- **Objective (frozen before scoring):** task comprehension 25, hierarchy 20, usability 20, trust/action 15, aesthetics/signature 10, RTL/accessibility 10.
+- **Hard gates:** console clean; no overflow; contrast/focus/targets pass; all states designed; Arabic/RTL intact.
+- **Evidence:** same-content mobile/desktop screenshots, task flow, deterministic checks, blind pairwise finalists; proposer and judge stay separate where feasible, with blind randomised pairwise finalists for subjective choices.
+- **Budget:** micro = 3 candidates, beam 2, 1 refinement + 1 final round; standard = 5–8 screened to beam 3, max 2 refinement rounds here + max 3 final-whole rounds; deep only by explicit owner order with a written cap.
+- **Refinement:** keep a diverse beam/Pareto set, change one lever at a time (declare coupled surfaces), accept only improvement above evaluator noise with no hard-gate/guardrail regression, and revert losers.
+- **Stop:** target reached, 2 no-keep rounds, marginal gain inside noise/below threshold, evaluator disagreement dominates, or time/cost/render cap reached; one bounded bold jump only if budget remains.
+- **Final whole:** verify the whole flow in the real browser/device sizes, including empty/error/loading states; then run the repo final-whole climb before ship/publish.
+- **Ledger:** record candidate, lever, evidence, score, gates, cost, keep/revert/beam decision, and next hypothesis in the repo hill-climb ledger.
+- **Viral Front Gate:** before production, this skill inherits Stage 0 seed/persona, demand, one promise, packaging/opening, retention, share/save, emotion, and score/gate; no script/render before pass or logged owner override.

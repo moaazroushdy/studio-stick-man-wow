@@ -1,3 +1,8 @@
+<!-- bounded-hill-climbing:v1 -->
+## 2026-12-19 (bounded hill climbing + Viral Front Gate)
+
+**What changed.** Owner order: bounded hill climbing in every stage and every existing skill, plus viral-video-system Stage 0 before script/render. Added skills/bounded-hill-climbing/SKILL.md, skill-specific contracts across the library, pipeline/gate wiring, explicit micro/standard budgets and stop rules. No existing rule lowered.
+
 ## 2026-12-14 (emotional voice storytelling) - voice that feels the story
 
 **What changed.** User order: add a very important skill so the voice

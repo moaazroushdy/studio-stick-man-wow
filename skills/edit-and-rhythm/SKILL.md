@@ -118,3 +118,18 @@ Scope: the live-action Arabic sales lane only. Three films measured (V-yHcgYqV_w
 - [edit-and-rhythm] Dedupe mined candidates: if two overlap by more than 50% of the shorter clip, keep the higher score and drop the other; ask for ~2x the target count so dedupe has headroom. (source: ai-shorts-gen, 2026-12-11)
 - [edit-and-rhythm] If ranking returns fewer clips than requested, ship what survived; never pad with low-score filler. (source: ai-shorts-gen, 2026-12-11)
 - [edit] Compress the long-form retention curve into Shorts pacing: immediate delivery at 0-1s, first payoff or dropout by about 5s, escalation twist mid-film on a beat drop, readable 2-3s beats throughout, and no dead air after the verdict. (source: MindFrame-case-study, pasted by user 2026-12-12; creator-reported evidence b)
+
+<!-- bounded-hill-climbing:v1 -->
+## Bounded Hill-Climb Contract
+
+Core mechanics: [skills/bounded-hill-climbing/SKILL.md](../bounded-hill-climbing/SKILL.md). Apply them to **edit-and-rhythm** — Assemble the cut: where cuts land, how long shots hold, what transitions mean, and how the film breathes. Load it when joining shots, when a film feels rushed, monotonous or endless, and before delivery to check rhythm.
+- **Candidates:** generate diverse edit/transition candidates differing by cut point, motion direction, sound bridge, rhythm, and information reveal; screen cheaply before expensive production/judging.
+- **Objective (frozen before scoring):** comprehension 25, retention/state change 25, continuity 20, emotion 15, technical cleanliness 15.
+- **Hard gates:** no still/dead gap beyond format limit; cuts on meaning/beat; no confusing camera chaos; captions/audio stay synced.
+- **Evidence:** frame strip around cuts, motion QA, loudness/sync checks, muted and sound-on review; proposer and judge stay separate where feasible, with blind randomised pairwise finalists for subjective choices.
+- **Budget:** micro = 3 candidates, beam 2, 1 refinement + 1 final round; standard = 5–8 screened to beam 3, max 2 refinement rounds here + max 3 final-whole rounds; deep only by explicit owner order with a written cap.
+- **Refinement:** keep a diverse beam/Pareto set, change one lever at a time (declare coupled surfaces), accept only improvement above evaluator noise with no hard-gate/guardrail regression, and revert losers.
+- **Stop:** target reached, 2 no-keep rounds, marginal gain inside noise/below threshold, evaluator disagreement dominates, or time/cost/render cap reached; one bounded bold jump only if budget remains.
+- **Final whole:** watch the full sequence for rhythm, fatigue, and payoff timing; then run the repo final-whole climb before ship/publish.
+- **Ledger:** record candidate, lever, evidence, score, gates, cost, keep/revert/beam decision, and next hypothesis in the repo hill-climb ledger.
+- **Viral Front Gate:** before production, this skill inherits Stage 0 seed/persona, demand, one promise, packaging/opening, retention, share/save, emotion, and score/gate; no script/render before pass or logged owner override.

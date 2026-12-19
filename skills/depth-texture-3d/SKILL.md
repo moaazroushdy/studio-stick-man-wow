@@ -87,3 +87,18 @@ Hands the layer table, the sunset palette and the prop facet rules to render-pip
 - [hierarchy] Grey workers stay grey and Boss and Leader stay white: a 3D rig that forces every figure to the same white erases the hierarchy and is refused. (source: EmFCKBm33CU, 323054 views)
 - [prop] Faceted cyan diamonds are the only saturated accent in a near-black mine: buried diamond veins glow cyan-white behind the rock wall and the giant payoff diamond is a faceted crystal with a radial halo, while the tunnel void stays obsidian, the rock strata hold under 15% contrast, and the figures stay white with red strain glow only on the overheating limbs. (source: bcJZ7HANeNY, 26152308 views)
 - [hierarchy] Depth serves readability or it comes out: the white-on-black silhouette contrast is the floor the five layers must never break, and any texture, glow or foreground element that adds noise at phone size is removed, because the reference lane wins on zero visual noise, not on richness. (source: MindFrame-case-study, pasted by user 2026-12-12; creator-reported evidence b)
+
+<!-- bounded-hill-climbing:v1 -->
+## Bounded Hill-Climb Contract
+
+Core mechanics: [skills/bounded-hill-climbing/SKILL.md](../bounded-hill-climbing/SKILL.md). Apply them to **depth-texture-3d** — Make a code-drawn frame read as deep, textured 3D instead of flat vector art. Load it when a frame looks flat, when the background is one gradient, when props read as symbols, or when the source reference has sunset, des
+- **Candidates:** generate diverse text/script candidates differing by angle, wording, structure, rhythm, typography, and call to action; screen cheaply before expensive production/judging.
+- **Objective (frozen before scoring):** clarity 30, audience fit 25, retention/persuasion 20, correctness 15, readability/safe-zone fit 10.
+- **Hard gates:** correct Arabic shaping/RTL; selective tashkeel only; no broken glyphs; claims truthful; text inside safe zones.
+- **Evidence:** rendered-frame glyph check, read-aloud/transcribe-back where spoken, safe-zone overlay, blind pairwise; proposer and judge stay separate where feasible, with blind randomised pairwise finalists for subjective choices.
+- **Budget:** micro = 3 candidates, beam 2, 1 refinement + 1 final round; standard = 5–8 screened to beam 3, max 2 refinement rounds here + max 3 final-whole rounds; deep only by explicit owner order with a written cap.
+- **Refinement:** keep a diverse beam/Pareto set, change one lever at a time (declare coupled surfaces), accept only improvement above evaluator noise with no hard-gate/guardrail regression, and revert losers.
+- **Stop:** target reached, 2 no-keep rounds, marginal gain inside noise/below threshold, evaluator disagreement dominates, or time/cost/render cap reached; one bounded bold jump only if budget remains.
+- **Final whole:** check words with visuals, voice, timing, and platform overlays together; then run the repo final-whole climb before ship/publish.
+- **Ledger:** record candidate, lever, evidence, score, gates, cost, keep/revert/beam decision, and next hypothesis in the repo hill-climb ledger.
+- **Viral Front Gate:** before production, this skill inherits Stage 0 seed/persona, demand, one promise, packaging/opening, retention, share/save, emotion, and score/gate; no script/render before pass or logged owner override.

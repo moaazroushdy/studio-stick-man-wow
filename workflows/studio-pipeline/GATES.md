@@ -163,3 +163,25 @@ First run, film10 (11 Dec 2026, sha 2e95c4936eb2503d): figure_weight 0.302 again
 set_density 0.136 against 0.075-0.126, palette 331 against 224-240, cut_rhythm 0 against 0. Two
 misses, both named: type_scale 0.0156 (30 px captions) against the 1/48 floor of 0.0208, and
 motion_energy at 0.455 of the source's mean change. Neither is accepted yet; the film is not clean.
+
+<!-- bounded-hill-climbing:v1 -->
+## Bounded Hill Climbing — every stage + final whole
+
+Core: [skills/bounded-hill-climbing/SKILL.md](../../skills/bounded-hill-climbing/SKILL.md). This repo uses bounded
+candidate tournaments at every meaningful stage and again on the final whole:
+diverse candidates → frozen objective + hard gates → cheap screening → diverse
+beam/Pareto → one-lever refinement → keep only measured improvement above noise →
+ledger → final-whole climb. Micro budget = 3 candidates/beam 2/1+1 rounds.
+Standard = 5–8 screened to beam 3, max 2 refinement rounds/stage + max 3 final
+rounds. Deep only by explicit owner order. Stop on target, 2 no-keep rounds,
+marginal gain/noise, evaluator disagreement, or cap — never very long loops.
+
+- **Domain:** video
+- **Stage map:** Stage 0 Viral Front Gate → idea → seed/persona → packaging → hook/script → storyboard/art → voice → edit/transition → final whole → publish/measure
+- **Every existing skill** carries a skill-specific Bounded Hill-Climb Contract.
+- **Ledger:** `docs/hill-climb-ledger.md`.
+
+**Stage 0 Viral Front Gate is mandatory before script/render:** seed viewer/persona,
+demand evidence, one promise, packaging candidates, presentation/process opening,
+hook, retention architecture, share/save/comment triggers, emotion arc, and
+calibrated score/gate. No production before pass or logged owner override.

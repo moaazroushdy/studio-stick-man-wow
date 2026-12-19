@@ -53,3 +53,18 @@ Measured on MBghiGJ6Gso (50 s, 33,032,053 views read on the watch page 2026-12-1
 - [camera] A back view is symmetric about its own axis: measured mirror overlap 0.72-0.94 on the source's figures against 0.29-0.57 for a three-quarter view, so symmetry is the cheapest azimuth check a 2D renderer can be held to (source: MBghiGJ6Gso, 33032053 views)
 - [camera] A hanging arm is nearly straight - the shoulder-to-hand reach is 0.32-0.37 of figure height against 0.36 of arm length - so a two-bone IK's law-of-cosines elbow folds it into a right angle and reads as a broken arm; the elbow bows outward by about a tenth of the arm (source: MBghiGJ6Gso, 33032053 views)
 - [camera] A long lens is a depth decision: at 85 mm a figure 220 px nearer the camera grows 9%, at 24 mm it grows 44%, so the lens is what decides whether the foreground figure separates from the one on the bar (source: MBghiGJ6Gso, 33032053 views)
+
+<!-- bounded-hill-climbing:v1 -->
+## Bounded Hill-Climb Contract
+
+Core mechanics: [skills/bounded-hill-climbing/SKILL.md](../bounded-hill-climbing/SKILL.md). Apply them to **camera-angles** — Read the camera angle off a source film, write it into the plan as numbers, and refuse a shot whose rendered frame does not match it. Load it before a shot is planned, and whenever a film's figures look wrong in a way th
+- **Candidates:** generate diverse art/visual candidates differing by silhouette, composition, palette, lighting, camera, pose, and motion language; screen cheaply before expensive production/judging.
+- **Objective (frozen before scoring):** beauty/appeal 25, story clarity 25, character consistency 20, motion readability 15, production feasibility 15.
+- **Hard gates:** no crude placeholder as final; character/style locks preserved; anatomy/hands/text checked; safe zones respected.
+- **Evidence:** contact sheet, character/style lock comparison, motion strip, mobile-size review, blind pairwise; proposer and judge stay separate where feasible, with blind randomised pairwise finalists for subjective choices.
+- **Budget:** micro = 3 candidates, beam 2, 1 refinement + 1 final round; standard = 5–8 screened to beam 3, max 2 refinement rounds here + max 3 final-whole rounds; deep only by explicit owner order with a written cap.
+- **Refinement:** keep a diverse beam/Pareto set, change one lever at a time (declare coupled surfaces), accept only improvement above evaluator noise with no hard-gate/guardrail regression, and revert losers.
+- **Stop:** target reached, 2 no-keep rounds, marginal gain inside noise/below threshold, evaluator disagreement dominates, or time/cost/render cap reached; one bounded bold jump only if budget remains.
+- **Final whole:** judge art inside the timed sequence with voice, captions, and platform UI; then run the repo final-whole climb before ship/publish.
+- **Ledger:** record candidate, lever, evidence, score, gates, cost, keep/revert/beam decision, and next hypothesis in the repo hill-climb ledger.
+- **Viral Front Gate:** before production, this skill inherits Stage 0 seed/persona, demand, one promise, packaging/opening, retention, share/save, emotion, and score/gate; no script/render before pass or logged owner override.

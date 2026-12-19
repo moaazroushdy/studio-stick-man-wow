@@ -33,3 +33,18 @@ Measured on MBghiGJ6Gso at 43.0 s (video element pixels, 360x640): label row 0.2
 - [layout] Four stacked tunnel panels under one header: header "WHO REACHES THE DIAMONDS?" at y=96, panels y 195..535, 555..895, 915..1255, 1275..1615, each with its own dot label at the panel top-left and the dug black tunnel left of the rock wall right; the bottom 15% (y >= 1632) stays text-free and the lowest figure's feet sit above it. (source: bcJZ7HANeNY, 26152308 views)
 - [layout] Frame 1 is the packaging: pitch-black stage, crisp white figures, one-word trait labels, a single shared obstacle and live counters ticking from the first frame; if the frame needs a second sentence to explain, simplify the layout before adding anything. (source: MindFrame-case-study, pasted by user 2026-12-12; creator-reported evidence b)
 - [layout] Shadow-theater readability: white silhouettes on pure black with zero visual noise, so the action reads at scroll speed on a small phone; any layout element that does not survive a 360px muted glance is decoration competing with the contest. (source: MindFrame-case-study, pasted by user 2026-12-12; creator-reported evidence b)
+
+<!-- bounded-hill-climbing:v1 -->
+## Bounded Hill-Climb Contract
+
+Core mechanics: [skills/bounded-hill-climbing/SKILL.md](../bounded-hill-climbing/SKILL.md). Apply them to **frame-layout** — Place everything that is not the scene - counters, labels, verdict, call to action - on measured rules instead of on whoever draws it. Load it when a film's type is small, when two pieces of text collide, when the HUD cr
+- **Candidates:** generate diverse design candidates differing by concept, hierarchy, layout, type/colour, density, component states, and motion; screen cheaply before expensive production/judging.
+- **Objective (frozen before scoring):** task comprehension 25, hierarchy 20, usability 20, trust/action 15, aesthetics/signature 10, RTL/accessibility 10.
+- **Hard gates:** console clean; no overflow; contrast/focus/targets pass; all states designed; Arabic/RTL intact.
+- **Evidence:** same-content mobile/desktop screenshots, task flow, deterministic checks, blind pairwise finalists; proposer and judge stay separate where feasible, with blind randomised pairwise finalists for subjective choices.
+- **Budget:** micro = 3 candidates, beam 2, 1 refinement + 1 final round; standard = 5–8 screened to beam 3, max 2 refinement rounds here + max 3 final-whole rounds; deep only by explicit owner order with a written cap.
+- **Refinement:** keep a diverse beam/Pareto set, change one lever at a time (declare coupled surfaces), accept only improvement above evaluator noise with no hard-gate/guardrail regression, and revert losers.
+- **Stop:** target reached, 2 no-keep rounds, marginal gain inside noise/below threshold, evaluator disagreement dominates, or time/cost/render cap reached; one bounded bold jump only if budget remains.
+- **Final whole:** verify the whole flow in the real browser/device sizes, including empty/error/loading states; then run the repo final-whole climb before ship/publish.
+- **Ledger:** record candidate, lever, evidence, score, gates, cost, keep/revert/beam decision, and next hypothesis in the repo hill-climb ledger.
+- **Viral Front Gate:** before production, this skill inherits Stage 0 seed/persona, demand, one promise, packaging/opening, retention, share/save, emotion, and score/gate; no script/render before pass or logged owner override.

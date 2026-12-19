@@ -260,3 +260,18 @@ and cite the compiled lessons in the plan.
 - [text] Verbatim text is telemetry: exact string, emphasis color, screen coordinates inside the UI-safe zone, and in/out times. A paraphrased line cannot be drawn and cannot be checked. (source: EmFCKBm33CU, 323054 views)
 - [prompts] Two reproduction prompts come out of one analysis: a deterministic shorts-studio directive (specs, coordinates, solve_knee_ik, scroll_at, gate, score) and a shot-by-shot AI video generator prompt (facing, camera, light, texture, overlays). One without the other leaves half the reproduction unexecutable. (source: jpj3u8o8pv0, 13932201 views)
 - [deconstruct] Add a creator-playbook lens to every teardown: name which proven creator rule the reference is applying (one-sentence packaging, three promises, zero-dialogue stagecraft, one-second gamification, comment-bait close) and where in the timeline each rule fires, so the reproduction copies the mechanism, not only the picture. (source: MindFrame-case-study, pasted by user 2026-12-12; creator-reported evidence b)
+
+<!-- bounded-hill-climbing:v1 -->
+## Bounded Hill-Climb Contract
+
+Core mechanics: [skills/bounded-hill-climbing/SKILL.md](../bounded-hill-climbing/SKILL.md). Apply them to **video-deconstruction** — Analyze any uploaded reference video frame-by-frame and extract its complete story architecture, filmmaking telemetry, and two ready-to-execute reproduction prompts. Load it at pipeline Stage 1 AGENTPLAYBOOK.md before bu
+- **Candidates:** generate diverse story/script candidates differing by premise, conflict, escalation, reveal order, emotion arc, and ending; screen cheaply before expensive production/judging.
+- **Objective (frozen before scoring):** hook/promise 20, retention architecture 25, emotional payoff 25, clarity 15, share/save trigger 15.
+- **Hard gates:** one promise; payoff earned; no invented facts/quotes; seed fit; ending resolves or loops intentionally.
+- **Evidence:** beat sheet, timed read, retention-risk map, emotion arc, blind pairwise finalists; proposer and judge stay separate where feasible, with blind randomised pairwise finalists for subjective choices.
+- **Budget:** micro = 3 candidates, beam 2, 1 refinement + 1 final round; standard = 5–8 screened to beam 3, max 2 refinement rounds here + max 3 final-whole rounds; deep only by explicit owner order with a written cap.
+- **Refinement:** keep a diverse beam/Pareto set, change one lever at a time (declare coupled surfaces), accept only improvement above evaluator noise with no hard-gate/guardrail regression, and revert losers.
+- **Stop:** target reached, 2 no-keep rounds, marginal gain inside noise/below threshold, evaluator disagreement dominates, or time/cost/render cap reached; one bounded bold jump only if budget remains.
+- **Final whole:** judge the complete timed artifact, not the outline alone; then run the repo final-whole climb before ship/publish.
+- **Ledger:** record candidate, lever, evidence, score, gates, cost, keep/revert/beam decision, and next hypothesis in the repo hill-climb ledger.
+- **Viral Front Gate:** before production, this skill inherits Stage 0 seed/persona, demand, one promise, packaging/opening, retention, share/save, emotion, and score/gate; no script/render before pass or logged owner override.

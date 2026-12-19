@@ -75,3 +75,18 @@ Scope: the live-action Arabic sales lane only. Three films measured (V-yHcgYqV_w
 - [camera] Sales lane, try-and-test: 25 cuts with no change of location, the variety coming from three distances in one room (medium desk, close, hands cutaway) alternated with full-screen text cards; rotate distances, not places. (source: UwMS0J2eTXE, 13383502 views)
 - [hook] Frame 0 in the Arabic sales lane carries a gesture, a face, or the product in hand: a child behind a watermelon with an adult leaning in; a hand out toward a street with a child on a scooter; livestock with no person, which works only under 10 s. Hypothesis, live-action sales lane only, never drawing-lane evidence. (source: SlqWlvhWYNw, 27093698 views)
 - [camera] Require environmental pressure, physical micro-action, repeating motif, and a concrete visual Final Image in the plan before rendering. (source: jpj3u8o8pv0, 13932201 views)
+
+<!-- bounded-hill-climbing:v1 -->
+## Bounded Hill-Climb Contract
+
+Core mechanics: [skills/bounded-hill-climbing/SKILL.md](../bounded-hill-climbing/SKILL.md). Apply them to **cinematography** — Decide where the camera stands, what it sees and how it moves, for every shot of a 2D or code-rendered film. Load it when writing a shot list or when a shot looks flat, confusing or badly framed. Turns a beat into size,
+- **Candidates:** generate diverse art/visual candidates differing by silhouette, composition, palette, lighting, camera, pose, and motion language; screen cheaply before expensive production/judging.
+- **Objective (frozen before scoring):** beauty/appeal 25, story clarity 25, character consistency 20, motion readability 15, production feasibility 15.
+- **Hard gates:** no crude placeholder as final; character/style locks preserved; anatomy/hands/text checked; safe zones respected.
+- **Evidence:** contact sheet, character/style lock comparison, motion strip, mobile-size review, blind pairwise; proposer and judge stay separate where feasible, with blind randomised pairwise finalists for subjective choices.
+- **Budget:** micro = 3 candidates, beam 2, 1 refinement + 1 final round; standard = 5–8 screened to beam 3, max 2 refinement rounds here + max 3 final-whole rounds; deep only by explicit owner order with a written cap.
+- **Refinement:** keep a diverse beam/Pareto set, change one lever at a time (declare coupled surfaces), accept only improvement above evaluator noise with no hard-gate/guardrail regression, and revert losers.
+- **Stop:** target reached, 2 no-keep rounds, marginal gain inside noise/below threshold, evaluator disagreement dominates, or time/cost/render cap reached; one bounded bold jump only if budget remains.
+- **Final whole:** judge art inside the timed sequence with voice, captions, and platform UI; then run the repo final-whole climb before ship/publish.
+- **Ledger:** record candidate, lever, evidence, score, gates, cost, keep/revert/beam decision, and next hypothesis in the repo hill-climb ledger.
+- **Viral Front Gate:** before production, this skill inherits Stage 0 seed/persona, demand, one promise, packaging/opening, retention, share/save, emotion, and score/gate; no script/render before pass or logged owner override.

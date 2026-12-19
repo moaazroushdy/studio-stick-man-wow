@@ -27,6 +27,19 @@
  },
  "stages": [
   {
+   "id": "V0",
+   "name_en": "Viral Front Gate",
+   "name_ar": "بوابة الفيرال الأولى",
+   "owner": "development-producer",
+   "artifacts": [
+    "build/plans/<film>.v0.json"
+   ],
+   "gate": "G-1",
+   "next": [
+    "S1"
+   ]
+  },
+  {
    "id": "S1",
    "name_en": "Source and profile",
    "name_ar": "المصدر والقياس",
@@ -305,5 +318,28 @@
    "pass": "exit 0: every axis inside its threshold or an accepted deviation; exit 1 names every unresolved miss",
    "catches": "the 2026-12-11 case: three films passed 31/31 and still looked worse than their sources, because nothing measured them against the film they copied and nothing forced a miss to be written down"
   }
- ]
+ ],
+ "bounded_hill_climbing": {
+  "micro": {
+   "candidates": 3,
+   "beam": 2,
+   "refinement_rounds_per_stage": 1,
+   "final_whole_rounds": 1
+  },
+  "standard": {
+   "candidates_screened": "5-8",
+   "beam": 3,
+   "refinement_rounds_per_stage_max": 2,
+   "final_whole_rounds_max": 3
+  },
+  "deep": "explicit owner order with written cap only",
+  "stop": [
+   "target reached",
+   "2 no-keep rounds",
+   "marginal gain inside noise",
+   "evaluator disagreement dominates",
+   "time/cost/render cap"
+  ],
+  "ledger": "docs/hill-climb-ledger.md"
+ }
 }

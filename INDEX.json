@@ -55,6 +55,28 @@
  ],
  "entries": [
   {
+   "id": "bounded-hill-climbing",
+   "stage": "start",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/bounded-hill-climbing/SKILL.md",
+   "en": {
+    "what": "Stage 0 Viral Front Gate plus bounded candidate tournaments at every stage and on the final whole; explicit budgets and stop rules, never long loops.",
+    "inputs": "seed viewer, demand evidence, one promise, packaging/hook candidates",
+    "outputs": "signed V0 artifact, beam decision, tournament ledger, final-whole verdict",
+    "when": "before script/render and at every meaningful stage",
+    "not": "for unbounded iteration or guaranteed-virality claims"
+   },
+   "ar": {
+    "what": "بوابة الفيرال الأولى وبطولات مرشحين محدودة الميزانية في كل مرحلة وعلى الفيلم كله في الآخر.",
+    "inputs": "المشاهد الأول ودليل الطلب ووعد واحد ومرشحات التغليف والهوك",
+    "outputs": "ملف V0 موقع وقرار وledger وحكم على الفيلم كله",
+    "when": "قبل السكربت والرندر وفي كل مرحلة مهمة",
+    "not": "للوب طويل أو وعد بفيرال مضمون"
+   },
+   "overlaps": []
+  },
+  {
    "id": "readme",
    "stage": "start",
    "kind": "doc",
