@@ -43,7 +43,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | cinematography | 3 | 194 | `0c958b85604f` | 2026-12-20 13:07 | Decide where the camera stands, what it sees and how it moves, for every shot of a 2D or code-rendered film. Load it when writing a shot list or when  |
 | closa-animation-only | 1 | 89 | `750f7ac28a08` | 2026-12-20 13:07 |  |
 | closa-layers-character-motion | 1 | 125 | `1d9370b7ef5b` | 2026-12-20 13:07 |  |
-| colour-and-grade | 1 | 125 | `76f9b9972e21` | 2026-12-20 13:07 | Choose the palette, assign meaning to each colour, and grade the film so it reads on a phone. Load it at the start of any film, when a frame looks mud |
+| colour-and-grade | 1 | 125 | `76f9b9972e21` | 2026-12-20 13:08 | Choose the palette, assign meaning to each colour, and grade the film so it reads on a phone. Load it at the start of any film, when a frame looks mud |
 | competitor-stack | 1 | 116 | `6b3c3f809dbe` | 2026-12-20 13:07 | The best-of stack from the heavily starred GitHub repos (verified 2026-12-11) — what to adopt, adapt, and reject — and how each piece plugs into this  |
 | costume-and-wardrobe | 1 | 104 | `e424bfe7bb96` | 2026-12-20 13:07 | Decide what each character wears and what it says before they speak, for stickman, icon or drawn casts. Load it when a film has recurring characters,  |
 | creative-script | 5 | 279 | `0b75a298ae35` | 2026-12-20 13:07 | Idea generation and line writing. Every film starts from a named, proven video with its view count and reuses that video's idea structure - the same t |
@@ -67,7 +67,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | kids-colour | 1 | 94 | `559ae2365734` | 2026-12-20 13:07 | "الألوان والتباين اللي الأطفال ٣-٦ و٦-١٠ بيستجيبوا ليه فعلاً، وإيه اللي بيتعبهم أو بيلخبطهم، وقواعد إمكانية الوصول. مبني على دراسات مسمّاة + WCAG. حمّ |
 | kids-story-structure | 1 | 76 | `0f5fda53aa68` | 2026-12-20 13:07 | "بنية الحلقة القصيرة للأطفال ٣-١٠: الخطاف، الأمان، السؤال والسكتة، المنعطف القصير، الهبوط الهادي. حمّله مع hollywood-story-craft." |
 | legendary-viral-shorts | 2 | 434 | `f3aad47eebcd` | 2026-12-20 13:07 | The ads-legendary merger (user order 2026-12-14): all 20 legendary advertising sub-skills distilled into the stickman Shorts pipeline so every film is |
-| lighting | 1 | 111 | `6f3ce08165f0` | 2026-12-20 13:07 | Decide what is lit, from where, and how much, in every shot of a code-rendered or drawn film. Load it when a frame looks flat, muddy, or when the subj |
+| lighting | 1 | 111 | `6f3ce08165f0` | 2026-12-20 13:08 | Decide what is lit, from where, and how much, in every shot of a code-rendered or drawn film. Load it when a frame looks flat, muddy, or when the subj |
 | marketing-and-distribution | 1 | 90 | `125455ec9a64` | 2026-12-20 13:07 | Title, thumbnail frame, description, hashtags, channel handle and posting packaging for a short. Load it after the film is cut and before anything is  |
 | masha-engagement-deconstruction | 1 | 107 | `b917b7f40e09` | 2026-12-20 13:07 | "تشريح ماشا والدب: ليه الطفل بيتعلّق بيها، وميكانيكا الانتباه اللي فيها (العلاقة، الإيقاع الكوميدي، شبه الصمت، الصوت، شكل الحلقة، التكرار، التصاعد)، و |
 | montage-editing | 5 | 418 | `2c3aede3bae1` | 2026-12-20 13:07 | Montage / video editing mastery — story-first edit decision list, Murch Rule of Six, Eisenstein montage types, cut on action, J/L cuts, match/eyeline/ |
@@ -81,12 +81,12 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | presentation-opening-video | 1 | 88 | `cc7cbc8319ae` | 2026-12-20 13:07 |  |
 | product-3d-modeling | 1 | 192 | `21c53e615b10` | 2026-12-20 13:07 | Enterprise 3D product modeling for supplement packaging and rotationally symmetric products: measurement-first, engine selection (CAD lathe vs TRELLIS |
 | production-design | 2 | 147 | `932a0fbc8e06` | 2026-12-20 13:07 | Build the world of the film: the set, the props, the scale, the layout and where the eye lands. Load it after the script and before the shot list, and |
-| qa-gate | 4 | 179 | `03cc46539568` | 2026-12-20 13:07 | The last gate before a film goes to the client. Load it before every delivery and after any change to a film. It runs the measured checks on the encod |
+| qa-gate | 4 | 179 | `03cc46539568` | 2026-12-20 13:08 | The last gate before a film goes to the client. Load it before every delivery and after any change to a film. It runs the measured checks on the encod |
 | quran-and-hadith | 1 | 119 | `5a41d01dac13` | 2026-12-20 13:07 | "خطوة إلزامية في أي إنتاج فيه آية أو حديث: الآية بتتسمع بصوت الشيخ مشاري راشد العفاسي (مش بصوت الراوي)، والملف بيتحقق منه، والنص بيتعرض على الشاشة، وا |
 | references | 1 | 70 | `-` | 2026-12-20 13:07 |  |
 | render-pipeline | 1 | 144 | `19f5a2ce62da` | 2026-12-20 13:07 | Build the film file: deterministic frames from a single timeline, Arabic-correct captions, audio mux, encode and delivery specs. Load it when writing  |
 | retention-by-action | 1 | 128 | `8113dd2478f0` | 2026-12-20 13:07 | Retention-by-action viral system studied from Loa Vert @artgrowthclub (2026-12-16): an unresolved visible task carries attention while the idea is del |
-| ricksclips-color-and-light | 4 | 156 | `ef45c6d0a8fd` | 2026-12-20 13:07 | RicksClips measured colour/light/acting/camera system merged into studio-stick-man-wow (owner order 2026-12-20, colours especially). Load at art/style |
+| ricksclips-color-and-light | 4 | 156 | `ef45c6d0a8fd` | 2026-12-20 13:08 | RicksClips measured colour/light/acting/camera system merged into studio-stick-man-wow (owner order 2026-12-20, colours especially). Load at art/style |
 | roblox-story-system | 1 | 135 | `3ad8c47e1259` | 2026-12-20 13:07 | Premium faceless Roblox-style 3D animated story Shorts channel + video system (user-supplied 2026-12-17). Channel branding steps (name/handle/descript |
 | safety-and-ethics | 1 | 82 | `9009f2df7589` | 2026-12-20 13:07 | "الأمان النفسي والتصميم الأخلاقي: مفيش تخويف، مفيش إدمان مقصود، حدود المشاهدة، وخصوصية الطفل. حمّله من الـ brief لحد النشر." |
 | scene-composition | 2 | 114 | `3d89f14ff7f1` | 2026-12-20 13:07 | Scene Composition — السين (owner order 2026-12-19, classroom reference). Shot staging with foreground/midground/background depth, rule-of-thirds and l |
@@ -176,7 +176,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | cinematography/references/details-law.md | 43 | 2234 | `8e9acbcfe4585c3813d2c869314eb8a03731add9f68c0bc5ce1e79db60c5980a` | 2026-12-20 13:07 |
 | closa-animation-only/SKILL.md | 89 | 6554 | `750f7ac28a08269ffa165abbc40947810c9637c21df94f4788b48df3bb958665` | 2026-12-20 13:07 |
 | closa-layers-character-motion/SKILL.md | 125 | 9006 | `1d9370b7ef5b202b558a84a2287fa058a7b1ed93192f371f5bd4945bbbb76257` | 2026-12-20 13:07 |
-| colour-and-grade/SKILL.md | 125 | 9199 | `76f9b9972e211da1e4c7f3830e030764deb98fe3dbcc994051ab8365a7e34fda` | 2026-12-20 13:07 |
+| colour-and-grade/SKILL.md | 125 | 9199 | `76f9b9972e211da1e4c7f3830e030764deb98fe3dbcc994051ab8365a7e34fda` | 2026-12-20 13:08 |
 | competitor-stack/SKILL.md | 116 | 15733 | `6b3c3f809dbe7457ffd7b825e86f5f8c12672eb459c8c2dd9c09d0628601306e` | 2026-12-20 13:07 |
 | costume-and-wardrobe/SKILL.md | 104 | 7683 | `e424bfe7bb9604842e6791f6621bef5d9d813753cd4de6c985c3e872fd528472` | 2026-12-20 13:07 |
 | creative-script/SKILL.md | 127 | 12263 | `0b75a298ae35a8e0d3a800f9503f4318bd7a6f5db44e915b593aaeebd784e77a` | 2026-12-20 13:07 |
@@ -217,7 +217,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | kids-story-structure/SKILL.md | 76 | 6612 | `0f5fda53aa68861a675acce548264f01df95e44603ba9279c129e4da21eda06f` | 2026-12-20 13:07 |
 | legendary-viral-shorts/EXAMPLE.md | 72 | 3935 | `d1b218aab43a16d45737d1aa84231b4c3e4388c83c22b93b5800297978c6cce7` | 2026-12-20 13:07 |
 | legendary-viral-shorts/SKILL.md | 362 | 29159 | `f3aad47eebcd7ecb0eeb3c84079d6ec10747d22177ad56e2ed83cb042c046180` | 2026-12-20 13:07 |
-| lighting/SKILL.md | 111 | 9798 | `6f3ce08165f01816b0f5e3b2aa886551e45fa31edbdf3f1408e4d6812b8c1566` | 2026-12-20 13:07 |
+| lighting/SKILL.md | 111 | 9798 | `6f3ce08165f01816b0f5e3b2aa886551e45fa31edbdf3f1408e4d6812b8c1566` | 2026-12-20 13:08 |
 | marketing-and-distribution/SKILL.md | 90 | 13410 | `125455ec9a64b8a55d1f2d9784f427ed01170b6e82d7e8b0ca55ee811b2057d4` | 2026-12-20 13:07 |
 | masha-engagement-deconstruction/SKILL.md | 107 | 14195 | `b917b7f40e09abff0f4a31e5eccb8498a54e41d38eb63dfdfa9c583b59ea07da` | 2026-12-20 13:07 |
 | montage-editing/SKILL.md | 227 | 12547 | `2c3aede3bae1372d3bdc26f1a20dbafd1cf0327e21c9b40fdd2fb9de5f8de235` | 2026-12-20 13:07 |
@@ -244,7 +244,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | product-3d-modeling/SKILL.md | 192 | 12661 | `21c53e615b103fbea51443bb63a3e15d64bb636c5014b91a76d0d02c732dfc8f` | 2026-12-20 13:07 |
 | production-design/SKILL.md | 102 | 9699 | `932a0fbc8e066f1a3af469efff73dfebb5be42e4b0c53ffe3a6268c31dd69fa5` | 2026-12-20 13:07 |
 | production-design/references/depth-layers.md | 45 | 2653 | `7fdc817fb883f907500613b5a916924e97f0aafed404cfd465b940b87d779c64` | 2026-12-20 13:07 |
-| qa-gate/SKILL.md | 64 | 5638 | `03cc46539568d9bcda2501fc7cb658d18b5bf3cb2dc7f21c6456cf17e109c0f1` | 2026-12-20 13:07 |
+| qa-gate/SKILL.md | 64 | 5638 | `03cc46539568d9bcda2501fc7cb658d18b5bf3cb2dc7f21c6456cf17e109c0f1` | 2026-12-20 13:08 |
 | qa-gate/check.py | 60 | 2736 | `e8f41e27ab4670d2b9e40d6be82c252d6f38a1e432f78daef2dfe37826fd4d6b` | 2026-12-20 13:07 |
 | qa-gate/evals/evals.json | 24 | 890 | `d92e38027c42b4329e77b7b2db85b956605205a233b1dee2ec0df2ac82b90145` | 2026-12-20 13:07 |
 | qa-gate/references/readability-tests.md | 31 | 1934 | `6ca857506c198489474ce2c7c070f8bbb902ee2a3ba1b48952cb2253b20a338d` | 2026-12-20 13:07 |
@@ -255,7 +255,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | ricksclips-color-and-light/COVERAGE.md | 23 | 1880 | `e151a921214cc25401532a19dc5bd559e4a4948d2af154d377de38bc218575c5` | 2026-12-20 13:07 |
 | ricksclips-color-and-light/LICENSE-WinkLore.txt | 21 | 1065 | `54b77095bfbe68af32e6bd4db516a0b543e668a38c565c5ea165abf45745778d` | 2026-12-20 13:07 |
 | ricksclips-color-and-light/SKILL.md | 112 | 8424 | `ef45c6d0a8fdbf642149e2bae59e25c8657c4e20cf6e966b86cac51d7988a7ca` | 2026-12-20 13:07 |
-| ricksclips-color-and-light/color-proof-before-after.png | - | 33753 | `6bffe3ff0b9093364e927a9447f2cd5c43d68006af1915f8ac0479c5a241654e` | 2026-12-20 13:07 |
+| ricksclips-color-and-light/color-proof-before-after.png | - | 33753 | `6bffe3ff0b9093364e927a9447f2cd5c43d68006af1915f8ac0479c5a241654e` | 2026-12-20 13:08 |
 | roblox-story-system/SKILL.md | 135 | 16752 | `3ad8c47e1259c1c99b97893c59108fa354b61f19f28397fbc6d1f60bdfebf925` | 2026-12-20 13:07 |
 | rules.json | 5307 | 248609 | `938d7491407cc5bee4f2726dbd353bb1ce92db06cb37a97b99cd8a69d5f5639b` | 2026-12-20 13:08 |
 | safety-and-ethics/SKILL.md | 82 | 7105 | `9009f2df75891c655bfb3ce8980fd19852f9cd693be32b0d13f3fb2c4895845a` | 2026-12-20 13:07 |
