@@ -6,7 +6,7 @@ Changelog: `skills/CHANGELOG.md`
 Path: `skills/<name>/SKILL.md`, relative to the repository root. This is the only copy of the skills.
 Every lesson inside carries its source video id and view count. A rule with no source is not a rule.
 
-Manifest generated 2026-12-20 13:07 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
+Manifest generated 2026-12-20 13:08 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
 
 **Library digest: `f437e0a745c31c97ff9a66b459b844a1d12283a9c22f2c9f7cd7f24f278d9f12`**
 
@@ -117,11 +117,11 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 
 | file | lines | sha256 | last changed |
 | --- | --- | --- | --- |
-| CHANGELOG.md | 474 | `2cd3469a13753a8240a758a6a4abf72ef4114562fe9708cf7d223fb67e8ae18d` | 2026-12-20 13:07 |
+| CHANGELOG.md | 474 | `2cd3469a13753a8240a758a6a4abf72ef4114562fe9708cf7d223fb67e8ae18d` | 2026-12-20 13:08 |
 | build_rules.py | 158 | `8331bd15a378db45d5ea13f374f28aeae1e92658ee9663a64922d9cf6a27cafc` | 2026-12-20 13:07 |
 | build_manifest.py | 158 | `b44222f49adf8e2668af829246f50dbfbfd88d83e8537230c5f3935da3f007ef` | 2026-12-20 13:07 |
 | gate_rules.src.json | 613 | `92338256319159989d7e2b63f4388b501c507858f60e7c978bbfd6a6c0bd8213` | 2026-12-20 13:07 |
-| rules.json | 5307 | `938d7491407cc5bee4f2726dbd353bb1ce92db06cb37a97b99cd8a69d5f5639b` | 2026-12-20 13:07 |
+| rules.json | 5307 | `938d7491407cc5bee4f2726dbd353bb1ce92db06cb37a97b99cd8a69d5f5639b` | 2026-12-20 13:08 |
 
 ## Every file, with its hash
 
@@ -134,7 +134,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | 2d-documentary/references/sets-and-characters.md | 128 | 6813 | `164cc59fe570d506d7758719310eb1a9c1cd4debe4dafde4d65784c0509afc64` | 2026-12-20 13:07 |
 | 31-file-level-audit-upgrades/SKILL.md | 89 | 7946 | `90fb197c0c2f0a7d00a59d7ffb85a28635f680d1b93c1f1da3566265d10350b1` | 2026-12-20 13:07 |
 | 3d-to-ai-pipeline/SKILL.md | 103 | 12250 | `d0fee938bd68b2b74761f2743733a3c24ebccff0d56c0e09a151bde0cf0c0143` | 2026-12-20 13:07 |
-| CHANGELOG.md | 474 | 43483 | `2cd3469a13753a8240a758a6a4abf72ef4114562fe9708cf7d223fb67e8ae18d` | 2026-12-20 13:07 |
+| CHANGELOG.md | 474 | 43483 | `2cd3469a13753a8240a758a6a4abf72ef4114562fe9708cf7d223fb67e8ae18d` | 2026-12-20 13:08 |
 | accessibility-provenance-incremental/SKILL.md | 63 | 5330 | `db5eff0093771a37ba4de6fb7f7b69ab92a70ee44c131c671d6823a803ca5670` | 2026-12-20 13:07 |
 | agent-design/SKILL.md | 128 | 8645 | `ad0717f1aa8432fce851980e6490491998c7b02d848bd94b7c0b441a3d107196` | 2026-12-20 13:07 |
 | agent-storyboard-gate/SKILL.md | 137 | 9171 | `869c2ff3692495cec7e58095d504407dc0ddc2323a7915b294e114f040df3e72` | 2026-12-20 13:07 |
@@ -257,7 +257,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | ricksclips-color-and-light/SKILL.md | 112 | 8424 | `ef45c6d0a8fdbf642149e2bae59e25c8657c4e20cf6e966b86cac51d7988a7ca` | 2026-12-20 13:07 |
 | ricksclips-color-and-light/color-proof-before-after.png | - | 33753 | `6bffe3ff0b9093364e927a9447f2cd5c43d68006af1915f8ac0479c5a241654e` | 2026-12-20 13:07 |
 | roblox-story-system/SKILL.md | 135 | 16752 | `3ad8c47e1259c1c99b97893c59108fa354b61f19f28397fbc6d1f60bdfebf925` | 2026-12-20 13:07 |
-| rules.json | 5307 | 248609 | `938d7491407cc5bee4f2726dbd353bb1ce92db06cb37a97b99cd8a69d5f5639b` | 2026-12-20 13:07 |
+| rules.json | 5307 | 248609 | `938d7491407cc5bee4f2726dbd353bb1ce92db06cb37a97b99cd8a69d5f5639b` | 2026-12-20 13:08 |
 | safety-and-ethics/SKILL.md | 82 | 7105 | `9009f2df75891c655bfb3ce8980fd19852f9cd693be32b0d13f3fb2c4895845a` | 2026-12-20 13:07 |
 | scene-composition/SKILL.md | 98 | 6231 | `3d89f14ff7f180065c97f64b2f4be161721c95592489f115db5be2612ef549f8` | 2026-12-20 13:07 |
 | scene-composition/references/sources.md | 16 | 1468 | `70bcdf59f00e10ccd4c6e3db60857dd55f14ceeca3502ff080070954ca4e9099` | 2026-12-20 13:07 |
