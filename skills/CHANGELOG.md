@@ -468,3 +468,7 @@ byte-identical.
   beat, and a stage-clearance calculator that checks every character's distance to a wall and to its
   neighbours by calculation rather than by eye. It renders a 6 s proof beat; it does not gate a film.
 - The vertical lane is unchanged: this adds a lane beside it, and nothing in the gate moved.
+
+
+## RicksClips merge (2026-12-20, owner order)
+New skill `skills/ricksclips-color-and-light/` merging 100% of WinkLore/ricksclips-style-shorts capabilities (MIT, code not run — execution-risk; essence/numbers merged, coverage matrix + colour before/after proof in skill folder). Cross-refs in colour-and-grade, lighting, qa-gate, AGENT_PLAYBOOK. No existing rule lowered.
