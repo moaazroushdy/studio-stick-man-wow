@@ -118,3 +118,8 @@ callback. Adaptation here: most-exciting-scene cold open for stories; anticipati
 measure VVSA/stayed + APV/completion, predicted vs realised logged.
 Evidence: Sam Foundation reel anticipation/fake-out/danger (creator
 claim, lead-magnet engagement, not proof); no hook guarantees virality.
+
+
+<!-- ricksclips-merge:2026-12-20 -->
+## RicksClips colour merge (owner order 2026-12-20)
+Measured Lab targets, violet shadows, real lamp pools, warm grade and palette hexes live in `skills/ricksclips-color-and-light/SKILL.md` §1 with before/after proof. Stricter rule wins; channel dark identity (#0B0B10/white/#FF3B30/#FFAA3C) stays for stickman lane, warm painted-world craft adopted for story lane + grade layer.
