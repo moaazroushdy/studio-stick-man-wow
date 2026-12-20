@@ -252,3 +252,8 @@ video package. No publish without an AFTER report or a recorded owner
 override. After publishing, log predicted vs real (48h/7d) in the
 viral-video-system calibration log; weights change only above the
 500-view sample floor.
+
+
+<!-- ricksclips-merge:2026-12-20 -->
+## RicksClips colour/light lane (owner order 2026-12-20)
+`skills/ricksclips-color-and-light/` is mandatory at art/style-bible, start-frame, render and QC stages for warm painted-world films: measured colour targets, lamp/violet-shadow craft, bean-card character, acting/camera numbers, 3 checks + 27-row evidence gate. Coverage: `skills/ricksclips-color-and-light/COVERAGE.md`.
