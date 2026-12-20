@@ -57,3 +57,8 @@ callback. Adaptation here: most-exciting-scene cold open for stories; anticipati
 measure VVSA/stayed + APV/completion, predicted vs realised logged.
 Evidence: Sam Foundation reel anticipation/fake-out/danger (creator
 claim, lead-magnet engagement, not proof); no hook guarantees virality.
+
+
+<!-- ricksclips-merge:2026-12-20 -->
+## RicksClips checks merge (owner order 2026-12-20)
+Still-frame motion thresholds, smooth-camera bell test, per-frame collisions and the 27-row evidence gate join this gate: `skills/ricksclips-color-and-light/SKILL.md` §6. Never fake motion with shakes/zooms. Stricter rule wins.
