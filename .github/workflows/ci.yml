@@ -92,28 +92,32 @@ jobs:
           # and only the first push wins. That is a race, not a content problem: drop our own
           # unpushed commit, take the newer main, rebuild the repair on top of it and try once
           # more. Never a force-push.
-          echo "push rejected: another push landed first. Rebuilding the repair on the newer main."
-          sleep 5
-          git fetch -q origin +refs/heads/main:refs/remotes/origin/main
-          git reset --hard -q origin/main
-          python3 build/regen.py
-          if [ -z "$(git status --porcelain)" ]; then
-            echo "the newer main already carries current generated files; nothing to push"
-            exit 0
-          fi
-          echo "the newer main still needs the repair; the regenerated diff is:"
-          git status --porcelain
-          if ! check_paths; then
-            echo "Nothing was committed. A change outside the generated files is a content change and belongs to whoever pushed it."
-            exit 1
-          fi
-          commit_regen
-          if git push; then
-            echo "::warning::another push landed first. This run rebuilt the repair on the newer main and committed as $(git rev-parse --short HEAD)."
-          else
-            echo "::error::push rejected twice. The generated files stay stale in the pushed commit. Nothing was forced and nothing was committed anywhere; push again or re-run this job."
-            exit 1
-          fi
+          attempts=0
+          while [ "$attempts" -lt 3 ]; do
+            attempts=$((attempts+1))
+            echo "push rejected: another push landed first. Rebuilding the repair on the newer main (attempt $attempts of 3)."
+            sleep $((attempts * 5))
+            git fetch -q origin +refs/heads/main:refs/remotes/origin/main
+            git reset --hard -q origin/main
+            python3 build/regen.py
+            if [ -z "$(git status --porcelain)" ]; then
+              echo "the newer main already carries current generated files; nothing to push"
+              exit 0
+            fi
+            echo "the newer main still needs the repair; the regenerated diff is:"
+            git status --porcelain
+            if ! check_paths; then
+              echo "Nothing was committed. A change outside the generated files is a content change and belongs to whoever pushed it."
+              exit 1
+            fi
+            commit_regen
+            if git push; then
+              echo "::warning::another push landed first. This run rebuilt the repair on the newer main and committed as $(git rev-parse --short HEAD) after $attempts attempt(s)."
+              exit 0
+            fi
+          done
+          echo "::error::push rejected three times, which means pushes kept landing while this run was rebuilding. The generated files stay stale in the pushed commit. Nothing was forced and nothing was committed anywhere; the next push regenerates again."
+          exit 1
 
       - name: Rule library manifest
         working-directory: skills
