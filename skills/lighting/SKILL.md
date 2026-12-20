@@ -104,3 +104,8 @@ callback. Adaptation here: most-exciting-scene cold open for stories; anticipati
 measure VVSA/stayed + APV/completion, predicted vs realised logged.
 Evidence: Sam Foundation reel anticipation/fake-out/danger (creator
 claim, lead-magnet engagement, not proof); no hook guarantees virality.
+
+
+<!-- ricksclips-merge:2026-12-20 -->
+## RicksClips light merge (owner order 2026-12-20)
+Lamps as real lights (core L>=85, halo, warm floor pool), violet-indigo shadows never grey, distance-only haze + dust, depth planes: `skills/ricksclips-color-and-light/SKILL.md` §1-2. Stricter rule wins.
