@@ -1,20 +1,27 @@
 # Locks — Thoughts City (copy verbatim into every scene spec)
-CHARACTER LOCK — You: solid-black round head, diameter 25% of figure
-height, no nose/ears/neck/hair. One-piece suit #1E8A96 teal, darker
-zipper line centre torso, thin tapered limbs, black dot hands, yellow
-#F2C14E tiny shoes. Face: two white eye marks + tiny white mouth; default
-half-lid; expressions by eye-shape swap only. Height 4 heads; crowd
-0.92x, interviewer 0.97x. Accessory: thought bubble (white ellipse,
-navy text, red verdict line). Never: outlines, gradients, skin tones.
-CHARACTER LOCK — Interviewer/Authority: same construction, suit #6FA287
-sage, black bun hair silhouette, accessory red stamp. Default dot eyes.
-CHARACTER LOCK — Friend (cone-hat man): suit #F08C5A coral, accessory
-orange traffic-cone hat with white band (his own choice, never explained).
-CHARACTER LOCK — Crowd: suits #E8A7C3 pink (bob hair), #EFE6D0 cream,
-#B79CED lilac; react in unison, 80-150ms stagger.
-SET LOCK — City stage: flat side-on, wall #B8A7D7 day / #353556 night,
-ground line 78% picture height, floor line #FFD166. Fixed slots: signage
-upper-right, buildings/window panel left, desk/seats centre. 4 diagonal
-beams down-right 65°, alpha 16% white, over characters. Thought bubbles
-are UI layer above beams. Furniture never moves; palette swap = night.
-PALETTE LOCK: references/locks-and-palette.md values verbatim.
+# Regenerated 2026-12-21 from character-traits-hair cast sheet + vivid law.
+CHARACTER LOCK — Hero: BIG solid-black round head 25% of height, white rim
+one edge, golden strand-fringe hair (4 arcs), half-lid white eyes, tiny
+mouth. Wide vivid teal-blue suit/hoodie #0096BE, drawstrings, highlight
+streaks, THICK sleeves/pants (no stick limbs), dark shoes. Trait: honest
+to a fault; thought bubble = his inner voice (close/reverb), not narrator.
+CHARACTER LOCK — Interviewer: bun hair, glasses, vivid green suit #00BE78,
+red stamp accessory, calm_dot eyes. Trait: dry, fair, unshockable.
+CHARACTER LOCK — Officer: cap, tall/broad, vivid navy suit #2B2B6E,
+calm_dot eyes, fine ticket. Trait: calm authority, edited thoughts.
+CHARACTER LOCK — Bus man: orange traffic-cone hat, stocky, vivid coral
+suit #FF8230, side-glance eyes. Trait: proud, easily wounded.
+CHARACTER LOCK — Mom: long silver hair, warm_closed eyes, vivid violet
+suit #7C48BE. Trait: warmth, sees through him. Phone voice filtered.
+CHARACTER LOCK — Girl: afro curly hair, child 0.67x head 33%, bright eyes,
+vivid pink suit #FF7EB6. Trait: asks the question nobody asks.
+CAST DIVERSITY: no two share hair+suit or hair+silhouette (6x6x6 audit).
+SET LOCK — flat lavender stage, vivid grade: day wall #B296EB, floor
+#7C48BE, night #221E5C with rain + warm lit windows; subtle wide diagonal
+beams; signage upper-right; minimal props; huge negative space.
+PALETTE LOCK — VIVID cartoon law: flat fields, chroma p90>=52, L50>=52,
+highlight 2-5% >L90, saturated violet-indigo shadows, no gradient bg,
+no muddy/desaturated scenes (skills/palette-and-costume-casting).
+VOICE LOCK — NO NARRATOR: every line spoken by its character, distinct
+voice per character (skills/story-voice-casting); dialogue script format
+WHO / line / emotion / bubble-vs-mouth.

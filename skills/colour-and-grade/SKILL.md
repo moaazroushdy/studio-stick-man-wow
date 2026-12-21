@@ -123,3 +123,13 @@ claim, lead-magnet engagement, not proof); no hook guarantees virality.
 <!-- ricksclips-merge:2026-12-20 -->
 ## RicksClips colour merge (owner order 2026-12-20)
 Measured Lab targets, violet shadows, real lamp pools, warm grade and palette hexes live in `skills/ricksclips-color-and-light/SKILL.md` §1 with before/after proof. Stricter rule wins; channel dark identity (#0B0B10/white/#FF3B30/#FFAA3C) stays for stickman lane, warm painted-world craft adopted for story lane + grade layer.
+## VIVID CARTOON DEFAULT (owner order 2026-12-21)
+
+For cartoon films in this studio, vivid is the default, not an option:
+flat colour fields with pushed saturation/chroma (CIELAB L50 ≥ 52,
+chroma p90 ≥ 52, highlight 2–5% > L90, warmth b* ≈ +16), saturated
+violet-indigo shadows never grey, lamps as real light, grade =
+contrast + saturation ×1.3 + warmth, no ACES on painted colour.
+Muted/desaturated is allowed only as a declared story beat (problem act)
+that the payoff act visibly out-vivids. Full system:
+skills/palette-and-costume-casting/SKILL.md (VIVID CARTOON COLOUR LAW).

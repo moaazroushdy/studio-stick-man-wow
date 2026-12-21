@@ -44,6 +44,184 @@ When a film uses the dark-stage comparison grammar (`jpj3u8o8pv0`, 13.9M views),
 - **Capsule limbs & torso with directional shading**: dark outer outline, mid-grey shadow body, offset light-silver core + bright specular highlight toward the overhead spotlight, and darker tone on far limbs (`back leg -> back arm -> torso -> head -> front leg -> front arm`) for immediate 3D depth.
 - **Grounded oval shoes & rounded hands**: hands and feet are solved via 2-bone IK (`solve_ik`) so palms touch the stone/marker and soles stay flat on the floor with zero gap or air-floating.
 
+## 8. Trait / drawing / hair system — كل شخصية ليها صفات ورسمة وشعر (owner order 2026-12-21)
+
+Owner: «هما فى الفيديو كل شخصية ليها صفات ورسومات وشعر، فين الكلام دا؟ ظبطه
+فى الاسكيلز» — reference `XsGxLAZHxaU` (Not an Extra grammar, measured in
+`teardowns/XsGxLAZHxaU.md`; cast observations + worked cast in
+`skills/notanextra-whatif-story-engine/references/character-traits-hair.md`).
+This section is the law for that lane and the default cast system for any
+black-round-head film. It **supersedes §2's thin-limb proportions inside
+this lane only** (wide solid suit, thick sleeves/pants, NO stick limbs);
+other lanes keep §1-7. Identity formula, never broken:
+
+> **character = trait (readable in behaviour) + hair silhouette + suit HEX
+> + body silhouette + default face.** Change any one and it is a new
+> character; share any two with a cast-mate and the audience merges them.
+
+### 8.1 Per-character trait sheet (filled BEFORE any drawing)
+One sheet per named character, written before the script's second draft —
+the trait must cause at least one gag/decision, or it is decoration:
+| field | rule |
+|---|---|
+| name / role | story function in 3 words (hero, calm judge, proud neighbour) |
+| personality | ONE dominant trait + ONE contradiction (loud brain, but honest) |
+| want | what they chase on screen, visible as an object/action |
+| flaw | the trait's cost; the flaw must fire at least once per film |
+| silhouette | body class (§8.4): tall-broad / standard / stocky / slim / child / stooped |
+| proportions | height vs hero (ratio), head % of height, width factor |
+| hair | catalogue id (§8.3) + hair colour HEX — never "some hair" |
+| suit | HEX + shoe HEX + the one accessory (or "none, declared") |
+| default face | catalogue id (§8.2) = their resting trait made visible |
+| behaviour tell | one repeatable gesture/posture (stamp tap, hat touch, sleeve tug) |
+| voice/bubble tell | sentence length / bubble style if the film has one |
+Crowd/extras get a 1-line sheet (trait word + hair id + suit HEX) — crowd
+is still cast, never clones (reference crowd at 0:12: six people, six
+hair+suit combinations).
+
+### 8.2 Head-size law + face catalogue
+**Head-size law:** solid near-black `#0C0E11` round head, diameter
+**24-28% of figure height** for adults (hero 26%), **30-34% for children**,
+22-24% for tall authority (smaller head = more imposing). No nose, ears,
+or neck; head overlaps torso by ≥12% of head diameter — zero gap at every
+tilt (faces-expressions invariant 1). **White rim light on ONE edge only**
+(right edge default): arc stroke ≈1.2% of figure height, `#EEF3F6`,
+covering ~120° of the head's right side + continuing onto the right
+shoulder. Rim on both sides or a full outline = wrong family, reject.
+Face sits low-centre: eye line at 52% of head diameter from crown, eyes
+spaced 36% of head radius each side of centre, mouth at 72%. White marks
+only; mouth width ≤45% of head radius; NO teeth grids (friendly-appeal
+veto). Expression = eye/mouth shape swap (movement-library sheet); the
+**default** face is trait, the swaps are emotion:
+| face id | eyes | mouth | trait it declares | emotion swaps it takes well |
+|---|---|---|---|---|
+| `half_lid` | thick slanted lid bar + small white under-eye | tiny flat dash | sleepy, deadpan, unimpressed (hero default) | shock (wide dots+O), happy arcs |
+| `calm_dot` | small round dots | small arc smile | calm, kind, in control (officer) | determined angled slits |
+| `glasses` | white ring glasses + dot pupils + bridge | flat dash | judge, keeper, intellectual authority | O-mouth shock inside rings |
+| `side_glance` | white ovals, pupils pushed to one side | small wavy line | proud, suspicious, caught-out | half-lid smug |
+| `warm_closed` | closed happy arcs (∩ ∩) | open arc smile | warm elder, mom, content | sad droop (inner-up lids) |
+| `bright` | big round whites, dark pupils low | open half-disc smile | curious child, optimist | shock, closed-arc laugh |
+| `angled_slit` | slits slanting down-in | tight flat line | determined, angry, rival | half-lid cooldown |
+| `shock` | huge round dots | small white O | panic beat only — never a default | — |
+Blink/gaze laws from faces-expressions apply unchanged (blink 120-180ms
+every 2-4s staggered, gaze saccade before head turn).
+
+### 8.3 Hair catalogue — الشعر هو بطاقة الهوية
+Hair is drawn in 2-3 marks maximum, readable at 168px, and is the FIRST
+identity read (before suit colour). Black hair merges with the black head,
+so black styles read by **silhouette mass outside the head circle** or by
+**strand lines in a lighter tone** (gold-brown `#B08D57`, silver
+`#C9CDD6`, grey-blue `#8E97A8`, white curl marks). Placement is given as %
+of head diameter (HD) / head radius (R) from head centre.
+| hair id | trait / age / culture read | drawing instructions |
+|---|---|---|
+| `strand_fringe` | young adult hero, ordinary, a bit tired | 4 concentric arcs top-left quadrant, gold-brown `#B08D57`, stroke 5.5%R, radii 98/85/72/59%R, spanning ~95° from left edge to top-centre; rest of head bare |
+| `side_sweep` | neat professional, older teen | 2-3 long arcs sweeping left-to-right across the crown, grey-blue or silver, stroke 5%R, ends tapering at right temple |
+| `bun` | composed woman, judge/teacher/mom-at-work | solid black circle Ø55%R sitting on crown (centre 105%R above head centre, overlapping head 20%) + 1 thin sweep arc across crown so bun reads as hair, not a ball |
+| `long_straight` | young woman, calm, elegant | two black panels hugging head sides from crown to 170%R below centre (≈shoulder/waist), panel width 30%R, straight inner edge, slight outward flare at ends; drawn BEHIND torso |
+| `long_silver` | warm elder, grandmother, wisdom | as `long_straight` but silver `#E3E7F0` wavy panels (gentle S-curve) + 3 silver crown arcs; silver = age read instantly |
+| `bob` | brisk woman, cashier, neighbour | black side panels ending at chin level (100%R below centre), blunt horizontal cut, width 32%R; optional coloured headband arc (teal/red, stroke 7%R) |
+| `afro_curly` | joyful kid / expressive adult, Black hair culture honoured as shape | ring of 12-16 overlapping black circles Ø55-65%R around crown+sides down to eye line, + 5-7 white curl arcs (small C marks) on the front row — the white curls are what separate hair from head |
+| `spiky` | rebel, rival, hyper kid | 5-7 black triangles along crown arc, height 35-50%R, uneven heights, tips slightly bent one direction |
+| `bald_rim` | elder man, keeper, monk-calm | no hair mass; 2 short silver arcs above the ears (side tufts) OR bare head + glasses; the white rim + face carry identity — declare it, never default to it |
+| `cap` | officer, guard, delivery, authority | navy `#232946` half-disc cap covering top 38% of head + brim bar wider than head (108%HD) at 30% above eye line + one gold badge dot; cap colour ≠ suit colour |
+| `hat_prop` | comic neighbour, proud eccentric (cone hat) | the prop IS the hair slot: one absurd hat worn with total pride (traffic cone, colander, tiny crown); drawn solid, 60-90%HD tall, never explained in dialogue |
+| `hijab` | hijabi woman, chic and dignified (Noura law applies) | smooth wrap silhouette: head circle extended into a teardrop drape to shoulders, face oval window (black face inside), one fold arc + under-chin curve; colour is her identity HEX, outfit stays chic — never a shapeless sack |
+| `ponytail` | sporty girl, trainer, runner | black mass arc on crown + tail panel from back-top of head falling to 150%R, width 34%R, slight curve; hair tie dot in accent colour |
+Rules: hair never covers eyes; hair mass never exceeds 45% of HD above the
+crown (except declared `hat_prop`); a character keeps the same hair id +
+colour in EVERY shot including night palette (hair does not recolour);
+silhouette test: hair alone, head filled black at 40px, must name the
+character.
+
+### 8.4 Drawing construction (proportions as % of figure height H)
+Draw in this order, every character, every shot (same code path):
+1. **Contact shadow**: soft ellipse width 34%H under feet.
+2. **Back hair** (`long_*`, `ponytail` tail) behind everything.
+3. **Pants**: two thick tapered legs, width 8.5%H at hip → 6.5%H at ankle,
+   hip line at 60%H from crown (legs 40%H), slight stance gap; far leg
+   one shade darker (×0.72). NO stick lines — a leg thinner than 5%H is a
+   defect in this lane.
+4. **Shoes**: flat ellipses 10%H long × 3.4%H tall, character shoe HEX,
+   toe pointing outward 5°.
+5. **Torso — wide solid suit/hoodie**: width 30%H (×width factor:
+   stocky 1.18, broad authority 1.12, slim 0.94, child 0.92), shoulders
+   rounded (radius 5%H), tapering to 88% at hip; flat fill, no outline,
+   no gradient. Shoulder line sits under the head overlap (§8.2).
+6. **Suit details** (all three, always): centre zipper line darker shade
+   (×0.72) width 1.2%H; **two white drawstrings** from collar, length
+   11%H, width 1.4%H, white dot ends; **highlight streak** lighter tint
+   (suit mixed 35% toward white) vertical on left chest width 1.6%H +
+   shorter streak on left sleeve. These three marks are the reference's
+   fingerprint (ref_300) — missing drawstrings = wrong film.
+7. **Sleeves**: thick tapered arms width 7.5%H at shoulder → 5.4%H at
+   wrist, black dot hands Ø6%H; far arm darker shade; arms keep their
+   own edge against torso (darker far side does this).
+8. **Head + rim** (§8.2), then **hair** (§8.3), then **face** (§8.2),
+   then the **one accessory** (stamp, badge, cone, bubble) last.
+Height classes vs hero: authority 1.04-1.08, interviewer/peer 0.96-1.00,
+stocky comic 0.90-0.94 but widest, elder 0.92-0.96 with 2-4° stoop,
+child 0.62-0.70 with head 30-34%.
+
+### 8.5 Cast diversity rules (hard gates)
+- **No two named characters share hair id + suit HEX + silhouette class**
+  — and in practice no two share ANY two of the three. Crowd: no exact
+  repeat within one frame; rotate ≥4 hair ids and ≥4 suit HEXes.
+- Suit HEXes in one cast must differ in hue family, not just lightness
+  (teal/sage/blue are three families only if saturation/value also step;
+  when in doubt, spread around the wheel: teal, coral, sage, pink, cream,
+  lilac, navy, violet).
+- One `hat_prop`, one `glasses`, one `bald_rim` per cast maximum — rare
+  reads stay rare or they stop reading.
+- Age/gender/culture spread is cast design, not tokenism: hair catalogue
+  ids are chosen so a muted 2s glance sorts the cast by age and role.
+- Hero is never the most decorated character; hero = plainest hair
+  (`strand_fringe`) + mid suit + default `half_lid`, so everyone else
+  reads as "more" against him.
+
+### 8.6 Character lock sheet (verbatim template — fill once, never edit mid-film)
+```
+CHARACTER LOCK — <name> (<role>): trait <dominant + contradiction>;
+want <visible want>; flaw <cost that fires>. Silhouette <class>,
+height <ratio>× hero, width factor <x>, head <n>% of height.
+Hair <catalogue id> <HEX> (drawing: <marks + placement %HD>).
+Suit <HEX> wide solid hoodie, zipper darker, 2 white drawstrings,
+left highlight streak; pants <same/darker HEX>, shoes <HEX>.
+Face default <face id>; swaps by eye/mouth shape only; white rim
+right edge only. Accessory (one): <...>. Behaviour tell: <gesture>.
+Never: stick limbs, neck gap, rim both sides, teeth, hair change,
+suit recolour at night, second accessory.
+```
+Copy the filled lock verbatim into every scene spec (locks-and-palette
+law). A lock that fits two characters is rewritten until it fits one.
+
+### 8.7 Gate checklist (cast gate, before start-frame approval)
+- [ ] Trait sheet exists for every named character + 1-line crowd sheets;
+      every flaw fires on screen at least once.
+- [ ] Lineup proof rendered: full cast side by side on flat lavender
+      `#B8A8D9`, floor `#755296`, name+trait labels; judged at 168px and
+      grayscale — every character named correctly by hair+silhouette
+      alone, suits still separable in grayscale by value.
+- [ ] Diversity: no shared hair+suit, no shared hair+silhouette, hue
+      families spread, rare reads ≤1 each.
+- [ ] Construction: head 24-28% (child 30-34%), rim one edge, drawstrings
+      + zipper + highlight on every torso, sleeves/pants ≥5%H thick,
+      head-torso overlap with zero neck gap in extreme poses.
+- [ ] Face defaults match traits; expression sheet (8 swaps) exists;
+      blink/gaze invariants declared in shot list.
+- [ ] Locks filled from §8.6 verbatim into scene specs; beauty rubric
+      avg ≥8 / no axis <7 on the lineup (first-time-right-art).
+
+### 8.8 Bounded hill-climb contract (cast stage)
+Already present below (§ Bounded Hill-Climb Contract) — cast-specific
+binding: candidates = 3 cast lineups differing by hair/suit/silhouette
+assignment (not recolours of one lineup); objective = identity read at
+168px 35, trait read muted 25, diversity 20, beauty 20; hard gates =
+§8.5 + §8.7; evidence = lineup PNG + grayscale/168px crops; budget micro
+(3 candidates, beam 2, 1 refinement + 1 final); one lever per refinement
+(hair assignment OR suit palette OR silhouette spread); ledger in the
+film's QC file with owner verdict.
+
 ## Lessons from teardowns
 - [character] Use a faceless 3D-shaded capsule mannequin (dark outline, directional highlight, darker back limbs, oval shoes, IK-pinned hands) instead of thin 1-line cartoon stick figures for dark-stage comparison films. (source: jpj3u8o8pv0, 13932201 views)
 - [character] Trait-roster ensemble: recurring trait characters with known dynamics (Motivation impulsive and quits early, Discipline steady and methodical, Obsession unhinged and breaks its own body to win) so returning viewers read the cast before a word appears; keep each trait's silhouette, color and behavior consistent across films. (source: MindFrame-case-study, pasted by user 2026-12-12; creator-reported evidence b)

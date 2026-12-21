@@ -2247,6 +2247,131 @@
      "why": "different format, pacing and narration law, measured separately"
     }
    ]
+  },
+  {
+   "id": "palette-and-costume-casting",
+   "stage": "plan",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/palette-and-costume-casting/SKILL.md",
+   "en": {
+    "what": "Choosing video colours + clothing per character/story; VIVID cartoon colour law (flat fields, chroma p90>=52, L50>=52).",
+    "inputs": "premise or topic from owner, Stage 0, hook tournament",
+    "outputs": "script, shot list JSON, locks, proof frames for owner approval, QC report",
+    "when": "every cartoon film by default (owner order 2026-12-21)",
+    "not": "vertical trait-race Shorts (shorts-playbook) or true-story Shorts (animated-story-studio)"
+   },
+   "ar": {
+    "what": "محرك قصص ماذا لو (أمر المالك 2026-12-21): كتابة وإخراج كارتون 6-8 دقائق بصيغة المخاطب بنفس جرامر المرجع المقاس — شخصيات سوداء الرأس ببدل ملونة، مسرح لافندر مسطح، أشعة قطرية، نكت لافتات، كاميرا ثابتة، لقطة 2.9 ثانية. قصص أصلية فقط.",
+    "when": "لما المالك يطلب كارتون أو قصة زي المرجع"
+   },
+   "overlaps": [
+    {
+     "with": "skills/story-and-hook/SKILL.md",
+     "winner": "what-if long-form lane: notanextra-whatif-story-engine owns premise/script/directing; story-and-hook owns vertical Shorts beats",
+     "why": "different format, pacing and narration law, measured separately"
+    }
+   ]
+  },
+  {
+   "id": "story-voice-casting",
+   "stage": "plan",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/story-voice-casting/SKILL.md",
+   "en": {
+    "what": "Choosing the right voice per character; NO narrator dialogue cartoon, separation gates, audition protocol.",
+    "inputs": "premise or topic from owner, Stage 0, hook tournament",
+    "outputs": "script, shot list JSON, locks, proof frames for owner approval, QC report",
+    "when": "every cartoon film by default (owner order 2026-12-21)",
+    "not": "vertical trait-race Shorts (shorts-playbook) or true-story Shorts (animated-story-studio)"
+   },
+   "ar": {
+    "what": "محرك قصص ماذا لو (أمر المالك 2026-12-21): كتابة وإخراج كارتون 6-8 دقائق بصيغة المخاطب بنفس جرامر المرجع المقاس — شخصيات سوداء الرأس ببدل ملونة، مسرح لافندر مسطح، أشعة قطرية، نكت لافتات، كاميرا ثابتة، لقطة 2.9 ثانية. قصص أصلية فقط.",
+    "when": "لما المالك يطلب كارتون أو قصة زي المرجع"
+   },
+   "overlaps": [
+    {
+     "with": "skills/story-and-hook/SKILL.md",
+     "winner": "what-if long-form lane: notanextra-whatif-story-engine owns premise/script/directing; story-and-hook owns vertical Shorts beats",
+     "why": "different format, pacing and narration law, measured separately"
+    }
+   ]
+  },
+  {
+   "id": "full-cartoon-film-rehook-system",
+   "stage": "plan",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/full-cartoon-film-rehook-system/SKILL.md",
+   "en": {
+    "what": "Complete cartoon film: hook ladder + rehooks colour/word/event every 30-45s long, 7-10s Shorts.",
+    "inputs": "premise or topic from owner, Stage 0, hook tournament",
+    "outputs": "script, shot list JSON, locks, proof frames for owner approval, QC report",
+    "when": "every cartoon film by default (owner order 2026-12-21)",
+    "not": "vertical trait-race Shorts (shorts-playbook) or true-story Shorts (animated-story-studio)"
+   },
+   "ar": {
+    "what": "محرك قصص ماذا لو (أمر المالك 2026-12-21): كتابة وإخراج كارتون 6-8 دقائق بصيغة المخاطب بنفس جرامر المرجع المقاس — شخصيات سوداء الرأس ببدل ملونة، مسرح لافندر مسطح، أشعة قطرية، نكت لافتات، كاميرا ثابتة، لقطة 2.9 ثانية. قصص أصلية فقط.",
+    "when": "لما المالك يطلب كارتون أو قصة زي المرجع"
+   },
+   "overlaps": [
+    {
+     "with": "skills/story-and-hook/SKILL.md",
+     "winner": "what-if long-form lane: notanextra-whatif-story-engine owns premise/script/directing; story-and-hook owns vertical Shorts beats",
+     "why": "different format, pacing and narration law, measured separately"
+    }
+   ]
+  },
+  {
+   "id": "cartoon-sound-layers",
+   "stage": "plan",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/cartoon-sound-layers/SKILL.md",
+   "en": {
+    "what": "Multi-layer cartoon sound L1 dialogue/L2 foley/L3 SFX/L4 ambience, CC0 sources, licence ledger.",
+    "inputs": "premise or topic from owner, Stage 0, hook tournament",
+    "outputs": "script, shot list JSON, locks, proof frames for owner approval, QC report",
+    "when": "every cartoon film by default (owner order 2026-12-21)",
+    "not": "vertical trait-race Shorts (shorts-playbook) or true-story Shorts (animated-story-studio)"
+   },
+   "ar": {
+    "what": "محرك قصص ماذا لو (أمر المالك 2026-12-21): كتابة وإخراج كارتون 6-8 دقائق بصيغة المخاطب بنفس جرامر المرجع المقاس — شخصيات سوداء الرأس ببدل ملونة، مسرح لافندر مسطح، أشعة قطرية، نكت لافتات، كاميرا ثابتة، لقطة 2.9 ثانية. قصص أصلية فقط.",
+    "when": "لما المالك يطلب كارتون أو قصة زي المرجع"
+   },
+   "overlaps": [
+    {
+     "with": "skills/story-and-hook/SKILL.md",
+     "winner": "what-if long-form lane: notanextra-whatif-story-engine owns premise/script/directing; story-and-hook owns vertical Shorts beats",
+     "why": "different format, pacing and narration law, measured separately"
+    }
+   ]
+  },
+  {
+   "id": "professional-montage-editing",
+   "stage": "plan",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/professional-montage-editing/SKILL.md",
+   "en": {
+    "what": "Professional cartoon montage: cut on dialogue/action, EDL with sound layers, sync +/-80ms QC.",
+    "inputs": "premise or topic from owner, Stage 0, hook tournament",
+    "outputs": "script, shot list JSON, locks, proof frames for owner approval, QC report",
+    "when": "every cartoon film by default (owner order 2026-12-21)",
+    "not": "vertical trait-race Shorts (shorts-playbook) or true-story Shorts (animated-story-studio)"
+   },
+   "ar": {
+    "what": "محرك قصص ماذا لو (أمر المالك 2026-12-21): كتابة وإخراج كارتون 6-8 دقائق بصيغة المخاطب بنفس جرامر المرجع المقاس — شخصيات سوداء الرأس ببدل ملونة، مسرح لافندر مسطح، أشعة قطرية، نكت لافتات، كاميرا ثابتة، لقطة 2.9 ثانية. قصص أصلية فقط.",
+    "when": "لما المالك يطلب كارتون أو قصة زي المرجع"
+   },
+   "overlaps": [
+    {
+     "with": "skills/story-and-hook/SKILL.md",
+     "winner": "what-if long-form lane: notanextra-whatif-story-engine owns premise/script/directing; story-and-hook owns vertical Shorts beats",
+     "why": "different format, pacing and narration law, measured separately"
+    }
+   ]
   }
  ],
  "gaps": [

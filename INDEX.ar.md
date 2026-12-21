@@ -208,6 +208,11 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | `build/tunnels1.py` | build-cmplib-py | build-cmplib-py | cmplib owns the cast and the drawing; this file owns this film's choreography |
 | `build/exemptions/tunnels1.exemption.json` | gate-py | gate-py | the gate owns the verdict; the exemption document is the evidence it validates |
 | `skills/notanextra-whatif-story-engine/SKILL.md` | skills/story-and-hook/SKILL.md | what-if long-form lane: notanextra-whatif-story-engine owns premise/script/directing; story-and-hook owns vertical Shorts beats | different format, pacing and narration law, measured separately |
+| `skills/palette-and-costume-casting/SKILL.md` | skills/story-and-hook/SKILL.md | what-if long-form lane: notanextra-whatif-story-engine owns premise/script/directing; story-and-hook owns vertical Shorts beats | different format, pacing and narration law, measured separately |
+| `skills/story-voice-casting/SKILL.md` | skills/story-and-hook/SKILL.md | what-if long-form lane: notanextra-whatif-story-engine owns premise/script/directing; story-and-hook owns vertical Shorts beats | different format, pacing and narration law, measured separately |
+| `skills/full-cartoon-film-rehook-system/SKILL.md` | skills/story-and-hook/SKILL.md | what-if long-form lane: notanextra-whatif-story-engine owns premise/script/directing; story-and-hook owns vertical Shorts beats | different format, pacing and narration law, measured separately |
+| `skills/cartoon-sound-layers/SKILL.md` | skills/story-and-hook/SKILL.md | what-if long-form lane: notanextra-whatif-story-engine owns premise/script/directing; story-and-hook owns vertical Shorts beats | different format, pacing and narration law, measured separately |
+| `skills/professional-montage-editing/SKILL.md` | skills/story-and-hook/SKILL.md | what-if long-form lane: notanextra-whatif-story-engine owns premise/script/directing; story-and-hook owns vertical Shorts beats | different format, pacing and narration law, measured separately |
 
 ## ثغرات معروفة
 

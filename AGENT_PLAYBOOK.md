@@ -272,3 +272,18 @@ PIL frame(t), -14 LUFS), gate (validate_package.py exit 0, whatif.*
 rules, virality BEFORE/AFTER report-only). RicksClips saturation applies
 to accent/glow only in this lane; measured lavender palette wins.
 Original content always — grammar cloned, assets never.
+
+## Cartoon film system — BY DEFAULT (owner orders 2026-12-21)
+
+Every cartoon/what-if film in this studio runs these skills by default,
+no per-film request needed:
+- `skills/notanextra-whatif-story-engine/` — story/directing/camera/movement grammar (idea/script/plan/render).
+- `skills/full-cartoon-film-rehook-system/` — full-film hook ladder + REHOOKS every 30-45s long-form / 7-10s Shorts in three channels: colour, word (dialogue), event (idea/script/plan/edit).
+- `skills/palette-and-costume-casting/` — choosing video colours + clothing per character/story; **VIVID cartoon colour law** (flat fields, chroma p90>=52, L50>=52, saturated violet-indigo shadows) (plan/start-frame gate).
+- `skills/character-design/` §8 + `skills/notanextra-whatif-story-engine/references/character-traits-hair.md` — per-character traits, drawing construction, hair catalogue, cast diversity (plan/start-frame gate).
+- `skills/story-voice-casting/` — choosing the right voice per character; **NO NARRATOR by default** (owner law): dialogue-driven cartoon, characters speak themselves, narrator only on explicit owner order for that film (script/audio).
+- `skills/cartoon-sound-layers/` — L1 dialogue / L2 foley (footsteps etc.) / L3 cartoon SFX (pops, breaking, stamp) / L4 ambience (rain/street/bus) / L5 music only when owner orders; SFX+licence ledger hard gate (audio/edit).
+- `skills/professional-montage-editing/` — professional cartoon montage, cut on action/dialogue, pacing vs 2.94s reference mean, EDL with sound layers per cut, sync +/-80ms (edit/QC).
+Gate: palette lock + cast trait/hair sheet + voice profiles/separation +
+rehook audit + sound ledger are checked before render/publish; narrator
+track present without logged owner override = FAIL.

@@ -1,16 +1,16 @@
 {
  "generated_by": "build/make_stats.py",
  "rules": {
-  "total": 420,
-  "thresholds": 81,
+  "total": 429,
+  "thresholds": 90,
   "lessons": 339,
-  "skills": 93,
+  "skills": 98,
   "version": "2026-12-13.4",
-  "content_sha256": "726cc47a21ab7017c2c2f6b4094796b31eabefa15d9b08f9990cc3e4120e8421",
-  "file_sha256": "85789ba79b7a201d97ae2b9509976085ff05381f06541b958e8ad710d1418dce",
-  "inputs_sha256": "8d91f9357cd39da3e731019ec04fc0b6c6c45c4321c3b429c5a25ca8839cce56"
+  "content_sha256": "e5443923f0820826d3a5d1d0e29645eb12a564e45b0cc4fb00936977c7b655a0",
+  "file_sha256": "e9524191eb1efe64444d653161053aa3bcb210230db504c2f93c26adc2427bff",
+  "inputs_sha256": "1f8baaa2c445afec22011abd6c58d6857ecd435a1d19540b113ea71fa506a1da"
  },
- "manifest_digest": "3202822e5e58a7c04612fa74e3a2de742518ca0db4395b6c331acd6df4e9733b",
+ "manifest_digest": "ebd601a760aa0c9ffb6bba357ba4c59e28da8307076adc85eeef6bd18d4ae725",
  "gate": {
   "film": "film7_en",
   "file": "film7_en.mp4",

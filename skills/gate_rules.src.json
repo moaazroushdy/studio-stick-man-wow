@@ -575,73 +575,145 @@
       "evidence_note": "standing user order"
     },
     {
-          "id": "character.beauty_rubric_min_avg",
-          "value": 8,
-          "unit": "rubric avg 0-10",
-          "skill": "fine-arts-character-drawing",
-          "why": "User conditional order 2026-12-17, condition met (v3 art Sami ~8.8 / Leila ~8.9): character sheet beauty rubric average must be >=8 before render/publish.",
-          "evidence": "[أمر مستخدم]",
-          "evidence_note": "standing user order, condition met 2026-12-17"
+      "id": "character.beauty_rubric_min_avg",
+      "value": 8,
+      "unit": "rubric avg 0-10",
+      "skill": "fine-arts-character-drawing",
+      "why": "User conditional order 2026-12-17, condition met (v3 art Sami ~8.8 / Leila ~8.9): character sheet beauty rubric average must be >=8 before render/publish.",
+      "evidence": "[أمر مستخدم]",
+      "evidence_note": "standing user order, condition met 2026-12-17"
     },
     {
-          "id": "character.beauty_rubric_min_axis",
-          "value": 7,
-          "unit": "rubric axis 0-10",
-          "skill": "fine-arts-character-drawing",
-          "why": "No beauty-rubric axis (appeal/anatomy/silhouette/expression/color/consistency) below 7; one weak axis fails the character-art QC gate.",
-          "evidence": "[أمر مستخدم]",
-          "evidence_note": "standing user order, condition met 2026-12-17"
+      "id": "character.beauty_rubric_min_axis",
+      "value": 7,
+      "unit": "rubric axis 0-10",
+      "skill": "fine-arts-character-drawing",
+      "why": "No beauty-rubric axis (appeal/anatomy/silhouette/expression/color/consistency) below 7; one weak axis fails the character-art QC gate.",
+      "evidence": "[أمر مستخدم]",
+      "evidence_note": "standing user order, condition met 2026-12-17"
     },
     {
-          "id": "character.kindergarten_figure_banned",
-          "value": true,
-          "unit": "bool",
-          "skill": "fine-arts-character-drawing",
-          "why": "Kindergarten Figure ban: crude code-drawn figures banned as final art; generated/painted art at the beauty bar is mandatory.",
-          "evidence": "[أمر مستخدم]",
-          "evidence_note": "standing user order, condition met 2026-12-17"
+      "id": "character.kindergarten_figure_banned",
+      "value": true,
+      "unit": "bool",
+      "skill": "fine-arts-character-drawing",
+      "why": "Kindergarten Figure ban: crude code-drawn figures banned as final art; generated/painted art at the beauty bar is mandatory.",
+      "evidence": "[أمر مستخدم]",
+      "evidence_note": "standing user order, condition met 2026-12-17"
     },
     {
-          "id": "whatif.mean_shot_min_s",
-          "value": 2.6,
-          "unit": "s",
-          "skill": "notanextra-whatif-story-engine",
-          "why": "Measured from reference XsGxLAZHxaU: mean shot 2.94s, median 2.6s over 151 shots; what-if lane mean shot stays in the measured band."
+      "id": "whatif.mean_shot_min_s",
+      "value": 2.6,
+      "unit": "s",
+      "skill": "notanextra-whatif-story-engine",
+      "why": "Measured from reference XsGxLAZHxaU: mean shot 2.94s, median 2.6s over 151 shots; what-if lane mean shot stays in the measured band."
     },
     {
-          "id": "whatif.mean_shot_max_s",
-          "value": 3.2,
-          "unit": "s",
-          "skill": "notanextra-whatif-story-engine",
-          "why": "Measured from reference XsGxLAZHxaU: mean shot 2.94s, p90 4.6s; slower cutting breaks the one-shot-one-sentence metronome."
+      "id": "whatif.mean_shot_max_s",
+      "value": 3.2,
+      "unit": "s",
+      "skill": "notanextra-whatif-story-engine",
+      "why": "Measured from reference XsGxLAZHxaU: mean shot 2.94s, p90 4.6s; slower cutting breaks the one-shot-one-sentence metronome."
     },
     {
-          "id": "whatif.locked_camera_min_pct",
-          "value": 80,
-          "unit": "% shots",
-          "skill": "notanextra-whatif-story-engine",
-          "why": "Measured phase-correlation on XsGxLAZHxaU: 90.1% of in-shot steps show no camera translation; locked-off is the grammar."
+      "id": "whatif.locked_camera_min_pct",
+      "value": 80,
+      "unit": "% shots",
+      "skill": "notanextra-whatif-story-engine",
+      "why": "Measured phase-correlation on XsGxLAZHxaU: 90.1% of in-shot steps show no camera translation; locked-off is the grammar."
     },
     {
-          "id": "whatif.second_person_min_per100",
-          "value": 5,
-          "unit": "tokens/100 words",
-          "skill": "notanextra-whatif-story-engine",
-          "why": "Measured captions XsGxLAZHxaU: second person 6.0 per 100 words; the viewer is the protagonist."
+      "id": "whatif.second_person_min_per100",
+      "value": 5,
+      "unit": "tokens/100 words",
+      "skill": "notanextra-whatif-story-engine",
+      "why": "Measured captions XsGxLAZHxaU: second person 6.0 per 100 words; the viewer is the protagonist."
     },
     {
-          "id": "whatif.sentence_mean_max_words",
-          "value": 7.5,
-          "unit": "words",
-          "skill": "notanextra-whatif-story-engine",
-          "why": "Measured captions XsGxLAZHxaU: sentence mean 6.63 words, 57.3% at most 6 words; setup line then verdict line."
+      "id": "whatif.sentence_mean_max_words",
+      "value": 7.5,
+      "unit": "words",
+      "skill": "notanextra-whatif-story-engine",
+      "why": "Measured captions XsGxLAZHxaU: sentence mean 6.63 words, 57.3% at most 6 words; setup line then verdict line."
     },
     {
-          "id": "whatif.start_frame_approval_required",
-          "value": true,
-          "unit": "bool",
-          "skill": "notanextra-whatif-story-engine",
-          "why": "Owner order 2026-12-21 plus standing start-frame gate: proof frames shown and approved before any full render in this lane."
+      "id": "whatif.start_frame_approval_required",
+      "value": true,
+      "unit": "bool",
+      "skill": "notanextra-whatif-story-engine",
+      "why": "Owner order 2026-12-21 plus standing start-frame gate: proof frames shown and approved before any full render in this lane."
+    },
+    {
+      "id": "dialogue.no_narrator_by_default",
+      "value": true,
+      "unit": "bool",
+      "skill": "story-voice-casting",
+      "why": "Owner law 2026-12-21: cartoon film, characters speak themselves; narrator track = fail unless owner override logged for that film.",
+      "evidence": "[owner order 2026-12-21]"
+    },
+    {
+      "id": "dialogue.every_line_assigned_character",
+      "value": true,
+      "unit": "bool",
+      "skill": "story-voice-casting",
+      "why": "Every spoken line assigned to a character with a declared voice profile (pitch_st/rate_wpm/timbre).",
+      "evidence": "[owner order 2026-12-21]"
+    },
+    {
+      "id": "voice.separation_min_semitones_or_wpm",
+      "value": 3,
+      "unit": "semitones or 20wpm",
+      "skill": "story-voice-casting",
+      "why": "Character voices separated >=3 semitones pitch OR >=20wpm rate; F0 measured, flat drift <1.5st fails.",
+      "evidence": "[owner order 2026-12-21]"
+    },
+    {
+      "id": "palette.vivid_chroma_p90_min",
+      "value": 52,
+      "unit": "CIELAB chroma p90",
+      "skill": "palette-and-costume-casting",
+      "why": "Owner vivid law 2026-12-21: cartoon colours vivid; L50>=52, chroma p90>=52, highlight 2-5% >L90, saturated violet-indigo shadows.",
+      "evidence": "[owner order 2026-12-21]"
+    },
+    {
+      "id": "palette.lock_sheet_required",
+      "value": true,
+      "unit": "bool",
+      "skill": "palette-and-costume-casting",
+      "why": "HEX palette + costume lock sheet declared before start-frame gate; suit colour = trait/role/status.",
+      "evidence": "[owner order 2026-12-21]"
+    },
+    {
+      "id": "cast.trait_hair_sheet_required",
+      "value": true,
+      "unit": "bool",
+      "skill": "character-design",
+      "why": "Per-character trait+hair+silhouette+suit sheet complete; no two share hair+suit or hair+silhouette.",
+      "evidence": "[owner order 2026-12-21]"
+    },
+    {
+      "id": "rehook.max_gap_longform_s",
+      "value": 45,
+      "unit": "s",
+      "skill": "full-cartoon-film-rehook-system",
+      "why": "No 45s stretch without a declared rehook (colour/word/event) in long-form; Shorts rehook every 7-10s.",
+      "evidence": "[owner order 2026-12-21]"
+    },
+    {
+      "id": "sound.layers_and_ledger_required",
+      "value": true,
+      "unit": "bool",
+      "skill": "cartoon-sound-layers",
+      "why": "L1 dialogue/L2 foley/L3 cartoon SFX/L4 ambience declared; SFX+licence ledger complete; music only when owner orders.",
+      "evidence": "[owner order 2026-12-21]"
+    },
+    {
+      "id": "montage.sync_max_ms",
+      "value": 80,
+      "unit": "ms",
+      "skill": "professional-montage-editing",
+      "why": "Dialogue/SFX/caption sync within +/-80ms; cut on action/dialogue beat; EDL declares sound layers per cut.",
+      "evidence": "[owner order 2026-12-21]"
     }
   ],
   "closa_layers": {
