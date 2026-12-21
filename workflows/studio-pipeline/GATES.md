@@ -326,3 +326,15 @@ table whose reads were self-assessed.
 
 **Catches:** a caption sitting over a picture that says something else, a sentence that got one slow
 frame, and a second frame that is only a zoom of the first.
+
+## Anti-robotic motion + facial-hair gate (owner law 2026-12-21)
+- Anti-robotic (skills/character-rigging/SKILL.md): ease in/out
+  everywhere, no linear/constant-velocity joints, anticipation/
+  overshoot/settle, arcs, overlapping + follow-through, secondary
+  motion, weight shift + breathing idle (no frozen idle >0.5s),
+  varied timing, eye/head leads, on-twos only when declared.
+  Sampled-frame spacing check in QC evidence; even spacing = FAIL.
+- Facial hair (skills/character-design/SKILL.md §9): declared trait
+  per character on the cast sheet; young hero clean-shaven unless
+  owner orders otherwise (Youssef clean-shaven, Salem white elder
+  beard). Undeclared beard = FAIL.

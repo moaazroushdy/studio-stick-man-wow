@@ -226,6 +226,39 @@ film's QC file with owner verdict.
 - [character] Use a faceless 3D-shaded capsule mannequin (dark outline, directional highlight, darker back limbs, oval shoes, IK-pinned hands) instead of thin 1-line cartoon stick figures for dark-stage comparison films. (source: jpj3u8o8pv0, 13932201 views)
 - [character] Trait-roster ensemble: recurring trait characters with known dynamics (Motivation impulsive and quits early, Discipline steady and methodical, Obsession unhinged and breaks its own body to win) so returning viewers read the cast before a word appears; keep each trait's silhouette, color and behavior consistent across films. (source: MindFrame-case-study, pasted by user 2026-12-12; creator-reported evidence b)
 
+## 9. Facial-hair trait law — الدقن صفة معلنة مش زخرفة (owner law 2026-12-21)
+
+Owner correction on «خطوة واحدة تكفي»: «شيل الدقن بتاع الواد دا» —
+the young hero had been given a beard nobody declared. Law:
+
+- **A beard (or moustache/stubble) is a DECLARED trait per character**,
+  chosen for age/role/story — elder/wisdom, authority, a specific
+  profession or period — never a default decoration the drawing adds
+  on its own, and never copied across the cast.
+- **Young hero = clean-shaven by default.** A young lead gets facial
+  hair only when the owner explicitly orders it for that character;
+  absent that order, clean-shaven is the lock and any beard on him is
+  a defect to remove, not a style choice to defend.
+- **The cast/trait sheet (§8.1) and character lock (§8.6) must declare
+  facial hair explicitly for every named character** — one of:
+  `clean-shaven` / `stubble` / `moustache` / `trimmed beard` /
+  `full beard` / `white elder beard`, with colour HEX. Silence in the
+  sheet = clean-shaven; the renderer never invents it.
+- Facial hair, when declared, is part of identity: same shape/colour
+  every shot (like hair id + suit HEX), counts toward the §8.5
+  diversity read, and gets secondary motion in the rig
+  (character-rigging anti-robotic law) instead of moving as a rigid
+  plate glued to the jaw.
+- Worked example («خطوة واحدة تكفي», owner 2026-12-21): **Youssef
+  (young hero) = clean-shaven** — beard removed at owner order;
+  **Salem (elder) keeps his white elder beard** — it is his declared
+  age/wisdom trait. Same film, two opposite declarations: that
+  contrast is cast design, not inconsistency.
+- Gate: lineup/cast-sheet check names each character's facial-hair
+  declaration; a beard appearing on a character whose sheet does not
+  declare one (or missing on one whose sheet does) = FAIL before
+  start-frame approval.
+
 <!-- bounded-hill-climbing:v1 -->
 ## Bounded Hill-Climb Contract
 

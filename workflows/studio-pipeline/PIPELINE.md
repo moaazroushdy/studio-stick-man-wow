@@ -270,3 +270,9 @@ Default checklist (plan -> render -> QC evidence):
 - Egyptian register gate: dialect leaks fixed before voice/render
   (e.g. «مش عارف... بس هسعى», «هقدر على النجاح؟»,
   «ده علّمنا، مش نهاية السكة»); minimal tashkeel only.
+- Anti-robotic + facial-hair (owner 2026-12-21): no linear motion,
+  anticipation/overshoot/settle, arcs, overlap/follow-through,
+  breathing idle (no frozen idle >0.5s), varied timing, eye/head
+  leads — sampled-frame QC (character-rigging); facial hair is a
+  declared cast trait, young hero clean-shaven unless owner orders
+  (character-design §9).
