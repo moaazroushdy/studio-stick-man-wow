@@ -39,7 +39,13 @@ blocked from this VM; sample SFX therefore core-CC0 + synthesis, declared.
 | footsteps-walk-concrete.wav | L2 @0:03.2 | house core footsteps/walk-concrete-4steps.wav | this skill | CC0-1.0 | 2026-12-21 | N | Y |
 | breaking-glass-crash.wav | L3 @0:07.0 | synthesised, seed 20261221 | this skill | CC0-1.0 (original) | 2026-12-21 | N | Y |
 | <external>.wav | L4 | <page URL> | <creator> | CC0 / CC BY 4.0 | <date> | Y/N | Y |
+| 005011.mp3 (example) | L5 @VS | everyayah.com/data/Alafasy_128kbps/005011.mp3 + api.alquran.cloud ar.alafasy, sha256=<hash> | Mishary Rashid Alafasy | reciter rights — NOT CC0; personal/educational streaming per alquran.cloud terms, monetised use may be asked to remove; owner rights-confirmation status: <pending/confirmed+date> | <date> | Y — «تلاوة الشيخ مشاري بن راشد العفاسي» on screen | N until owner confirms |
 
 Rules: row BEFORE first use; unverifiable licence = all-rights-reserved,
 replace the sound; CC BY credit line goes in video description verbatim;
 Pixabay/Sonniss rows must note "in-video use only, raw not redistributed".
+
+L5 rules: recitation audio is never committed to a repo (downloaded per
+production, checksum-verified per `quran-and-hadith`); the ledger row
+records surah:ayah, source URL, sha256, credit shown, and the honest
+rights status. Claiming CC0/commercial_ok for a recitation = ledger FAIL.
