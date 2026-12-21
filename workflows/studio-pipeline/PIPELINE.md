@@ -308,3 +308,22 @@ text/recitation per quran skill with attribution; NO depicting prophets
 in cartoon by default (explicit owner order + policy only, logged); no
 mockery; true stories verified in 2 sources, originalized, never
 fabricated. Audit re-run on final cut with dead-zone scan.
+
+## Story idea generation — توليد أفكار القصص (owner order 2026-12-21)
+Skill: `skills/story-idea-generation/SKILL.md` (mirror
+`~/workspace/custom-skills/story-idea-generation/`). Stage 0, before
+hook/script/shot-list/render for every story film: generate 20-30 premise
+candidates by named methods from the 100-method catalogue (>=5 method
+groups, >=3 inversion variants — owner's law: «بدل ما أجيب التلج من
+التلاجة، التلج هو اللي جالي» — realistic twist, brain asks what happens
+next), hard-veto screen (plausibility/desire/obstacle/cost/originality/
+RESPECT), score curiosity 30/stakes 20/novelty 20/truth 15/emotion 15,
+diverse beam 3, blind pairwise both orders, max 2 one-lever refinement
+rounds, winner declared in Stage 0 with premise sentence, method numbers,
+engine, want vs need, cost, timeline structure + beat map (three-act,
+hero journey/Harmon circle, Save the Cat, Story Grid, kishotenketsu,
+in medias res+flashback, parallel, countdown, loop, frame, episodic,
+mystery-reveal; Vonnegut shape diagnostic), Frame-0 image and the
+stranger's question. No declared winner = no script/render spend (logged
+owner override only). Feeds story-excitement audit + declared hook;
+rejected candidates banked with method numbers and reasons.

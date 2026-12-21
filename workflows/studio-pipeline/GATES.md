@@ -393,3 +393,17 @@ text/recitation per quran skill with attribution; NO depicting prophets
 in cartoon by default (explicit owner order + policy only, logged); no
 mockery; true stories verified in 2 sources, originalized, never
 fabricated. Audit re-run on final cut with dead-zone scan.
+
+## Story idea generation gate — بوابة توليد الأفكار (owner order 2026-12-21)
+**Measures:** Stage 0 idea declaration per
+`skills/story-idea-generation/SKILL.md` §8: 20-30 candidates by named
+methods (>=5 groups, >=3 inversions; realistic-but-curiosity rule — the
+ice comes to me), veto screen, frozen rubric scores with evidence lines,
+diverse beam 3, blind pairwise log (both orders), declared winner with
+premise/methods/engine/want-vs-need/cost/timeline+beat map/Frame-0/
+stranger's question, Vonnegut line not flat.
+**Pass:** declaration complete and winner survives story-excitement audit
++ hook declaration. **Refusal:** missing/empty declaration fields, <20
+candidates, no inversion tried, non-diverse beam, no pairwise log,
+undeclared timeline, any hard veto unaddressed — no script/render spend
+until fixed or owner override logged with reason.
