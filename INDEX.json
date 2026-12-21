@@ -1585,16 +1585,16 @@
    "stage": "records",
    "kind": "data",
    "status": "optional",
-   "file": "index.html, site/stats.json, workflows/shorts-systems-2026/index.html, docs/architecture.gif, docs/film-preview.gif, docs/landing-page.png",
+   "file": "index.html, site/stats.json, docs/architecture.gif, docs/film-preview.gif, docs/landing-page.png",
    "en": {
-    "what": "The GitHub Pages site: the landing page at the root, the systems page beside its workflow, and the numbers CI regenerates into site/stats.json.",
+    "what": "The GitHub Pages site: the landing page at the root, the diagram assets beside it, and the numbers CI regenerates into site/stats.json. The systems page that goes with the shorts workflow lives in the shorts-studio repo, not here.",
     "inputs": "build/make_stats.py",
     "outputs": "the public page",
     "when": "you are publishing the repo, not a film",
     "not": "as documentation: it repeats the README"
    },
    "ar": {
-    "what": "موقع الـPages: صفحة الهبوط فى الروت، صفحة الأنظمة جانب الوركفلو، والأرقام اللى الـCI بيولّدها.",
+    "what": "موقع الـPages: صفحة الهبوط فى الروت، وأصول الإنفوجرافيك جانبها، والأرقام اللى الـCI بيولّدها. صفحة الأنظمة اللى بتروح مع وركفلو الشورتس موجودة فى ريبو shorts-studio مش هنا.",
     "when": "بتنشر الريبو مش فيلم"
    },
    "overlaps": []

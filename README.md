@@ -107,7 +107,7 @@ different set of skills, so its digest and this one are not meant to match. Each
 
 What happens to a film after it is rendered: six interactive simulators, each one carrying its evidence status.
 
-[Open the page](https://moaazroushdy.github.io/shorts-studio/workflows/shorts-systems-2026/) - one self-contained file, no external requests - and the [working rules](workflows/shorts-systems-2026/SKILL.md) behind it.
+[Open the page](https://moaazroushdy.github.io/shorts-studio/workflows/shorts-systems-2026/) - one self-contained file, no external requests - and the working rules behind it live in the shorts-studio repo, not this one.
 
 The deck those six came from was checked against platform sources on 11 December 2026, and three of its six modules did not survive the check, so the page says so on every module instead of in a footnote.
 

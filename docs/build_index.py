@@ -208,6 +208,64 @@ def first_path(field):
     return "."
 
 
+SEPARATORS = re.compile(r"\s*[,+]\s*|\s+/\s+")
+
+
+def candidate_paths(text):
+    """Every path a field names, with the shorthands this index uses expanded.
+
+    The field is a sentence about files, not a list: `INDEX.md / INDEX.ar.md`,
+    `agents/README.md + agents/<role>/`, `build/specs/, build/plans/` and
+    `docs/infographic.svg/.png/.gif` all appear. A placeholder (`<role>`), a
+    range (`film1..7`) or a URL is not a path on disk and is not checked.
+    """
+    paths = []
+    prev_dir = ""
+    for part in SEPARATORS.split(str(text)):
+        token = part.strip().strip("`").strip()
+        if not token or token.startswith(("http://", "https://", "www.")):
+            continue
+        if "/" in token:
+            prev_dir = os.path.dirname(token.rstrip("/"))
+        if any(ch in token for ch in "<>*()"):
+            continue
+        if ".." in token:
+            continue  # a range: film1..7 says nothing about one file
+        if re.fullmatch(r"\d+(\.\w+)?", token):
+            continue  # the 10, 11 of film1..7,10,11
+        if "/." in token:
+            head, _, rest = token.partition("/.")
+            stem, _, first = head.rpartition(".")
+            if not stem:
+                paths.append(token)
+                continue
+            for ext in [first] + [x for x in rest.split("/.") if x]:
+                paths.append(f"{stem}.{ext}")
+            continue
+        token = token.rstrip("/")
+        if "/" not in token and prev_dir:
+            # `workflows/studio-pipeline/PIPELINE.md, pipeline.json` names the
+            # second file beside the first, not at the repo root.
+            beside = os.path.join(prev_dir, token)
+            if os.path.exists(os.path.join(ROOT, beside)):
+                paths.append(beside)
+                continue
+        paths.append(token)
+    return [p for p in paths if p]
+
+
+def index_paths(idx):
+    """(entry id, field, path) for every path the index claims is in this repo."""
+    for e in idx["entries"]:
+        for path in candidate_paths(e.get("file", "")):
+            yield e["id"], "file", path
+        for overlap in (e.get("overlaps") or []):
+            with_ = str(overlap.get("with", ""))
+            if "/" in with_ or with_.endswith((".md", ".py", ".json", ".html")):
+                for path in candidate_paths(with_):
+                    yield e["id"], "overlaps.with", path
+
+
 def main():
     idx = load()
     check = "--check" in sys.argv
@@ -223,19 +281,22 @@ def main():
             with open(path, "w", encoding="utf-8") as fh:
                 fh.write(text)
             print(f"wrote {os.path.relpath(path, ROOT)}")
-    # A soft link check: a file field that names one path which is not on disk.
+    # Every path any field names must be on disk. A field that names several
+    # paths used to be skipped whole, so one wrong path in a list of six passed
+    # in silence for good - the same hole as a wrong single path, only quieter.
     missing = []
-    for e in idx["entries"]:
-        f = str(e["file"])
-        if " " in f or "," in f or ".." in f:
-            continue
-        if not os.path.exists(os.path.join(ROOT, f)):
-            missing.append(f)
-    for m in missing:
-        print(f"WARN: INDEX.json names a file that does not exist: {m}")
+    checked = 0
+    for entry_id, field, path in index_paths(idx):
+        checked += 1
+        if not os.path.exists(os.path.join(ROOT, path)):
+            missing.append((entry_id, field, path))
+    for entry_id, field, path in missing:
+        print(f"WARN: INDEX.json names a file that does not exist: {path} "
+              f"(entry {entry_id}, {field})")
     if check and (bad or missing):
         sys.exit(1)
     if check:
+        print(f"{checked} path(s) checked in INDEX.json")
         print("INDEX.md and INDEX.ar.md match INDEX.json")
 
 
