@@ -22,7 +22,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | ابدأ من هنا | 8 |
 | ١. الفكرة والنص | 17 |
 | ٢. الشكل | 17 |
-| ٣. الحركة | 4 |
+| ٣. الحركة | 5 |
 | ٤. البناء | 22 |
 | ٥. المونتاج والصوت | 9 |
 | ٦. الحكم | 16 |
@@ -95,6 +95,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | [`skills/performance-and-emotion/SKILL.md`](skills/performance-and-emotion/SKILL.md) | التمثيل والإيموشن من غير حوار: وش وعين وحواجب وخط جسم وتوقيت. |  | لما تكتب اللقطات وفي المراجعة | اختياري |
 | [`skills/background-motion/SKILL.md`](skills/background-motion/SKILL.md) | حركة الخلفية (2026-12-19): دقة الساعة، المروحة، الأعلام، طيارة الورق، حياة الكراود — أرقام وميزانية هدوء وربط بالصوت. |  | مرحلة تصميم الحركة | **إلزامي** |
 | [`skills/faces-expressions/SKILL.md`](skills/faces-expressions/SKILL.md) | الوشوش (2026-12-19): وش الاستيك مان الأسود + ريغ وش البطل؛ رقبة لاصقة بدون فجوة، العين تتحرك قبل الراس، رمشة كل ٢-٤ ثواني. |  | تصميم الشخصية وكل بيت تمثيل | **إلزامي** |
+| [`skills/hollywood-camera-movement/SKILL.md`](skills/hollywood-camera-movement/SKILL.md) | تحريك الكاميرا زي هوليوود 3D: كادر وعدسات وحركات مرقمة ووصفات لكل نوع (ملحمي/رومانسي/الكل) وبارالاكس محلي، من أفضل 100 مصدر تصوير. |  | كل فيلم كارتون افتراضيًا في الخطة والرندر والمونتاج | **إلزامي** |
 
 ## ٤. البناء
 
@@ -240,6 +241,9 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | `docs/PRE_PUBLISH_CHECKLIST.md` | workflows/studio-pipeline/GATES.md | GATES.md بيملك اللي بيشتغل في الخط (G0-G8)، والقائمة دي بتملك اللي لازم يكون صح قبل الرفع. | بوابات الخط بتخلص عند الحكم. الرفع له فشله الخاص: قناة غلط، تكرار، إفصاح ناقص، ملف مش بيترفع. |
 | `docs/VIDEO_BRIEF.md` | build/plans/<film>.plan.json | الخطة هي السجل المقروء للآلة اللي build/plan.py بيكتبه وgate.py بيقراه، والبريف الصفحة اللي جانبه للإنسان. | كاتبين على أرتيفاكت واحد أغلى غلطة. البريف مش بيبقى مدخل للبوابة. |
 | `docs/CALIBRATION_LOG.md` | skills/virality-score-gate/SKILL.md | المهارة بتقول معنى السكور، والسجل هو اللي بيتقيّم فيه. | سكور بدون نتيجة مسجلة رأي بأرقام عشرية. |
+| `skills/hollywood-camera-movement/SKILL.md` | skills/cinematography/SKILL.md | cinematography chooses shot layers; hollywood-camera-movement quantifies move speed/scale/easing and genre recipes | choice vs numeric execution |
+| `skills/hollywood-camera-movement/SKILL.md` | skills/camera-angles/SKILL.md | camera-angles measures static angle; hollywood-camera-movement owns movement over time | still contract vs motion |
+| `skills/hollywood-camera-movement/SKILL.md` | skills/notanextra-whatif-story-engine/SKILL.md | what-if locked lane keeps locked>=80%; hollywood lane moves by declared budget | lane declaration prevents grammar conflict |
 
 ## ثغرات معروفة
 

@@ -51,6 +51,10 @@ file). The Gemini/Flow paste-once template, which belongs to the AI lane, not th
 and `docs/build_index.py --check` green on the final tree.
 
 ## 2026-12-21 (what-if story engine)
+
+## 2026-12-21 — hollywood-camera-movement (owner order)
+What changed: new skill from 100 cinematography sources (35 DPs, 30 directors, 20 books, 15 institutions/channels; essence-indexed 85, verified-exists 15, deep 0 honest) — framing/lens law, numeric movement catalogue, genre recipes all types, fake-3D local parallax, lane declaration, demo reel. Wired by default pipeline/gates/playbook/README/INDEX + gate rules camera_move.*. Viral-video-system consulted as advisor, adopted/rejected documented. Gate: camera block per shot, lane budget, static cap. No existing rule lowered.
+
 **What changed.** Owner order: cartoon exactly like reference XsGxLAZHxaU,
 repo upgraded to write equally gripping stories with the same camera/
 directing/movements, or better, for any future story. Forensic teardown

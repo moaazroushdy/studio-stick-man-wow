@@ -714,6 +714,38 @@
       "skill": "professional-montage-editing",
       "why": "Dialogue/SFX/caption sync within +/-80ms; cut on action/dialogue beat; EDL declares sound layers per cut.",
       "evidence": "[owner order 2026-12-21]"
+    },
+    {
+      "id": "camera_move.declared_per_shot",
+      "value": 100,
+      "unit": "% shots",
+      "skill": "hollywood-camera-movement",
+      "why": "Every shot declares camera block size/angle/lens/move/duration/easing/hold; missing = plan FAIL.",
+      "evidence": "[owner order 2026-12-21]"
+    },
+    {
+      "id": "camera_move.hollywood_lane_moving_min_pct",
+      "value": 60,
+      "unit": "% shots",
+      "skill": "hollywood-camera-movement",
+      "why": "Hollywood lane: >=60% shots carry a sealed move; locked lane keeps whatif.locked_camera_min_pct>=80. Lane declared in plan.",
+      "evidence": "[owner order 2026-12-21]"
+    },
+    {
+      "id": "camera_move.max_undeclared_static_s",
+      "value": 3,
+      "unit": "s",
+      "skill": "hollywood-camera-movement",
+      "why": "No accidental static >3s; declared holds exempt with written reason.",
+      "evidence": "[owner order 2026-12-21]"
+    },
+    {
+      "id": "camera_move.whip_max_per_film",
+      "value": 3,
+      "unit": "count",
+      "skill": "hollywood-camera-movement",
+      "why": "Whip/FPV rationed max 3 per film; whoosh sync +/-80ms.",
+      "evidence": "[owner order 2026-12-21]"
     }
   ],
   "closa_layers": {

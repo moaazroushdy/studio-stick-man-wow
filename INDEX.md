@@ -22,7 +22,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | Start here | 8 |
 | 1. The idea and the script | 17 |
 | 2. The look | 17 |
-| 3. The motion | 4 |
+| 3. The motion | 5 |
 | 4. The build | 22 |
 | 5. The cut and the sound | 9 |
 | 6. The verdict | 16 |
@@ -95,6 +95,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | [`skills/performance-and-emotion/SKILL.md`](skills/performance-and-emotion/SKILL.md) | Acting and emotion without dialogue: face, eyes, brows, body line, pose, timing and holds, anticipation and follow-through, appeal. Imported from animation-studio. | the film brief and beat sheet → named checks and fixes for this lane | when writing shots and at review. **Not** for: as a measured threshold: adapt to the studio gate first | optional |
 | [`skills/background-motion/SKILL.md`](skills/background-motion/SKILL.md) | Background motion / حركة حاجات الخلفية (2026-12-19): clock tick steps, fan, bunting sway, paper plane, plants, dust, crowd idle — numeric periods/easing/phase, subtlety budget, SFX sync hooks for sound layers. | background set, storyboard beats → ambient loop table, SFX ledger hooks, motion-QA evidence | motion design stage of every scene. **Not** for: hero action (character-rigging/movement-and-animation) | **mandatory** |
 | [`skills/faces-expressions/SKILL.md`](skills/faces-expressions/SKILL.md) | Faces & expressions / الوشوش (2026-12-19): black round-head face system + illustrated hero facial rig; HARD invariants — head-neck attachment zero gap, gaze saccade before head turn, blink 120-180ms every 2-4s, body-first emotion; expression sheet gate. | cast identity, emotion arc per line → expression sheet, neck crops, gaze/blink test clip | character design + every acting beat. **Not** for: body rig (character-rigging) | **mandatory** |
+| [`skills/hollywood-camera-movement/SKILL.md`](skills/hollywood-camera-movement/SKILL.md) | Hollywood camera movement: framing law, numeric move catalogue, genre recipes (epic/romantic/all), fake-3D parallax local render, camera choreography + QC. From 100 cinematography sources. | shot list beats, declared camera lane (locked vs hollywood) → camera block per shot (size/angle/lens/move/duration/easing/hold), move tournament, demo/QC | every cartoon film by default at plan/render/edit (owner order 2026-12-21). **Not** for: story, look, character motion, or cut points | **mandatory** |
 
 ## 4. The build
 
@@ -240,6 +241,9 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | `docs/PRE_PUBLISH_CHECKLIST.md` | workflows/studio-pipeline/GATES.md | GATES.md owns what runs in the pipeline (G0-G8); this checklist owns what must be true before an upload | the pipeline gates end at the verdict. The upload has its own failures: wrong channel, duplicate, missing disclosure, a file that will not attach. |
 | `docs/VIDEO_BRIEF.md` | build/plans/<film>.plan.json | the plan is the machine-readable record build/plan.py writes and gate.py reads; the brief is the human page beside it | two writers on one artifact is the expensive mistake. The brief never becomes an input to the gate. |
 | `docs/CALIBRATION_LOG.md` | skills/virality-score-gate/SKILL.md | the skill says what the score means; the log is where it gets graded | a score with no recorded outcome is an opinion with decimals. |
+| `skills/hollywood-camera-movement/SKILL.md` | skills/cinematography/SKILL.md | cinematography chooses shot layers; hollywood-camera-movement quantifies move speed/scale/easing and genre recipes | choice vs numeric execution |
+| `skills/hollywood-camera-movement/SKILL.md` | skills/camera-angles/SKILL.md | camera-angles measures static angle; hollywood-camera-movement owns movement over time | still contract vs motion |
+| `skills/hollywood-camera-movement/SKILL.md` | skills/notanextra-whatif-story-engine/SKILL.md | what-if locked lane keeps locked>=80%; hollywood lane moves by declared budget | lane declaration prevents grammar conflict |
 
 ## Known gaps
 

@@ -2681,6 +2681,41 @@
      "why_ar": "سكور بدون نتيجة مسجلة رأي بأرقام عشرية."
     }
    ]
+  },
+  {
+   "id": "hollywood-camera-movement",
+   "stage": "motion",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/hollywood-camera-movement/SKILL.md",
+   "en": {
+    "what": "Hollywood camera movement: framing law, numeric move catalogue, genre recipes (epic/romantic/all), fake-3D parallax local render, camera choreography + QC. From 100 cinematography sources.",
+    "inputs": "shot list beats, declared camera lane (locked vs hollywood)",
+    "outputs": "camera block per shot (size/angle/lens/move/duration/easing/hold), move tournament, demo/QC",
+    "when": "every cartoon film by default at plan/render/edit (owner order 2026-12-21)",
+    "not": "story, look, character motion, or cut points"
+   },
+   "ar": {
+    "what": "تحريك الكاميرا زي هوليوود 3D: كادر وعدسات وحركات مرقمة ووصفات لكل نوع (ملحمي/رومانسي/الكل) وبارالاكس محلي، من أفضل 100 مصدر تصوير.",
+    "when": "كل فيلم كارتون افتراضيًا في الخطة والرندر والمونتاج"
+   },
+   "overlaps": [
+    {
+     "with": "skills/cinematography/SKILL.md",
+     "winner": "cinematography chooses shot layers; hollywood-camera-movement quantifies move speed/scale/easing and genre recipes",
+     "why": "choice vs numeric execution"
+    },
+    {
+     "with": "skills/camera-angles/SKILL.md",
+     "winner": "camera-angles measures static angle; hollywood-camera-movement owns movement over time",
+     "why": "still contract vs motion"
+    },
+    {
+     "with": "skills/notanextra-whatif-story-engine/SKILL.md",
+     "winner": "what-if locked lane keeps locked>=80%; hollywood lane moves by declared budget",
+     "why": "lane declaration prevents grammar conflict"
+    }
+   ]
   }
  ],
  "gaps": [
