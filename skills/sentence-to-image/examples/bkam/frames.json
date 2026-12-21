@@ -1,0 +1,828 @@
+{
+ "film": "bkam",
+ "language": "ar",
+ "audio": {
+  "file": "speech-20261221-134534.wav",
+  "duration_s": 40.6
+ },
+ "character": {
+  "name": "Lamis",
+  "reference_images": [
+   "closa-shorts-line/assets/f2b-1-mall.png",
+   "closa-shorts-line/assets/f2b-6-roof.png"
+  ],
+  "wardrobe_look": 1,
+  "face_lock": "dark brown hair in a loose updo with face-framing strands, warm brown eyes, defined brows, small gold hoops",
+  "modesty_check": "on the generated image only: face, neck, hands and forearms; long sleeves, high neckline, nothing tight or sheer"
+ },
+ "channel": {
+  "name": "Closa",
+  "canvas": [
+   1080,
+   1920
+  ],
+  "fps": 30,
+  "palette": "warm showroom gold on deep charcoal",
+  "caption_band": [
+   1240,
+   1460
+  ],
+  "safe_zones": "faces and props stay out of the top 12% and the bottom 24%"
+ },
+ "sentences": [
+  {
+   "i": 1,
+   "text": "العميل سأل بكام؟ والخوف من إنك تخسره خلاك ترد بالسعر. متجاوبش.",
+   "start": 0.3,
+   "end": 6.34
+  },
+  {
+   "i": 2,
+   "text": "مش هزار. السؤال ده معناه إنه لسه مش شايف الفرق.",
+   "start": 6.64,
+   "end": 10.92
+  },
+  {
+   "i": 3,
+   "text": "لما ترد بالسعر بدري، انت حوّلت البيع لمقارنة أرقام.",
+   "start": 11.22,
+   "end": 15.86
+  },
+  {
+   "i": 4,
+   "text": "وساعتها أرخص واحد يكسب، مهما كنت شاطر.",
+   "start": 16.16,
+   "end": 20.28
+  },
+  {
+   "i": 5,
+   "text": "اللي بيعمله البايع الشاطر إنه بيجاوب بسؤال.",
+   "start": 20.58,
+   "end": 24.74
+  },
+  {
+   "i": 6,
+   "text": "بكام؟ — قبل ما نتكلم في السعر، إيه اللي خلاك تدور علينا؟",
+   "start": 25.04,
+   "end": 29.84
+  },
+  {
+   "i": 7,
+   "text": "الرد ده بيفتحلك المشكلة الحقيقية، واللي بيدفع فيها.",
+   "start": 30.14,
+   "end": 34.58
+  },
+  {
+   "i": 8,
+   "text": "العميل مش بيشتري سعر. العميل بيشتري الفرق اللي هيحسه.",
+   "start": 34.88,
+   "end": 39.8
+  }
+ ],
+ "frames": [
+  {
+   "id": "s01a",
+   "sentence_index": 1,
+   "hinge": "before «الخوف»",
+   "duration_s": 3.02,
+   "why": "the question arrives before she has decided anything",
+   "load_bearing": "object",
+   "two_shot": true,
+   "screen_side": "Lamis screen-left, customer screen-right",
+   "shot": {
+    "size": "MCU",
+    "angle": "over his right shoulder",
+    "lens_mm": 35,
+    "height": "her eye row",
+    "reason": "the viewer must see the price land on her, so the camera stands where he stands"
+   },
+   "action": "a man's hand slides a blank cream card across the counter to her; her right hand comes down to meet it",
+   "pose": "standing behind the counter, weight settling back onto the rear foot, right hand reaching down to the card",
+   "face": "brows lifting, lips parting a little, eyes steady on the card",
+   "gaze": {
+    "target": "the card on the counter",
+    "direction": "down-right"
+   },
+   "object": {
+    "name": "blank cream price card on the counter",
+    "hand": "his, then hers",
+    "position": "lower third, just right of centre",
+    "state": "sliding to a stop under her fingers"
+   },
+   "set": "jewellery showroom: polished counter in the lower third, deep charcoal wall behind, soft bokeh of lit glass display cases, warm gold rim light from the left",
+   "composition": {
+    "subject_box": [
+     0.2,
+     0.16,
+     0.52,
+     0.52
+    ],
+    "negative_space": "upper left and the caption band, kept clear",
+    "safe_zone_check": "face between 18% and 40% of frame height"
+   },
+   "motion": {
+    "camera": "push_in 1.00 -> 1.05",
+    "body": "one breath, one blink"
+   },
+   "transition": "cut",
+   "caption": {
+    "text": "سأل بكام؟",
+    "in": 0.3,
+    "out": 3.32
+   },
+   "mute_read": "he has just put a price in front of her",
+   "file": "s01a_price_lands.png",
+   "sentence": "العميل سأل بكام؟ والخوف من إنك تخسره خلاك ترد بالسعر. متجاوبش.",
+   "order": 1,
+   "duration_frames": 91,
+   "prompt": "SHOT: MCU, over his right shoulder, 35mm, camera at her eye row\nSUBJECT: the same woman as the reference image - dark brown hair in a loose updo with face-framing strands, warm brown eyes, defined brows, small gold hoops. Keep her face and her outfit exactly as in the reference; change only pose, expression, gaze, hands and background.\nWARDROBE: white poplin shirt buttoned to the neck with the sleeves rolled to the forearm, black tailored high-waisted trousers, small gold hoops\nACTION: a man's hand slides a blank cream card across the counter to her; her right hand comes down to meet it\nFACE: brows lifting, lips parting a little, eyes steady on the card\nGAZE: the card on the counter (down-right)\nOBJECT: blank cream price card on the counter - hand: his, then hers - at lower third, just right of centre - sliding to a stop under her fingers\nSET: jewellery showroom: polished counter in the lower third, deep charcoal wall behind, soft bokeh of lit glass display cases, warm gold rim light from the left\nCOMPOSITION: subject at x 0.20-0.72, y 0.16-0.68 of a 9:16 frame; upper left and the caption band, kept clear; caption band y 1240-1460 empty\nSTYLE: editorial commercial still, 50mm-equivalent, shallow depth of field, warm showroom gold against deep charcoal, natural skin texture, fine film grain, no plastic skin\nNEGATIVE: no text, no letters, no numbers, no watermark, no logo, no extra fingers, no face change, no different outfit, no open neckline, no short sleeves, no bare shoulders, no second woman, no cartoon, no illustration",
+   "mute_test": {
+    "reader": "sentence-to-image author, caption-blind description written before re-reading the sentence",
+    "independent": false,
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": "s01b",
+   "sentence_index": 1,
+   "hinge": "after «بكام؟»",
+   "duration_s": 3.02,
+   "why": "the fear that produces the wrong answer, before the answer",
+   "load_bearing": "object",
+   "two_shot": false,
+   "screen_side": "Lamis screen-left",
+   "shot": {
+    "size": "CU",
+    "angle": "eye level",
+    "lens_mm": 85,
+    "height": "her eye row",
+    "reason": "a decision is happening inside her; the face must fill the frame"
+   },
+   "action": "she grips the card at chest height, knuckles whitening, and looks down at it",
+   "pose": "shoulders drawn in, elbows tight to the ribs, the card held flat against her chest",
+   "face": "brows pinched and pulled together, lids lowered, lips parted but not speaking, jaw tight",
+   "gaze": {
+    "target": "the card in her own hand",
+    "direction": "down-left"
+   },
+   "object": {
+    "name": "the price card gripped in her hand",
+    "hand": "right",
+    "position": "chest height, screen-left of centre",
+    "state": "edge bent by the grip, knuckles pale"
+   },
+   "set": "jewellery showroom: polished counter in the lower third, deep charcoal wall behind, soft bokeh of lit glass display cases, warm gold rim light from the left, the customer's shoulder a dark mass at frame-right",
+   "composition": {
+    "subject_box": [
+     0.18,
+     0.1,
+     0.6,
+     0.62
+    ],
+    "negative_space": "upper right, kept clear for the caption",
+    "safe_zone_check": "face between 14% and 52% of frame height"
+   },
+   "motion": {
+    "camera": "push_in 1.00 -> 1.07",
+    "body": "one breath, one blink, the grip tightening"
+   },
+   "transition": "cut",
+   "caption": {
+    "text": "الخوف من إنك تخسره",
+    "in": 3.32,
+    "out": 6.34
+   },
+   "mute_read": "she is afraid of the price she is holding",
+   "file": "s01b_fear_grip.png",
+   "sentence": "العميل سأل بكام؟ والخوف من إنك تخسره خلاك ترد بالسعر. متجاوبش.",
+   "order": 2,
+   "duration_frames": 91,
+   "prompt": "SHOT: CU, eye level, 85mm, camera at her eye row\nSUBJECT: the same woman as the reference image - dark brown hair in a loose updo with face-framing strands, warm brown eyes, defined brows, small gold hoops. Keep her face and her outfit exactly as in the reference; change only pose, expression, gaze, hands and background.\nWARDROBE: white poplin shirt buttoned to the neck with the sleeves rolled to the forearm, black tailored high-waisted trousers, small gold hoops\nACTION: she grips the card at chest height, knuckles whitening, and looks down at it\nFACE: brows pinched and pulled together, lids lowered, lips parted but not speaking, jaw tight\nGAZE: the card in her own hand (down-left)\nOBJECT: the price card gripped in her hand - hand: right - at chest height, screen-left of centre - edge bent by the grip, knuckles pale\nSET: jewellery showroom: polished counter in the lower third, deep charcoal wall behind, soft bokeh of lit glass display cases, warm gold rim light from the left, the customer's shoulder a dark mass at frame-right\nCOMPOSITION: subject at x 0.18-0.78, y 0.10-0.72 of a 9:16 frame; upper right, kept clear for the caption; caption band y 1240-1460 empty\nSTYLE: editorial commercial still, 50mm-equivalent, shallow depth of field, warm showroom gold against deep charcoal, natural skin texture, fine film grain, no plastic skin\nNEGATIVE: no text, no letters, no numbers, no watermark, no logo, no extra fingers, no face change, no different outfit, no open neckline, no short sleeves, no bare shoulders, no second woman, no cartoon, no illustration",
+   "mute_test": {
+    "reader": "sentence-to-image author, caption-blind description written before re-reading the sentence",
+    "independent": false,
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": "s02",
+   "sentence_index": 2,
+   "hinge": "whole sentence",
+   "duration_s": 4.28,
+   "why": "he is asking for a price because he cannot see a difference",
+   "load_bearing": "object",
+   "two_shot": true,
+   "screen_side": "Lamis screen-left, customer screen-right",
+   "shot": {
+    "size": "MS",
+    "angle": "eye level",
+    "lens_mm": 50,
+    "height": "her chest",
+    "reason": "two things must be seen side by side for the point to land"
+   },
+   "action": "she leans in and lays her open left palm above two identical cream boxes standing side by side on the counter",
+   "pose": "leaning in over the counter, left palm open above the boxes, right hand holding the card face-down at her hip",
+   "face": "one brow raised, one corner of the mouth flat, eyes on him",
+   "gaze": {
+    "target": "his eyes",
+    "direction": "up-right"
+   },
+   "object": {
+    "name": "two identical cream boxes side by side",
+    "hand": "left, palm open above them",
+    "position": "lower centre of frame",
+    "state": "identical, untouched, lid seams lined up"
+   },
+   "set": "jewellery showroom: polished counter in the lower third, deep charcoal wall behind, soft bokeh of lit glass display cases, warm gold rim light from the left",
+   "composition": {
+    "subject_box": [
+     0.24,
+     0.2,
+     0.56,
+     0.48
+    ],
+    "negative_space": "top third for the caption",
+    "safe_zone_check": "both boxes inside the lower 55%, faces above 18%"
+   },
+   "motion": {
+    "camera": "pull_back 1.06 -> 1.00",
+    "body": "one breath, a small nod"
+   },
+   "transition": "cut",
+   "caption": {
+    "text": "لسه مش شايف الفرق",
+    "in": 6.64,
+    "out": 10.92
+   },
+   "mute_read": "he is looking at two things that are the same and asking about one of them",
+   "file": "s02_no_difference.png",
+   "sentence": "مش هزار. السؤال ده معناه إنه لسه مش شايف الفرق.",
+   "order": 3,
+   "duration_frames": 128,
+   "prompt": "SHOT: MS, eye level, 50mm, camera at her chest\nSUBJECT: the same woman as the reference image - dark brown hair in a loose updo with face-framing strands, warm brown eyes, defined brows, small gold hoops. Keep her face and her outfit exactly as in the reference; change only pose, expression, gaze, hands and background.\nWARDROBE: white poplin shirt buttoned to the neck with the sleeves rolled to the forearm, black tailored high-waisted trousers, small gold hoops\nACTION: she leans in and lays her open left palm above two identical cream boxes standing side by side on the counter\nFACE: one brow raised, one corner of the mouth flat, eyes on him\nGAZE: his eyes (up-right)\nOBJECT: two identical cream boxes side by side - hand: left, palm open above them - at lower centre of frame - identical, untouched, lid seams lined up\nSET: jewellery showroom: polished counter in the lower third, deep charcoal wall behind, soft bokeh of lit glass display cases, warm gold rim light from the left\nCOMPOSITION: subject at x 0.24-0.80, y 0.20-0.68 of a 9:16 frame; top third for the caption; caption band y 1240-1460 empty\nSTYLE: editorial commercial still, 50mm-equivalent, shallow depth of field, warm showroom gold against deep charcoal, natural skin texture, fine film grain, no plastic skin\nNEGATIVE: no text, no letters, no numbers, no watermark, no logo, no extra fingers, no face change, no different outfit, no open neckline, no short sleeves, no bare shoulders, no second woman, no cartoon, no illustration",
+   "mute_test": {
+    "reader": "sentence-to-image author, caption-blind description written before re-reading the sentence",
+    "independent": false,
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": "s03a",
+   "sentence_index": 3,
+   "hinge": "after «بدري»",
+   "duration_s": 2.32,
+   "why": "the price is handed over before anything else is said",
+   "load_bearing": "object",
+   "two_shot": false,
+   "screen_side": "no faces, counter only",
+   "shot": {
+    "size": "INSERT",
+    "angle": "high angle 40 degrees",
+    "lens_mm": 50,
+    "height": "counter level",
+    "reason": "the hand-off is the whole beat; a face would dilute it"
+   },
+   "action": "her right hand pushes the card across the counter; his fingers close on the far edge",
+   "pose": "not in frame - only her forearm and hand",
+   "face": "not in frame",
+   "gaze": {
+    "target": "not in frame",
+    "direction": "not in frame"
+   },
+   "object": {
+    "name": "the price card sliding across the counter",
+    "hand": "right, pushing",
+    "position": "diagonal across the lower half",
+    "state": "moving, caught mid-slide"
+   },
+   "set": "jewellery showroom counter from above: pale polished stone surface filling the frame, warm gold reflections, a dark blurred floor at the top edge",
+   "composition": {
+    "subject_box": [
+     0.3,
+     0.45,
+     0.42,
+     0.3
+    ],
+    "negative_space": "upper third clear",
+    "safe_zone_check": "hand and card inside the middle band, clear of the bottom 24%"
+   },
+   "motion": {
+    "camera": "truck right 1.00 -> 1.04",
+    "body": "the card travelling, the fingers closing"
+   },
+   "transition": "cut",
+   "caption": {
+    "text": "ردّيت بالسعر بدري؟",
+    "in": 11.22,
+    "out": 13.54
+   },
+   "mute_read": "she is handing the price over before anything else",
+   "file": "s03a_price_handed.png",
+   "sentence": "لما ترد بالسعر بدري، انت حوّلت البيع لمقارنة أرقام.",
+   "order": 4,
+   "duration_frames": 70,
+   "prompt": "SHOT: INSERT, high angle 40 degrees, 50mm, camera at counter level\nSUBJECT: the same woman as the reference image - dark brown hair in a loose updo with face-framing strands, warm brown eyes, defined brows, small gold hoops. Keep her face and her outfit exactly as in the reference; change only pose, expression, gaze, hands and background.\nWARDROBE: white poplin shirt buttoned to the neck with the sleeves rolled to the forearm, black tailored high-waisted trousers, small gold hoops\nACTION: her right hand pushes the card across the counter; his fingers close on the far edge\nFACE: not in frame\nGAZE: not in frame (not in frame)\nOBJECT: the price card sliding across the counter - hand: right, pushing - at diagonal across the lower half - moving, caught mid-slide\nSET: jewellery showroom counter from above: pale polished stone surface filling the frame, warm gold reflections, a dark blurred floor at the top edge\nCOMPOSITION: subject at x 0.30-0.72, y 0.45-0.75 of a 9:16 frame; upper third clear; caption band y 1240-1460 empty\nSTYLE: editorial commercial still, 50mm-equivalent, shallow depth of field, warm showroom gold against deep charcoal, natural skin texture, fine film grain, no plastic skin\nNEGATIVE: no text, no letters, no numbers, no watermark, no logo, no extra fingers, no face change, no different outfit, no open neckline, no short sleeves, no bare shoulders, no second woman, no cartoon, no illustration",
+   "mute_test": {
+    "reader": "sentence-to-image author, caption-blind description written before re-reading the sentence",
+    "independent": false,
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": "s03b",
+   "sentence_index": 3,
+   "hinge": "whole sentence, second half",
+   "duration_s": 2.32,
+   "why": "the sale has become a line of numbers",
+   "load_bearing": "object",
+   "two_shot": false,
+   "screen_side": "Lamis screen-right",
+   "shot": {
+    "size": "WS",
+    "angle": "high angle 30 degrees",
+    "lens_mm": 35,
+    "height": "above the counter",
+    "reason": "the comparison is a shape on a surface; it must be seen whole"
+   },
+   "action": "she pulls both hands back to her sides and stands straight; four blank cards lie in a row on the counter",
+   "pose": "standing straight, hands withdrawn to her sides, chin down",
+   "face": "lips pressed, eyes down",
+   "gaze": {
+    "target": "the row of cards",
+    "direction": "down-centre"
+   },
+   "object": {
+    "name": "four blank cards in a row",
+    "hand": "none, laid out",
+    "position": "lower third, evenly spaced",
+    "state": "hers at the near end, three others beyond it"
+   },
+   "set": "jewellery showroom counter from above: pale polished stone surface filling the frame, warm gold reflections, a dark blurred floor at the top edge",
+   "composition": {
+    "subject_box": [
+     0.1,
+     0.3,
+     0.8,
+     0.4
+    ],
+    "negative_space": "upper third for the caption",
+    "safe_zone_check": "row inside the lower half, clear of the caption band"
+   },
+   "motion": {
+    "camera": "pull_back 1.05 -> 1.00",
+    "body": "her shoulders dropping"
+   },
+   "transition": "cut",
+   "caption": {
+    "text": "البيع بقى مقارنة أرقام",
+    "in": 13.54,
+    "out": 15.86
+   },
+   "mute_read": "her price is now one of four prices in a row",
+   "file": "s03b_row_of_prices.png",
+   "sentence": "لما ترد بالسعر بدري، انت حوّلت البيع لمقارنة أرقام.",
+   "order": 5,
+   "duration_frames": 70,
+   "prompt": "SHOT: WS, high angle 30 degrees, 35mm, camera at above the counter\nSUBJECT: the same woman as the reference image - dark brown hair in a loose updo with face-framing strands, warm brown eyes, defined brows, small gold hoops. Keep her face and her outfit exactly as in the reference; change only pose, expression, gaze, hands and background.\nWARDROBE: white poplin shirt buttoned to the neck with the sleeves rolled to the forearm, black tailored high-waisted trousers, small gold hoops\nACTION: she pulls both hands back to her sides and stands straight; four blank cards lie in a row on the counter\nFACE: lips pressed, eyes down\nGAZE: the row of cards (down-centre)\nOBJECT: four blank cards in a row - hand: none, laid out - at lower third, evenly spaced - hers at the near end, three others beyond it\nSET: jewellery showroom counter from above: pale polished stone surface filling the frame, warm gold reflections, a dark blurred floor at the top edge\nCOMPOSITION: subject at x 0.10-0.90, y 0.30-0.70 of a 9:16 frame; upper third for the caption; caption band y 1240-1460 empty\nSTYLE: editorial commercial still, 50mm-equivalent, shallow depth of field, warm showroom gold against deep charcoal, natural skin texture, fine film grain, no plastic skin\nNEGATIVE: no text, no letters, no numbers, no watermark, no logo, no extra fingers, no face change, no different outfit, no open neckline, no short sleeves, no bare shoulders, no second woman, no cartoon, no illustration",
+   "mute_test": {
+    "reader": "sentence-to-image author, caption-blind description written before re-reading the sentence",
+    "independent": false,
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": "s04",
+   "sentence_index": 4,
+   "hinge": "whole sentence",
+   "duration_s": 4.12,
+   "why": "the cheapest wins, and she has just entered that race",
+   "load_bearing": "object",
+   "two_shot": false,
+   "screen_side": "Lamis screen-left",
+   "shot": {
+    "size": "MCU",
+    "angle": "low angle from counter level",
+    "lens_mm": 50,
+    "height": "counter level",
+    "reason": "looking up at her makes the loss land on her face"
+   },
+   "action": "his index finger pushes one card forward; the other three slide aside; her hand is still open in the air",
+   "pose": "her hand open in the air, fingers spread, as if releasing; weight back",
+   "face": "jaw tight, eyes narrowed down",
+   "gaze": {
+    "target": "the card his finger is pushing forward",
+    "direction": "down-right"
+   },
+   "object": {
+    "name": "one card pushed forward by his finger",
+    "hand": "his index finger",
+    "position": "lower right of centre",
+    "state": "the other three fanned aside"
+   },
+   "set": "jewellery showroom counter from above: pale polished stone surface filling the frame, warm gold reflections, a dark blurred floor at the top edge",
+   "composition": {
+    "subject_box": [
+     0.26,
+     0.34,
+     0.52,
+     0.44
+    ],
+    "negative_space": "top third for the caption",
+    "safe_zone_check": "hand and face clear of the bottom 24%"
+   },
+   "motion": {
+    "camera": "push_in 1.00 -> 1.06",
+    "body": "her fingers closing slowly"
+   },
+   "transition": "cut",
+   "caption": {
+    "text": "وأرخص واحد بيكسب",
+    "in": 16.16,
+    "out": 20.28
+   },
+   "mute_read": "one card has been chosen out of the row, and it is not the one she wants",
+   "file": "s04_cheapest_wins.png",
+   "sentence": "وساعتها أرخص واحد يكسب، مهما كنت شاطر.",
+   "order": 6,
+   "duration_frames": 124,
+   "prompt": "SHOT: MCU, low angle from counter level, 50mm, camera at counter level\nSUBJECT: the same woman as the reference image - dark brown hair in a loose updo with face-framing strands, warm brown eyes, defined brows, small gold hoops. Keep her face and her outfit exactly as in the reference; change only pose, expression, gaze, hands and background.\nWARDROBE: white poplin shirt buttoned to the neck with the sleeves rolled to the forearm, black tailored high-waisted trousers, small gold hoops\nACTION: his index finger pushes one card forward; the other three slide aside; her hand is still open in the air\nFACE: jaw tight, eyes narrowed down\nGAZE: the card his finger is pushing forward (down-right)\nOBJECT: one card pushed forward by his finger - hand: his index finger - at lower right of centre - the other three fanned aside\nSET: jewellery showroom counter from above: pale polished stone surface filling the frame, warm gold reflections, a dark blurred floor at the top edge\nCOMPOSITION: subject at x 0.26-0.78, y 0.34-0.78 of a 9:16 frame; top third for the caption; caption band y 1240-1460 empty\nSTYLE: editorial commercial still, 50mm-equivalent, shallow depth of field, warm showroom gold against deep charcoal, natural skin texture, fine film grain, no plastic skin\nNEGATIVE: no text, no letters, no numbers, no watermark, no logo, no extra fingers, no face change, no different outfit, no open neckline, no short sleeves, no bare shoulders, no second woman, no cartoon, no illustration",
+   "mute_test": {
+    "reader": "sentence-to-image author, caption-blind description written before re-reading the sentence",
+    "independent": false,
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": "s05",
+   "sentence_index": 5,
+   "hinge": "whole sentence",
+   "duration_s": 4.16,
+   "why": "the good seller answers the price question with a question",
+   "load_bearing": "pose",
+   "two_shot": true,
+   "screen_side": "Lamis screen-left, customer screen-right",
+   "shot": {
+    "size": "MS",
+    "angle": "eye level",
+    "lens_mm": 50,
+    "height": "her eye row",
+    "reason": "the reversal is in her posture, and the posture needs room"
+   },
+   "action": "she leans back, plants her weight on the rear foot and raises her right index finger at chest height",
+   "pose": "weight on the rear foot, spine straight, chin slightly up, right index finger raised, left hand open at her side",
+   "face": "brows level, a small closed-mouth smile, eyes steady",
+   "gaze": {
+    "target": "his eyes",
+    "direction": "up-right"
+   },
+   "object": {
+    "name": "her raised index finger",
+    "hand": "right",
+    "position": "chest height, centre of frame",
+    "state": "held still, pointing up"
+   },
+   "set": "jewellery showroom: polished counter in the lower third, deep charcoal wall behind, soft bokeh of lit glass display cases, warm gold rim light from the left, his hand frozen on the card in the near foreground, out of focus",
+   "composition": {
+    "subject_box": [
+     0.3,
+     0.12,
+     0.5,
+     0.6
+    ],
+    "negative_space": "right third, his out-of-focus shoulder",
+    "safe_zone_check": "finger tip and face inside the middle 70%"
+   },
+   "motion": {
+    "camera": "push_in 1.00 -> 1.05",
+    "body": "one breath, the finger steady"
+   },
+   "transition": "cut",
+   "caption": {
+    "text": "البايع الشاطر بيجاوب بسؤال",
+    "in": 20.58,
+    "out": 24.74
+   },
+   "mute_read": "she has stopped the deal and is about to ask something",
+   "file": "s05_finger_raised.png",
+   "sentence": "اللي بيعمله البايع الشاطر إنه بيجاوب بسؤال.",
+   "order": 7,
+   "duration_frames": 125,
+   "prompt": "SHOT: MS, eye level, 50mm, camera at her eye row\nSUBJECT: the same woman as the reference image - dark brown hair in a loose updo with face-framing strands, warm brown eyes, defined brows, small gold hoops. Keep her face and her outfit exactly as in the reference; change only pose, expression, gaze, hands and background.\nWARDROBE: white poplin shirt buttoned to the neck with the sleeves rolled to the forearm, black tailored high-waisted trousers, small gold hoops\nACTION: she leans back, plants her weight on the rear foot and raises her right index finger at chest height\nFACE: brows level, a small closed-mouth smile, eyes steady\nGAZE: his eyes (up-right)\nOBJECT: her raised index finger - hand: right - at chest height, centre of frame - held still, pointing up\nSET: jewellery showroom: polished counter in the lower third, deep charcoal wall behind, soft bokeh of lit glass display cases, warm gold rim light from the left, his hand frozen on the card in the near foreground, out of focus\nCOMPOSITION: subject at x 0.30-0.80, y 0.12-0.72 of a 9:16 frame; right third, his out-of-focus shoulder; caption band y 1240-1460 empty\nSTYLE: editorial commercial still, 50mm-equivalent, shallow depth of field, warm showroom gold against deep charcoal, natural skin texture, fine film grain, no plastic skin\nNEGATIVE: no text, no letters, no numbers, no watermark, no logo, no extra fingers, no face change, no different outfit, no open neckline, no short sleeves, no bare shoulders, no second woman, no cartoon, no illustration",
+   "mute_test": {
+    "reader": "sentence-to-image author, caption-blind description written before re-reading the sentence",
+    "independent": false,
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": "s06a",
+   "sentence_index": 6,
+   "hinge": "after «بكام؟»",
+   "duration_s": 2.4,
+   "why": "the price question is repeated and physically stopped",
+   "load_bearing": "object",
+   "two_shot": true,
+   "screen_side": "Lamis screen-left, customer screen-right",
+   "shot": {
+    "size": "MCU",
+    "angle": "over her left shoulder",
+    "lens_mm": 35,
+    "height": "her shoulder",
+    "reason": "the viewer must be on her side when her hand stops him"
+   },
+   "action": "he lifts the card again; her flat palm comes into frame and stops in front of it",
+   "pose": "her arm extended across the frame, palm flat and vertical",
+   "face": "only the edge of her profile at frame-left",
+   "gaze": {
+    "target": "the palm she has raised",
+    "direction": "off-frame right"
+   },
+   "object": {
+    "name": "her flat palm in front of the raised card",
+    "hand": "right",
+    "position": "centre of frame, between them",
+    "state": "palm out, fingers together"
+   },
+   "set": "jewellery showroom: polished counter in the lower third, deep charcoal wall behind, soft bokeh of lit glass display cases, warm gold rim light from the left",
+   "composition": {
+    "subject_box": [
+     0.34,
+     0.28,
+     0.46,
+     0.4
+    ],
+    "negative_space": "top third for the caption",
+    "safe_zone_check": "palm and card inside the middle band"
+   },
+   "motion": {
+    "camera": "push_in 1.00 -> 1.06",
+    "body": "his hand stopping"
+   },
+   "transition": "cut",
+   "caption": {
+    "text": "بكام؟",
+    "in": 25.04,
+    "out": 27.44
+   },
+   "mute_read": "she is stopping the price question with her hand",
+   "file": "s06a_palm_stop.png",
+   "sentence": "بكام؟ — قبل ما نتكلم في السعر، إيه اللي خلاك تدور علينا؟",
+   "order": 8,
+   "duration_frames": 72,
+   "prompt": "SHOT: MCU, over her left shoulder, 35mm, camera at her shoulder\nSUBJECT: the same woman as the reference image - dark brown hair in a loose updo with face-framing strands, warm brown eyes, defined brows, small gold hoops. Keep her face and her outfit exactly as in the reference; change only pose, expression, gaze, hands and background.\nWARDROBE: white poplin shirt buttoned to the neck with the sleeves rolled to the forearm, black tailored high-waisted trousers, small gold hoops\nACTION: he lifts the card again; her flat palm comes into frame and stops in front of it\nFACE: only the edge of her profile at frame-left\nGAZE: the palm she has raised (off-frame right)\nOBJECT: her flat palm in front of the raised card - hand: right - at centre of frame, between them - palm out, fingers together\nSET: jewellery showroom: polished counter in the lower third, deep charcoal wall behind, soft bokeh of lit glass display cases, warm gold rim light from the left\nCOMPOSITION: subject at x 0.34-0.80, y 0.28-0.68 of a 9:16 frame; top third for the caption; caption band y 1240-1460 empty\nSTYLE: editorial commercial still, 50mm-equivalent, shallow depth of field, warm showroom gold against deep charcoal, natural skin texture, fine film grain, no plastic skin\nNEGATIVE: no text, no letters, no numbers, no watermark, no logo, no extra fingers, no face change, no different outfit, no open neckline, no short sleeves, no bare shoulders, no second woman, no cartoon, no illustration",
+   "mute_test": {
+    "reader": "sentence-to-image author, caption-blind description written before re-reading the sentence",
+    "independent": false,
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": "s06b",
+   "sentence_index": 6,
+   "hinge": "second half: the counter-question",
+   "duration_s": 2.4,
+   "why": "the question she asks instead of the price",
+   "load_bearing": "gaze",
+   "two_shot": true,
+   "screen_side": "Lamis screen-left, customer screen-right",
+   "shot": {
+    "size": "CU",
+    "angle": "profile",
+    "lens_mm": 85,
+    "height": "her eye row",
+    "reason": "the turn happens in her eyes, across the axis to him"
+   },
+   "action": "she holds the palm out and turns her eyes fully onto his",
+   "pose": "palm still out at chest height, head tilted eight degrees",
+   "face": "brows slightly up, eyes steady, mouth closed",
+   "gaze": {
+    "target": "his eyes",
+    "direction": "right, level"
+   },
+   "object": {
+    "name": "her open palm",
+    "hand": "right",
+    "position": "lower left of frame",
+    "state": "held out, still"
+   },
+   "set": "jewellery showroom: polished counter in the lower third, deep charcoal wall behind, soft bokeh of lit glass display cases, warm gold rim light from the left",
+   "composition": {
+    "subject_box": [
+     0.16,
+     0.14,
+     0.5,
+     0.58
+    ],
+    "negative_space": "right half where he stands, out of focus",
+    "safe_zone_check": "eye line at 28% of frame height"
+   },
+   "motion": {
+    "camera": "push_in 1.00 -> 1.05",
+    "body": "one blink"
+   },
+   "transition": "cut",
+   "caption": {
+    "text": "إيه اللي خلاك تدور علينا؟",
+    "in": 27.44,
+    "out": 29.84
+   },
+   "mute_read": "she is asking him something instead of answering",
+   "file": "s06b_counter_question.png",
+   "sentence": "بكام؟ — قبل ما نتكلم في السعر، إيه اللي خلاك تدور علينا؟",
+   "order": 9,
+   "duration_frames": 72,
+   "prompt": "SHOT: CU, profile, 85mm, camera at her eye row\nSUBJECT: the same woman as the reference image - dark brown hair in a loose updo with face-framing strands, warm brown eyes, defined brows, small gold hoops. Keep her face and her outfit exactly as in the reference; change only pose, expression, gaze, hands and background.\nWARDROBE: white poplin shirt buttoned to the neck with the sleeves rolled to the forearm, black tailored high-waisted trousers, small gold hoops\nACTION: she holds the palm out and turns her eyes fully onto his\nFACE: brows slightly up, eyes steady, mouth closed\nGAZE: his eyes (right, level)\nOBJECT: her open palm - hand: right - at lower left of frame - held out, still\nSET: jewellery showroom: polished counter in the lower third, deep charcoal wall behind, soft bokeh of lit glass display cases, warm gold rim light from the left\nCOMPOSITION: subject at x 0.16-0.66, y 0.14-0.72 of a 9:16 frame; right half where he stands, out of focus; caption band y 1240-1460 empty\nSTYLE: editorial commercial still, 50mm-equivalent, shallow depth of field, warm showroom gold against deep charcoal, natural skin texture, fine film grain, no plastic skin\nNEGATIVE: no text, no letters, no numbers, no watermark, no logo, no extra fingers, no face change, no different outfit, no open neckline, no short sleeves, no bare shoulders, no second woman, no cartoon, no illustration",
+   "mute_test": {
+    "reader": "sentence-to-image author, caption-blind description written before re-reading the sentence",
+    "independent": false,
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": "s07",
+   "sentence_index": 7,
+   "hinge": "whole sentence",
+   "duration_s": 4.44,
+   "why": "the real problem is opened on the counter, not argued",
+   "load_bearing": "object",
+   "two_shot": true,
+   "screen_side": "Lamis screen-left, customer screen-right",
+   "shot": {
+    "size": "MCU",
+    "angle": "high angle 45 degrees over her shoulder",
+    "lens_mm": 50,
+    "height": "her shoulder",
+    "reason": "the page must be read as the thing that matters now"
+   },
+   "action": "she opens a leather folder flat on the counter and lands her index finger on a sheet inside it",
+   "pose": "leaning over the counter, both hands on the folder, right index finger pressing the sheet",
+   "face": "soft, focused, lips slightly parted",
+   "gaze": {
+    "target": "the circled sheet",
+    "direction": "down-centre"
+   },
+   "object": {
+    "name": "an open folder with a single sheet inside, a hand-drawn circle on it",
+    "hand": "right index finger on the circle",
+    "position": "lower centre of frame",
+    "state": "opened flat, the circle at its centre"
+   },
+   "set": "jewellery showroom counter from above: pale polished stone surface filling the frame, warm gold reflections, a dark blurred floor at the top edge",
+   "composition": {
+    "subject_box": [
+     0.22,
+     0.36,
+     0.56,
+     0.4
+    ],
+    "negative_space": "top third for the caption",
+    "safe_zone_check": "folder inside the middle band, above the caption zone"
+   },
+   "motion": {
+    "camera": "push_in 1.00 -> 1.07",
+    "body": "her finger pressing once"
+   },
+   "transition": "cut",
+   "caption": {
+    "text": "الرد ده بيفتح المشكلة الحقيقية",
+    "in": 30.14,
+    "out": 34.58
+   },
+   "mute_read": "she has opened a page and is pointing at the thing that actually matters",
+   "file": "s07_real_problem.png",
+   "sentence": "الرد ده بيفتحلك المشكلة الحقيقية، واللي بيدفع فيها.",
+   "order": 10,
+   "duration_frames": 133,
+   "prompt": "SHOT: MCU, high angle 45 degrees over her shoulder, 50mm, camera at her shoulder\nSUBJECT: the same woman as the reference image - dark brown hair in a loose updo with face-framing strands, warm brown eyes, defined brows, small gold hoops. Keep her face and her outfit exactly as in the reference; change only pose, expression, gaze, hands and background.\nWARDROBE: white poplin shirt buttoned to the neck with the sleeves rolled to the forearm, black tailored high-waisted trousers, small gold hoops\nACTION: she opens a leather folder flat on the counter and lands her index finger on a sheet inside it\nFACE: soft, focused, lips slightly parted\nGAZE: the circled sheet (down-centre)\nOBJECT: an open folder with a single sheet inside, a hand-drawn circle on it - hand: right index finger on the circle - at lower centre of frame - opened flat, the circle at its centre\nSET: jewellery showroom counter from above: pale polished stone surface filling the frame, warm gold reflections, a dark blurred floor at the top edge\nCOMPOSITION: subject at x 0.22-0.78, y 0.36-0.76 of a 9:16 frame; top third for the caption; caption band y 1240-1460 empty\nSTYLE: editorial commercial still, 50mm-equivalent, shallow depth of field, warm showroom gold against deep charcoal, natural skin texture, fine film grain, no plastic skin\nNEGATIVE: no text, no letters, no numbers, no watermark, no logo, no extra fingers, no face change, no different outfit, no open neckline, no short sleeves, no bare shoulders, no second woman, no cartoon, no illustration",
+   "mute_test": {
+    "reader": "sentence-to-image author, caption-blind description written before re-reading the sentence",
+    "independent": false,
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": "s08a",
+   "sentence_index": 8,
+   "hinge": "after «سعر»",
+   "duration_s": 2.46,
+   "why": "the price is pushed out of the deal",
+   "load_bearing": "object",
+   "two_shot": false,
+   "screen_side": "no faces, counter only",
+   "shot": {
+    "size": "INSERT",
+    "angle": "counter level",
+    "lens_mm": 85,
+    "height": "counter level",
+    "reason": "a single object leaving the frame is the cleanest way to say 'not this'"
+   },
+   "action": "his hand sweeps the card off the counter edge; it falls out of frame",
+   "pose": "not in frame - a forearm and a flicking wrist",
+   "face": "not in frame",
+   "gaze": {
+    "target": "not in frame",
+    "direction": "not in frame"
+   },
+   "object": {
+    "name": "the price card sliding off the counter edge",
+    "hand": "his, sweeping",
+    "position": "lower right, half out of frame",
+    "state": "moving, slight motion blur"
+   },
+   "set": "jewellery showroom counter from above: pale polished stone surface filling the frame, warm gold reflections, a dark blurred floor at the top edge",
+   "composition": {
+    "subject_box": [
+     0.36,
+     0.52,
+     0.4,
+     0.26
+    ],
+    "negative_space": "upper two thirds clear",
+    "safe_zone_check": "card clear of the bottom 24% and of the caption band"
+   },
+   "motion": {
+    "camera": "truck right 1.00 -> 1.05",
+    "body": "the card leaving"
+   },
+   "transition": "cut",
+   "caption": {
+    "text": "العميل مش بيشتري سعر",
+    "in": 34.88,
+    "out": 37.34
+   },
+   "mute_read": "the price card is being pushed away",
+   "file": "s08a_price_away.png",
+   "sentence": "العميل مش بيشتري سعر. العميل بيشتري الفرق اللي هيحسه.",
+   "order": 11,
+   "duration_frames": 74,
+   "prompt": "SHOT: INSERT, counter level, 85mm, camera at counter level\nSUBJECT: the same woman as the reference image - dark brown hair in a loose updo with face-framing strands, warm brown eyes, defined brows, small gold hoops. Keep her face and her outfit exactly as in the reference; change only pose, expression, gaze, hands and background.\nWARDROBE: white poplin shirt buttoned to the neck with the sleeves rolled to the forearm, black tailored high-waisted trousers, small gold hoops\nACTION: his hand sweeps the card off the counter edge; it falls out of frame\nFACE: not in frame\nGAZE: not in frame (not in frame)\nOBJECT: the price card sliding off the counter edge - hand: his, sweeping - at lower right, half out of frame - moving, slight motion blur\nSET: jewellery showroom counter from above: pale polished stone surface filling the frame, warm gold reflections, a dark blurred floor at the top edge\nCOMPOSITION: subject at x 0.36-0.76, y 0.52-0.78 of a 9:16 frame; upper two thirds clear; caption band y 1240-1460 empty\nSTYLE: editorial commercial still, 50mm-equivalent, shallow depth of field, warm showroom gold against deep charcoal, natural skin texture, fine film grain, no plastic skin\nNEGATIVE: no text, no letters, no numbers, no watermark, no logo, no extra fingers, no face change, no different outfit, no open neckline, no short sleeves, no bare shoulders, no second woman, no cartoon, no illustration",
+   "mute_test": {
+    "reader": "sentence-to-image author, caption-blind description written before re-reading the sentence",
+    "independent": false,
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": "s08b",
+   "sentence_index": 8,
+   "hinge": "second half: what he does buy",
+   "duration_s": 2.46,
+   "why": "the customer buys the difference he can feel, and both hands are on it",
+   "load_bearing": "object",
+   "two_shot": true,
+   "screen_side": "Lamis screen-left, customer screen-right",
+   "shot": {
+    "size": "MCU",
+    "angle": "slight low angle",
+    "lens_mm": 50,
+    "height": "chest",
+    "reason": "two hands on one object is the image of agreement"
+   },
+   "action": "his hand and hers both hold the same cream box; her thumb turns it to show a detail",
+   "pose": "both leaning in over the counter, his hand and hers on the box, her thumb turning it",
+   "face": "both soft, small smiles, eyes down on the box",
+   "gaze": {
+    "target": "the box between their hands",
+    "direction": "down-centre"
+   },
+   "object": {
+    "name": "the product box held in both hands",
+    "hand": "his and hers together",
+    "position": "centre, chest height",
+    "state": "turning slowly, lid seam catching the light"
+   },
+   "set": "jewellery showroom: polished counter in the lower third, deep charcoal wall behind, soft bokeh of lit glass display cases, warm gold rim light from the left",
+   "composition": {
+    "subject_box": [
+     0.26,
+     0.22,
+     0.52,
+     0.5
+    ],
+    "negative_space": "upper third for the caption",
+    "safe_zone_check": "hands and faces inside the middle 70%"
+   },
+   "motion": {
+    "camera": "pull_back 1.05 -> 1.00",
+    "body": "the box turning a few degrees"
+   },
+   "transition": "cut",
+   "caption": {
+    "text": "بيشتري الفرق اللي هيحسه",
+    "in": 37.34,
+    "out": 39.8
+   },
+   "mute_read": "two people are holding the same object and looking at it together",
+   "file": "s08b_shared_box.png",
+   "sentence": "العميل مش بيشتري سعر. العميل بيشتري الفرق اللي هيحسه.",
+   "order": 12,
+   "duration_frames": 74,
+   "prompt": "SHOT: MCU, slight low angle, 50mm, camera at chest\nSUBJECT: the same woman as the reference image - dark brown hair in a loose updo with face-framing strands, warm brown eyes, defined brows, small gold hoops. Keep her face and her outfit exactly as in the reference; change only pose, expression, gaze, hands and background.\nWARDROBE: white poplin shirt buttoned to the neck with the sleeves rolled to the forearm, black tailored high-waisted trousers, small gold hoops\nACTION: his hand and hers both hold the same cream box; her thumb turns it to show a detail\nFACE: both soft, small smiles, eyes down on the box\nGAZE: the box between their hands (down-centre)\nOBJECT: the product box held in both hands - hand: his and hers together - at centre, chest height - turning slowly, lid seam catching the light\nSET: jewellery showroom: polished counter in the lower third, deep charcoal wall behind, soft bokeh of lit glass display cases, warm gold rim light from the left\nCOMPOSITION: subject at x 0.26-0.78, y 0.22-0.72 of a 9:16 frame; upper third for the caption; caption band y 1240-1460 empty\nSTYLE: editorial commercial still, 50mm-equivalent, shallow depth of field, warm showroom gold against deep charcoal, natural skin texture, fine film grain, no plastic skin\nNEGATIVE: no text, no letters, no numbers, no watermark, no logo, no extra fingers, no face change, no different outfit, no open neckline, no short sleeves, no bare shoulders, no second woman, no cartoon, no illustration",
+   "mute_test": {
+    "reader": "sentence-to-image author, caption-blind description written before re-reading the sentence",
+    "independent": false,
+    "verdict": "pass"
+   }
+  }
+ ]
+}

@@ -47,6 +47,7 @@ Thresholds are not copied here, because a copy drifts. The authority is `skills/
 | where the premise comes from | `skills/creative-script/SKILL.md` |
 | the subject, and the phrase the title leads with | `skills/search-demand/SKILL.md` |
 | the shot spec | `skills/scene-description/SKILL.md` |
+| the frame table (one frame per sentence) | `skills/sentence-to-image/SKILL.md`, `build/frames/<film>/frames.json` |
 | the frame, the cast, the set, the camera, the light | `skills/drawing-and-colour`, `character-design`, `production-design`, `cinematography`, `lighting`, `colour-and-grade` |
 | motion | `skills/movement-and-animation/SKILL.md` |
 | the code path | `skills/render-pipeline/SKILL.md`, `build/studio.py`, `build/cmplib.py` |

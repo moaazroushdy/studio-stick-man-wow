@@ -76,6 +76,20 @@
    ],
    "gate": "G2",
    "next": [
+    "S3.6"
+   ]
+  },
+  {
+   "id": "S3.6",
+   "name_en": "Sentence to frame table",
+   "name_ar": "الجملة تبقى كادر",
+   "owner": "director",
+   "artifacts": [
+    "build/frames/<film>/frames.json",
+    "build/frames/<film>/s01_....png"
+   ],
+   "gate": "GSI",
+   "next": [
     "S4"
    ]
   },
@@ -317,6 +331,14 @@
    "command": "python3 build/evaluate.py --film out/<film>.mp4 --source <source_id> --log out/<film>.labels.json --plan build/plans/<film>.plan.json --record out/records/<film>.json --deviations out/records/<film>.deviations.json",
    "pass": "exit 0: every axis inside its threshold or an accepted deviation; exit 1 names every unresolved miss",
    "catches": "the 2026-12-11 case: three films passed 31/31 and still looked worse than their sources, because nothing measured them against the film they copied and nothing forced a miss to be written down"
+  },
+  {
+   "id": "GSI",
+   "name_en": "Frame table",
+   "measure": "one frame per sentence, split at the hinge when the sentence runs past 4.5 s; every frame carries pose, face, gaze, object and camera, and reads its sentence with the caption covered",
+   "command": "python3 skills/sentence-to-image/scripts/check_frames.py build/frames/<film>/frames.json --render",
+   "pass": "exit 0: complete, budgeted, timed, continuous, and every mute read recorded by an independent reader",
+   "catches": "a caption sitting over a picture that says something else, and a sentence that got one slow frame"
   }
  ],
  "bounded_hill_climbing": {

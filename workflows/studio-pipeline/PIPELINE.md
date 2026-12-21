@@ -1,6 +1,6 @@
 # The studio pipeline
 
-Fourteen stages, nine gates, thirty-eight roles. Every stage is owned by one role, writes one artifact
+Fifteen stages, ten gates, thirty-eight roles. Every stage is owned by one role, writes one artifact
 into this repository, and hands off only through a gate that measures the artifact. Written on
 2026-12-11 against the studio as it actually runs: three films a day on Closa, a gate that measures
 rather than asserts, and a repository that is the only place the work exists.
@@ -44,6 +44,7 @@ The slate file is the record of the day: `slate/<date>.json`, owned by the first
 | S1 | source and profile | development-producer | `profiles/<id>.json` | G0 |
 | S2 | plan | development-producer | `build/plans/<film>.plan.json` | G1 |
 | S3 | script and captions | screenwriter | captions block in `build/specs/<film>.spec.json` | G2 |
+| S3.6 | **sentence → frame table** | director | `build/frames/<film>/frames.json` and one PNG per frame | GSI |
 | S4 | spec and shot list | director | `build/specs/<film>.spec.json` | G2 |
 | S4.5 | **start frame approval (owner gate)** | director | `build/start-frames/<film>/` candidates + approval record in plan | G2.5 |
 | S5 | set, light, wardrobe | production-designer | set and lighting blocks in the spec | G2 |

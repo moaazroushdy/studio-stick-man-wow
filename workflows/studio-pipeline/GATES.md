@@ -1,6 +1,6 @@
 # The gates
 
-Nine gates. Each one measures an artifact and returns a number or a refusal. A gate that only asserts
+Ten gates. Each one measures an artifact and returns a number or a refusal. A gate that only asserts
 - "the plan looks good", "the film feels right" - is not a gate and does not belong here.
 
 | gate | stage | owner | measures | command |
@@ -9,6 +9,7 @@ Nine gates. Each one measures an artifact and returns a number or a refusal. A g
 | G1 | S2 | development-producer | plan cites a measured source and the details law | `check_pipeline.py --plan` |
 | G2 | S3-S6 | director | AST, signatures, carriers, counter sync, caption limits, dead air | `build/spec_check.py` |
 | G2.5 | S4.5 | director | start frame shown to owner and approved before any generation/render | plan `start_frame.state == approved` |
+| GSI | S3.6 | director | one frame per sentence, and each frame reads its sentence with the caption covered | `skills/sentence-to-image/scripts/check_frames.py --render` |
 | G3 | S7 | lighting-render | the render exists, probes correctly and is reproducible | `build/<film>.py` + ffprobe |
 | G4 | S8 | storyboard-previz | knees, slip, roll windows, asymmetry, panel stalls, and a human strip read | `build/motion_qa.py --strip` |
 | G5 | S11 | production-designer | edge density, palette, character scale against the source baseline | `build/density_check.py` |
@@ -310,3 +311,18 @@ Default checklist (plan -> render -> QC evidence):
 - Egyptian register gate: dialect leaks fixed before voice/render
   (e.g. «مش عارف... بس هسعى», «هقدر على النجاح؟»,
   «ده علّمنا، مش نهاية السكة»); minimal tashkeel only.
+
+## GSI - the frame table says each sentence without its caption
+
+**Measures:** that every sentence has its own frame (split at the hinge when the sentence runs past
+4.5 s), that every frame declares pose, face, gaze, object and camera, that frame lengths sit in
+1.8-4.5 s and tile their sentence window, that adjacent frames change at least two channels, and that
+an independent reader recovered the sentence from the frame with the caption band masked.
+
+**Command:** `python3 skills/sentence-to-image/scripts/check_frames.py build/frames/<film>/frames.json --render`
+
+**Pass:** exit 0. The mute-read verdict is recorded per frame in `mute_test`, and `--render` refuses a
+table whose reads were self-assessed.
+
+**Catches:** a caption sitting over a picture that says something else, a sentence that got one slow
+frame, and a second frame that is only a zoom of the first.

@@ -2716,6 +2716,27 @@
      "why": "lane declaration prevents grammar conflict"
     }
    ]
+  },
+  {
+   "id": "sentence-to-image",
+   "stage": "look",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/sentence-to-image/SKILL.md",
+   "en": {
+    "what": "One frame per sentence: pose, face, gaze, the object in the hand and the camera, assembled into a copy-paste image prompt per frame, with a frame budget (a sentence over 4.5 s is split at its hinge), a mute-read gate that refuses a frame which needs its caption, hard-cut continuity rules, and a delivery folder the edit drops in. Carries the owner's rule of 21 Dec 2026 and fifty sourced rules R01-R50 in SOURCES.md.",
+    "inputs": "the script with sentence timings, the character reference image and wardrobe look, the channel identity and safe zones",
+    "outputs": "build/frames/<film>/frames.json, one PNG per frame named sNN_slug.png, PROMPTS.md, contact sheet",
+    "when": "after the script and before any still is generated or paid for, and whenever a film reads as captions over unrelated pictures",
+    "not": "does not write the script, choose the wardrobe, render the film or add the voice; the film render stays with the render owner"
+   },
+   "ar": {
+    "what": "كادر واحد لكل جملة: الوضعية والوش والنظرة والحاجة اللي في الإيد والكاميرا، ويتحوّلوا لبرومبت صورة جاهز للنسخ، مع ميزانية كادر (الجملة الأطول من ٤.٥ ثانية بتتقسم من نقطة التحوّل)، وبوابة «من غير كابشن» بترفض الكادر اللي محتاج الكابشن، وقواعد كت وصل سريع، وفولدر تسليم للمونتاج. فيها قاعدة مؤذن ٢١ ديسمبر و٥٠ قاعدة مصدرها موثّق R01-R50 في SOURCES.md.",
+    "inputs": "السكريبت بتوقيتاته، صورة ريفنس الشخصية واللوك، هوية القناة والمناطق الآمنة",
+    "outputs": "build/frames/<film>/frames.json، صورة PNG لكل كادر باسم sNN_slug.png، ملف PROMPTS.md، وcontact sheet",
+    "when": "بعد السكريبت وقبل توليد أي صورة أو دفع أي تكلفة، وأي فيلم بيطلع كابشن فوق صور مش ليها علاقة",
+    "not": "مش بيكتب السكريبت ولا بيختار اللبس ولا بيرندر الفيلم ولا بيضيف الصوت؛ الرندر مسؤولية مالك الرندر"
+   }
   }
  ],
  "gaps": [
