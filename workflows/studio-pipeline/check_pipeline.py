@@ -15,6 +15,7 @@ Modes:
   --audio-licences FILE --audio-dir DIR
                                  every audio file used resolves to a licence line
   --take-log FILE                every recorded take has a hash, a sample rate and a take number
+  --v0 FILE                      the signed V0 artifact: twelve fields, none empty, score in a band
 
 Exit: 0 pass, 1 fail, 2 cannot check.
 """
@@ -273,6 +274,77 @@ def check_take_log(path):
         ok(f"take log: {len(takes)} takes, all hashed")
 
 
+V0_FIELDS = [
+    "seed_viewer", "demand_evidence", "one_promise", "packaging_candidates",
+    "opening", "hook", "retention_architecture", "share_save_comment",
+    "emotion_arc", "score", "tournament_log", "hard_gate_verdicts",
+]
+
+
+def _empty(v):
+    if v is None:
+        return True
+    if isinstance(v, str):
+        return not v.strip()
+    if isinstance(v, (list, dict, tuple, set)):
+        return len(v) == 0
+    return False
+
+
+def check_v0(path):
+    """G-1: the signed V0 artifact, before a script exists.
+
+    The contract is skills/bounded-hill-climbing/SKILL.md, "Viral Front Gate artifact and
+    weights": twelve fields, an empty one is a fail, and the score decides what happens next
+    (>=75 publish-eligible, 60-74 fix one named variable and re-score once, <60 reject or
+    redesign). GATES.md adds the one way through a low score: a logged owner override.
+    """
+    p = Path(path)
+    if not p.exists():
+        fail(f"v0 {path}: no artifact - a film with no signed V0 has not passed the front gate")
+        return
+    try:
+        d = json.loads(p.read_text(encoding="utf-8"))
+    except Exception as exc:
+        fail(f"v0 {path}: not readable JSON ({exc})")
+        return
+    if not isinstance(d, dict):
+        fail(f"v0 {path}: the artifact is not an object")
+        return
+
+    checked = 0
+    bad_fields = 0
+    for field in V0_FIELDS:
+        checked += 1
+        if field not in d:
+            bad_fields += 1
+            fail(f"v0 {path}: {field} is missing - an empty field is a fail")
+        elif _empty(d[field]):
+            bad_fields += 1
+            fail(f"v0 {path}: {field} is empty - an empty field is a fail")
+
+    override = d.get("owner_override")
+    rescore = d.get("rescore") if not _empty(d.get("rescore")) else d.get("rescore_log")
+    score = d.get("score")
+    if isinstance(score, bool) or not isinstance(score, (int, float)):
+        fail(f"v0 {path}: score is not a number - the front gate is a calibrated score, not a yes")
+    elif score >= 75:
+        if not bad_fields:
+            ok(f"v0 {path}: score {score} is publish-eligible (>=75), {checked} fields checked")
+    elif score >= 60:
+        if _empty(rescore) and _empty(override):
+            fail(f"v0 {path}: score {score} sits in 60-74 - fix one named variable and re-score once "
+                 f"(rescore/rescore_log) or record owner_override; neither is recorded")
+        elif not bad_fields:
+            ok(f"v0 {path}: score {score} in 60-74 with the follow-up recorded, {checked} fields checked")
+    else:
+        if _empty(override):
+            fail(f"v0 {path}: score {score} is under 60 - reject or redesign; no owner_override recorded")
+        elif not bad_fields:
+            ok(f"v0 {path}: score {score} under 60, produced on a recorded owner override, "
+               f"{checked} fields checked")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--plan")
@@ -285,6 +357,7 @@ def main(argv=None):
     ap.add_argument("--audio-licences")
     ap.add_argument("--audio-dir", default=str(ROOT / "audio-library"))
     ap.add_argument("--take-log")
+    ap.add_argument("--v0", help="the signed V0 artifact to check (gate G-1)")
     ap.add_argument("--pipeline", help="validate this pipeline.json (default: every pipeline in workflows/)")
     a = ap.parse_args(argv)
 
@@ -300,6 +373,8 @@ def main(argv=None):
         check_audio(a.audio_licences, a.audio_dir)
     elif a.take_log:
         check_take_log(a.take_log)
+    elif a.v0:
+        check_v0(a.v0)
     elif a.pipeline:
         check_pipeline(a.pipeline, closa=Path(a.pipeline).resolve() == PIPE.resolve())
     else:

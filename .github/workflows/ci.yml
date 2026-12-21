@@ -123,6 +123,11 @@ jobs:
         working-directory: skills
         run: python3 build_manifest.py --check
 
+      - name: The pipeline definition matches the repo
+        # Not in CI until 2026-12-21, which is how "V0: gate G-1 is not defined" stayed green for two
+        # days: a stage named a gate that was never defined and nothing ran the checker that says so.
+        run: python3 workflows/studio-pipeline/check_pipeline.py
+
       - name: The generated numbers may only move with their inputs
         # A generated file may only change when something it is generated from changed. A guard that
         # fails on its own blindness and one that passes on its own blindness are the same fault.

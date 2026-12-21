@@ -1,6 +1,6 @@
 # The gates
 
-Ten gates. Each one measures an artifact and returns a number or a refusal. A gate that only asserts
+Twelve gates. Each one measures an artifact and returns a number or a refusal. A gate that only asserts
 - "the plan looks good", "the film feels right" - is not a gate and does not belong here.
 
 **Gate ids are namespaced per pipeline.** This file owns `G0`-`G9` and `GSI` for the Closa line. The
@@ -10,6 +10,7 @@ letter is how one gate ends up with two meanings.
 
 | gate | stage | owner | measures | command |
 | --- | --- | --- | --- | --- |
+| G-1 | V0 | development-producer | the signed V0 artifact: twelve fields, none empty, score in a known band | `check_pipeline.py --v0` |
 | G0 | S1 | development-producer | the source is measured, not remembered | `build/deconstruct.py` |
 | G1 | S2 | development-producer | plan cites a measured source and the details law | `check_pipeline.py --plan` |
 | G2 | S3-S6 | director | AST, signatures, carriers, counter sync, caption limits, dead air | `build/spec_check.py` |
@@ -21,6 +22,28 @@ letter is how one gate ends up with two meanings.
 | G6 | S12 | assistant-editor | 31 measured checks on the encoded file, then the score | `gate.py` + `build/score.py` |
 | G7 | S13 | marketing-manager | title scored, description asks, tags in both languages | `check_pipeline.py --packaging` |
 | G8 | S14 | first-ad | every slot holds a verdict or a recorded refusal | `check_pipeline.py --slate` |
+
+## G-1 - the signed V0 artifact
+
+**New films only. No back-fill.** The gate applies to a film that starts after 2026-12-21. Films
+already built keep their own record and are not given a V0 written after the fact: a V0 signed after
+the film exists is a story about the film, not a gate on it.
+
+- **Artifact:** `build/plans/<film>.v0.json`, one per film, frozen once signed. A change is a new version.
+- **Contract:** [skills/bounded-hill-climbing/SKILL.md](../../skills/bounded-hill-climbing/SKILL.md), "Viral Front Gate artifact and weights" - twelve fields, and an empty field is a fail:
+  `seed_viewer`, `demand_evidence`, `one_promise`, `packaging_candidates`, `opening`, `hook`,
+  `retention_architecture`, `share_save_comment`, `emotion_arc`, `score`, `tournament_log`,
+  `hard_gate_verdicts`.
+- **Command:** `python3 workflows/studio-pipeline/check_pipeline.py --v0 build/plans/<film>.v0.json`
+- **Pass:** exit 0, every field non-empty and the score in a known band - >=75 publish-eligible;
+  60-74 with the re-score (`rescore`/`rescore_log`) or an `owner_override` recorded; <60 only on a
+  recorded `owner_override`. Exit 1 names every empty field, so the fix is a sentence and not a hunt.
+- **Catches:** a film that reached a script with no signed V0, or with a V0 whose promise was never
+  written down.
+- **Why it exists as a definition now:** stage V0 was added on 19 Dec 2026 (commit `cba874d`, ours)
+  with `"gate": "G-1"` and no gate behind it. Nothing enforced it and `check_pipeline.py` was not in
+  CI, so the pipeline failed its own check for two days while CI stayed green. The gate is defined
+  here, the checker is real, and CI runs it.
 
 ## G0 - the source is measured
 

@@ -253,6 +253,14 @@
  ],
  "gates": [
   {
+   "id": "G-1",
+   "name_en": "Viral Front Gate",
+   "measure": "the signed V0 artifact exists before a script does: seed viewer, demand evidence, one promise, packaging candidates, opening, hook, retention architecture, share/save/comment, emotion arc, a calibrated score, the tournament log and the hard-gate verdicts",
+   "command": "python3 workflows/studio-pipeline/check_pipeline.py --v0 build/plans/<film>.v0.json",
+   "pass": "exit 0: all twelve fields are non-empty and the score is in a known band (>=75 publish-eligible; 60-74 with the re-score or owner override recorded; <60 only on a recorded owner override); exit 1 names every empty field",
+   "catches": "a film that reached a script with no signed V0, or with a V0 whose promise was never written down - the stage was declared on 19 Dec 2026 and its gate was never defined, so this check was absent, not failing"
+  },
+  {
    "id": "G0",
    "name_en": "Measured source",
    "measure": "the source is measured, not remembered: id, views, read date, length, panel layout",

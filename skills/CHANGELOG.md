@@ -43,9 +43,17 @@ frame with a woman and no hijab field.
 
 **Open, and deliberately not decided here.** The nasheed the owner named («يا حصون فيها وجد واشتياق
 لا يعد يا رسول الله») has no confirmed rights on record, so the lane's default is no nasheed and the
-skill records it as pending. `workflows/studio-pipeline/pipeline.json` fails its own check before this
-change and after it (`V0: gate G-1 is not defined`), from the owner's own commits; the Closa pipeline
-was left alone as ordered.
+skill records it as pending.
+
+**Corrected 2026-12-21: the V0 gate failure was ours, not the owner's.** This entry first said
+`workflows/studio-pipeline/pipeline.json` failed its own check "from the owner's own commits". It did
+not. Stage V0 was added by `cba874d` (19 Dec 2026, "Add bounded hill climbing to pipeline and every
+skill"), a commit this studio wrote, with `"gate": "G-1"` and no gate definition behind it. The check
+`V0: gate G-1 is not defined` therefore fired from that commit onward, and CI stayed green for two
+days because `check_pipeline.py` was never one of its steps. G-1 is now defined in
+`workflows/studio-pipeline/pipeline.json`, `check_pipeline.py --v0` checks the twelve-field V0
+artifact, the gate is documented in `workflows/studio-pipeline/GATES.md` as applying to new films
+only (no back-fill), and CI runs the checker.
 ## v1.2.0 (2026-12-21) - the viral-video-system library, ported with our rules intact
 
 **What changed.** Owner order: take https://github.com/moaazroushdy/viral-video-system,
