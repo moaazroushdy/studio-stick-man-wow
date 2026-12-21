@@ -17,7 +17,7 @@ the character reference attached.
 ```
 SHOT: MCU, over his right shoulder, 35mm, camera at her eye row
 SUBJECT: the same woman as the reference image - dark brown hair in a loose updo with face-framing strands, warm brown eyes, defined brows, small gold hoops. Keep her face and her outfit exactly as in the reference; change only pose, expression, gaze, hands and background.
-WARDROBE: white poplin shirt buttoned to the neck with the sleeves rolled to the forearm, black tailored high-waisted trousers, small gold hoops
+WARDROBE: dark green satin blouse with a high gathered neckline and long sleeves gathered at the cuff, cream high-waisted wide-leg trousers, small gold hoops - the outfit in the reference still
 ACTION: a man's hand slides a blank cream card across the counter to her; her right hand comes down to meet it
 FACE: brows lifting, lips parting a little, eyes steady on the card
 GAZE: the card on the counter (down-right)
@@ -39,13 +39,13 @@ NEGATIVE: no text, no letters, no numbers, no watermark, no logo, no extra finge
 ```
 SHOT: CU, eye level, 85mm, camera at her eye row
 SUBJECT: the same woman as the reference image - dark brown hair in a loose updo with face-framing strands, warm brown eyes, defined brows, small gold hoops. Keep her face and her outfit exactly as in the reference; change only pose, expression, gaze, hands and background.
-WARDROBE: white poplin shirt buttoned to the neck with the sleeves rolled to the forearm, black tailored high-waisted trousers, small gold hoops
-ACTION: she grips the card at chest height, knuckles whitening, and looks down at it
+WARDROBE: dark green satin blouse with a high gathered neckline and long sleeves gathered at the cuff, cream high-waisted wide-leg trousers, small gold hoops - the outfit in the reference still
+ACTION: her fingers clamp the small card against her chest, pressing so the card bows slightly under the thumb; she looks down at it
 FACE: brows pinched and pulled together, lids lowered, lips parted but not speaking, jaw tight
 GAZE: the card in her own hand (down-left)
-OBJECT: the price card gripped in her hand - hand: right - at chest height, screen-left of centre - edge bent by the grip, knuckles pale
+OBJECT: the price card gripped in her hand - hand: right - at chest height, screen-left of centre - bowed under the thumb, fingertips pressing into the surface, knuckles pale
 SET: jewellery showroom: polished counter in the lower third, deep charcoal wall behind, soft bokeh of lit glass display cases, warm gold rim light from the left, the customer's shoulder a dark mass at frame-right
-COMPOSITION: subject at x 0.18-0.78, y 0.10-0.72 of a 9:16 frame; upper right, kept clear for the caption; caption band y 1240-1460 empty
+COMPOSITION: subject at x 0.14-0.86, y 0.06-0.74 of a 9:16 frame; upper right, kept clear for the caption; caption band y 1240-1460 empty
 STYLE: editorial commercial still, 50mm-equivalent, shallow depth of field, warm showroom gold against deep charcoal, natural skin texture, fine film grain, no plastic skin
 NEGATIVE: no text, no letters, no numbers, no watermark, no logo, no extra fingers, no face change, no different outfit, no open neckline, no short sleeves, no bare shoulders, no second woman, no cartoon, no illustration
 ```
@@ -61,7 +61,7 @@ NEGATIVE: no text, no letters, no numbers, no watermark, no logo, no extra finge
 ```
 SHOT: MS, eye level, 50mm, camera at her chest
 SUBJECT: the same woman as the reference image - dark brown hair in a loose updo with face-framing strands, warm brown eyes, defined brows, small gold hoops. Keep her face and her outfit exactly as in the reference; change only pose, expression, gaze, hands and background.
-WARDROBE: white poplin shirt buttoned to the neck with the sleeves rolled to the forearm, black tailored high-waisted trousers, small gold hoops
+WARDROBE: dark green satin blouse with a high gathered neckline and long sleeves gathered at the cuff, cream high-waisted wide-leg trousers, small gold hoops - the outfit in the reference still
 ACTION: she leans in and lays her open left palm above two identical cream boxes standing side by side on the counter
 FACE: one brow raised, one corner of the mouth flat, eyes on him
 GAZE: his eyes (up-right)
@@ -83,7 +83,7 @@ NEGATIVE: no text, no letters, no numbers, no watermark, no logo, no extra finge
 ```
 SHOT: INSERT, high angle 40 degrees, 50mm, camera at counter level
 SUBJECT: the same woman as the reference image - dark brown hair in a loose updo with face-framing strands, warm brown eyes, defined brows, small gold hoops. Keep her face and her outfit exactly as in the reference; change only pose, expression, gaze, hands and background.
-WARDROBE: white poplin shirt buttoned to the neck with the sleeves rolled to the forearm, black tailored high-waisted trousers, small gold hoops
+WARDROBE: dark green satin blouse with a high gathered neckline and long sleeves gathered at the cuff, cream high-waisted wide-leg trousers, small gold hoops - the outfit in the reference still
 ACTION: her right hand pushes the card across the counter; his fingers close on the far edge
 FACE: not in frame
 GAZE: not in frame (not in frame)
@@ -105,7 +105,7 @@ NEGATIVE: no text, no letters, no numbers, no watermark, no logo, no extra finge
 ```
 SHOT: WS, high angle 30 degrees, 35mm, camera at above the counter
 SUBJECT: the same woman as the reference image - dark brown hair in a loose updo with face-framing strands, warm brown eyes, defined brows, small gold hoops. Keep her face and her outfit exactly as in the reference; change only pose, expression, gaze, hands and background.
-WARDROBE: white poplin shirt buttoned to the neck with the sleeves rolled to the forearm, black tailored high-waisted trousers, small gold hoops
+WARDROBE: dark green satin blouse with a high gathered neckline and long sleeves gathered at the cuff, cream high-waisted wide-leg trousers, small gold hoops - the outfit in the reference still
 ACTION: she pulls both hands back to her sides and stands straight; four blank cards lie in a row on the counter
 FACE: lips pressed, eyes down
 GAZE: the row of cards (down-centre)
@@ -127,7 +127,7 @@ NEGATIVE: no text, no letters, no numbers, no watermark, no logo, no extra finge
 ```
 SHOT: MCU, low angle from counter level, 50mm, camera at counter level
 SUBJECT: the same woman as the reference image - dark brown hair in a loose updo with face-framing strands, warm brown eyes, defined brows, small gold hoops. Keep her face and her outfit exactly as in the reference; change only pose, expression, gaze, hands and background.
-WARDROBE: white poplin shirt buttoned to the neck with the sleeves rolled to the forearm, black tailored high-waisted trousers, small gold hoops
+WARDROBE: dark green satin blouse with a high gathered neckline and long sleeves gathered at the cuff, cream high-waisted wide-leg trousers, small gold hoops - the outfit in the reference still
 ACTION: his index finger pushes one card forward; the other three slide aside; her hand is still open in the air
 FACE: jaw tight, eyes narrowed down
 GAZE: the card his finger is pushing forward (down-right)
@@ -149,7 +149,7 @@ NEGATIVE: no text, no letters, no numbers, no watermark, no logo, no extra finge
 ```
 SHOT: MS, eye level, 50mm, camera at her eye row
 SUBJECT: the same woman as the reference image - dark brown hair in a loose updo with face-framing strands, warm brown eyes, defined brows, small gold hoops. Keep her face and her outfit exactly as in the reference; change only pose, expression, gaze, hands and background.
-WARDROBE: white poplin shirt buttoned to the neck with the sleeves rolled to the forearm, black tailored high-waisted trousers, small gold hoops
+WARDROBE: dark green satin blouse with a high gathered neckline and long sleeves gathered at the cuff, cream high-waisted wide-leg trousers, small gold hoops - the outfit in the reference still
 ACTION: she leans back, plants her weight on the rear foot and raises her right index finger at chest height
 FACE: brows level, a small closed-mouth smile, eyes steady
 GAZE: his eyes (up-right)
@@ -171,7 +171,7 @@ NEGATIVE: no text, no letters, no numbers, no watermark, no logo, no extra finge
 ```
 SHOT: MCU, over her left shoulder, 35mm, camera at her shoulder
 SUBJECT: the same woman as the reference image - dark brown hair in a loose updo with face-framing strands, warm brown eyes, defined brows, small gold hoops. Keep her face and her outfit exactly as in the reference; change only pose, expression, gaze, hands and background.
-WARDROBE: white poplin shirt buttoned to the neck with the sleeves rolled to the forearm, black tailored high-waisted trousers, small gold hoops
+WARDROBE: dark green satin blouse with a high gathered neckline and long sleeves gathered at the cuff, cream high-waisted wide-leg trousers, small gold hoops - the outfit in the reference still
 ACTION: he lifts the card again; her flat palm comes into frame and stops in front of it
 FACE: only the edge of her profile at frame-left
 GAZE: the palm she has raised (off-frame right)
@@ -193,7 +193,7 @@ NEGATIVE: no text, no letters, no numbers, no watermark, no logo, no extra finge
 ```
 SHOT: CU, profile, 85mm, camera at her eye row
 SUBJECT: the same woman as the reference image - dark brown hair in a loose updo with face-framing strands, warm brown eyes, defined brows, small gold hoops. Keep her face and her outfit exactly as in the reference; change only pose, expression, gaze, hands and background.
-WARDROBE: white poplin shirt buttoned to the neck with the sleeves rolled to the forearm, black tailored high-waisted trousers, small gold hoops
+WARDROBE: dark green satin blouse with a high gathered neckline and long sleeves gathered at the cuff, cream high-waisted wide-leg trousers, small gold hoops - the outfit in the reference still
 ACTION: she holds the palm out and turns her eyes fully onto his
 FACE: brows slightly up, eyes steady, mouth closed
 GAZE: his eyes (right, level)
@@ -215,7 +215,7 @@ NEGATIVE: no text, no letters, no numbers, no watermark, no logo, no extra finge
 ```
 SHOT: MCU, high angle 45 degrees over her shoulder, 50mm, camera at her shoulder
 SUBJECT: the same woman as the reference image - dark brown hair in a loose updo with face-framing strands, warm brown eyes, defined brows, small gold hoops. Keep her face and her outfit exactly as in the reference; change only pose, expression, gaze, hands and background.
-WARDROBE: white poplin shirt buttoned to the neck with the sleeves rolled to the forearm, black tailored high-waisted trousers, small gold hoops
+WARDROBE: dark green satin blouse with a high gathered neckline and long sleeves gathered at the cuff, cream high-waisted wide-leg trousers, small gold hoops - the outfit in the reference still
 ACTION: she opens a leather folder flat on the counter and lands her index finger on a sheet inside it
 FACE: soft, focused, lips slightly parted
 GAZE: the circled sheet (down-centre)
@@ -237,7 +237,7 @@ NEGATIVE: no text, no letters, no numbers, no watermark, no logo, no extra finge
 ```
 SHOT: INSERT, counter level, 85mm, camera at counter level
 SUBJECT: the same woman as the reference image - dark brown hair in a loose updo with face-framing strands, warm brown eyes, defined brows, small gold hoops. Keep her face and her outfit exactly as in the reference; change only pose, expression, gaze, hands and background.
-WARDROBE: white poplin shirt buttoned to the neck with the sleeves rolled to the forearm, black tailored high-waisted trousers, small gold hoops
+WARDROBE: dark green satin blouse with a high gathered neckline and long sleeves gathered at the cuff, cream high-waisted wide-leg trousers, small gold hoops - the outfit in the reference still
 ACTION: his hand sweeps the card off the counter edge; it falls out of frame
 FACE: not in frame
 GAZE: not in frame (not in frame)
@@ -259,7 +259,7 @@ NEGATIVE: no text, no letters, no numbers, no watermark, no logo, no extra finge
 ```
 SHOT: MCU, slight low angle, 50mm, camera at chest
 SUBJECT: the same woman as the reference image - dark brown hair in a loose updo with face-framing strands, warm brown eyes, defined brows, small gold hoops. Keep her face and her outfit exactly as in the reference; change only pose, expression, gaze, hands and background.
-WARDROBE: white poplin shirt buttoned to the neck with the sleeves rolled to the forearm, black tailored high-waisted trousers, small gold hoops
+WARDROBE: dark green satin blouse with a high gathered neckline and long sleeves gathered at the cuff, cream high-waisted wide-leg trousers, small gold hoops - the outfit in the reference still
 ACTION: his hand and hers both hold the same cream box; her thumb turns it to show a detail
 FACE: both soft, small smiles, eyes down on the box
 GAZE: the box between their hands (down-centre)

@@ -17,7 +17,7 @@ FILM = "bkam"
 CHARACTER = {
     "name": "Lamis",
     "reference_images": ["closa-shorts-line/assets/f2b-1-mall.png", "closa-shorts-line/assets/f2b-6-roof.png"],
-    "wardrobe_look": 1,
+    "wardrobe_look": "the approved reference look - dark green satin blouse with a high gathered neckline, cream high-waisted trousers",
     "face_lock": "dark brown hair in a loose updo with face-framing strands, warm brown eyes, defined brows, small gold hoops",
     "modesty_check": "on the generated image only: face, neck, hands and forearms; long sleeves, high neckline, nothing tight or sheer",
 }
@@ -31,8 +31,8 @@ CHANNEL = {
     "safe_zones": "faces and props stay out of the top 12% and the bottom 24%",
 }
 
-WARDROBE = ("white poplin shirt buttoned to the neck with the sleeves rolled to the forearm, "
-            "black tailored high-waisted trousers, small gold hoops")
+WARDROBE = ("dark green satin blouse with a high gathered neckline and long sleeves gathered at the "
+            "cuff, cream high-waisted wide-leg trousers, small gold hoops - the outfit in the reference still")
 STYLE = ("editorial commercial still, 50mm-equivalent, shallow depth of field, warm showroom gold "
          "against deep charcoal, natural skin texture, fine film grain, no plastic skin")
 NEGATIVE = ("no text, no letters, no numbers, no watermark, no logo, no extra fingers, no face change, "
@@ -82,15 +82,15 @@ FRAMES = [
          why="the fear that produces the wrong answer, before the answer",
          load_bearing="object", two_shot=False, screen_side="Lamis screen-left",
          shot=dict(size="CU", angle="eye level", lens_mm=85, height="her eye row",
-                   reason="a decision is happening inside her; the face must fill the frame"),
-         action="she grips the card at chest height, knuckles whitening, and looks down at it",
-         pose="shoulders drawn in, elbows tight to the ribs, the card held flat against her chest",
+                   reason="a decision is happening inside her; head and chest only, her face fills the upper half"),
+         action="her fingers clamp the small card against her chest, pressing so the card bows slightly under the thumb; she looks down at it",
+         pose="shoulders drawn in, elbows tight to the ribs, the card pinned flat against her chest by four fingers and a thumb",
          face="brows pinched and pulled together, lids lowered, lips parted but not speaking, jaw tight",
          gaze=dict(target="the card in her own hand", direction="down-left"),
-         object=dict(name="the price card gripped in her hand", hand="right", position="chest height, screen-left of centre", state="edge bent by the grip, knuckles pale"),
+         object=dict(name="the price card gripped in her hand", hand="right", position="chest height, screen-left of centre", state="bowed under the thumb, fingertips pressing into the surface, knuckles pale"),
          set=SET_COUNTER + ", the customer's shoulder a dark mass at frame-right",
-         composition=dict(subject_box=[0.18, 0.10, 0.60, 0.62], negative_space="upper right, kept clear for the caption",
-                          safe_zone_check="face between 14% and 52% of frame height"),
+         composition=dict(subject_box=[0.14, 0.06, 0.72, 0.68], negative_space="upper right, kept clear for the caption",
+                          safe_zone_check="face between 10% and 48% of frame height"),
          motion=dict(camera="push_in 1.00 -> 1.07", body="one breath, one blink, the grip tightening"),
          transition="cut",
          caption=dict(text="الخوف من إنك تخسره", **{"in": 3.32, "out": 6.34}),

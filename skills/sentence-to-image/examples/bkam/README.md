@@ -2,7 +2,8 @@
 
 The Closa film «بكام» (the customer asks the price, the seller answers with the price, the sale
 becomes a number). Eight script sentences, timed from `speech-20261221-134534.wav` (40.60 s), the
-Lamis reference from `closa-shorts-line/assets/f2b-1-mall.png`, wardrobe look 1.
+Lamis reference from `closa-shorts-line/assets/f2b-1-mall.png`, in the look the owner approved in the film
+he called «حلو جدا»: dark green satin blouse with the gathered neckline, cream trousers.
 
 ## What this folder is
 
@@ -74,10 +75,11 @@ shirt at a jewellery counter, holding a small blank card against her chest, brow
 looking down at the card, a customer's dark shoulder at frame-right. The mute read recorded for it:
 "she is afraid of the price she is holding".
 
-Two things a second pass should fix, and they are recorded rather than hidden: the grip reads as
-holding, not clamping (the card does not bend), and the framing came back MCU rather than the CU the
-shot line asks for. Both are prompt-side fixes on the object line and the shot line, not a change to
-the frame's design.
+Two things came back wrong on the first pass and were fixed by regenerating, not by editing the
+record: the wardrobe (the first render wore the table's look 1, a white shirt, while the approved film
+dresses her in the green satin blouse) and the grip (the first render held the card; the frame asks
+her to clamp it, so the card bows under the thumb and the fingertips press in). The framing was also
+MCU on the first pass and is a true CU here: head and chest only, her face in the upper half.
 
 ## What this run does not do
 

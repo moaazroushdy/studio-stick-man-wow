@@ -39,7 +39,7 @@ A film on the stills route cannot enter S4 without a frame table that passes `sc
   "character": {
     "name": "Lamis",
     "reference_images": ["assets/f2b-1-mall.png"],
-    "wardrobe_look": 1,
+    "wardrobe_look": "the look the owner approved in the reference still",
     "face_lock": "dark brown hair in a loose updo with face-framing strands, warm brown eyes, defined brows, small gold hoops",
     "modesty_check": "on the generated image: face, neck, hands and forearms only"
   },
@@ -175,6 +175,7 @@ Prompt rules that decide whether the frame lands:
 
 - **Closa has no music.** Frames carry no music bed, and nothing in this skill adds one.
 - **Lamis is Closa's character.** `references/wardrobe.md` in `closa-shorts-line` owns the eight looks and the modesty check; the check runs on the generated image, not the prompt: face, neck, hands and forearms only. Two consecutive films do not open in the same outfit.
+- **The approved still outranks the wardrobe table.** When the look the owner approved in a delivered film disagrees with the nearest row of the table, the still wins: the character must arrive looking like the version he called «حلو جدا», or the film is a different woman. The table is a menu; the approved still is the order. On «بكام» that is the dark green satin blouse with the gathered neckline and the cream trousers, not the table's look 1.
 - **No text, no letters, no watermark, no logo inside a generated frame.** Captions are burned in the edit inside y 1240–1460.
 - **سر الإشراق never uses this cast.** The dawah lane keeps its own characters and its own veiling rule.
 - **A real person's face is never a frame.** Reference images are the character's own approved stills only.
