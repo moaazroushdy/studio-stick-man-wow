@@ -48,9 +48,51 @@ def cmd_paths(command):
     return out
 
 
-def check_pipeline():
-    d = json.loads(PIPE.read_text(encoding="utf-8"))
+def validate(d, label):
+    """The rules every pipeline in this repo keeps, whichever channel it runs.
+
+    Split out of check_pipeline() on 2026-12-21, when the dawah channel got its own line: the
+    Closa-specific asserts below belong to that pipeline alone, and a second pipeline validated
+    against them would fail for the wrong reason. Nothing here is new law, it is the same checks
+    applied to every workflows/*/pipeline.json the repo carries.
+    """
     stages, gates = d.get("stages", []), {g["id"]: g for g in d.get("gates", [])}
+    if not stages:
+        fail(f"{label}: no stages")
+    if not gates:
+        fail(f"{label}: no gates")
+
+    for s in stages:
+        owner = s.get("owner")
+        if not (ROOT / "agents" / str(owner) / "PROMPT.md").exists():
+            fail(f"{label} {s['id']}: owner '{owner}' has no agents/{owner}/PROMPT.md")
+        if not (ROOT / "agents" / str(owner) / "SKILL.md").exists():
+            fail(f"{label} {s['id']}: owner '{owner}' has a prompt and no skill")
+        if s.get("gate") not in gates:
+            fail(f"{label} {s['id']}: gate {s.get('gate')} is not defined")
+        if not s.get("artifacts"):
+            fail(f"{label} {s['id']}: writes no artifact, so the stage did not happen")
+
+    for g in gates.values():
+        for p in cmd_paths(g.get("command", "")):
+            if not (ROOT / p).exists() and not p.startswith("build/<film>"):
+                fail(f"{label} {g['id']}: cites {p}, which is not in the repo")
+        if not g.get("measure"):
+            fail(f"{label} {g['id']}: has no measure - a gate that asserts is not a gate")
+        if not g.get("command"):
+            fail(f"{label} {g['id']}: has no command - a gate that cannot run is not a gate")
+
+    ok(f"{label}: {len(stages)} stages, {len(gates)} gates")
+    return stages, gates
+
+
+def check_pipeline(path=PIPE, closa=True):
+    d = json.loads(Path(path).read_text(encoding="utf-8"))
+    label = Path(path).parent.name
+    stages, gates = validate(d, label)
+
+    if not closa:
+        return
 
     if len(d.get("cadence", {}).get("slots", [])) != d.get("cadence", {}).get("films_per_day"):
         fail("cadence: films_per_day does not match the number of slots")
@@ -58,20 +100,6 @@ def check_pipeline():
         fail("delivery: audio_lufs must be -14.0")
     if d.get("delivery", {}).get("true_peak_dbtp") != -1.0:
         fail("delivery: true_peak_dbtp must be -1.0")
-
-    for s in stages:
-        owner = s.get("owner")
-        if not (ROOT / "agents" / owner / "PROMPT.md").exists():
-            fail(f"{s['id']}: owner '{owner}' has no agents/{owner}/PROMPT.md")
-        if s.get("gate") not in gates:
-            fail(f"{s['id']}: gate {s.get('gate')} is not defined")
-
-    for g in gates.values():
-        for p in cmd_paths(g.get("command", "")):
-            if not (ROOT / p).exists() and not p.startswith("build/<film>"):
-                fail(f"{g['id']}: cites {p}, which is not in the repo")
-        if not g.get("measure"):
-            fail(f"{g['id']}: has no measure - a gate that asserts is not a gate")
 
     order = [s["id"] for s in stages]
     if "G5" not in gates:
@@ -83,10 +111,19 @@ def check_pipeline():
             fail("the density gate runs after posting")
 
     roles = [p.name for p in (ROOT / "agents").iterdir() if p.is_dir()]
-    ok(f"{len(stages)} stages, {len(gates)} gates, {len(roles)} role prompts")
+    ok(f"{len(roles)} role prompts")
     for r in roles:
         if not (ROOT / "agents" / r / "SKILL.md").exists():
             fail(f"role {r} has a prompt and no skill")
+
+
+def check_every_pipeline():
+    """Every pipeline file in the repo, not just the one this script was written for."""
+    check_pipeline()
+    for path in sorted((ROOT / "workflows").glob("*/pipeline.json")):
+        if path.resolve() == PIPE.resolve():
+            continue
+        check_pipeline(path, closa=False)
 
 
 def check_plan(path):
@@ -248,6 +285,7 @@ def main(argv=None):
     ap.add_argument("--audio-licences")
     ap.add_argument("--audio-dir", default=str(ROOT / "audio-library"))
     ap.add_argument("--take-log")
+    ap.add_argument("--pipeline", help="validate this pipeline.json (default: every pipeline in workflows/)")
     a = ap.parse_args(argv)
 
     if a.plan:
@@ -262,8 +300,10 @@ def main(argv=None):
         check_audio(a.audio_licences, a.audio_dir)
     elif a.take_log:
         check_take_log(a.take_log)
+    elif a.pipeline:
+        check_pipeline(a.pipeline, closa=Path(a.pipeline).resolve() == PIPE.resolve())
     else:
-        check_pipeline()
+        check_every_pipeline()
 
     for n in NOTES:
         print(f"  ok    {n}")

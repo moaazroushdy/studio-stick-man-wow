@@ -19,6 +19,10 @@ Thresholds are not copied into this page. Where a number matters, read it from
 - [ ] Written-spec film (no source video): the exemption document is present, current, and the verdict
       is `EXEMPTED`, never quoted as a parity pass.
   → `skills/qa-gate/`, `AGENTS.md` §2 and §7
+- [ ] On the سر الإشراق lane, `python3 workflows/sir-al-ishraq-pipeline/ishraq_gate.py
+      build/ishraq/<film>.spec.json --mp4 out/<film>.mp4` exits 0. Its refusal names the check and the
+      rule id; a refusal is not a warning.
+  → `skills/sir-al-ishraq/`, `workflows/sir-al-ishraq-pipeline/GATES.md`
 
 ## 2. The idea had demand behind it
 
@@ -67,6 +71,8 @@ Thresholds are not copied into this page. Where a number matters, read it from
 
 - [ ] The lane's music rule honoured: Closa stickman and the values lane are music-free unless the owner
       ordered a score for this film.
+      The سر الإشراق lane runs **no music at all**, and a nasheed there runs only when it is the
+      owner's own or its rights are confirmed, never under a recitation.
 - [ ] Loudness and true peak inside the floor `skills/gate_rules.src.json` declares; measured, not assumed.
 - [ ] SFX ledger complete with licences; every transition declares an intentional SFX or a deliberate
       silence with a reason. A missing declaration is a QC fail.

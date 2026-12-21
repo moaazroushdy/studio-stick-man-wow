@@ -1,0 +1,167 @@
+# The gates: سر الإشراق
+
+Thirteen gates, `IS-0` to `IS-12`. Each one measures an artifact and returns a number or a refusal.
+None of them asserts. The prefix is deliberate: the studio's Closa gates are `G0`-`G8`, and a second
+pipeline reusing those letters is how two gates end up sharing one name (see the gate-letter-collision
+entry in `INDEX.json`).
+
+The command for every gate is one call to [`ishraq_gate.py`](ishraq_gate.py) with a `--stage`. Exit 0
+is a pass, 1 is a refusal with the reason on the line, 2 is "I cannot check this", which is not a pass.
+
+| gate | stage | owner | measures | command |
+| --- | --- | --- | --- | --- |
+| IS-0 | IS-0 | development-producer | lane, channel, film, date, slot, engine | `ishraq_gate.py <spec> --stage brief` |
+| IS-1 | IS-1 | development-producer | the post, the time it was read, one meaning | `... --stage source` |
+| IS-2 | IS-2 | screenwriter | one idea, a labelled story, beats that change something | `... --stage story` |
+| IS-3 | IS-3 | marketing-manager | the declared hook, the cold open, the payoff order | `... --stage hook` |
+| IS-4 | IS-4 | screenwriter | sentences, words, characters, dwell, card windows | `... --stage script` |
+| IS-5 | IS-5 | treatment-writer | the Mushaf text, the recitation, the credit, the duck | `... --stage verse` |
+| IS-6 | IS-6 | director | one frame per caption, a declared hijab on every frame with a woman | `... --stage frames` |
+| IS-7 | IS-7 | lighting-render | the encoded file's duration, shape and rate | `... --stage render --mp4 out/<film>.mp4` |
+| IS-8 | IS-8 | mixer | no music, the reverb bands, the nasheed conditions, loudness and peak | `... --stage sound` |
+| IS-9 | IS-9 | editor | the glyph check, the safe band, the sync tolerance | `... --stage edit` |
+| IS-10 | IS-10 | assistant-editor | every earlier gate, the studio gate, the score floor | `... --stage verdict --mp4 out/<film>.mp4` |
+| IS-11 | IS-11 | social-content-maker | one attempt, the right channel, the URL read back | `... --stage publish` |
+| IS-12 | IS-12 | first-ad | the 24 h and 48 h reads, the decision, the lesson's home | `... --stage measure` |
+
+## IS-0 - the brief exists before the film does
+
+**Measures:** `lane.lane`, `lane.channel`, `lane.film`, `lane.date`, `lane.slot`, and
+`engine.kind` in `local-render` or `flow`. A `flow` engine must carry a credits plan.
+
+**Pass:** every field present, the lane id is `ishraq`, the engine is one of the two.
+
+**Catches:** a film that starts before anyone wrote down what it is, and a render lane chosen after
+the credits were already spent.
+
+## IS-1 - the source is a post, not a memory
+
+**Measures:** `source.site_post_url` (must be a URL), `source.fetched_at`, `source.meaning`.
+
+**Pass:** all three present.
+
+**Catches:** the film built on a topic somebody remembered. The owner's rule is that the source is
+always the site; a film whose source is a feeling is a film with no source.
+
+## IS-2 - one idea, and a story that is labelled
+
+**Measures:** `idea.count == 1`, a one-line idea, `story.kind` in `true` / `illustrative`,
+`story.source_url` when the story is true, at least three beats, every beat declaring what changes,
+an `emotion_sheet`, and `rehook_pct` between 40 and 60.
+
+**Pass:** all of the above.
+
+**Catches:** two half-ideas in one film, an invented story presented as real, a story with no turn,
+and a beat that changes nothing, which is the beat a viewer leaves on.
+
+## IS-3 - the hook is declared before the script
+
+**Measures:** hook types, source scene, `cold_open: true`, frame-0 text against the four-word
+ceiling, first line, first sound, open question, stakes, and the two payoff times in order inside the
+film's duration.
+
+**Pass:** every field, four words or fewer on frame 0, partial payoff before full payoff, full payoff
+inside the film.
+
+**Catches:** a film that opens on a definition, a greeting or a title, and a promise the film never
+pays.
+
+## IS-4 - captions are sentences, and they fit
+
+**Measures:** sentences per card (one or two, the owner's words), words, characters, dwell time, and
+that no card starts inside the card before it. A card marked `is_verse` is exempt from the sentence,
+word and character ceilings and instead must cover its recitation window, because a verse may not be
+split or reworded.
+
+**Pass:** inside the `ishraq.caption_*` bands, or a verse card that covers its recitation.
+
+**Catches:** a card that is a paragraph, a card that leaves before it can be read, a card written as
+a word-group when the owner asked for sentences, and a verse chopped to fit a caption limit.
+
+## IS-5 - the verse is the Mushaf, and the credit is earned
+
+**Measures:** the caption text against `verse.json`'s `text_uthmani`, character for character; the
+evidence file's reference, source URL and fetch time; the recitation file's sha256 against the file on
+disk; the credit string against `ishraq.verse_credit`; the duck depth; the absence of any filter on
+the recitation; a window for every verse; and, for a hadith, text, source, URL and grading.
+
+**Pass:** all of the above, with no filter keys and a duck of at least 12 dB.
+
+**Catches:** an ayah shown in ordinary spelling, a credit for a recitation that is not in the film, a
+recitation that was stretched or looped to fit a slot, and a hadith with no source.
+
+**Refusal this gate exists for:** a credit line is a claim that a specific reciter's voice is in the
+film. With no verified file behind it, the claim is false, and the gate refuses it as false rather
+than as a style problem.
+
+## IS-6 - every frame with a woman is veiled, and every sentence has a frame
+
+**Measures:** every caption id appears in at least one frame; every frame declares `women`; a frame
+with `women > 0` declares `hijab: "verified"` and `modest_clothing: true`.
+
+**Pass:** all of the above.
+
+**Catches:** the frame the contact sheet was too small to catch, and a sentence left with no picture.
+The gate reads the declaration; the eye reads the contact sheet. Both are required, and the gate says
+so rather than pretending it saw the pixels.
+
+## IS-7 - the render probes correctly
+
+**Measures:** with `--mp4`, ffprobe: duration against `ishraq.duration_s`, width and height against
+the delivery rule, fps against the delivery rule, and the file's duration against the spec's own.
+
+**Pass:** 1080x1920, 30 fps, duration inside 15 to 59 seconds, agreeing with the spec.
+
+**Catches:** a film that ships at the wrong shape, and a re-render that quietly changed the length
+after the sound was mixed against it.
+
+## IS-8 - no music, light reverb, and the nasheed's two conditions
+
+**Measures:** `audio.music` empty; a reverb block inside the wet, decay and pre-delay bands and
+applied to narration only; no nasheed window overlapping a recitation window; a nasheed's licence
+owner in `moaz` / `licensed` with proof and, when licensed, a source URL; no narration window over a
+recitation; integrated loudness and true peak inside the lane's band.
+
+**Pass:** all of the above.
+
+**Catches:** a bed under a recitation, a reverb that turns the narrator into a room, a nasheed with no
+rights behind it, and a master louder than the lane actually ships.
+
+## IS-9 - the Arabic survives its own font
+
+**Measures:** `typography.glyph_check.pass` true with the command and the time it ran, the font named,
+the caption block's bottom edge against `ishraq.caption_bottom_max_px`, and a declared sync tolerance.
+
+**Pass:** all of the above, captions ending above y1240 in a 1080x1920 frame.
+
+**Catches:** a tofu box, a caption under the platform UI, and captions that drift off the voice.
+
+## IS-10 - the film clears the lane and the floor
+
+**Measures:** every gate from IS-0 to IS-9 again, then the score against `ishraq.score_floor` with a
+`PASS` verdict. `gate.py` runs beside it on the encoded file.
+
+**Pass:** `ishraq_gate.py` exits 0, `gate.py` does not return `REFUSED`, score at or above 78.
+
+**Catches:** a film that passed every stage on paper and fails as a whole, and a film under the floor
+going out to fill a slot.
+
+## IS-11 - one attempt, on the right channel
+
+**Measures:** `publish.url`, `publish.visibility`, `publish.checked_on_screen`, and
+`publish.attempts == 1`.
+
+**Pass:** all four.
+
+**Catches:** a second upload attempt on a file that stalled (which is how a duplicate is born), a
+publish forced past the content check, and a film posted to the wrong channel.
+
+## IS-12 - measured, and the lesson has a home
+
+**Measures:** the 24 h and 48 h reads, a decision in `SEQUEL` / `REWORK` / `KILL` / `INCONCLUSIVE`,
+and a `lesson_home` that is a file in this repo.
+
+**Pass:** all of the above.
+
+**Catches:** a film that shipped and taught nobody anything, and a lesson filed in a skill that does
+not own this channel.

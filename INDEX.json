@@ -2837,6 +2837,101 @@
      "why": "motion law vs rig mechanics are separate gates"
     }
    ]
+  },
+  {
+   "id": "sir-al-ishraq",
+   "stage": "start",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/sir-al-ishraq/SKILL.md",
+   "en": {
+    "what": "The dawah channel's contract: assembled and balanced from three repos (this one, viral-video-system, ai-cinema-director), with the owner of every stage named, what was taken from which repo, what changed here, and which rule wins where two repos disagree. Four vetoes sit above all three repos: the verse is the Mushaf character for character, no sung voice under a recitation, the glyph check on every Arabic line, a declared hijab on every frame with a woman.",
+    "inputs": "a film brief: the site post, one meaning, a story, a verse or hadith, the cast, the engine",
+    "outputs": "build/ishraq/<film>.spec.json, the artifacts the line declares, and a gate verdict",
+    "when": "before any film on سر الإشراق, and whenever the channel is changed",
+    "not": "for Closa films: that line has its own pipeline and its own rules"
+   },
+   "ar": {
+    "what": "عقد قناة سر الإشراق: تجميع وموازنة من تلات ريبوهات، لكل مرحلة مالكها والريبو اللي جاية منها واللي اتغيّر، والبالانس لما ريبو يخبط في التاني. وأربع فيتوات فوق التلاتة: الآية حرف بحرف، مفيش صوت غنائي تحت تلاوة، التوفو على كل سطر عربي، والحجاب في كل كادر فيه ست.",
+    "when": "قبل أي فيلم على القناة، وأي تغيير فيها"
+   },
+   "overlaps": [
+    {
+     "with": "skills/quran-and-hadith/SKILL.md",
+     "winner": "quran-and-hadith owns the verse execution; sir-al-ishraq owns the lane and runs it",
+     "why": "the lane does not re-derive the recitation, the credit or the duck depth: it calls the skill that already has them and turns them into gate checks.",
+     "winner_ar": "quran-and-hadith بتملك تنفيذ الآية، وسر الإشراق بيملك المسار وبيشغّلها."
+    },
+    {
+     "with": "skills/sound-and-music/SKILL.md",
+     "winner": "sound-and-music for the mix craft; sir-al-ishraq for the lane's music and nasheed law",
+     "why": "the house skill allows a score; this channel runs none, and its reverb bands are the lane's numbers rather than the house defaults.",
+     "winner_ar": "sound-and-music للمكس، وسر الإشراق لقانون الموسيقى والنشيد على القناة."
+    },
+    {
+     "with": "workflows/studio-pipeline/pipeline.json",
+     "winner": "each line owns its own stages and gates",
+     "why": "the owner ordered a separate pipeline for this channel on 2026-12-21; the gates are namespaced IS-* so no letter means two things.",
+     "winner_ar": "كل خط بيملك مراحله وبواباته، والبوابات متسمّاة IS-* عشان مفيش حرف يبقى له معنيين."
+    }
+   ]
+  },
+  {
+   "id": "sir-al-ishraq-pipeline",
+   "stage": "crew",
+   "kind": "workflow",
+   "status": "mandatory",
+   "file": "workflows/sir-al-ishraq-pipeline/PIPELINE.md, pipeline.json",
+   "en": {
+    "what": "The dawah line: thirteen stages, thirteen gates IS-0 to IS-12, one owner and one artifact per stage, three films a day on سر الإشراق, and the rule that a check which cannot run is not a pass.",
+    "inputs": "a slot",
+    "outputs": "a film per slot with a verdict, or a recorded refusal with the number that stopped it",
+    "when": "running the dawah channel as a channel, not as one film",
+    "not": "for Closa: that is workflows/studio-pipeline"
+   },
+   "ar": {
+    "what": "خط سر الإشراق: ١٣ مرحلة و١٣ بوابة، مالك واحد وأثر واحد لكل مرحلة، و٣ أفلام في اليوم.",
+    "when": "تشغيل القناة الدعوية كقناة مش كفيلم واحد"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "ishraq-gates",
+   "stage": "crew",
+   "kind": "doc",
+   "status": "mandatory",
+   "file": "workflows/sir-al-ishraq-pipeline/GATES.md",
+   "en": {
+    "what": "The thirteen dawah gates IS-0 to IS-12: what each measures, its owner, its command, its pass condition, and what it refuses.",
+    "inputs": "the stage",
+    "outputs": "the command that decides the stage is done",
+    "when": "you need the command for a dawah gate",
+    "not": "for the Closa gates G0-G9, which are in workflows/studio-pipeline/GATES.md"
+   },
+   "ar": {
+    "what": "بوابات الخط الدعوي الـ١٣: كل واحدة بتقيس إيه، مالكها، أمرها، وشرط عدّها، وبترفض إيه.",
+    "when": "عايز أمر بوابة على القناة"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "ishraq-gate-py",
+   "stage": "crew",
+   "kind": "script",
+   "status": "mandatory",
+   "file": "workflows/sir-al-ishraq-pipeline/ishraq_gate.py",
+   "en": {
+    "what": "The dawah lane's gate: reads skills/rules.json, refuses a spec that breaks the verse, nasheed, music, hijab, caption or loudness rules, probes the encoded file, and exits 2 when it cannot measure rather than passing.",
+    "inputs": "build/ishraq/<film>.spec.json, optionally --mp4 and --stage",
+    "outputs": "PASS, REFUSED with the reason, or CANNOT CHECK with the missing rule",
+    "when": "every stage of the dawah line, and once on the whole film",
+    "not": "for Closa films: gate.py is theirs"
+   },
+   "ar": {
+    "what": "بوابة الخط الدعوي: بتقرا الأرقام من rules.json وبترفض أي خرق لقواعد الآية والنشيد والموسيقى والحجاب والكابشن واللودنس، وبتفشل بـ٢ لما مش قادرة تقيس.",
+    "when": "كل مرحلة على الخط، ومرة على الفيلم كله"
+   },
+   "overlaps": []
   }
  ],
  "gaps": [

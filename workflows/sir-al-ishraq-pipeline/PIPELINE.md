@@ -1,0 +1,104 @@
+# The سر الإشراق pipeline
+
+The dawah channel's own line: thirteen stages, thirteen gates, one owner per stage, one artifact per
+stage. It is separate from the Closa line on purpose. The owner's order on 2026-12-21 was that this
+channel gets its own skill and its own pipeline, and that any later change to the channel is made
+here, not in `workflows/studio-pipeline/`.
+
+- Machine-readable copy: [`pipeline.json`](pipeline.json)
+- Gate detail: [`GATES.md`](GATES.md)
+- The channel contract, including which repo each stage comes from and which rule wins where two
+  repos disagree: [`skills/sir-al-ishraq/SKILL.md`](../../skills/sir-al-ishraq/SKILL.md)
+- The gate itself: [`ishraq_gate.py`](ishraq_gate.py)
+- A spec to copy per film: [`templates/film.spec.template.json`](templates/film.spec.template.json)
+
+## Three rules that bind this line
+
+1. **The repository is the only shared layer.** A stage that does not write its artifact into the repo
+   did not happen, and the next role does not start.
+2. **A check that cannot run is not a pass.** `ishraq_gate.py` exits 2 and names the rule id or the
+   file it could not measure. It never prints a pass it did not earn.
+3. **The channel's four vetoes outrank every repo this line is built from**: the verse text
+   character-for-character, no sung voice under a recitation, the glyph check on every Arabic line,
+   and a declared hijab on every frame with a woman in it.
+
+## The day
+
+| | |
+| --- | --- |
+| films per day | 3 (owner order 2026-12-06, reaffirmed 2026-12-11) |
+| slots | 12:15, 17:00, 21:00 (Africa/Cairo), from the plan recorded on 2026-12-06 |
+| a slot is finished when | the film has a gate verdict, not when the render starts |
+| a slot that cannot finish | is recorded as refused, with the gate and the number that stopped it |
+| the day is complete when | three slots hold a verdict, or three refusals hold a number |
+
+The slate is the record of what actually ran, and it is the honest one: the last published day
+(2026-12-21) ran 07:30, 11:35 and 17:00. A slot that moves is recorded there with the number that
+moved it. The pipeline does not quietly rewrite the table.
+
+## The stages
+
+| # | stage | owner | artifact | gate |
+| --- | --- | --- | --- | --- |
+| IS-0 | brief and lane declaration | development-producer | `build/ishraq/<film>.spec.json` | IS-0 |
+| IS-1 | source and demand | development-producer | the same spec, `source` block | IS-1 |
+| IS-2 | idea and story | screenwriter | the same spec, `idea` and `story` | IS-2 |
+| IS-3 | declared hook and packaging lock | marketing-manager | the same spec, `hook` and `packaging` | IS-3 |
+| IS-4 | script and captions | screenwriter | the same spec, `captions` | IS-4 |
+| IS-5 | verse, hadith and recitation evidence | treatment-writer | `assets/verses/<SSSAAA>.json` + `verses`, `hadith` | IS-5 |
+| IS-6 | frames, wardrobe and hijab | director | `build/frames/<film>/frames.json` + `frames` | IS-6 |
+| IS-7 | render | lighting-render | `out/<film>.mp4` | IS-7 |
+| IS-8 | sound | mixer | `out/<film>.mix.json`, `CREDITS.md` | IS-8 |
+| IS-9 | edit and burned captions | editor | `out/<film>_contact.jpg`, `out/<film>_captions.json` | IS-9 |
+| IS-10 | gate and score | assistant-editor | `out/<film>.gate.json`, `out/<film>.ishraq.json` | IS-10 |
+| IS-11 | publish | social-content-maker | the spec, `publish` block | IS-11 |
+| IS-12 | measure and learn | first-ad | `docs/CALIBRATION_LOG.md` + `measure` | IS-12 |
+
+Stages IS-2 to IS-6 run in order, not in parallel: the verse evidence decides what the frames may
+show, and the frames decide what the sound is mixed against. Nothing skips: a film that arrives at
+IS-10 without a passed IS-5 is sent back, not scored.
+
+## Running a film
+
+```bash
+# one stage at a time, which is how the gates are written
+python3 workflows/sir-al-ishraq-pipeline/ishraq_gate.py build/ishraq/q70.spec.json --stage brief
+python3 workflows/sir-al-ishraq-pipeline/ishraq_gate.py build/ishraq/q70.spec.json --stage verse
+python3 workflows/sir-al-ishraq-pipeline/ishraq_gate.py build/ishraq/q70.spec.json --stage frames
+
+# the whole film, which needs the encoded file because the render gate is not optional
+python3 workflows/sir-al-ishraq-pipeline/ishraq_gate.py build/ishraq/q70.spec.json --mp4 out/q70.mp4
+
+# the line's own definition, checked against the repo
+python3 workflows/studio-pipeline/check_pipeline.py --pipeline workflows/sir-al-ishraq-pipeline/pipeline.json
+```
+
+## What this line does not do
+
+- It does not publish a film the owner has not been told about, and it does not publish a film under
+  the floor of 78 to fill a slot.
+- It does not lower a rule to let a film through. If a rule is wrong for this lane, it changes in
+  `skills/gate_rules.src.json` with its reason and its date, and the change shows up in the library
+  digest.
+- It does not run music, and it does not run a nasheed whose rights are unconfirmed.
+- It does not fix a wardrobe problem after the render.
+- It does not touch the Closa line. A change to `workflows/studio-pipeline/pipeline.json` is a change
+  to another channel's contract.
+
+## Where the numbers live
+
+Every threshold this line reads is in `skills/gate_rules.src.json` under the `ishraq.` prefix and is
+compiled into `skills/rules.json`. The gate refuses to run when one is missing, so a lane rule that
+was deleted shows up as a hard stop rather than a quiet default.
+
+| rule | value | who set it |
+| --- | --- | --- |
+| `ishraq.caption_max_sentences` | 2 | owner, voice note 2026-12-21 |
+| `ishraq.music_allowed` | false | owner, 2026-12-05 |
+| `ishraq.nasheed_allowed` | licence_only | owner, voice note 2026-12-21 |
+| `ishraq.nasheed_under_recitation` | false | owner, voice note 2026-12-21 |
+| `ishraq.hijab_every_frame` | true | standing channel rule since 2026-12-11 |
+| `ishraq.verse_duck_db_min` | 12 dB | `skills/quran-and-hadith` §4 |
+| `ishraq.reverb_wet_db` | -24 to -14 dB | the owner's "light reverb", made measurable |
+| `ishraq.lufs` | -17.0 to -15.5 LUFS | measured on q23 (-16.4) and q29 (-16.3) |
+| `ishraq.score_floor` | 78 | the producer's publish floor |

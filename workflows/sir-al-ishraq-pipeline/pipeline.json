@@ -1,0 +1,364 @@
+{
+  "name": "sir-al-ishraq",
+  "version": "1.0.0",
+  "written_at": "2026-12-21",
+  "channel": "سر الإشراق",
+  "channel_handle": "@سرالإشراق",
+  "lane": "ishraq",
+  "owner_order": "2026-12-21: a channel of its own, with its own skill named سر الإشراق and its own pipeline, separate from the Closa line. Any future change to this channel is made here, not in the Closa pipeline.",
+  "skill": "skills/sir-al-ishraq/SKILL.md",
+  "rules_prefix": "ishraq.",
+  "rules_file": "skills/gate_rules.src.json",
+  "built_from": [
+    {
+      "repo": "studio-stick-man-wow",
+      "role": "the line itself: stages, gates, the story-excitement law, the hook gate, the mechanism router, quran-and-hadith, sound-and-music, arabic-video-typography, the pre-publish checklist"
+    },
+    {
+      "repo": "viral-video-system",
+      "role": "Stage 0 to Stage 10: channel promise, demand, seed, packaging lock, the 14 emotion sheets, the virality analyzer BEFORE/AFTER, the pre-publish checklist"
+    },
+    {
+      "repo": "ai-cinema-director",
+      "role": "selective tashkeel with transcribe-back, continuity and bridge frames, four-camera coverage, character and world locks, the beauty rubric, natural palettes, anti-robotic motion, the platform adapter"
+    }
+  ],
+  "cadence": {
+    "films_per_day": 3,
+    "slots": [
+      "12:15",
+      "17:00",
+      "21:00"
+    ],
+    "timezone": "Africa/Cairo",
+    "changed_at": "2026-12-21",
+    "why": "Owner order 2026-12-06: three different videos a day, and on 2026-12-11 he reaffirmed it. The three slot times are the plan recorded for this channel on 2026-12-06. The slate is the record of what actually ran: the last published day (2026-12-21) ran 07:30, 11:35 and 17:00, so a slot that moves is recorded in the slate with the number that moved it, never silently.",
+    "rule": "a slot is finished when the film has a gate verdict, not when the render starts"
+  },
+  "delivery": {
+    "surface": "1080x1920 vertical, 9:16, 30 fps",
+    "duration_s_key": "ishraq.duration_s",
+    "audio_lufs_key": "ishraq.lufs",
+    "true_peak_dbtp_key": "ishraq.peak_dbtp_max",
+    "caption_max_sentences_key": "ishraq.caption_max_sentences",
+    "caption_max_words_key": "ishraq.caption_max_words",
+    "caption_max_chars_key": "ishraq.caption_max_chars",
+    "music": "none, at all (ishraq.music_allowed)",
+    "note": "Loudness and peak are this lane's own band, not the studio's -14/-1. The lane masters quieter because the recitation is the primary element and every published film has measured -16.4 to -16.3 LUFS. See the balance table in the skill."
+  },
+  "shared_layer": {
+    "rule": "the repository is the only shared layer",
+    "consequence": "a stage that does not write its artifact into the repo did not happen, and the next role does not start"
+  },
+  "vetoes": [
+    "the verse text on screen is not character-for-character the Mushaf text with its tashkeel",
+    "a reciter credit with no verified recitation file behind it",
+    "any sung voice under a recitation, at any overlap, including a nasheed",
+    "any music",
+    "a frame with a woman in it and no declared hijab",
+    "a caption that did not pass the glyph (tofu) check in its own font"
+  ],
+  "stages": [
+    {
+      "id": "IS-0",
+      "name_en": "Film brief and lane declaration",
+      "name_ar": "بريف الفيلم وإعلان المسار",
+      "owner": "development-producer",
+      "artifacts": [
+        "build/ishraq/<film>.spec.json (lane, source, engine, date, slot)"
+      ],
+      "gate": "IS-0",
+      "next": [
+        "IS-1"
+      ]
+    },
+    {
+      "id": "IS-1",
+      "name_en": "Source and demand",
+      "name_ar": "المصدر والطلب",
+      "owner": "development-producer",
+      "artifacts": [
+        "build/ishraq/<film>.spec.json (source, meaning)"
+      ],
+      "gate": "IS-1",
+      "next": [
+        "IS-2"
+      ]
+    },
+    {
+      "id": "IS-2",
+      "name_en": "Idea and story",
+      "name_ar": "الفكرة والستوري",
+      "owner": "screenwriter",
+      "artifacts": [
+        "build/ishraq/<film>.spec.json (idea, story)"
+      ],
+      "gate": "IS-2",
+      "next": [
+        "IS-3"
+      ]
+    },
+    {
+      "id": "IS-3",
+      "name_en": "Declared hook and packaging lock",
+      "name_ar": "الهوك والباكدجينج",
+      "owner": "marketing-manager",
+      "artifacts": [
+        "build/ishraq/<film>.spec.json (hook, packaging)"
+      ],
+      "gate": "IS-3",
+      "next": [
+        "IS-4"
+      ]
+    },
+    {
+      "id": "IS-4",
+      "name_en": "Script and captions",
+      "name_ar": "السكربت والكابشن",
+      "owner": "screenwriter",
+      "artifacts": [
+        "build/ishraq/<film>.spec.json (captions)"
+      ],
+      "gate": "IS-4",
+      "next": [
+        "IS-5"
+      ]
+    },
+    {
+      "id": "IS-5",
+      "name_en": "Verse, hadith and recitation evidence",
+      "name_ar": "الآية والحديث والتلاوة",
+      "owner": "treatment-writer",
+      "artifacts": [
+        "assets/verses/<SSSAAA>.json",
+        "build/ishraq/<film>.spec.json (verses, hadith)"
+      ],
+      "gate": "IS-5",
+      "next": [
+        "IS-6"
+      ]
+    },
+    {
+      "id": "IS-6",
+      "name_en": "Frames, wardrobe and hijab",
+      "name_ar": "الكادرات واللبس والحجاب",
+      "owner": "director",
+      "artifacts": [
+        "build/frames/<film>/frames.json",
+        "build/ishraq/<film>.spec.json (frames)"
+      ],
+      "gate": "IS-6",
+      "next": [
+        "IS-7"
+      ]
+    },
+    {
+      "id": "IS-7",
+      "name_en": "Render",
+      "name_ar": "الرندر",
+      "owner": "lighting-render",
+      "artifacts": [
+        "out/<film>.mp4"
+      ],
+      "gate": "IS-7",
+      "next": [
+        "IS-8"
+      ]
+    },
+    {
+      "id": "IS-8",
+      "name_en": "Sound: no music, light reverb, nasheed conditions",
+      "name_ar": "الصوت",
+      "owner": "mixer",
+      "artifacts": [
+        "out/<film>.mix.json",
+        "CREDITS.md"
+      ],
+      "gate": "IS-8",
+      "next": [
+        "IS-9"
+      ]
+    },
+    {
+      "id": "IS-9",
+      "name_en": "Edit and burned captions",
+      "name_ar": "المونتاج والكابشن",
+      "owner": "editor",
+      "artifacts": [
+        "out/<film>_contact.jpg",
+        "out/<film>_captions.json"
+      ],
+      "gate": "IS-9",
+      "next": [
+        "IS-10"
+      ]
+    },
+    {
+      "id": "IS-10",
+      "name_en": "Gate and score",
+      "name_ar": "البوابة والسكور",
+      "owner": "assistant-editor",
+      "artifacts": [
+        "out/<film>.gate.json",
+        "out/<film>.ishraq.json"
+      ],
+      "gate": "IS-10",
+      "next": [
+        "IS-11"
+      ]
+    },
+    {
+      "id": "IS-11",
+      "name_en": "Publish",
+      "name_ar": "النشر",
+      "owner": "social-content-maker",
+      "artifacts": [
+        "build/ishraq/<film>.spec.json (publish)"
+      ],
+      "gate": "IS-11",
+      "next": [
+        "IS-12"
+      ]
+    },
+    {
+      "id": "IS-12",
+      "name_en": "Measure and learn",
+      "name_ar": "القياس والدرس",
+      "owner": "first-ad",
+      "artifacts": [
+        "docs/CALIBRATION_LOG.md",
+        "build/ishraq/<film>.spec.json (measure)"
+      ],
+      "gate": "IS-12",
+      "next": []
+    }
+  ],
+  "gates": [
+    {
+      "id": "IS-0",
+      "name_en": "The brief is complete and on-lane",
+      "measure": "lane, channel, film, date, slot, engine declared; no empty field; engine is local-render or flow, and flow carries a credits plan",
+      "command": "python3 workflows/sir-al-ishraq-pipeline/ishraq_gate.py build/ishraq/<film>.spec.json --stage brief",
+      "pass": "every required brief field non-empty, lane is ishraq, engine declared",
+      "catches": "a film that starts before anyone wrote down what it is or where it goes"
+    },
+    {
+      "id": "IS-1",
+      "name_en": "Source and demand are recorded",
+      "measure": "the site post URL with the time it was read, and one written meaning",
+      "command": "python3 workflows/sir-al-ishraq-pipeline/ishraq_gate.py build/ishraq/<film>.spec.json --stage source",
+      "pass": "source.site_post_url, source.fetched_at and source.meaning are all present",
+      "catches": "a film built on a topic somebody remembered instead of a post that exists"
+    },
+    {
+      "id": "IS-2",
+      "name_en": "One idea, one story, declared excitement",
+      "measure": "idea.count is 1, the one-line idea has a want, an obstacle and a change, the story is labelled true or illustrative with a source when true, every beat changes something",
+      "command": "python3 workflows/sir-al-ishraq-pipeline/ishraq_gate.py build/ishraq/<film>.spec.json --stage story",
+      "pass": "one idea, a labelled story, at least three beats, an emotion sheet named, a rehook window inside 40-60%",
+      "catches": "two half-ideas in one film, an invented story passed off as true, and a story with no turn"
+    },
+    {
+      "id": "IS-3",
+      "name_en": "The hook is declared before the script",
+      "measure": "hook types, source scene, cold open, frame-0 text of 4 words or fewer, first line, first sound, open question, stakes, partial and full payoff times in order",
+      "command": "python3 workflows/sir-al-ishraq-pipeline/ishraq_gate.py build/ishraq/<film>.spec.json --stage hook",
+      "pass": "every hook field present, frame0_text at or under the rule's word ceiling, payoff_partial_s < payoff_full_s < duration",
+      "catches": "a film that opens on a definition, a greeting or a title, and a promise the film never pays"
+    },
+    {
+      "id": "IS-4",
+      "name_en": "Captions are sentences, and they fit",
+      "measure": "sentences per card, words, characters, dwell time, and that every caption sits inside one card's window",
+      "command": "python3 workflows/sir-al-ishraq-pipeline/ishraq_gate.py build/ishraq/<film>.spec.json --stage script",
+      "pass": "1 to 2 sentences per card, words and characters inside the ishraq band, dwell inside the band, no card overlapping another",
+      "catches": "a card that is a paragraph, a card that leaves before it can be read, and a caption written as a word-group when the owner asked for sentences"
+    },
+    {
+      "id": "IS-5",
+      "name_en": "The verse is the Mushaf, and the credit is earned",
+      "measure": "caption text against the evidence text character for character, the evidence file's source and fetch time, the recitation's sha256, the credit string, the duck depth, and no filter on the recitation",
+      "command": "python3 workflows/sir-al-ishraq-pipeline/ishraq_gate.py build/ishraq/<film>.spec.json --stage verse",
+      "pass": "caption_text == evidence.text_uthmani exactly, evidence complete, credit only with a matching recitation file, duck >= 12 dB, no stretch/pitch/loop",
+      "catches": "an ayah shown in ordinary spelling, a credit for a recitation that is not in the film, and a recitation ducked under the narration"
+    },
+    {
+      "id": "IS-6",
+      "name_en": "Every frame with a woman is veiled, and every sentence has a frame",
+      "measure": "one frame per caption, and on each frame with women: hijab verified and modest clothing true",
+      "command": "python3 workflows/sir-al-ishraq-pipeline/ishraq_gate.py build/ishraq/<film>.spec.json --stage frames",
+      "pass": "every caption has a frame, every frame with women>0 declares hijab and modest clothing",
+      "catches": "a veiled frame that got missed, and a sentence left with no picture"
+    },
+    {
+      "id": "IS-7",
+      "name_en": "The render probes correctly",
+      "measure": "the encoded file: duration, width, height, fps, and that generated frames carry no burned text",
+      "command": "python3 workflows/sir-al-ishraq-pipeline/ishraq_gate.py build/ishraq/<film>.spec.json --stage render --mp4 out/<film>.mp4",
+      "pass": "the file exists and probes to 1080x1920, 30 fps, duration inside the lane band",
+      "catches": "a film that ships at the wrong shape or length, and a re-render that quietly changed the duration"
+    },
+    {
+      "id": "IS-8",
+      "name_en": "No music, light reverb, nasheed only under its two conditions",
+      "measure": "the music list is empty, the reverb block is inside its bands and applies to narration only, no nasheed window overlaps a recitation window, a nasheed carries a licence owner and proof, the master's loudness and peak",
+      "command": "python3 workflows/sir-al-ishraq-pipeline/ishraq_gate.py build/ishraq/<film>.spec.json --stage sound",
+      "pass": "music empty, reverb in band and narration-only, zero nasheed/recitation overlap, licence complete when a nasheed exists, LUFS and peak inside the lane band",
+      "catches": "a bed under a recitation, a reverb that turns the narrator into a room, and a nasheed with no rights behind it"
+    },
+    {
+      "id": "IS-9",
+      "name_en": "The Arabic on screen survives its own font",
+      "measure": "the glyph check ran in the exact font and passed, the caption block sits inside the safe zone, and the sync is inside the declared tolerance",
+      "command": "python3 workflows/sir-al-ishraq-pipeline/ishraq_gate.py build/ishraq/<film>.spec.json --stage edit",
+      "pass": "typography.glyph_check.pass true with its command and time, safe-zone fields present, sync inside tolerance",
+      "catches": "a tofu box, a caption under the platform UI, and captions that drift off the voice"
+    },
+    {
+      "id": "IS-10",
+      "name_en": "The film clears the lane and the floor",
+      "measure": "every earlier gate again, the studio's own gate on the encoded file, and the score against the floor",
+      "command": "python3 workflows/sir-al-ishraq-pipeline/ishraq_gate.py build/ishraq/<film>.spec.json --stage verdict && python3 gate.py out/<film>.mp4",
+      "pass": "ishraq_gate exit 0, gate.py not REFUSED, score at or above ishraq.score_floor",
+      "catches": "a film that passed each stage on paper and fails as a whole, and a film below the channel's floor going out to fill a slot"
+    },
+    {
+      "id": "IS-11",
+      "name_en": "One upload attempt, on the right channel",
+      "measure": "the channel and account read off the screen, one attempt recorded, the published URL read back from the page, the claim read and logged",
+      "command": "python3 workflows/sir-al-ishraq-pipeline/ishraq_gate.py build/ishraq/<film>.spec.json --stage publish",
+      "pass": "publish.attempts is 1, the URL is present, visibility declared, checked_on_screen true",
+      "catches": "a second attempt on a file that stalled, a publish forced past the content check, and a film posted to the wrong channel"
+    },
+    {
+      "id": "IS-12",
+      "name_en": "Measured, and the lesson has a home",
+      "measure": "24h and 48h numbers, the predicted-against-realised line, and the file the lesson was written into",
+      "command": "python3 workflows/sir-al-ishraq-pipeline/ishraq_gate.py build/ishraq/<film>.spec.json --stage measure",
+      "pass": "both reads present, a decision (SEQUEL/REWORK/KILL/INCONCLUSIVE), and a lesson_home that names a file in this repo",
+      "catches": "a film that shipped and taught nobody anything, and a lesson filed in a skill that does not own this channel"
+    }
+  ],
+  "bounded_hill_climbing": {
+    "micro": {
+      "candidates": 3,
+      "beam": 2,
+      "refinement_rounds_per_stage": 1,
+      "final_whole_rounds": 1
+    },
+    "standard": {
+      "candidates_screened": "5-8",
+      "beam": 3,
+      "refinement_rounds_per_stage_max": 2,
+      "final_whole_rounds_max": 3
+    },
+    "deep": "explicit owner order with written cap only",
+    "stop": [
+      "target reached",
+      "2 no-keep rounds",
+      "marginal gain inside noise",
+      "the slot's clock"
+    ],
+    "ledger": "docs/hill-climb-ledger.md"
+  }
+}

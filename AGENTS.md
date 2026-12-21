@@ -289,3 +289,19 @@ on hand bone, painted FG/MG/BG scenes). Every cartoon/dialogue film declares
 style_lane/render_engine/voice_mode/dialogue_register (egyptian_cairo default,
 mismatch=veto), palette preset (vivid_3d_cartoon vs flat_pastel), mid-form
 tier 90s-4min rehook 15-22s, unified safe zone. Rig proof clip before render.
+
+## سر الإشراق lane — its own line (owner order 2026-12-21)
+
+The dawah channel is not a Closa lane. It has its own skill and its own pipeline, and a change to it
+is made there:
+- Contract: `skills/sir-al-ishraq/SKILL.md` — inputs, thirteen stages, gates, outputs, which repo each
+  stage comes from, and which rule wins where two repos disagree.
+- Line: `workflows/sir-al-ishraq-pipeline/` — `pipeline.json`, `PIPELINE.md`, `GATES.md`, `ishraq_gate.py`.
+- Gate: `python3 workflows/sir-al-ishraq-pipeline/ishraq_gate.py build/ishraq/<film>.spec.json --mp4 out/<film>.mp4`.
+  Exit 2 is "cannot check", never a pass.
+- Four vetoes that outrank every repo this line is built from: the verse is the Mushaf character for
+  character, no sung voice under a recitation, the glyph check on every Arabic line, a declared hijab
+  on every frame with a woman in it.
+- No music at all. A nasheed runs only when it is the owner's own or its rights are confirmed, and
+  never under a recitation.
+- The Closa line's stages and gates are not edited from here, and this line is not edited from there.

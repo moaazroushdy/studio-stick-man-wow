@@ -1,4 +1,51 @@
 <!-- bounded-hill-climbing:v1 -->
+
+## v1.3.0 (2026-12-21) - سر الإشراق gets a contract and a line of its own
+
+**What changed.** Owner order, voice note 2026-12-21: the dawah channel gets a skill named سر الإشراق
+and its own pipeline, separate from Closa, and from now on any change to that channel is made there.
+A second voice note the same evening fixed the method: the skill is not written from scratch, it is
+assembled and balanced from three repos - this one, `viral-video-system` and `ai-cinema-director` -
+with the owner of each stage named, what was taken from which repo, and which rule wins where two of
+them disagree. Both orders are in the skill as a table, not as prose.
+
+**Added.**
+- `skills/sir-al-ishraq/`: the channel contract. Inputs (one spec per film), thirteen stages with
+  owner, source repo, what was taken and what changed, the balance table of eight conflicts, the
+  sound rules, the caption rule, the story shape, the verse execution, the hijab rule, and what the
+  skill refuses.
+- `workflows/sir-al-ishraq-pipeline/`: `pipeline.json` (13 stages, gates IS-0 to IS-12), `PIPELINE.md`,
+  `GATES.md`, `ishraq_gate.py`, and a spec template.
+- `ishraq_gate.py`: the lane's gate. It reads `skills/rules.json`, refuses on a verse that is not the
+  Mushaf character for character, a credit with no verified recitation behind it, any music, a
+  nasheed under a recitation or without a licence, a frame with a woman and no declared hijab, a
+  caption outside the lane's bands, a reverb on the recitation, or a master outside the lane's
+  loudness. It exits 2 when it cannot measure instead of passing.
+- 24 `ishraq.*` rules in `skills/gate_rules.src.json`, each with its reason and its evidence mark.
+- `check_pipeline.py` validates every `workflows/*/pipeline.json`, not only the Closa one, and takes
+  `--pipeline FILE`. The Closa-specific asserts stay Closa-only.
+
+**Rules that won where the assembly touched one.** No music at all, against both source repos that
+allow a score. A nasheed only when it is the owner's own or its rights are confirmed, and never under
+a recitation, against a repo that treats music as an owner option. Captions of one or two sentences,
+against this repo's own 6-word and 32-character ceilings and against both repos' 1-3 word groups: the
+owner said sentences for this channel, so the lane carries `ishraq.caption_*` and the house numbers
+stay where they were for the other lanes. A loudness band of -17.0 to -15.5 LUFS, because the studio
+band (-16 to -12) would have refused q23 (-16.4) and q29 (-16.3), both of which passed every check
+they were given. Most-exciting-scene cold open, against the viral repo's process-first law.
+
+**First run of the gate, and what it caught.** A verse caption of twelve words is 62 characters, over
+the lane's 60, and the honest fix was not to raise the ceiling for everything but to exempt a card
+marked `is_verse`: a verse may not be split or reworded, so its only ceilings are the Mushaf text and
+its own recitation window. Sixteen mutation tests hold the gate's refusals, including a verse missing
+one tashkeel mark, a credit with no audio file, a nasheed overlapping the verse by six seconds, and a
+frame with a woman and no hijab field.
+
+**Open, and deliberately not decided here.** The nasheed the owner named («يا حصون فيها وجد واشتياق
+لا يعد يا رسول الله») has no confirmed rights on record, so the lane's default is no nasheed and the
+skill records it as pending. `workflows/studio-pipeline/pipeline.json` fails its own check before this
+change and after it (`V0: gate G-1 is not defined`), from the owner's own commits; the Closa pipeline
+was left alone as ordered.
 ## v1.2.0 (2026-12-21) - the viral-video-system library, ported with our rules intact
 
 **What changed.** Owner order: take https://github.com/moaazroushdy/viral-video-system,

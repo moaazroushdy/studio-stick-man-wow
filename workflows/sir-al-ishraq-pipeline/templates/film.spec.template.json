@@ -1,0 +1,114 @@
+{
+  "_note": "Copy to build/ishraq/<film>.spec.json and fill every field. A field left as <fill: ...> is a field the gate refuses. Schema and the reason for each block: skills/sir-al-ishraq/SKILL.md section 1.",
+  "lane": {
+    "lane": "ishraq",
+    "channel": "سر الإشراق",
+    "film": "<fill: film id, e.g. q70>",
+    "date": "<fill: YYYY-MM-DD>",
+    "slot": "<fill: 12:15 | 17:00 | 21:00>"
+  },
+  "source": {
+    "site_post_url": "<fill: the site post this film comes from>",
+    "fetched_at": "<fill: ISO time the post was read>",
+    "meaning": "<fill: the one meaning this film carries, in one sentence>"
+  },
+  "idea": {
+    "one_line": "<fill: someone wants something, but an obstacle, so what changes>",
+    "count": 1
+  },
+  "story": {
+    "kind": "<fill: true | illustrative>",
+    "source_url": "<fill: required when kind is true>",
+    "emotion_sheet": "<fill: one of the 14 sheets, e.g. fear>",
+    "rehook_pct": "<fill: 40 to 60>",
+    "beats": [
+      { "what": "<fill>", "changes": "<fill: what is different after this beat>" }
+    ]
+  },
+  "hook": {
+    "types": ["<fill: hook types from the 36>"],
+    "source_scene": "<fill: the most exciting scene, which the film opens on>",
+    "cold_open": true,
+    "frame0_text": "<fill: 4 words or fewer>",
+    "first_line": "<fill>",
+    "first_sound": "<fill>",
+    "open_question": "<fill>",
+    "stakes": "<fill>",
+    "payoff_partial_s": "<fill: seconds>",
+    "payoff_full_s": "<fill: seconds>"
+  },
+  "duration_s": "<fill: seconds, inside 15 to 59>",
+  "captions": [
+    {
+      "id": "c1",
+      "text": "<fill: one or two sentences>",
+      "start_s": 0.4,
+      "end_s": 3.0,
+      "sentences": 1,
+      "words": 4,
+      "chars": 21
+    },
+    {
+      "id": "c2",
+      "text": "<fill: the verse, character for character, when the film carries one>",
+      "start_s": 7.4,
+      "end_s": 12.0,
+      "is_verse": true,
+      "window": { "start_s": 7.4, "end_s": 12.0 }
+    }
+  ],
+  "verses": [
+    {
+      "reference": "<fill: surah:ayah>",
+      "evidence": "<fill: path to verse.json>",
+      "caption_text": "<fill: exactly the evidence text_uthmani>",
+      "text_uthmani": "<fill: exactly the evidence text_uthmani>",
+      "credit_on_screen": "تلاوة الشيخ مشاري بن راشد العفاسي",
+      "duck_db": 14.0,
+      "window": { "start_s": 7.4, "end_s": 12.0 }
+    }
+  ],
+  "hadith": [],
+  "frames": [
+    { "id": "s01", "caption_id": "c1", "women": 0, "action": "<fill>" },
+    { "id": "s02", "caption_id": "c2", "women": 1, "hijab": "verified", "modest_clothing": true, "action": "<fill>" }
+  ],
+  "audio": {
+    "music": [],
+    "nasheed": null,
+    "reverb": { "wet_db": -18.0, "decay_s": 0.8, "pre_delay_ms": 30, "applies_to": ["narration"] },
+    "recitation_windows": [{ "start_s": 7.4, "end_s": 12.0 }],
+    "narration_windows": [{ "start_s": 0.4, "end_s": 7.2 }],
+    "lufs": -16.0,
+    "true_peak_dbtp": -2.0
+  },
+  "typography": {
+    "font": "<fill: the exact face the captions are burned in>",
+    "glyph_check": {
+      "pass": false,
+      "command": "<fill: python3 skills/arabic-video-typography/scripts/check_glyphs.py <font> --file <captions.txt>>",
+      "at": "<fill: ISO time it ran>"
+    }
+  },
+  "edit": { "caption_bottom_px": 1180, "sync_tolerance_ms": 80 },
+  "engine": { "kind": "<fill: local-render | flow>" },
+  "score": { "value": "<fill>", "floor": 78, "verdict": "<fill: PASS>", "before": "<fill>", "after": "<fill>" },
+  "packaging": {
+    "title": "<fill>",
+    "thumbnail_promise": "<fill>",
+    "first_comment": "<fill>",
+    "site_link": "<fill>"
+  },
+  "publish": {
+    "url": "<fill: read off the page, not remembered>",
+    "attempts": 1,
+    "visibility": "public",
+    "checked_on_screen": false
+  },
+  "measure": {
+    "24h": "<fill>",
+    "48h": "<fill>",
+    "decision": "<fill: SEQUEL | REWORK | KILL | INCONCLUSIVE>",
+    "lesson_home": "<fill: the file in this repo the lesson was written into>"
+  }
+}

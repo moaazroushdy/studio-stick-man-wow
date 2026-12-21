@@ -19,15 +19,15 @@ python3 studio demo                       # يرندر الفيلم المرفق
 
 | المرحلة | عدد المداخل |
 | --- | --- |
-| ابدأ من هنا | 8 |
-| ١. الفكرة والنص | 17 |
-| ٢. الشكل | 18 |
-| ٣. الحركة | 5 |
+| ابدأ من هنا | 9 |
+| ١. الفكرة والنص | 18 |
+| ٢. الشكل | 20 |
+| ٣. الحركة | 6 |
 | ٤. البناء | 22 |
 | ٥. المونتاج والصوت | 9 |
 | ٦. الحكم | 16 |
 | ٧. بعد الفيلم | 7 |
-| الطاقم والخط | 6 |
+| الطاقم والخط | 9 |
 | السجلات والمكتبة | 14 |
 
 ## ابدأ من هنا
@@ -42,6 +42,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | [`AGENT_PLAYBOOK.md`](AGENT_PLAYBOOK.md) | ذاكرة هندسية دائمة: قانون القياس أولًا، السبع مراحل، وقواعد منع الفشل، والفحص الذاتى قبل وبعد الرندر. |  | قبل بناء أو تدقيق أى فيلم | **إلزامي** |
 | [`LICENCES.md`](LICENCES.md) | إيه المرخّص وإيه لأ: الأوديو CC0، الخطوط SIL وBitstream، ومفيش ترخيص كود لسه. |  | قبل أى إعادة توزيع | اختياري |
 | [`skills/viral-skill-taxonomy/SKILL.md`](skills/viral-skill-taxonomy/SKILL.md) | الـ١١٠ ميكانيزم في صفحة واحدة على ١١ مجال، وكل واحد بقاعدته وبوابته والمهارة اللي بتملكه هنا، و١٩ مالهمش مالك. بيوجّه ومش بيملك أى رقم. |  | لما تحتاج الميكانيزم المناسب للقطة، أو تعرف إذا كان ليه مالك هنا أصلًا. | اختياري |
+| [`skills/sir-al-ishraq/SKILL.md`](skills/sir-al-ishraq/SKILL.md) | عقد قناة سر الإشراق: تجميع وموازنة من تلات ريبوهات، لكل مرحلة مالكها والريبو اللي جاية منها واللي اتغيّر، والبالانس لما ريبو يخبط في التاني. وأربع فيتوات فوق التلاتة: الآية حرف بحرف، مفيش صوت غنائي تحت تلاوة، التوفو على كل سطر عربي، والحجاب في كل كادر فيه ست. |  | قبل أي فيلم على القناة، وأي تغيير فيها | **إلزامي** |
 
 ## ١. الفكرة والنص
 
@@ -61,6 +62,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | [`skills/masha-engagement-deconstruction/SKILL.md`](skills/masha-engagement-deconstruction/SKILL.md) | تشريح ماشا والدب: ليه الطفل بيتعلق بيها وإزاي ناخد الشدة للقيم. |  | في كتابة القصة ومراجعتها | اختياري |
 | [`skills/virtues-golden-mean/SKILL.md`](skills/virtues-golden-mean/SKILL.md) | الفضائل كوسط بين طرفين، والأخلاق كنتيجة محسوسة مش خطبة. |  | في كتابة القصة ومراجعتها | اختياري |
 | [`skills/notanextra-whatif-story-engine/SKILL.md`](skills/notanextra-whatif-story-engine/SKILL.md) | محرك قصص ماذا لو (أمر المالك 2026-12-21): كتابة وإخراج كارتون 6-8 دقائق بصيغة المخاطب بنفس جرامر المرجع المقاس — شخصيات سوداء الرأس ببدل ملونة، مسرح لافندر مسطح، أشعة قطرية، نكت لافتات، كاميرا ثابتة، لقطة 2.9 ثانية. قصص أصلية فقط. |  | لما المالك يطلب كارتون أو قصة زي المرجع | **إلزامي** |
+| [`skills/story-excitement/SKILL.md`](skills/story-excitement/SKILL.md) | قانون وبوابة القصة الشيقة (أمر المالك 2026-12-21): كل فيلم قصة يعلن الرهانات والساعة والخطر والانعكاس المزروع وفواصل التشويق ودفتر فجوات الفضول وقمم المشاعر المؤقتة والنهاية المستحقة؛ بطولة هوك وسلّم ري-هوك (شورتس 7-10ث، متوسط 15-22ث، طويل 30-45ث)؛ تدقيق تشويق بالتوقيتات والملل = رفض قبل الرندر. أجهزة مستخلصة من القصص القرآني (أحسن القصص، يوسف 12:3) والقصص الحقيقية المشهورة كإلهام بنيوي فقط بشخصيات أصلية؛ فيتو احترام: لا اختراع أو تغيير لنص قرآني، الآيات موثقة ومنسوبة فقط، لا تصوير للأنبياء افتراضيًا، لا سخرية، والقصص الحقيقية موثقة بمصدرين ومُعاد صياغتها بأصالة. |  | في مرحلة القصة/السكريبت لأي فيلم قصة، قبل قائمة اللقطات والرندر؛ ويعاد التدقيق على النسخة النهائية | **إلزامي** |
 | [`skills/viral-mechanism-router/SKILL.md`](skills/viral-mechanism-router/SKILL.md) | بيوجّه ميكانيزم الفيلم حسب النوع والهدف والمدة والمشاهد الأول قبل ما السكربت يتكتب، مع موانع كل ميكانيزم ودراستين مقيسين لـ١٠٠ فيديو. |  | المرحلة صفر ومرحلة الفكرة، قبل السكربت، ولما المالك يطلب أفكار. | **إلزامي** |
 | [`skills/keyword-outlier-recommendations/SKILL.md`](skills/keyword-outlier-recommendations/SKILL.md) | بيرتب الكيورد والأوت لاير والعنوان والتاجز بمعادلة معلنة بدل سكور صندوق أسود: سكور كيورد ٠-١٠٠ من الطلب والنمو وصلة النيتش والمنافسة، ومضاعف الأوت لاير وVPH، وسكور عنوان معلن بسكربت. |  | مرحلة الفكرة والتغليف، لما تختار بين صياغات أو بين عناوين. | اختياري |
 | [`docs/VIDEO_BRIEF.md`](docs/VIDEO_BRIEF.md) | صفحة تتعبّى لكل فيلم قبل السكربت: المصدر والجمهور والطلب والفكرة والميكانيزمات والتغليف وإعلان الهوك والستوري والاحتفاظ والإحساس والشكل والعربي والصوت والسكورين وحكم البوابة والرفع وأرقام ما بعد النشر. كل سطر بيسمّي المهارة اللي بتملكه، والحقل الفاضي = رسوب. |  | قبل أول سطر سكربت في كل فيلم. | **إلزامي** |
@@ -87,6 +89,8 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | [`skills/reference-image-pull/SKILL.md`](skills/reference-image-pull/SKILL.md) | أكبر صورة حقيقية ممكن تتسحب من بوست عام: تعديل رابط الـCDN بدل تصوير الصفحة، وبعدها الميتاداتا، والاسكرين شوت آخر حل. وبيسجّل صاحب الصورة. | رابط بوست أو بين أو ثامبنيل أو صفحة قناة → أكبر ملف صورة حقيقي + مصدره وصاحبه | وقت بناء ريفرنس بورد أو ثامبنيل، أو لما الريفيرنس يبان سوفت. **مش** لـ: لصور ورا تسجيل دخول من غير متصفح صاحبها المسجّل، ومش تصريح بإعادة استخدام شغل حد | اختياري |
 | [`skills/emotion-prompt-library/SKILL.md`](skills/emotion-prompt-library/SKILL.md) | ورقة لكل إحساس (١٤) فيها الإضاءة والصوت والوش والجسم والصوت والكاميرا واللون، وقالب بيتحوّل لبرومبت توليد. سطر الموسيقى معلَّم لأن مسارات المستودع من غير موسيقى إلا لو المالك طلب سكور. |  | لما إحساس اللقطة يتعلن في السكربت أو الخطة، ووقت التوليد لأى صورة أو كليب. | اختياري |
 | [`skills/sentence-to-image/SKILL.md`](skills/sentence-to-image/SKILL.md) | كادر واحد لكل جملة: الوضعية والوش والنظرة والحاجة اللي في الإيد والكاميرا، ويتحوّلوا لبرومبت صورة جاهز للنسخ، مع ميزانية كادر (الجملة الأطول من ٤.٥ ثانية بتتقسم من نقطة التحوّل)، وبوابة «من غير كابشن» بترفض الكادر اللي محتاج الكابشن، وقواعد كت وصل سريع، وفولدر تسليم للمونتاج. فيها قاعدة مؤذن ٢١ ديسمبر و٥٠ قاعدة مصدرها موثّق R01-R50 في SOURCES.md. | السكريبت بتوقيتاته، صورة ريفنس الشخصية واللوك، هوية القناة والمناطق الآمنة → build/frames/<film>/frames.json، صورة PNG لكل كادر باسم sNN_slug.png، ملف PROMPTS.md، وcontact sheet | بعد السكريبت وقبل توليد أي صورة أو دفع أي تكلفة، وأي فيلم بيطلع كابشن فوق صور مش ليها علاقة. **مش** لـ: مش بيكتب السكريبت ولا بيختار اللبس ولا بيرندر الفيلم ولا بيضيف الصوت؛ الرندر مسؤولية مالك الرندر | **إلزامي** |
+| [`skills/character-beauty-law/SKILL.md`](skills/character-beauty-law/SKILL.md) | قانون جمال الشخصية، نسخة standalone صريحة (أمر المالك 2026-12-21): كل شخصية جميلة أولًا — تناسب، عيون كبيرة معبّرة، سيلويت نضيف على 168px، شعر/حجاب مهندم، لبس أنيق معبّر عن الطبع، وشعر الوجه معلن (البطل الشاب حليق افتراضيًا)؛ روبريك بروف فريم وجه/تناسب/سيلويت/شعر/لبس/لون متوسط ≥8 ولا محور <7 قبل الرندر؛ والريج يحافظ على الجمال المعتمد في أقصى البوزات. مستخرج بلا تعارض من أقسام character-design + character-rigging ويطابق نسخة ai-cinema-director مهيأة للبروف المحلي. |  | مرحلة الكاست/التصميم لأي فيلم فيه شخصيات، قبل الرندر الكامل | **إلزامي** |
+| [`skills/natural-colour-palettes/SKILL.md`](skills/natural-colour-palettes/SKILL.md) | مكتبة الباليتات الطبيعية، نسخة standalone صريحة (أمر المالك 2026-12-21): 8 عائلات مستوحاة من الطبيعة بهيكسات مقفلة 60/30/10، قانون الألوان الحيوية (L50≥52، كروما p90≥52، هايلايت 2-5% فوق L90، دفء b*≈+16، ظلال بنفسجية مشبعة، بلا ACES على اللون المرسوم)، حيوية طبيعية بكروما هرمية، تورنمنت باليت 5-8 إلى 3، وجريد متماسك؛ ومرجع palette-families للرامبات. مستخرجة بلا تعارض من أقسام palette-and-costume-casting وتطابق نسخة ai-cinema-director مهيأة لقفل هيكس وقياس محلي. |  | مرحلة الإخراج الفني قبل الرندر؛ وتتقاس تاني على الستريب النهائي | **إلزامي** |
 
 ## ٣. الحركة
 
@@ -97,6 +101,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | [`skills/background-motion/SKILL.md`](skills/background-motion/SKILL.md) | حركة الخلفية (2026-12-19): دقة الساعة، المروحة، الأعلام، طيارة الورق، حياة الكراود — أرقام وميزانية هدوء وربط بالصوت. |  | مرحلة تصميم الحركة | **إلزامي** |
 | [`skills/faces-expressions/SKILL.md`](skills/faces-expressions/SKILL.md) | الوشوش (2026-12-19): وش الاستيك مان الأسود + ريغ وش البطل؛ رقبة لاصقة بدون فجوة، العين تتحرك قبل الراس، رمشة كل ٢-٤ ثواني. |  | تصميم الشخصية وكل بيت تمثيل | **إلزامي** |
 | [`skills/hollywood-camera-movement/SKILL.md`](skills/hollywood-camera-movement/SKILL.md) | تحريك الكاميرا زي هوليوود 3D: كادر وعدسات وحركات مرقمة ووصفات لكل نوع (ملحمي/رومانسي/الكل) وبارالاكس محلي، من أفضل 100 مصدر تصوير. |  | كل فيلم كارتون افتراضيًا في الخطة والرندر والمونتاج | **إلزامي** |
+| [`skills/anti-robotic-natural-motion/SKILL.md`](skills/anti-robotic-natural-motion/SKILL.md) | قانون الحركة الطبيعية ضد الروبوتية، نسخة standalone صريحة (قانون المالك 2026-12-21): ease في كل حتة، بلا حركة خطية ثابتة السرعة، anticipation/overshoot/settle، أقواس مش خطوط مستقيمة، overlap وfollow-through (الإيدين ورا الجذع 2-4 فريم)، حركة ثانوية، نقل وزن وتنفس في الـidle (بلا تجميد >0.5ث)، توقيت متنوع، العين والراس يقودوا؛ وبوابة QC بفريمات متعينة. مستخرج بلا تعارض من قسم character-rigging ويطابق نسخة ai-cinema-director مهيأة لمنحنيات الريج المحلي. |  | تخطيط/رندر/QC أي شخصية بتمثّل؛ وبروف الريج قبل الرندر الكامل | **إلزامي** |
 
 ## ٤. البناء
 
@@ -182,6 +187,9 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | [`workflows/studio-pipeline/GATES.md`](workflows/studio-pipeline/GATES.md) | التسع بوابات التنفيذية G0-G8: كل واحدة بتقيس إيه، مالكها، أمرها، وشرط عدّها. |  | عايز أمر البوابة | **إلزامي** |
 | [`workflows/studio-pipeline/check_pipeline.py`](workflows/studio-pipeline/check_pipeline.py) | فحوصات الخط نفسها: الخطة، التغليف، وجدول اليوم. |  | تشغيل الخط | **إلزامي** |
 | [`workflows/counter-comparison-30m/WORKFLOW.md`](workflows/counter-comparison-30m/WORKFLOW.md) | وصفة مسار واحد: تصوير بصوت، الريج، حدود الركبة بالبكسل، وشكل مقارنة العداد. |  | البناء فى مسار مقارنة العداد | اختياري |
+| [`workflows/sir-al-ishraq-pipeline/PIPELINE.md, pipeline.json`](workflows/sir-al-ishraq-pipeline/PIPELINE.md) | خط سر الإشراق: ١٣ مرحلة و١٣ بوابة، مالك واحد وأثر واحد لكل مرحلة، و٣ أفلام في اليوم. |  | تشغيل القناة الدعوية كقناة مش كفيلم واحد | **إلزامي** |
+| [`workflows/sir-al-ishraq-pipeline/GATES.md`](workflows/sir-al-ishraq-pipeline/GATES.md) | بوابات الخط الدعوي الـ١٣: كل واحدة بتقيس إيه، مالكها، أمرها، وشرط عدّها، وبترفض إيه. |  | عايز أمر بوابة على القناة | **إلزامي** |
+| [`workflows/sir-al-ishraq-pipeline/ishraq_gate.py`](workflows/sir-al-ishraq-pipeline/ishraq_gate.py) | بوابة الخط الدعوي: بتقرا الأرقام من rules.json وبترفض أي خرق لقواعد الآية والنشيد والموسيقى والحجاب والكابشن واللودنس، وبتفشل بـ٢ لما مش قادرة تقيس. |  | كل مرحلة على الخط، ومرة على الفيلم كله | **إلزامي** |
 
 ## السجلات والمكتبة
 
@@ -219,6 +227,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | `build/tunnels1.py` | build-cmplib-py | build-cmplib-py | cmplib owns the cast and the drawing; this file owns this film's choreography |
 | `build/exemptions/tunnels1.exemption.json` | gate-py | gate-py | the gate owns the verdict; the exemption document is the evidence it validates |
 | `skills/notanextra-whatif-story-engine/SKILL.md` | skills/story-and-hook/SKILL.md | what-if long-form lane: notanextra-whatif-story-engine owns premise/script/directing; story-and-hook owns vertical Shorts beats | different format, pacing and narration law, measured separately |
+| `skills/story-excitement/SKILL.md` | skills/full-cartoon-film-rehook-system/SKILL.md | story-excitement owns whether the story is exciting (8 elements + audit); full-cartoon-film-rehook-system owns long-form hook-ladder scheduling | excitement architecture vs rehook placement are separate gates |
 | `skills/palette-and-costume-casting/SKILL.md` | skills/story-and-hook/SKILL.md | what-if long-form lane: notanextra-whatif-story-engine owns premise/script/directing; story-and-hook owns vertical Shorts beats | different format, pacing and narration law, measured separately |
 | `skills/story-voice-casting/SKILL.md` | skills/story-and-hook/SKILL.md | what-if long-form lane: notanextra-whatif-story-engine owns premise/script/directing; story-and-hook owns vertical Shorts beats | different format, pacing and narration law, measured separately |
 | `skills/full-cartoon-film-rehook-system/SKILL.md` | skills/story-and-hook/SKILL.md | what-if long-form lane: notanextra-whatif-story-engine owns premise/script/directing; story-and-hook owns vertical Shorts beats | different format, pacing and narration law, measured separately |
@@ -245,6 +254,12 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | `skills/hollywood-camera-movement/SKILL.md` | skills/cinematography/SKILL.md | cinematography chooses shot layers; hollywood-camera-movement quantifies move speed/scale/easing and genre recipes | choice vs numeric execution |
 | `skills/hollywood-camera-movement/SKILL.md` | skills/camera-angles/SKILL.md | camera-angles measures static angle; hollywood-camera-movement owns movement over time | still contract vs motion |
 | `skills/hollywood-camera-movement/SKILL.md` | skills/notanextra-whatif-story-engine/SKILL.md | what-if locked lane keeps locked>=80%; hollywood lane moves by declared budget | lane declaration prevents grammar conflict |
+| `skills/character-beauty-law/SKILL.md` | skills/character-design/SKILL.md | character-beauty-law owns the beauty rubric gate; character-design owns construction/traits depth | gate vs construction are separate concerns |
+| `skills/natural-colour-palettes/SKILL.md` | skills/palette-and-costume-casting/SKILL.md | natural-colour-palettes owns palette families + vivid measurement; palette-and-costume-casting owns casting costume inside the palette | palette law vs costume casting are separate gates |
+| `skills/anti-robotic-natural-motion/SKILL.md` | skills/character-rigging/SKILL.md | anti-robotic-natural-motion owns motion quality law + QC; character-rigging owns rig construction/engine | motion law vs rig mechanics are separate gates |
+| `skills/sir-al-ishraq/SKILL.md` | skills/quran-and-hadith/SKILL.md | quran-and-hadith بتملك تنفيذ الآية، وسر الإشراق بيملك المسار وبيشغّلها. | the lane does not re-derive the recitation, the credit or the duck depth: it calls the skill that already has them and turns them into gate checks. |
+| `skills/sir-al-ishraq/SKILL.md` | skills/sound-and-music/SKILL.md | sound-and-music للمكس، وسر الإشراق لقانون الموسيقى والنشيد على القناة. | the house skill allows a score; this channel runs none, and its reverb bands are the lane's numbers rather than the house defaults. |
+| `skills/sir-al-ishraq/SKILL.md` | workflows/studio-pipeline/pipeline.json | كل خط بيملك مراحله وبواباته، والبوابات متسمّاة IS-* عشان مفيش حرف يبقى له معنيين. | the owner ordered a separate pipeline for this channel on 2026-12-21; the gates are namespaced IS-* so no letter means two things. |
 
 ## ثغرات معروفة
 

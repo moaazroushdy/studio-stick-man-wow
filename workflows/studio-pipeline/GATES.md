@@ -3,6 +3,11 @@
 Ten gates. Each one measures an artifact and returns a number or a refusal. A gate that only asserts
 - "the plan looks good", "the film feels right" - is not a gate and does not belong here.
 
+**Gate ids are namespaced per pipeline.** This file owns `G0`-`G9` and `GSI` for the Closa line. The
+dawah line's gates are `IS-0` to `IS-12` and live in
+[`../sir-al-ishraq-pipeline/GATES.md`](../sir-al-ishraq-pipeline/GATES.md). Two pipelines sharing a
+letter is how one gate ends up with two meanings.
+
 | gate | stage | owner | measures | command |
 | --- | --- | --- | --- | --- |
 | G0 | S1 | development-producer | the source is measured, not remembered | `build/deconstruct.py` |

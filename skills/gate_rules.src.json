@@ -835,6 +835,215 @@
       "skill": "character-rigging",
       "why": "Banned as primary character motion; camera/parallax is seasoning, never the motion itself.",
       "evidence": "[owner order 2026-12-21]"
+    },
+    {
+      "id": "ishraq.lane",
+      "value": "ishraq",
+      "unit": "id",
+      "skill": "sir-al-ishraq",
+      "kind": "declaration",
+      "why": "One lane id for this channel, so no rule anywhere names the channel or a person: the pipeline declares ishraq and ishraq_gate.py refuses a spec that declares another. Added 2026-12-21 with the channel's own pipeline (owner order: the dawah channel gets its own skill and its own line, separate from Closa)."
+    },
+    {
+      "id": "ishraq.duration_s",
+      "value": [
+        15,
+        59
+      ],
+      "unit": "s",
+      "skill": "sir-al-ishraq",
+      "kind": "threshold",
+      "why": "The house band is 15-60 (gate.length_s). This lane's ceiling is 59 because the producer's standing rule holds every film under 60.0 s while a recitation is claimed (producer ledger, 20 Dec 2026), so the ceiling sits one second below the line instead of on it. Measured practice, not an owner number."
+    },
+    {
+      "id": "ishraq.width_px",
+      "value": 1080,
+      "unit": "px",
+      "skill": "sir-al-ishraq",
+      "kind": "threshold",
+      "why": "Delivery width for this lane, matching the vertical surface every published film on the channel has used (1080x1920). Declared here so the render gate reads a rule instead of a document."
+    },
+    {
+      "id": "ishraq.height_px",
+      "value": 1920,
+      "unit": "px",
+      "skill": "sir-al-ishraq",
+      "kind": "threshold",
+      "why": "Delivery height for this lane. Same source as ishraq.width_px: the shape the channel actually publishes, not a platform minimum."
+    },
+    {
+      "id": "ishraq.fps",
+      "value": 30,
+      "unit": "fps",
+      "skill": "sir-al-ishraq",
+      "kind": "threshold",
+      "why": "Delivery frame rate for this lane. A 30 fps film that arrives at 24 or 60 is a different encode and breaks the cut timing the sound was mixed against."
+    },
+    {
+      "id": "ishraq.caption_max_sentences",
+      "value": 2,
+      "unit": "sentences",
+      "skill": "sir-al-ishraq",
+      "kind": "threshold",
+      "why": "Owner order, voice note 2026-12-21: «كل جملة أو جملتين حسب اللي هيبقى مريح للقارئ جدا». One sentence or two per caption card, and two is the ceiling. This is the rule the lane's captions are cut to, and it overrides the 1-3 word groups the other lanes use."
+    },
+    {
+      "id": "ishraq.caption_max_words",
+      "value": 12,
+      "unit": "words",
+      "skill": "sir-al-ishraq",
+      "kind": "threshold",
+      "why": "Derived from the same owner order at this lane's own pace, not a second owner number: the channel's scripts run about 6 words to a sentence (8 lines over 40.88 s of speech on 21 Dec 2026), so two sentences are about 12 words. The house ceiling of 6 words (gate.caption_max_words) is a word-group limit and would split the sentences the owner asked for."
+    },
+    {
+      "id": "ishraq.caption_max_chars",
+      "value": 60,
+      "unit": "chars",
+      "skill": "sir-al-ishraq",
+      "kind": "threshold",
+      "why": "Two Arabic sentences at 12 words. The house 32 characters (gate.caption_max_chars) was written for word-groups; applied to a sentence it forces the split the owner's order forbids. Measured practice against the lane's own caption lines."
+    },
+    {
+      "id": "ishraq.caption_dwell_max_s",
+      "value": 5.0,
+      "unit": "s",
+      "skill": "sir-al-ishraq",
+      "kind": "threshold",
+      "why": "A two-sentence card takes longer to read than the house 3.0 s dwell allows (gate.max_caption_dwell_s). Five seconds is the longest a card may stay before the picture has to carry the beat alone. Measured practice: the lane's cards run about 5 s at 40 s of speech over 8 lines."
+    },
+    {
+      "id": "ishraq.caption_bottom_max_px",
+      "value": 1240,
+      "unit": "px",
+      "skill": "sir-al-ishraq",
+      "kind": "threshold",
+      "why": "The caption block must end above y1240 in a 1080x1920 frame, the platform safe band already declared in docs/PRE_PUBLISH_CHECKLIST.md section 6. Repeated as a rule so the lane gate can measure it instead of citing prose."
+    },
+    {
+      "id": "ishraq.music_allowed",
+      "value": false,
+      "unit": "bool",
+      "skill": "sir-al-ishraq",
+      "kind": "law",
+      "why": "Owner order 2026-12-05, repeated since: no music on this channel. The repos this lane is assembled from all allow a score (viral-video-system's audio craft stage, ai-cinema-director's 'music by owner order only'); on this channel the answer is no, and ishraq_gate.py refuses any entry in audio.music."
+    },
+    {
+      "id": "ishraq.nasheed_allowed",
+      "value": "licence_only",
+      "unit": "mode",
+      "skill": "sir-al-ishraq",
+      "kind": "law",
+      "why": "Owner order, voice note 2026-12-21: a nasheed runs only when it is his own (a version he made on Suno) or its rights are confirmed. Two conditions, both required, and the licence block must name the owner and carry proof. The nasheed he named is not confirmed, so the lane's default is none."
+    },
+    {
+      "id": "ishraq.nasheed_under_recitation",
+      "value": false,
+      "unit": "bool",
+      "skill": "sir-al-ishraq",
+      "kind": "law",
+      "why": "Owner order, voice note 2026-12-21: «الحاجات دي تقطع مع القرآن الكريم». No sung voice under a recitation at any overlap, however short: the two are separated, not mixed at different levels."
+    },
+    {
+      "id": "ishraq.verse_credit",
+      "value": "تلاوة الشيخ مشاري بن راشد العفاسي",
+      "unit": "string",
+      "skill": "sir-al-ishraq",
+      "kind": "law",
+      "why": "The credit string the channel puts on screen when a verse is recited, from skills/quran-and-hadith section 6. Held as a rule so the gate compares the credit character for character instead of trusting a transcription of it."
+    },
+    {
+      "id": "ishraq.verse_duck_db_min",
+      "value": 12,
+      "unit": "dB",
+      "skill": "sir-al-ishraq",
+      "kind": "threshold",
+      "why": "skills/quran-and-hadith section 4: ambience is ducked at least 12 dB under a recitation, with a soft 0.5 s fall before and 0.8 s rise after. Measured at 14.0 dB on the verified mix. A verse mixed over a bed at 6 dB is a verse under a bed."
+    },
+    {
+      "id": "ishraq.reverb_wet_db",
+      "value": [
+        -24,
+        -14
+      ],
+      "unit": "dB",
+      "skill": "sir-al-ishraq",
+      "kind": "threshold",
+      "why": "Owner asked for «ريفيرب خفيف يناسب نوع الفيديو» (2026-12-21). 'Light' is not a number, so the lane gives it one: below -24 dB it is inaudible, above -14 dB the narrator becomes a room instead of a voice. The reverb touches narration only."
+    },
+    {
+      "id": "ishraq.reverb_decay_s",
+      "value": [
+        0.4,
+        1.2
+      ],
+      "unit": "s",
+      "skill": "sir-al-ishraq",
+      "kind": "threshold",
+      "why": "A 30-45 s film does not need a cathedral tail. 0.4 s is the shortest decay that still reads as a space; 1.2 s is the longest before the tail starts competing with the next line."
+    },
+    {
+      "id": "ishraq.reverb_pre_delay_ms",
+      "value": [
+        20,
+        40
+      ],
+      "unit": "ms",
+      "skill": "sir-al-ishraq",
+      "kind": "threshold",
+      "why": "Below 20 ms the reverb reads as a doubled voice; above 40 ms it separates from the mouth. The band keeps the space behind the narrator rather than around the words."
+    },
+    {
+      "id": "ishraq.reverb_applies_to",
+      "value": [
+        "narration"
+      ],
+      "unit": "layers",
+      "skill": "sir-al-ishraq",
+      "kind": "law",
+      "why": "The recitation takes no filter at all (skills/quran-and-hadith section 4: only adelay). Naming the layers here means a reverb applied to the verse is a refusal with a rule id, not an opinion."
+    },
+    {
+      "id": "ishraq.hijab_every_frame",
+      "value": true,
+      "unit": "bool",
+      "skill": "sir-al-ishraq",
+      "kind": "law",
+      "why": "Standing rule for this channel since 11 Dec 2026, restated in docs/PRE_PUBLISH_CHECKLIST.md section 5: any woman in any frame is veiled, in modest loose clothing, and a frame without it is rejected rather than fixed afterwards. The lane gate reads a declaration per frame, because a declaration that is missing is the failure mode a human eye misses at contact-sheet size."
+    },
+    {
+      "id": "ishraq.lufs",
+      "value": [
+        -17.0,
+        -15.5
+      ],
+      "unit": "LUFS",
+      "skill": "sir-al-ishraq",
+      "kind": "threshold",
+      "why": "Measured on the channel's own masters, not set by taste: q23 sits at -16.4 LUFS (20 Dec 2026) and q29 at -16.3 (21 Dec 2026), both after a true-peak pass. The studio band gate.lufs (-16 to -12) was authored for Closa and would refuse both of those films, so the lane carries its own band around where it actually masters."
+    },
+    {
+      "id": "ishraq.peak_dbtp_max",
+      "value": -1.5,
+      "unit": "dBTP",
+      "skill": "sir-al-ishraq",
+      "kind": "threshold",
+      "why": "The two measured masters sit at -1.7 and -2.0 dBTP. The ceiling is the studio's -1.5 (gate.peak_dbfs is -0.3, which the producer's true-peak pass has been stricter than since 20 Dec), so the rule states the number both films already clear."
+    },
+    {
+      "id": "ishraq.score_floor",
+      "value": 78,
+      "unit": "score",
+      "skill": "sir-al-ishraq",
+      "kind": "threshold",
+      "why": "The channel's publish floor: a film under 78 does not go out, and an empty slot is not a reason to lower it (producer gate, in force through Dec 2026). Held as a rule so the lane gate refuses a film the producer's own gate would have refused."
+    },
+    {
+      "id": "ishraq.frame0_max_words",
+      "value": 4,
+      "unit": "words",
+      "skill": "sir-al-ishraq",
+      "kind": "threshold",
+      "why": "The house thumbnail hook ceiling (gate.thumbnail_hook_max_words) applied to frame 0 on this lane: frame 0 is the cover, and four words is what survives at 168 px."
     }
   ],
   "closa_layers": {

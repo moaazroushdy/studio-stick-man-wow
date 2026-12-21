@@ -6,6 +6,11 @@ into this repository, and hands off only through a gate that measures the artifa
 rather than asserts, and a repository that is the only place the work exists.
 
 Machine-readable copy: [`pipeline.json`](pipeline.json). Gate detail: [`GATES.md`](GATES.md).
+
+**A second line lives beside this one.** The dawah channel سر الإشراق has its own pipeline in
+[`../sir-al-ishraq-pipeline/PIPELINE.md`](../sir-al-ishraq-pipeline/PIPELINE.md), with its own gates
+`IS-0` to `IS-12`. This file describes the Closa line only. A change to the dawah channel is made
+there, and neither pipeline edits the other's stages.
 The crew: [`../../agents/README.md`](../../agents/README.md).
 
 ## Three rules that bind the whole pipeline
