@@ -2252,6 +2252,31 @@
    ]
   },
   {
+   "id": "story-excitement",
+   "stage": "idea",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/story-excitement/SKILL.md",
+   "en": {
+    "what": "Story excitement law + gate (owner order 2026-12-21): every story film declares stakes, ticking clock, danger, planted reversal, cliffhanger act breaks, curiosity-gap ledger, timestamped emotional peaks and earned payoff; hook tournament + rehook ladder (Shorts 7-10s, mid-form 15-22s, long 30-45s); timestamped excitement audit, boring = FAIL before render. Devices extracted from Quranic storytelling (ahsan al-qasas, Yusuf 12:3) and famous verified true stories as structure inspiration only, carried by original characters; respect veto: no invented/altered Quran text, verses verified+attributed only, no prophet depiction by default, no mockery, true stories 2-source verified and originalized.",
+    "inputs": "premise/beat map at Stage 0, declared hook, format + runtime",
+    "outputs": "stakes sentence, clock, gap ledger, rehook ladder, timestamped excitement audit PASS/FAIL in the film package",
+    "when": "story/script stage of every story film, before shot list/render; audit re-run on final cut",
+    "not": "hook types themselves (hook-taxonomy-mandatory) or long-form rehook scheduling detail (full-cartoon-film-rehook-system)"
+   },
+   "ar": {
+    "what": "قانون وبوابة القصة الشيقة (أمر المالك 2026-12-21): كل فيلم قصة يعلن الرهانات والساعة والخطر والانعكاس المزروع وفواصل التشويق ودفتر فجوات الفضول وقمم المشاعر المؤقتة والنهاية المستحقة؛ بطولة هوك وسلّم ري-هوك (شورتس 7-10ث، متوسط 15-22ث، طويل 30-45ث)؛ تدقيق تشويق بالتوقيتات والملل = رفض قبل الرندر. أجهزة مستخلصة من القصص القرآني (أحسن القصص، يوسف 12:3) والقصص الحقيقية المشهورة كإلهام بنيوي فقط بشخصيات أصلية؛ فيتو احترام: لا اختراع أو تغيير لنص قرآني، الآيات موثقة ومنسوبة فقط، لا تصوير للأنبياء افتراضيًا، لا سخرية، والقصص الحقيقية موثقة بمصدرين ومُعاد صياغتها بأصالة.",
+    "when": "في مرحلة القصة/السكريبت لأي فيلم قصة، قبل قائمة اللقطات والرندر؛ ويعاد التدقيق على النسخة النهائية"
+   },
+   "overlaps": [
+    {
+     "with": "skills/full-cartoon-film-rehook-system/SKILL.md",
+     "winner": "story-excitement owns whether the story is exciting (8 elements + audit); full-cartoon-film-rehook-system owns long-form hook-ladder scheduling",
+     "why": "excitement architecture vs rehook placement are separate gates"
+    }
+   ]
+  },
+  {
    "id": "palette-and-costume-casting",
    "stage": "plan",
    "kind": "skill",

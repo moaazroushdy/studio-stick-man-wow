@@ -289,3 +289,22 @@ in the film package with a reason:
 | Art direction | Natural colour palettes library (8 families, HEX, 60/30/10), vivid-but-natural, cohesive grade | `skills/palette-and-costume-casting/SKILL.md` | palette tournament 5-8 -> beam 3 on proof frame, HEX lock sheet |
 | Shot list / plan | Camera angle variety: 4-camera coverage (master wide / hero medium-close / reaction / detail insert), angle change every shot, no repeated framing consecutively, directed focus/rack focus | `skills/hollywood-camera-movement/SKILL.md` | shot list declares camera/size/height/side/move/focus per shot |
 | Script / voice / edit | Selective tashkeel (sukun/shadda only ambiguous), no ellipsis in TTS/prompts, transcribe-back gate; continuity law (screen direction/pose/props, last-frame match cuts, one-flow no glitch cuts) | `skills/arabic-ai-voice-pronunciation/SKILL.md` | transcribe-back diff clean; continuity ledger + muted strip check |
+
+## Story excitement gate — القصة الشيقة (owner order 2026-12-21)
+Skill: `skills/story-excitement/SKILL.md` (+ `references/quranic-devices.md`,
+`references/true-story-inspiration.md`; mirror
+`~/workspace/custom-skills/story-excitement/`). Every story film, at
+Stage 0/story/script before shot list/render: declare the 8 elements
+(stakes sentence, visible ticking clock, danger from first beat,
+planted reversal, cliffhanger act breaks, curiosity-gap ledger,
+timestamped emotional peaks, earned payoff), hook tournament, rehook
+ladder (Shorts 7-10s / mid-form 15-22s / long 30-45s), and pass the
+timestamped excitement audit — **boring = FAIL**, no render spend on a
+story that cannot fill the audit table. Devices may be extracted from
+Quranic storytelling (أحسن القصص, Yusuf 12:3) and famous verified true
+stories as structure inspiration only, carried by original characters.
+RESPECT VETO: never invent/alter Quran text; verses only verified
+text/recitation per quran skill with attribution; NO depicting prophets
+in cartoon by default (explicit owner order + policy only, logged); no
+mockery; true stories verified in 2 sources, originalized, never
+fabricated. Audit re-run on final cut with dead-zone scan.
