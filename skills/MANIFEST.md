@@ -8,9 +8,9 @@ Every lesson inside carries its source video id and view count. A rule with no s
 
 Manifest generated 2026-12-21 14:03 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
 
-**Library digest: `f83c90eabaa53e25f208f289d82a92b21ca57037ce01cc48b234681efec0f50b`**
+**Library digest: `3c693ac9b5e5ddcccdda38ffdb75296237e28d8cc51231090abbc8170d784c6b`**
 
-Digest = sha256 over the sorted `<path> <sha256>` lines of the 245 files below. It changes whenever any file in the library changes. A gate verdict that cites a different digest was gated on a different library.
+Digest = sha256 over the sorted `<path> <sha256>` lines of the 246 files below. It changes whenever any file in the library changes. A gate verdict that cites a different digest was gated on a different library.
 
 Every file in every skill directory is hashed, helper scripts included (`qa-gate/check.py` and anything beside it). Compiled artifacts (`__pycache__/`, `*.pyc`) are skipped.
 
@@ -113,7 +113,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | video-deconstruction | 1 | 312 | `ba93642df44b` | 2026-12-21 14:03 | Analyze any uploaded reference video frame-by-frame and extract its complete story architecture, filmmaking telemetry, and two ready-to-execute reprod |
 | viral-probability-gate | 2 | 560 | `ac5ec738a808` | 2026-12-21 14:03 | Pre-publish viral probability gate with precise timing/camera/edit measurement. Scores every Short/ad BEFORE upload (hook, VVSA proxy, retention desig |
 | viral-stickman-shorts | 1 | 516 | `8312eb6861d1` | 2026-12-21 14:03 | Money Degree Viral Stickman Shorts. A content machine for viral "why/how" stickman Shorts (hand-drawn cartoon characters in a bright 3D video-game wor |
-| viral-thumbnail-design | 1 | 591 | `06cf123efe0e` | 2026-12-21 14:03 | Design, select, and audit high-converting YouTube thumbnails and packaging — hook and Frame 0 first, then title, then 9:16 Shorts covers and 16:9 long |
+| viral-thumbnail-design | 2 | 687 | `06cf123efe0e` | 2026-12-21 14:03 | Design, select, and audit high-converting YouTube thumbnails and packaging — hook and Frame 0 first, then title, then 9:16 Shorts covers and 16:9 long |
 | viral-video-analyzer | 2 | 176 | `7747ecf10f8b` | 2026-12-21 14:03 |  |
 | virality-and-algorithm | 4 | 219 | `1624c1a09e7c` | 2026-12-21 14:03 | The critic role. Reads a finished film against measured patterns from videos above 13M views and can fail a film that the technical gate and the grade |
 | virtues-golden-mean | 1 | 93 | `1d787084554c` | 2026-12-21 14:03 | "الفضائل كوسط بين طرفين (أرسطو، مسكويه، الغزالي)، وجدول فضائل يفهمها طفل ٣-١٠، وإزاي تتعرض الأخلاق كنتيجة بيحس بيها الطفل مش كخطبة. حمّله في كتابة الق |
@@ -369,6 +369,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | viral-probability-gate/SKILL.md | 446 | 31802 | `ac5ec738a808c8e47ea1a502ac31d30f16f5f33cc0f63f6f152316ad20dc894e` | 2026-12-21 14:03 |
 | viral-probability-gate/scripts/measure_video.py | 114 | 6003 | `2bc75b391c6bc52f35817c6521afe906f4fc68464de6ad5aca5e6262b4f86bc1` | 2026-12-21 14:03 |
 | viral-stickman-shorts/SKILL.md | 516 | 49989 | `8312eb6861d185a32c996ac3cb605d2d83dfdb8ec3dceb2997843664a06f5bcd` | 2026-12-21 14:03 |
+| viral-thumbnail-design/PROMPT.md | 96 | 5005 | `62834f82a05bb5c7d18177d85c51e32e36bd00ce5fc74dc0fe2ac68043ab0081` | 2026-12-21 14:03 |
 | viral-thumbnail-design/SKILL.md | 591 | 36781 | `06cf123efe0eec2b85713972b3af5550844874cd02295b010342747640da224b` | 2026-12-21 14:03 |
 | viral-video-analyzer/SKILL.md | 84 | 6140 | `7747ecf10f8bbd9e9eb776a8c0b3a9c7ede7c5b8ffdbdcfeccde42a985133127` | 2026-12-21 14:03 |
 | viral-video-analyzer/analyze.py | 92 | 3988 | `5a8926cfbcfbce5e0304005266316a3eafe20fe3febb002f5a789d8da21fb512` | 2026-12-21 14:03 |
