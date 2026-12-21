@@ -25,6 +25,9 @@ story) — structure analysis, not a claim about the source's intent ·
 References (load with this skill):
 - `references/quranic-devices.md` — device-by-device analysis of
   Quranic storytelling + the respect rules in full.
+- `references/global-story-sources.md` — best 26 GitHub repos +
+  best 100 books (25 Arabic + 75 world) + 26 YouTube + 10 Facebook
+  creators, honest essence-only coverage; source of §8.
 - `references/true-story-inspiration.md` — the famous-true-story
   method: extract stakes/clock/twist, verify 2 sources, originalize.
 
@@ -208,6 +211,72 @@ proceed (subject to every other gate: dialect, rig, colour, sound).
   `bounded-hill-climbing` (tournament budgets),
   virality analyzer BEFORE/AFTER (score report-only until calibrated).
   Never lowers existing rules; stricter rule wins.
+
+## 8. Global story principles — مبادئ القصة العالمية [rule]
+
+Owner order 2026-12-21: the story must be **global** — built from the
+best GitHub repos, best 100 books (Arabic + every world language/
+tradition) and best YouTube/Facebook storytellers. Full catalogues +
+honest coverage table (essence only, 0 full reads/watches):
+`story-excitement/references/global-story-sources.md`. Binding
+principles distilled from them:
+
+1. **Universal emotion, specific detail.** Fear, shame, mercy, pride,
+   love of home travel everywhere; the *detail* that carries them is
+   local (a marked stone, a mother's bread, a village tide). Generic
+   detail = generic story; specific detail = world story
+   (Achebe's proverbs, García Márquez's yellow butterflies).
+2. **No-dialogue / mute test.** Mute the film and remove captions:
+   a stranger who shares no language with us must still read who
+   wants what, what blocks them, and how it ends (The Dodo / Facebook
+   muted-first grammar; Pixar visual storytelling). Fail = the story
+   is being *told*, not shown — rewrite beats as visible action.
+3. **Name the rasa.** Before scripting, declare the one target
+   emotion the audience should *taste* (Natyashastra's nine rasas;
+   Aristotle's pity/fear) and the valley emotion before it. Two
+   declared emotions beat ten accidental ones.
+4. **Conflict is one engine, not the only one.** Default engine =
+   desire vs obstacle (McKee/Truby). Licensed alternative =
+   **kishōtenketsu** (ki–shō–ten–ketsu: introduce, develop, twist by
+   juxtaposition, reconcile) for wonder/quiet/mercy stories with no
+   villain — meaning from contrast, assembled by the viewer.
+5. **Frame, ring, and nested tales.** Arabic/Indian/Japanese
+   inheritance: a frame (شهرزاد، كليلة ودمنة، Decameron) licenses
+   variety and a cliffhanger between episodes; a ring (end mirrors
+   opening, meaning changed) closes Shorts into loops; a tale inside
+   the tale lets the moral be spoken safely.
+6. **Proverb compression.** Every story must compress to one
+   proverb-sized sentence a grandmother could repeat (مجمع الأمثال;
+   Pixar rule 22: most economical telling). If it cannot compress,
+   it is not yet one story.
+7. **Admire the trying.** The hero is loved for attempting under
+   stacked odds, not for succeeding (Pixar rule 1; Nas Daily's one
+   human per minute; Humans of New York's one wound per stranger).
+   Show effort on screen before any reward.
+8. **Coincidence into trouble, never out.** Chance may wound, trap,
+   or expose; it may never rescue (Pixar rule 19; Chekhov's gun:
+   every planted object fires or is cut).
+9. **Ending before middle.** Know the final image/line before
+   writing the middle (Pixar rule 7; Snyder's final image mirrors
+   opening image). The middle is then built as the cheapest honest
+   road to that ending.
+10. **Trickster wit over force.** Small-beats-strong by cleverness
+    (Anansi, مقامات الهمذاني، جحا) is the most portable plot on
+    Earth and fits stickman/cartoon budgets: brains are cheap to
+    animate, armies are not.
+11. **The marvelous told flat.** Wonder is reported in the same tone
+    as weather (magical realism; Liaozhai ghost tales): no character
+    stops to explain the miracle — explanation kills it.
+12. **Cultural respect gate.** Borrow *structures* freely; borrow
+    sacred figures, rituals, or a living culture's identity only
+    with accuracy and attribution, never as costume. The Quranic
+    respect rules in this skill are the model for every tradition.
+
+**Global gate (added to the audit/declaration):** rasa named ·
+mute-test pass declared · proverb sentence written · engine declared
+(conflict / kishōtenketsu / frame / ring) · specific-detail list (≥3
+local details carrying the universal emotion) · respect check for
+any borrowed tradition. Missing row = named fix before render.
 
 ## Bounded Hill-Climb Contract
 Candidates: 5-8 hook/premise variants → screen on §1 eight elements →
