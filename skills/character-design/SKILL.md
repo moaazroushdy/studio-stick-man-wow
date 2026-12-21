@@ -308,3 +308,44 @@ callback. Adaptation here: most-exciting-scene cold open for stories; anticipati
 measure VVSA/stayed + APV/completion, predicted vs realised logged.
 Evidence: Sam Foundation reel anticipation/fake-out/danger (creator
 claim, lead-magnet engagement, not proof); no hook guarantees virality.
+
+<!-- character-beauty-law:v1 -->
+## Character Beauty Law (owner order 2026-12-21, BY DEFAULT)
+
+Every character is designed to be **beautiful first, funny/cute second**.
+Crude, lopsided or "kindergarten figure" drawing is a gate failure, not a
+style. This law sits above lane grammar (stickman / suit-cast / painted
+cartoon): the lane decides simplification, never appeal.
+
+### Appeal construction
+- **Proportions:** declared head-unit ratio per cast (hero 5.5-6.5 heads
+  painted lane, chibi/kid 3-4, suit-cast round-head per reference lock);
+  head, torso, limbs in harmonious ratio, no accidental long neck, tiny
+  hands, or legs of unequal length. Symmetry where anatomy is symmetric.
+- **Face:** big expressive eyes (iris + highlight + upper-lid line, gaze
+  readable at 168px), brows that carry emotion, nose/mouth placed on a
+  declared face grid (eyes ~mid-head, mouth below nose with breathing
+  room), soft cheek volume. No scary, hollow, or mismatched eyes.
+- **Silhouette:** clean, readable in pure black at 168px; hair mass,
+  shoulders, costume shape identify the character without colour/face.
+  No tangent limbs merged into torso, no detached head/hands.
+- **Hair:** groomed shape with a designed silhouette (mass + 2-3 strand
+  breaks + highlight band), never a scribble cap or bald-by-accident.
+  Hijab, when cast, is elegant draped cloth with fold logic, same bar.
+- **Costume:** elegant, fitted, trait-coded (palette-and-costume-casting);
+  clean edges, declared accessory max 2, shoes/feet finished, never
+  placeholder rectangles.
+- **Facial hair is a declared trait**, never an accident of shading:
+  young hero = clean-shaven by default; beard/moustache only when the
+  cast sheet declares age/role/status reason, drawn as a groomed shape
+  with clean cheek/neck lines.
+
+### Beauty rubric gate (proof frames, before render)
+Score the character lineup + face close-up + full-body proof frame,
+0-10 per axis: **face / proportions / silhouette / hair / costume /
+colour**. Pass = **average >= 8 AND no axis < 7**. Any axis < 7 = redesign
+that axis (one lever, bounded rounds), re-proof, re-score; never render
+a full film hoping motion hides weak design. Scores + proof frames are
+filed in the film package; owner start-frame approval still applies.
+Tournament when designing new cast: 5-8 candidates -> beam 3 -> blind
+pairwise on the rubric; predicted-vs-owner verdict logged.

@@ -338,3 +338,39 @@ frame, and a second frame that is only a zoom of the first.
   per character on the cast sheet; young hero clean-shaven unless
   owner orders otherwise (Youssef clean-shaven, Salem white elder
   beard). Undeclared beard = FAIL.
+
+<!-- owner-wiring-2026-12-21-beauty-palettes-camera-tashkeel -->
+## GBEAUTY / GPALETTE / GCAMVAR / GTASHKEEL-CONT (owner order 2026-12-21)
+
+**GBEAUTY measures:** proof frames (lineup + face close-up + full body)
+scored face / proportions / silhouette / hair / costume / colour.
+**Pass:** average >= 8 AND no axis < 7, facial hair declared on cast
+sheet (young hero clean-shaven default), silhouette readable at 168px.
+**Catches:** crude/kindergarten drawing, scary or mismatched eyes,
+ungroomed hair, placeholder costume, accidental beard shading.
+
+**GPALETTE measures:** declared natural palette family with HEX lock
+sheet (60/30/10), tournament record, graded proof/final strip numbers.
+**Pass:** palette chosen 5-8 -> beam 3 blind pairwise; L50 >= 52,
+chroma p90 >= 52, highlight 2-5% > L90; vivid-but-natural (accent-only
+max chroma, one complementary accent, skin hues uncast); one cohesive
+grade, scene shifts declared as ramps. **Catches:** garish complementary
+clash, muddy/grey frames, per-shot random colour, green/magenta faces.
+
+**GCAMVAR measures:** shot list camera coverage + angle sequence, and
+the rendered strip. **Pass:** every scene declares A master wide /
+B hero medium-close / C reaction / D detail insert (omission justified);
+every shot changes >= 2 of {size, height, side}; zero repeated framing
+consecutively; focus/rack focus declared on emotion/reveal beats;
+eyelines + 180-degree axis held. Applies in locked and hollywood lanes.
+**Catches:** talking-head monotony, missing reaction/insert, all
+eye-level scenes, zoom-only pseudo-variety.
+
+**GTASHKEEL-CONT measures:** TTS/prompt script text, transcribe-back
+diff, continuity ledger, muted strip. **Pass:** sukun/shadda only on
+ambiguous words, zero ellipsis in TTS/prompts, transcribe-back matches
+content words + Egyptian register; screen direction/eyeline/pose/props/
+costume continuous, last-frame match on continuing action, one-flow
+with no glitch cuts. **Catches:** fusha/robotic full tashkeel, dotted
+mumble pauses, mispronounced lines shipped unheard, teleporting
+characters, props changing hands, flipped axis.

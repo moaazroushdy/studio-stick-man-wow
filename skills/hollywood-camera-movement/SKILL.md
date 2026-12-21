@@ -166,3 +166,42 @@ films the owner explicitly routes to generation.
 Viral-video-system advisor critique: references/viral-advisor-critique.md
 (adopted: emotion-motivation, muted silhouette, depth/parallax, reset
 cadence; rejected: essence-only spec, unmotivated travel, generation-first).
+
+<!-- camera-angle-variety:v1 -->
+## Camera Angle Variety — MANDATORY (owner order 2026-12-21, BY DEFAULT)
+
+Movement is not variety. Every scene is covered, every shot changes
+angle. This applies in BOTH lanes: locked lane = locked *within* the
+shot, cut to a NEW angle next shot; hollywood lane = move + new angle.
+
+### 4-camera coverage per scene (adapted, declared in shot list)
+- **A master wide:** geography, who is where, entrance/exit logic.
+- **B hero medium / medium-close:** the speaking/acting character,
+  emotion readable.
+- **C reaction:** listener's face on the line that lands (cut on
+  realization, not after it).
+- **D detail insert:** hands, prop, letter, feet, mechanism — the
+  story object in close-up.
+A scene missing reaction or insert declares why in the plan; dialogue
+scenes without C are presumed broken. Shorts compress (A may be 0.5s)
+but never delete coverage silently.
+
+### Angle-change law
+- **Every shot changes angle:** at least 2 of {shot size, camera
+  height, side/axis position} differ from the previous shot.
+- **No repeated framing consecutively** — same size+height+side twice
+  in a row = gate failure, even with different dialogue. A return to
+  an earlier angle needs an intervening different angle (A-B-A ok).
+- Angle vocabulary, used with meaning: low angle = power/heroism,
+  high angle = vulnerability/smallness, OTS = confrontation/intimacy,
+  profile = journey/decision, close-up = emotion turn, extreme
+  close-up = revelation, top-down = fate/map, Dutch = instability
+  (rationed, declared).
+- Focus is directed: subject sharp, rack focus on the realization or
+  reveal beat, background softness never hides story information;
+  eyelines match across cuts, 180-degree axis held or crossed on a
+  declared master/insert.
+- Shot list declares per shot: camera (A/B/C/D), size, height, side,
+  move (or locked), focus subject. Gate checks the list before render
+  and the strip after: duplicate consecutive framing, missing
+  coverage, or all-eye-level scenes fail.

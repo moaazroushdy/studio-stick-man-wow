@@ -308,3 +308,41 @@ callback. Adaptation here: most-exciting-scene cold open for stories; anticipati
 measure VVSA/stayed + APV/completion, predicted vs realised logged.
 Evidence: Sam Foundation reel anticipation/fake-out/danger (creator
 claim, lead-magnet engagement, not proof); no hook guarantees virality.
+
+<!-- arabic-tashkeel-continuity:v1 -->
+## Tashkeel + Continuity Law (owner order 2026-12-21, ai-cinema-director essence, BY DEFAULT)
+
+### Selective tashkeel — sukun/shadda only where ambiguous
+- Mark **only** the word that would otherwise be misread: shadda where
+  doubling changes pronunciation/meaning (علّم vs علم), sukun where a
+  consonant cluster or word-final stop is swallowed, a vowel mark only
+  on the ambiguous syllable. Everything else stays clean Egyptian
+  spelling as spoken. Full tashkeel = fusha/robotic = fail.
+- **No ellipsis (`...` / `…`) in TTS scripts or generation prompts** —
+  engines read it as trailing mumble or literal dots. Pauses are
+  written as punctuation, line breaks, or an explicit pause marker the
+  engine honours; hesitation is acted in the line, not dotted.
+- Numbers, names, and foreign words expanded as spoken; one emphasis
+  word per sentence; audition the hardest line first.
+- **Transcribe-back gate:** transcribe the generated voice, diff against
+  the intended line word by word; every content word and the dialect
+  register must match (Egyptian, not Gulf/fusha). Mismatch = fix that
+  word (respell -> selective mark -> full mark on that word only),
+  regenerate that line, re-transcribe. No line ships unheard/unchecked.
+
+### Continuity law — one flow, no glitch cuts
+- Shot-to-shot state is continuous: screen direction (a character
+  exiting right enters left), eyeline, pose momentum, props in the
+  correct hand, costume/hair state, light direction, palette family.
+  A continuity ledger in the plan tracks prop/costume/wound/weather
+  state per scene; changes happen ON screen or at declared time jumps.
+- **Last-frame match cuts:** the next shot/clip starts from the exact
+  final frame state of the previous (pose, position, camera side) when
+  action continues — chained generation/rendering carries the last
+  frame (and last-2s motion where the lane supports it) as reference.
+- The film must feel like **one flow**: no teleporting characters,
+  swapped roles, flipped axis, or jump-cut glitches disguised as
+  energy. Intentional jump cuts are declared style, motivated by a
+  rehook/comedy beat, never an accident of generation.
+- QC: watch the strip muted for direction/pose/prop breaks before
+  voice QC; any break = re-render that shot, not a caption excuse.

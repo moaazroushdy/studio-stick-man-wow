@@ -289,3 +289,22 @@ sharpens, never replaces):
       not a straight slide between poses).
 - [ ] Timing varied: no two consecutive gestures/blinks/steps share
       identical duration by construction.
+
+<!-- character-beauty-law:v1 -->
+## Character Beauty Law — rigging duties (owner order 2026-12-21, BY DEFAULT)
+
+The rig must **preserve** the approved beauty (character-design beauty
+law: appealing proportions, harmonious features, big expressive eyes,
+clean silhouette, groomed hair, elegant costume, facial hair only as a
+declared trait — young hero clean-shaven by default), never deform it:
+- Joints at anatomical pivots; bending never collapses silhouette,
+  stretches the face, or detaches head/hands/feet at any pose extreme.
+- Squash-and-stretch is volume-preserved and returns to the approved
+  proportions; eye size/highlight and hair mass survive every pose.
+- Costume follows the body with cloth logic (hem, sleeve, hijab drape),
+  no clipping through limbs, no rigid-board clothing.
+- Proof gate before render: lineup + face close-up + full-body proof
+  frames scored on face / proportions / silhouette / hair / costume /
+  colour — **average >= 8, no axis < 7** — plus a pose-extreme strip
+  (reach, crouch, turn, run) re-checked for silhouette/face damage.
+  Fail = fix rig/design one lever at a time, re-proof; no full render.

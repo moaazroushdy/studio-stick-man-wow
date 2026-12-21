@@ -276,3 +276,16 @@ Default checklist (plan -> render -> QC evidence):
   leads — sampled-frame QC (character-rigging); facial hair is a
   declared cast trait, young hero clean-shaven unless owner orders
   (character-design §9).
+
+<!-- owner-wiring-2026-12-21-beauty-palettes-camera-tashkeel -->
+## Owner wiring 2026-12-21: beauty / palettes / camera variety / tashkeel+continuity (BY DEFAULT)
+
+Four laws wired into every film, no opt-in needed; deviations declared
+in the film package with a reason:
+
+| Stage | Law | Skill | Evidence before next stage |
+|---|---|---|---|
+| Cast/design | Character beauty law: appealing proportions, big expressive eyes, clean silhouette, groomed hair, elegant costume, facial hair declared (young hero clean-shaven default) | `skills/character-design/SKILL.md`, `skills/character-rigging/SKILL.md` | lineup + close-up + full-body proof, rubric avg >= 8, no axis < 7 |
+| Art direction | Natural colour palettes library (8 families, HEX, 60/30/10), vivid-but-natural, cohesive grade | `skills/palette-and-costume-casting/SKILL.md` | palette tournament 5-8 -> beam 3 on proof frame, HEX lock sheet |
+| Shot list / plan | Camera angle variety: 4-camera coverage (master wide / hero medium-close / reaction / detail insert), angle change every shot, no repeated framing consecutively, directed focus/rack focus | `skills/hollywood-camera-movement/SKILL.md` | shot list declares camera/size/height/side/move/focus per shot |
+| Script / voice / edit | Selective tashkeel (sukun/shadda only ambiguous), no ellipsis in TTS/prompts, transcribe-back gate; continuity law (screen direction/pose/props, last-frame match cuts, one-flow no glitch cuts) | `skills/arabic-ai-voice-pronunciation/SKILL.md` | transcribe-back diff clean; continuity ledger + muted strip check |
