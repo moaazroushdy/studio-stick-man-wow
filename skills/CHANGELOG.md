@@ -1,4 +1,24 @@
 <!-- bounded-hill-climbing:v1 -->
+## 2026-12-21 (what-if story engine)
+**What changed.** Owner order: cartoon exactly like reference XsGxLAZHxaU,
+repo upgraded to write equally gripping stories with the same camera/
+directing/movements, or better, for any future story. Forensic teardown
+teardowns/XsGxLAZHxaU.md (+metrics/scenes data): 151 shots, mean 2.94s,
+locked camera 90.1%, 159.6wpm second-person, lavender/navy palette HEX,
+signage-joke system, beat map. New skill
+skills/notanextra-whatif-story-engine/ (story engine, directing/camera,
+movement library, locks/palette, production QC, validate_package.py,
+render_proof.py, worked original example thoughts-city with Stage 0, hook
+tournament, 1062-word script, 149-shot list, locks, 3 proof frames, QC).
+Wired: AGENTS.md, AGENT_PLAYBOOK.md section 9, README, INDEX.json,
+workflows PIPELINE/GATES, sibling cross-refs.
+**Gate.** Six whatif.* rules in gate_rules.src.json, required in gate.py
+NEEDED so they cannot vanish; lane enforcement by validate_package.py
+(mean shot, locked %, size mix, second-person, sentence mean, hook,
+start-frame approval, SFX ledger). Virality BEFORE 58.0 report-only
+(reference script itself scores 52.8 same mode; uncalibrated long-form).
+No existing rule lowered; original content only, grammar cloned.
+
 ## 2026-12-19 (bounded hill climbing + Viral Front Gate)
 
 **What changed.** Owner order: bounded hill climbing in every stage and every existing skill, plus viral-video-system Stage 0 before script/render. Added skills/bounded-hill-climbing/SKILL.md, skill-specific contracts across the library, pipeline/gate wiring, explicit micro/standard budgets and stop rules. No existing rule lowered.

@@ -245,3 +245,12 @@ callback. Adaptation here: most-exciting-scene cold open for stories; anticipati
 measure VVSA/stayed + APV/completion, predicted vs realised logged.
 Evidence: Sam Foundation reel anticipation/fake-out/danger (creator
 claim, lead-magnet engagement, not proof); no hook guarantees virality.
+## What-If lane gate (owner order 2026-12-21)
+**Measures:** declared hook complete; shot-list schema valid via
+`skills/notanextra-whatif-story-engine/scripts/validate_package.py`
+(mean shot 2.6-3.2s, locked camera >=80%, size-mix bands, second-person
+>=5/100 words, sentence mean <=7.5, SFX-or-silence per shot); palette
+lock; start-frame approval recorded before full render (`whatif.*`
+rules in gate_rules.src.json, required in gate.py NEEDED).
+**Refusal:** validator exit 1, missing hook/approval, copied reference
+story/cast/signage, garbled text.

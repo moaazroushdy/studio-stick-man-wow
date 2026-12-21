@@ -2222,6 +2222,31 @@
     "when": "مرحلة الستوري بورد والشكل"
    },
    "overlaps": []
+  },
+  {
+   "id": "notanextra-whatif-story-engine",
+   "stage": "idea",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/notanextra-whatif-story-engine/SKILL.md",
+   "en": {
+    "what": "What-if story engine (owner order 2026-12-21): write and direct 6-8min second-person what-if cartoons (plus 35-60s Shorts cutdown) in the measured grammar of teardown XsGxLAZHxaU — black round-head suit cast, lavender/navy flat stage, diagonal beams, signage jokes, locked camera, 2.9s shots, 160wpm. Original stories only.",
+    "inputs": "premise or topic from owner, Stage 0, hook tournament",
+    "outputs": "script, shot list JSON, locks, proof frames for owner approval, QC report",
+    "when": "owner asks for a cartoon/story like the reference, or any what-if long-form",
+    "not": "vertical trait-race Shorts (shorts-playbook) or true-story Shorts (animated-story-studio)"
+   },
+   "ar": {
+    "what": "محرك قصص ماذا لو (أمر المالك 2026-12-21): كتابة وإخراج كارتون 6-8 دقائق بصيغة المخاطب بنفس جرامر المرجع المقاس — شخصيات سوداء الرأس ببدل ملونة، مسرح لافندر مسطح، أشعة قطرية، نكت لافتات، كاميرا ثابتة، لقطة 2.9 ثانية. قصص أصلية فقط.",
+    "when": "لما المالك يطلب كارتون أو قصة زي المرجع"
+   },
+   "overlaps": [
+    {
+     "with": "skills/story-and-hook/SKILL.md",
+     "winner": "what-if long-form lane: notanextra-whatif-story-engine owns premise/script/directing; story-and-hook owns vertical Shorts beats",
+     "why": "different format, pacing and narration law, measured separately"
+    }
+   ]
   }
  ],
  "gaps": [

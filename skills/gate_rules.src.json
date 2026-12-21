@@ -600,6 +600,48 @@
           "why": "Kindergarten Figure ban: crude code-drawn figures banned as final art; generated/painted art at the beauty bar is mandatory.",
           "evidence": "[أمر مستخدم]",
           "evidence_note": "standing user order, condition met 2026-12-17"
+    },
+    {
+          "id": "whatif.mean_shot_min_s",
+          "value": 2.6,
+          "unit": "s",
+          "skill": "notanextra-whatif-story-engine",
+          "why": "Measured from reference XsGxLAZHxaU: mean shot 2.94s, median 2.6s over 151 shots; what-if lane mean shot stays in the measured band."
+    },
+    {
+          "id": "whatif.mean_shot_max_s",
+          "value": 3.2,
+          "unit": "s",
+          "skill": "notanextra-whatif-story-engine",
+          "why": "Measured from reference XsGxLAZHxaU: mean shot 2.94s, p90 4.6s; slower cutting breaks the one-shot-one-sentence metronome."
+    },
+    {
+          "id": "whatif.locked_camera_min_pct",
+          "value": 80,
+          "unit": "% shots",
+          "skill": "notanextra-whatif-story-engine",
+          "why": "Measured phase-correlation on XsGxLAZHxaU: 90.1% of in-shot steps show no camera translation; locked-off is the grammar."
+    },
+    {
+          "id": "whatif.second_person_min_per100",
+          "value": 5,
+          "unit": "tokens/100 words",
+          "skill": "notanextra-whatif-story-engine",
+          "why": "Measured captions XsGxLAZHxaU: second person 6.0 per 100 words; the viewer is the protagonist."
+    },
+    {
+          "id": "whatif.sentence_mean_max_words",
+          "value": 7.5,
+          "unit": "words",
+          "skill": "notanextra-whatif-story-engine",
+          "why": "Measured captions XsGxLAZHxaU: sentence mean 6.63 words, 57.3% at most 6 words; setup line then verdict line."
+    },
+    {
+          "id": "whatif.start_frame_approval_required",
+          "value": true,
+          "unit": "bool",
+          "skill": "notanextra-whatif-story-engine",
+          "why": "Owner order 2026-12-21 plus standing start-frame gate: proof frames shown and approved before any full render in this lane."
     }
   ],
   "closa_layers": {

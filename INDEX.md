@@ -20,7 +20,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | stage | entries |
 | --- | --- |
 | Start here | 7 |
-| 1. The idea and the script | 13 |
+| 1. The idea and the script | 14 |
 | 2. The look | 15 |
 | 3. The motion | 4 |
 | 4. The build | 22 |
@@ -59,6 +59,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | [`skills/kids-story-structure/SKILL.md`](skills/kids-story-structure/SKILL.md) | Short episode structure for ages 3-10: hook, safety, question and pause, short turn, calm landing. Imported from animation-studio. | the film brief and beat sheet → named checks and fixes for this lane | with hollywood-story-craft on a kids episode. **Not** for: as a measured threshold: adapt to the studio gate first | optional |
 | [`skills/masha-engagement-deconstruction/SKILL.md`](skills/masha-engagement-deconstruction/SKILL.md) | Why Masha and the Bear hooks a child: relationship, comic rhythm, near-silence, sound, repetition, escalation, and how to take that pull to golden-mean values. Imported from animation-studio. | the film brief and beat sheet → named checks and fixes for this lane | at story writing and story review. **Not** for: as a measured threshold: adapt to the studio gate first | optional |
 | [`skills/virtues-golden-mean/SKILL.md`](skills/virtues-golden-mean/SKILL.md) | Virtues as the mean between two extremes (Aristotle, Miskawayh, al-Ghazali), a virtue table a child understands, ethics shown as a felt consequence not a sermon. Imported from animation-studio. | the film brief and beat sheet → named checks and fixes for this lane | at story writing and story review. **Not** for: as a measured threshold: adapt to the studio gate first | optional |
+| [`skills/notanextra-whatif-story-engine/SKILL.md`](skills/notanextra-whatif-story-engine/SKILL.md) | What-if story engine (owner order 2026-12-21): write and direct 6-8min second-person what-if cartoons (plus 35-60s Shorts cutdown) in the measured grammar of teardown XsGxLAZHxaU — black round-head suit cast, lavender/navy flat stage, diagonal beams, signage jokes, locked camera, 2.9s shots, 160wpm. Original stories only. | premise or topic from owner, Stage 0, hook tournament → script, shot list JSON, locks, proof frames for owner approval, QC report | owner asks for a cartoon/story like the reference, or any what-if long-form. **Not** for: vertical trait-race Shorts (shorts-playbook) or true-story Shorts (animated-story-studio) | **mandatory** |
 
 ## 2. The look
 
@@ -206,6 +207,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | `engine/2d-documentary/` | build/studio.py | studio.py for the vertical lane's panels and figures; this engine for 3D sets and a floating camera | two different rigs on purpose: a flat panel film and a filmed 3D set do not share geometry |
 | `build/tunnels1.py` | build-cmplib-py | build-cmplib-py | cmplib owns the cast and the drawing; this file owns this film's choreography |
 | `build/exemptions/tunnels1.exemption.json` | gate-py | gate-py | the gate owns the verdict; the exemption document is the evidence it validates |
+| `skills/notanextra-whatif-story-engine/SKILL.md` | skills/story-and-hook/SKILL.md | what-if long-form lane: notanextra-whatif-story-engine owns premise/script/directing; story-and-hook owns vertical Shorts beats | different format, pacing and narration law, measured separately |
 
 ## Known gaps
 

@@ -1,0 +1,432 @@
+{
+ "source": {
+  "file": "reference.mp4",
+  "title": "What If You Woke Up in a Zoo in the Year 3026?",
+  "duration_s": 444.07,
+  "width": 1280,
+  "height": 720,
+  "fps": 60,
+  "frames": 26644,
+  "video_codec": "av1",
+  "video_bitrate_kbps": 170,
+  "audio_codec": "opus 48kHz stereo",
+  "audio_bitrate_kbps": 148,
+  "size_bytes": 18156725,
+  "letterbox": {
+   "measured": "black bars top+bottom, ~5.6% of height each at 180px sample (10px/180); content approx 2.0:1 inside 16:9",
+   "bar_share_pct": 11.1
+  }
+ },
+ "audio_measured": {
+  "integrated_lufs": -14.1,
+  "true_peak_dbtp": -1.31,
+  "lra_lu": 5.5,
+  "silences_ge_0.5s_below_-35db": 0
+ },
+ "shots_measured": {
+  "method": "mean abs RGB diff between 5fps 160x90 frames; cut if diff>16 (0-255), merged within 0.6s; sensitivity th12=156 shots, th20=141, th25=131",
+  "threshold": 16,
+  "shots": 151,
+  "cuts": 150,
+  "mean_shot_s": 2.94,
+  "median_shot_s": 2.6,
+  "p90_shot_s": 4.6,
+  "max_shot_s": 11.27,
+  "shots_le_2s": 57,
+  "shots_ge_6s": 8,
+  "cuts_per_minute_bins": [
+   20,
+   17,
+   21,
+   22,
+   20,
+   25,
+   19,
+   6
+  ],
+  "cuts_per_minute_overall": 20.3
+ },
+ "motion_measured": {
+  "frame_diff_0.2s_percentiles": {
+   "50": 0.86,
+   "75": 2.54,
+   "90": 8.84,
+   "95": 28.77,
+   "99": 80.66
+  },
+  "steps_diff_lt_0.5_pct": 30.9,
+  "steps_diff_lt_2_pct": 70.2,
+  "steps_diff_lt_5_pct": 86.5,
+  "camera_translation_phasecorr": {
+   "steps_tested_diff_1_to_10": 797,
+   "median_abs_dx_px_at_160w": 0,
+   "median_abs_dy_px_at_160w": 0,
+   "frac_no_translation_both_lt_2px_pct": 90.1,
+   "frac_dx_ge_2px_pct": 9.3,
+   "frac_dy_ge_2px_pct": 1.3
+  }
+ },
+ "color_measured": {
+  "sample": "44 frames, 1 per 10s, letterbox cropped, pooled 160x84, 32-step RGB bins",
+  "luminance_pct_per_10s": [
+   82.9,
+   88.5,
+   13.8,
+   25.9,
+   82.9,
+   79.4,
+   81.0,
+   80.2,
+   94.2,
+   72.0,
+   90.0,
+   82.2,
+   83.2,
+   79.7,
+   53.5,
+   50.1,
+   78.3,
+   73.2,
+   82.3,
+   89.4,
+   81.2,
+   81.3,
+   88.9,
+   49.1,
+   70.8,
+   82.2,
+   74.8,
+   44.9,
+   41.3,
+   46.6,
+   47.0,
+   35.6,
+   44.5,
+   46.5,
+   43.2,
+   9.5,
+   53.8,
+   18.8,
+   75.6,
+   93.0,
+   93.5,
+   81.1,
+   77.7,
+   80.2
+  ],
+  "luminance_mean_pct": 66.5,
+  "saturation_mean_pct": 26.5,
+  "palette_top20": [
+   {
+    "hex": "#B8A7D7",
+    "share_pct": 19.07,
+    "rgb": [
+     184,
+     167,
+     215
+    ]
+   },
+   {
+    "hex": "#353556",
+    "share_pct": 11.38,
+    "rgb": [
+     53,
+     53,
+     86
+    ]
+   },
+   {
+    "hex": "#E8D6EF",
+    "share_pct": 8.6,
+    "rgb": [
+     232,
+     214,
+     239
+    ]
+   },
+   {
+    "hex": "#EEF3F6",
+    "share_pct": 5.78,
+    "rgb": [
+     238,
+     243,
+     246
+    ]
+   },
+   {
+    "hex": "#D1E8EC",
+    "share_pct": 5.52,
+    "rgb": [
+     209,
+     232,
+     236
+    ]
+   },
+   {
+    "hex": "#B9C5CB",
+    "share_pct": 4.58,
+    "rgb": [
+     185,
+     197,
+     203
+    ]
+   },
+   {
+    "hex": "#18162B",
+    "share_pct": 4.5,
+    "rgb": [
+     24,
+     22,
+     43
+    ]
+   },
+   {
+    "hex": "#4C4C6D",
+    "share_pct": 4.0,
+    "rgb": [
+     76,
+     76,
+     109
+    ]
+   },
+   {
+    "hex": "#0C0E11",
+    "share_pct": 3.78,
+    "rgb": [
+     12,
+     14,
+     17
+    ]
+   },
+   {
+    "hex": "#858C94",
+    "share_pct": 2.46,
+    "rgb": [
+     133,
+     140,
+     148
+    ]
+   },
+   {
+    "hex": "#6F5293",
+    "share_pct": 2.0,
+    "rgb": [
+     111,
+     82,
+     147
+    ]
+   },
+   {
+    "hex": "#D6D3E6",
+    "share_pct": 1.93,
+    "rgb": [
+     214,
+     211,
+     230
+    ]
+   },
+   {
+    "hex": "#AAD5EA",
+    "share_pct": 1.44,
+    "rgb": [
+     170,
+     213,
+     234
+    ]
+   },
+   {
+    "hex": "#345570",
+    "share_pct": 1.42,
+    "rgb": [
+     52,
+     85,
+     112
+    ]
+   },
+   {
+    "hex": "#4E7BA8",
+    "share_pct": 1.4,
+    "rgb": [
+     78,
+     123,
+     168
+    ]
+   },
+   {
+    "hex": "#CAD0D5",
+    "share_pct": 1.1,
+    "rgb": [
+     202,
+     208,
+     213
+    ]
+   },
+   {
+    "hex": "#C2B0D9",
+    "share_pct": 1.06,
+    "rgb": [
+     194,
+     176,
+     217
+    ]
+   },
+   {
+    "hex": "#8C8FA8",
+    "share_pct": 1.02,
+    "rgb": [
+     140,
+     143,
+     168
+    ]
+   },
+   {
+    "hex": "#72748A",
+    "share_pct": 0.99,
+    "rgb": [
+     114,
+     116,
+     138
+    ]
+   },
+   {
+    "hex": "#282D34",
+    "share_pct": 0.95,
+    "rgb": [
+     40,
+     45,
+     52
+    ]
+   }
+  ]
+ },
+ "narration_measured": {
+  "cues": 166,
+  "first_cue": 0.84,
+  "last_cue_end": 442.075,
+  "words": 1181,
+  "wpm_overall": 159.6,
+  "wpm_speech_span": 160.6,
+  "cue_speech_seconds": 429.6,
+  "sentences": 178,
+  "sentence_words_mean": 6.63,
+  "sentence_words_median": 6.0,
+  "sentence_words_min": 1,
+  "sentence_words_max": 21,
+  "sentence_le6": 102,
+  "sentence_le6_pct": 57.3,
+  "second_person_count": 71,
+  "second_person_per100words": 6.01,
+  "cues_with_you": 60,
+  "question_marks": 10,
+  "exclamations": 7,
+  "words_per_minute_bins": [
+   156,
+   152,
+   168,
+   166,
+   165,
+   159,
+   162,
+   53
+  ],
+  "gap_mean": 0.07,
+  "gap_median": 0.02,
+  "gap_max": 0.88,
+  "cue_dur_mean": 2.59,
+  "cue_dur_median": 2.42,
+  "top_words": [
+   [
+    "the",
+    76
+   ],
+   [
+    "a",
+    45
+   ],
+   [
+    "you",
+    39
+   ],
+   [
+    "and",
+    29
+   ],
+   [
+    "your",
+    26
+   ],
+   [
+    "it",
+    26
+   ],
+   [
+    "in",
+    23
+   ],
+   [
+    "to",
+    15
+   ],
+   [
+    "for",
+    14
+   ],
+   [
+    "every",
+    13
+   ],
+   [
+    "on",
+    12
+   ],
+   [
+    "clock",
+    12
+   ],
+   [
+    "is",
+    12
+   ],
+   [
+    "one",
+    10
+   ],
+   [
+    "thousand",
+    10
+   ],
+   [
+    "years",
+    10
+   ],
+   [
+    "at",
+    9
+   ],
+   [
+    "night",
+    9
+   ],
+   [
+    "old",
+    9
+   ],
+   [
+    "she",
+    9
+   ]
+  ]
+ },
+ "shot_size_sampled_estimate": {
+  "sample": "44 frames 1/10s manually classified",
+  "wide_pct": 43,
+  "medium_pct": 21,
+  "insert_or_title_card_pct": 36,
+  "note": "estimate, +-5pts; mediums are waist-up, no true facial close-ups observed in sample"
+ },
+ "pacing_derived": {
+  "words_per_shot": 7.8,
+  "sentences_per_minute": 24.1,
+  "cues_per_minute": 22.4
+ }
+}

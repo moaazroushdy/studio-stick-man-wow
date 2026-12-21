@@ -141,6 +141,12 @@ NEEDED = [
     # Emotional voice storytelling (2026-12-14): arc peak/range, sheet floor.
     "gate.voice_peak_min_intensity", "gate.voice_arc_min_range",
     "gate.voice_sheet_min_bytes",
+    # What-if story engine lane (2026-12-21): measured grammar thresholds must
+    # exist in rules.json; enforcement for the lane is the skill validator
+    # (skills/notanextra-whatif-story-engine/scripts/validate_package.py).
+    "whatif.mean_shot_min_s", "whatif.mean_shot_max_s",
+    "whatif.locked_camera_min_pct", "whatif.second_person_min_per100",
+    "whatif.sentence_mean_max_words", "whatif.start_frame_approval_required",
 ]
 MISSING = [i for i in NEEDED if i not in RULES]
 if MISSING:

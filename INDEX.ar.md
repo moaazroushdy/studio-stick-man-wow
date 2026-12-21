@@ -20,7 +20,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | المرحلة | عدد المداخل |
 | --- | --- |
 | ابدأ من هنا | 7 |
-| ١. الفكرة والنص | 13 |
+| ١. الفكرة والنص | 14 |
 | ٢. الشكل | 15 |
 | ٣. الحركة | 4 |
 | ٤. البناء | 22 |
@@ -59,6 +59,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | [`skills/kids-story-structure/SKILL.md`](skills/kids-story-structure/SKILL.md) | بنية حلقة الأطفال ٣-١٠: خطاف، أمان، سؤال وسكتة، منعطف قصير، هبوط هادي. |  | مع حرفة هوليوود في حلقة أطفال | اختياري |
 | [`skills/masha-engagement-deconstruction/SKILL.md`](skills/masha-engagement-deconstruction/SKILL.md) | تشريح ماشا والدب: ليه الطفل بيتعلق بيها وإزاي ناخد الشدة للقيم. |  | في كتابة القصة ومراجعتها | اختياري |
 | [`skills/virtues-golden-mean/SKILL.md`](skills/virtues-golden-mean/SKILL.md) | الفضائل كوسط بين طرفين، والأخلاق كنتيجة محسوسة مش خطبة. |  | في كتابة القصة ومراجعتها | اختياري |
+| [`skills/notanextra-whatif-story-engine/SKILL.md`](skills/notanextra-whatif-story-engine/SKILL.md) | محرك قصص ماذا لو (أمر المالك 2026-12-21): كتابة وإخراج كارتون 6-8 دقائق بصيغة المخاطب بنفس جرامر المرجع المقاس — شخصيات سوداء الرأس ببدل ملونة، مسرح لافندر مسطح، أشعة قطرية، نكت لافتات، كاميرا ثابتة، لقطة 2.9 ثانية. قصص أصلية فقط. |  | لما المالك يطلب كارتون أو قصة زي المرجع | **إلزامي** |
 
 ## ٢. الشكل
 
@@ -206,6 +207,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | `engine/2d-documentary/` | build/studio.py | studio.py for the vertical lane's panels and figures; this engine for 3D sets and a floating camera | two different rigs on purpose: a flat panel film and a filmed 3D set do not share geometry |
 | `build/tunnels1.py` | build-cmplib-py | build-cmplib-py | cmplib owns the cast and the drawing; this file owns this film's choreography |
 | `build/exemptions/tunnels1.exemption.json` | gate-py | gate-py | the gate owns the verdict; the exemption document is the evidence it validates |
+| `skills/notanextra-whatif-story-engine/SKILL.md` | skills/story-and-hook/SKILL.md | what-if long-form lane: notanextra-whatif-story-engine owns premise/script/directing; story-and-hook owns vertical Shorts beats | different format, pacing and narration law, measured separately |
 
 ## ثغرات معروفة
 

@@ -125,3 +125,8 @@ callback. Adaptation here: most-exciting-scene cold open for stories; anticipati
 measure VVSA/stayed + APV/completion, predicted vs realised logged.
 Evidence: Sam Foundation reel anticipation/fake-out/danger (creator
 claim, lead-magnet engagement, not proof); no hook guarantees virality.
+## What-If Story Engine cross-ref (2026-12-21)
+For 16:9 what-if long-form in the measured XsGxLAZHxaU grammar, load
+skills/notanextra-whatif-story-engine/SKILL.md alongside this skill; it
+owns premise/script/directing for that lane and cites this skill for its
+domain. Vertical Shorts law here is unchanged.

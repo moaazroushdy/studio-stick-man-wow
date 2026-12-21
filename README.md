@@ -71,12 +71,12 @@ The live page, at [moaazroushdy.github.io/shorts-studio](https://moaazroushdy.gi
 
 | | |
 |---|---|
-| rules in the library | 409 |
-| thresholds a film has to clear | 75 |
-| lessons, each tied to the teardown that produced it | 334 |
-| skills | 92 |
+| rules in the library | 420 |
+| thresholds a film has to clear | 81 |
+| lessons, each tied to the teardown that produced it | 339 |
+| skills | 93 |
 | library version | 2026-12-13.4 |
-| library content digest | `83bf605f5c2b` |
+| library content digest | `726cc47a21ab` |
 | gate on `out/film7_en.mp4` | 36 of 48 checks passed, **REFUSED** |
 | the check it fails | motion at parity with the source, grain-thresholded (ratio >= 1.0) |
 | the check it fails | first payoff lands early (plan-declared) |
@@ -407,3 +407,14 @@ callback. Adaptation here: most-exciting-scene cold open for stories; anticipati
 measure VVSA/stayed + APV/completion, predicted vs realised logged.
 Evidence: Sam Foundation reel anticipation/fake-out/danger (creator
 claim, lead-magnet engagement, not proof); no hook guarantees virality.
+## What-If Story Engine (owner order 2026-12-21)
+Skill: `skills/notanextra-whatif-story-engine/SKILL.md` — write and direct
+6-8 minute second-person what-if cartoons (plus 35-60s Shorts cutdown) in
+the measured grammar of teardown `teardowns/XsGxLAZHxaU.md`: black
+round-head suit cast, lavender/navy flat stage, diagonal beams, signage
+jokes, locked camera, 2.9s mean shot, 160wpm narration. Pipeline: Stage 0
+-> premise/hook tournament -> script -> shot-list JSON + validator ->
+locks -> proof frames -> owner start-frame approval -> deterministic PIL
+render -> QC/virality reports. Worked original example with script, shot
+list and proof frames: `skills/notanextra-whatif-story-engine/examples/thoughts-city/`.
+Original stories only; never lowers existing rules.

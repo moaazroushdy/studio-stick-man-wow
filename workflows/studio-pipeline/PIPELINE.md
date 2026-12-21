@@ -213,3 +213,10 @@ callback. Adaptation here: most-exciting-scene cold open for stories; anticipati
 measure VVSA/stayed + APV/completion, predicted vs realised logged.
 Evidence: Sam Foundation reel anticipation/fake-out/danger (creator
 claim, lead-magnet engagement, not proof); no hook guarantees virality.
+## What-If Story Engine lane (owner order 2026-12-21)
+For 16:9 what-if long-form stories in the measured XsGxLAZHxaU grammar,
+`skills/notanextra-whatif-story-engine/SKILL.md` owns idea/script/plan/
+look stages: Stage 0, premise/hook tournaments, 160wpm second-person
+script, shot-list JSON, locks, proof frames, owner start-frame approval
+before render, deterministic PIL render, lane validator + QC. Vertical
+pipeline stages unchanged for Shorts.

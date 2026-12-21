@@ -240,3 +240,22 @@ callback. Adaptation here: most-exciting-scene cold open for stories; anticipati
 measure VVSA/stayed + APV/completion, predicted vs realised logged.
 Evidence: Sam Foundation reel anticipation/fake-out/danger (creator
 claim, lead-magnet engagement, not proof); no hook guarantees virality.
+## What-If Story Engine lane (owner order 2026-12-21)
+Skill: `skills/notanextra-whatif-story-engine/SKILL.md` — owner ordered a
+cartoon exactly like reference XsGxLAZHxaU (teardown:
+`teardowns/XsGxLAZHxaU.md`, measured: 151 shots, mean 2.94s, locked
+camera, 159.6wpm second-person, lavender/navy flat stage, diagonal beams,
+signage jokes) and that this repo write equally gripping stories directed
+the same way, or better, for any future story he asks for. This lane is
+16:9 long-form (1280x720, ~2:1 letterbox, 6-8min) plus a designed
+35-60s Shorts cutdown; it does not replace the vertical lane. Pipeline:
+Stage 0 -> premise/hook tournament (declared hook, most-exciting-scene
+cold open) -> script (160wpm, verdict lines, gag 8-10s) -> shot list
+JSON (validator `scripts/validate_package.py`) -> locks -> proof frames
+-> **owner start-frame approval before full render** -> deterministic
+PIL render -> QC + virality BEFORE/AFTER (score report-only until
+calibrated). Original story/cast/signage/music always; style grammar
+only. Gate rules `whatif.*` in `skills/gate_rules.src.json` (required in
+gate.py NEEDED, enforced by the lane validator). Never lowers existing
+rules. One-line owner invocation: "اعمل قصة ماذا لو جديدة بنفس إخراج
+notanextra-whatif-story-engine عن <الموضوع>".

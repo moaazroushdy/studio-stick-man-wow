@@ -257,3 +257,18 @@ viral-video-system calibration log; weights change only above the
 <!-- ricksclips-merge:2026-12-20 -->
 ## RicksClips colour/light lane (owner order 2026-12-20)
 `skills/ricksclips-color-and-light/` is mandatory at art/style-bible, start-frame, render and QC stages for warm painted-world films: measured colour targets, lamp/violet-shadow craft, bean-card character, acting/camera numbers, 3 checks + 27-row evidence gate. Coverage: `skills/ricksclips-color-and-light/COVERAGE.md`.
+## 9. What-If Story Engine: the reference grammar lane (2026-12-21)
+Owner order: replicate the directing of XsGxLAZHxaU exactly-or-better for
+any future story. Measured law lives in teardowns/XsGxLAZHxaU.md; the
+engine is skills/notanextra-whatif-story-engine/ (story engine, directing/
+camera, movement library, locks/palette, production QC + validator +
+proof renderer + worked example examples/thoughts-city). Mandatory at
+idea (Stage 0 + premise/hook tournaments), script (160wpm second-person,
+sentence mean <=7.5, gag 8-10s, plants paid), plan (shot-list JSON,
+mean shot 2.6-3.2s, locked camera >=80%, size mix 43/21/36 bands, SFX
+ledger), look (palette/character/set locks verbatim, diagonal beams),
+render (proof frames + owner start-frame approval first, deterministic
+PIL frame(t), -14 LUFS), gate (validate_package.py exit 0, whatif.*
+rules, virality BEFORE/AFTER report-only). RicksClips saturation applies
+to accent/glow only in this lane; measured lavender palette wins.
+Original content always — grammar cloned, assets never.
