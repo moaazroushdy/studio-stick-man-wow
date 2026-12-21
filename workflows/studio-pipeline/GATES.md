@@ -328,7 +328,7 @@ table whose reads were self-assessed.
 frame, and a second frame that is only a zoom of the first.
 
 ## Anti-robotic motion + facial-hair gate (owner law 2026-12-21)
-- Anti-robotic (skills/character-rigging/SKILL.md): ease in/out
+- Anti-robotic (`skills/anti-robotic-natural-motion/SKILL.md` standalone; section in skills/character-rigging/SKILL.md): ease in/out
   everywhere, no linear/constant-velocity joints, anticipation/
   overshoot/settle, arcs, overlapping + follow-through, secondary
   motion, weight shift + breathing idle (no frozen idle >0.5s),
@@ -342,14 +342,14 @@ frame, and a second frame that is only a zoom of the first.
 <!-- owner-wiring-2026-12-21-beauty-palettes-camera-tashkeel -->
 ## GBEAUTY / GPALETTE / GCAMVAR / GTASHKEEL-CONT (owner order 2026-12-21)
 
-**GBEAUTY measures:** proof frames (lineup + face close-up + full body)
+**GBEAUTY** (`skills/character-beauty-law/SKILL.md` standalone; sections in character-design + character-rigging) **measures:** proof frames (lineup + face close-up + full body)
 scored face / proportions / silhouette / hair / costume / colour.
 **Pass:** average >= 8 AND no axis < 7, facial hair declared on cast
 sheet (young hero clean-shaven default), silhouette readable at 168px.
 **Catches:** crude/kindergarten drawing, scary or mismatched eyes,
 ungroomed hair, placeholder costume, accidental beard shading.
 
-**GPALETTE measures:** declared natural palette family with HEX lock
+**GPALETTE** (`skills/natural-colour-palettes/SKILL.md` standalone + `references/palette-families.md`; sections in palette-and-costume-casting) **measures:** declared natural palette family with HEX lock
 sheet (60/30/10), tournament record, graded proof/final strip numbers.
 **Pass:** palette chosen 5-8 -> beam 3 blind pairwise; L50 >= 52,
 chroma p90 >= 52, highlight 2-5% > L90; vivid-but-natural (accent-only

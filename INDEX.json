@@ -2762,6 +2762,81 @@
     "when": "بعد السكريبت وقبل توليد أي صورة أو دفع أي تكلفة، وأي فيلم بيطلع كابشن فوق صور مش ليها علاقة",
     "not": "مش بيكتب السكريبت ولا بيختار اللبس ولا بيرندر الفيلم ولا بيضيف الصوت؛ الرندر مسؤولية مالك الرندر"
    }
+  },
+  {
+   "id": "character-beauty-law",
+   "stage": "look",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/character-beauty-law/SKILL.md",
+   "en": {
+    "what": "Character beauty law, explicit standalone (owner order 2026-12-21): every character beautiful first — proportions, big expressive eyes, clean 168px silhouette, groomed hair/hijab, elegant trait-coded costume, facial hair declared (young hero clean-shaven default); proof-frame rubric face/proportions/silhouette/hair/costume/colour avg >=8, no axis <7, before render; rig must preserve approved beauty at pose extremes. Extracted without contradiction from character-design + character-rigging sections; mirrors ai-cinema-director Flow version, adapted to local proof/start-frame + rig proof.",
+    "inputs": "cast sheet, character lineup + face close-up + full-body proof frames, pose-extreme strip",
+    "outputs": "beauty rubric scores filed in film package, locked cast reference, GBEAUTY PASS/FAIL",
+    "when": "cast/design stage of every film with characters, before full render",
+    "not": "construction depth (character-design, fine-arts-character-drawing) or motion easing (anti-robotic-natural-motion)"
+   },
+   "ar": {
+    "what": "قانون جمال الشخصية، نسخة standalone صريحة (أمر المالك 2026-12-21): كل شخصية جميلة أولًا — تناسب، عيون كبيرة معبّرة، سيلويت نضيف على 168px، شعر/حجاب مهندم، لبس أنيق معبّر عن الطبع، وشعر الوجه معلن (البطل الشاب حليق افتراضيًا)؛ روبريك بروف فريم وجه/تناسب/سيلويت/شعر/لبس/لون متوسط ≥8 ولا محور <7 قبل الرندر؛ والريج يحافظ على الجمال المعتمد في أقصى البوزات. مستخرج بلا تعارض من أقسام character-design + character-rigging ويطابق نسخة ai-cinema-director مهيأة للبروف المحلي.",
+    "when": "مرحلة الكاست/التصميم لأي فيلم فيه شخصيات، قبل الرندر الكامل"
+   },
+   "overlaps": [
+    {
+     "with": "skills/character-design/SKILL.md",
+     "winner": "character-beauty-law owns the beauty rubric gate; character-design owns construction/traits depth",
+     "why": "gate vs construction are separate concerns"
+    }
+   ]
+  },
+  {
+   "id": "natural-colour-palettes",
+   "stage": "look",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/natural-colour-palettes/SKILL.md",
+   "en": {
+    "what": "Natural colour palettes library, explicit standalone (owner order 2026-12-21): 8 nature-derived families with HEX locks at 60/30/10, VIVID cartoon colour law (CIELAB L50>=52, chroma p90>=52, highlight 2-5% >L90, warmth b*~+16, saturated violet-indigo shadows, no ACES on painted colour), vivid-but-natural hierarchical chroma, palette tournament 5-8 -> beam 3, cohesive grade; references/palette-families.md harmony ramps. Extracted without contradiction from palette-and-costume-casting sections; mirrors ai-cinema-director Flow version, adapted to local HEX lock sheet + grade measurement.",
+    "inputs": "film/scene mood, cast costume traits, same proof frame rendered in candidate palettes",
+    "outputs": "declared palette family + HEX lock sheet, tournament record, measured L50/chroma/highlight on proof + final strip, GPALETTE PASS/FAIL",
+    "when": "art-direction stage before render; re-measured on final strip",
+    "not": "costume casting itself (palette-and-costume-casting) or grade execution (ricksclips-color-and-light, colour-and-grade)"
+   },
+   "ar": {
+    "what": "مكتبة الباليتات الطبيعية، نسخة standalone صريحة (أمر المالك 2026-12-21): 8 عائلات مستوحاة من الطبيعة بهيكسات مقفلة 60/30/10، قانون الألوان الحيوية (L50≥52، كروما p90≥52، هايلايت 2-5% فوق L90، دفء b*≈+16، ظلال بنفسجية مشبعة، بلا ACES على اللون المرسوم)، حيوية طبيعية بكروما هرمية، تورنمنت باليت 5-8 إلى 3، وجريد متماسك؛ ومرجع palette-families للرامبات. مستخرجة بلا تعارض من أقسام palette-and-costume-casting وتطابق نسخة ai-cinema-director مهيأة لقفل هيكس وقياس محلي.",
+    "when": "مرحلة الإخراج الفني قبل الرندر؛ وتتقاس تاني على الستريب النهائي"
+   },
+   "overlaps": [
+    {
+     "with": "skills/palette-and-costume-casting/SKILL.md",
+     "winner": "natural-colour-palettes owns palette families + vivid measurement; palette-and-costume-casting owns casting costume inside the palette",
+     "why": "palette law vs costume casting are separate gates"
+    }
+   ]
+  },
+  {
+   "id": "anti-robotic-natural-motion",
+   "stage": "motion",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/anti-robotic-natural-motion/SKILL.md",
+   "en": {
+    "what": "Anti-robotic natural motion law, explicit standalone (owner law 2026-12-21): ease in/out everywhere, no linear/constant-velocity acting motion, anticipation/overshoot/settle, arcs not straight lines, overlapping action + follow-through (arms lag torso 2-4 frames), secondary motion, weight shift + breathing idle (no frozen idle >0.5s), varied timing, eye/head leads, declared on-twos only; sampled-frame QC gate. Extracted without contradiction from character-rigging section; mirrors ai-cinema-director Flow prompt-language version, adapted to local rig curves/keyframes.",
+    "inputs": "rig spec per action (easing curves, anticipation, overlap lags, idle loop), dialogue beats",
+    "outputs": "rig proof + sampled-frame/strip QC evidence in film package, PASS/FAIL per shot",
+    "when": "plan/render/QC of every acting character; rig proof before full render",
+    "not": "rig construction itself (character-rigging) or camera movement (hollywood-camera-movement)"
+   },
+   "ar": {
+    "what": "قانون الحركة الطبيعية ضد الروبوتية، نسخة standalone صريحة (قانون المالك 2026-12-21): ease في كل حتة، بلا حركة خطية ثابتة السرعة، anticipation/overshoot/settle، أقواس مش خطوط مستقيمة، overlap وfollow-through (الإيدين ورا الجذع 2-4 فريم)، حركة ثانوية، نقل وزن وتنفس في الـidle (بلا تجميد >0.5ث)، توقيت متنوع، العين والراس يقودوا؛ وبوابة QC بفريمات متعينة. مستخرج بلا تعارض من قسم character-rigging ويطابق نسخة ai-cinema-director مهيأة لمنحنيات الريج المحلي.",
+    "when": "تخطيط/رندر/QC أي شخصية بتمثّل؛ وبروف الريج قبل الرندر الكامل"
+   },
+   "overlaps": [
+    {
+     "with": "skills/character-rigging/SKILL.md",
+     "winner": "anti-robotic-natural-motion owns motion quality law + QC; character-rigging owns rig construction/engine",
+     "why": "motion law vs rig mechanics are separate gates"
+    }
+   ]
   }
  ],
  "gaps": [
