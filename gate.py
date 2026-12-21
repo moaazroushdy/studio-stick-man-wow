@@ -162,7 +162,24 @@ if MISSING:
         "and run skills/build_rules.py."
         % (RULES_PATH, ", ".join(MISSING))
     )
-T = {i.split(".", 1)[1]: RULES[i]["value"] for i in NEEDED}
+# Keyed by the FULL id. The leaf alone is not unique: gate.max_still_s and
+# rig.max_still_s both end in max_still_s, and keying by the leaf let the rig
+# rule silently overwrite the gate threshold - the gate then printed 3s where
+# the tracked verdict said 3.0s, and CI read that as drift.
+T = {i: RULES[i]["value"] for i in NEEDED}
+if len(T) != len(NEEDED):
+    sys.exit(
+        "gate: NEEDED collapsed to fewer keys than ids (%d vs %d). Two ids share a "
+        "leaf and one overwrote the other; T is keyed by the full id, so a read by "
+        "leaf is a bug." % (len(T), len(NEEDED))
+    )
+_BARE = re.findall(r"""T(?:\[|\.get\()\s*(['\"])([a-z0-9_]+)\1""", open(__file__, encoding="utf-8").read())
+if _BARE:
+    sys.exit(
+        "gate: a threshold is read by its leaf (%s). Read it by the full id, e.g. "
+        'T["gate.max_still_s"]: a leaf is not unique across gate/rig/whatif.'
+        % ", ".join(sorted({b[1] for b in _BARE}))
+    )
 
 
 def captions(src):
@@ -193,7 +210,7 @@ def accents(mp4, changes):
     hit = 0
     for c in changes:
         m = (t >= c - 0.35) & (t <= c + 0.35)
-        if m.any() and flux[m].max() / max(med, 1e-9) >= T["accent_ratio"]:
+        if m.any() and flux[m].max() / max(med, 1e-9) >= T["gate.accent_ratio"]:
             hit += 1
     return hit, len(changes), round(med, 1)
 
@@ -395,7 +412,7 @@ def main():
         if EX_SPEC is None:
             chk(name, ok, detail)
 
-    chk("vertical 9:16, phone-native", r["vertical_9x16"] and p["height"] >= T["min_height_px"],
+    chk("vertical 9:16, phone-native", r["vertical_9x16"] and p["height"] >= T["gate.min_height_px"],
         f'{p["width"]}x{p["height"]}')
     # A comparison film replicates a source, so its runtime is a parity question against that
     # source's measured length, not a preference. The length comes from profiles/<id>.json, the
@@ -407,21 +424,21 @@ def main():
     # loosening from 15 taken because the sources are shorter, not because the films are better.
     if lane == "comparison" and EX_SPEC is not None:
         _exp = float(EX_SPEC.get("duration_s") or 0.0)
-        _tol = float(T["comparison_length_tolerance_s"])
+        _tol = float(T["gate.comparison_length_tolerance_s"])
         chk(f"length matches the written spec ({_exp - _tol:g}-{_exp + _tol:g}s)",
             abs(dur - _exp) <= _tol,
             f"{dur}s vs spec {_exp}s; {os.path.basename(ex_path)} derives from "
             f"{EX['derived_from']['path']} sha256 {EX_SHA[:12]}")
     elif lane == "comparison":
-        _tol = float(T["comparison_length_tolerance_s"])
+        _tol = float(T["gate.comparison_length_tolerance_s"])
         src_len, _no_len = source_length(_src0)
         if src_len is None:
             chk("length matches the source it replicates", False,
                 f"{_no_len}: the runtime is unmeasured against the source it claims, which is not a pass")
         else:
             _declared = _src0.get("length_s")
-            lo = max(float(T["comparison_min_length_s"]), src_len - _tol)
-            hi = min(float(T["length_s"][1]), src_len + _tol)
+            lo = max(float(T["gate.comparison_min_length_s"]), src_len - _tol)
+            hi = min(float(T["gate.length_s"][1]), src_len + _tol)
             _ok = lo <= dur <= hi
             _extra = ""
             if _declared is not None and abs(float(_declared) - src_len) > 0.1:
@@ -429,13 +446,13 @@ def main():
                 _extra = f"; the plan declares {float(_declared):g}s, which disagrees with the profile"
             chk(f"length matches the source it replicates ({lo:g}-{hi:g}s)", _ok,
                 f"{dur}s vs source {src_len}s from profiles/{_src0.get('id')}.json "
-                f"(lane floor {T['comparison_min_length_s']}s){_extra}")
+                f"(lane floor {T['gate.comparison_min_length_s']}s){_extra}")
     else:
-        chk(f"length {T['length_s'][0]}-{T['length_s'][1]}s", T["length_s"][0] <= dur <= T["length_s"][1], f"{dur}s")
-    chk(f"picture moving within {T['hook_motion_s']}s",
-        (v.get("first_motion_s") is not None and v["first_motion_s"] <= T["hook_motion_s"]),
+        chk(f"length {T['gate.length_s'][0]}-{T['gate.length_s'][1]}s", T["gate.length_s"][0] <= dur <= T["gate.length_s"][1], f"{dur}s")
+    chk(f"picture moving within {T['gate.hook_motion_s']}s",
+        (v.get("first_motion_s") is not None and v["first_motion_s"] <= T["gate.hook_motion_s"]),
         f'first motion {v.get("first_motion_s")}s')
-    chk(f"no still picture over {T['max_still_s']}s", v["longest_still_s"] <= T["max_still_s"],
+    chk(f"no still picture over {T['gate.max_still_s']}s", v["longest_still_s"] <= T["gate.max_still_s"],
         f'longest still {v["longest_still_s"]}s at {v["longest_still_at_s"]}s; '
         f'moving area inside that window {v.get("still_window_moving_share")} (still = under 0.005)')
 
@@ -447,8 +464,8 @@ def main():
         clean = v.get("clean") or {}
         if cal_m and clean:
             ref_e = float(cal_m.get("motion_energy") or 0.0)
-            parity = float(T["motion_ratio_min"])
-            warn_floor = float(T["min_source_motion_ratio"])
+            parity = float(T["gate.motion_ratio_min"])
+            warn_floor = float(T["gate.min_source_motion_ratio"])
             got = float(clean.get("motion_energy") or 0.0)
             ratio = round(got / ref_e, 2) if ref_e else None
             pn = clean.get("panels") or {}
@@ -456,8 +473,8 @@ def main():
             bot = pn.get("bottom", {}) or {}
             top_ratio = round((top.get("motion_energy") or 0.0) / ref_e, 2) if ref_e else None
             bot_ratio = round((bot.get("motion_energy") or 0.0) / ref_e, 2) if ref_e else None
-            still_ok = ((top.get("longest_still_s", 99.0) <= T["max_panel_still_s"])
-                        and (bot.get("longest_still_s", 99.0) <= T["max_panel_still_s"]))
+            still_ok = ((top.get("longest_still_s", 99.0) <= T["gate.max_panel_still_s"])
+                        and (bot.get("longest_still_s", 99.0) <= T["gate.max_panel_still_s"]))
             ok_parity = ratio is not None and ratio >= parity
             # the honest number: the share of the picture that changes by more than the film's
             # own grain floor. Mean |diff| is inflated on a grainy source and flatters a clean
@@ -475,54 +492,54 @@ def main():
                 f"moving area film {got_ms} vs source {ref_ms} = ratio {ms_ratio} (top {top_ms}, bottom {bot_ms}); "
                 f"mean-energy ratio {ratio} (grain-inflated, not the verdict); parity line {parity}; "
                 f"panel stills top {top.get('longest_still_s')}s/bottom {bot.get('longest_still_s')}s "
-                f"(<= {T['max_panel_still_s']}s); reference {os.path.basename(ref_profile_path or '')}")
+                f"(<= {T['gate.max_panel_still_s']}s); reference {os.path.basename(ref_profile_path or '')}")
         else:
-            motion_ok = (v.get("motion_energy", 0.0) >= 0.30) and (v["longest_still_s"] <= T["max_still_s"])
+            motion_ok = (v.get("motion_energy", 0.0) >= 0.30) and (v["longest_still_s"] <= T["gate.max_still_s"])
             chk("continuous counter comparison motion", motion_ok,
                 f'motion_energy={v.get("motion_energy")} longest_still={v["longest_still_s"]}s (0-cut continuous mode)')
     else:
-        chk(f"no {T['max_gap_s']}s window without a state change", max(gaps) <= T["max_gap_s"],
+        chk(f"no {T['gate.max_gap_s']}s window without a state change", max(gaps) <= T["gate.max_gap_s"],
             f"largest gap {max(gaps)}s between {ts[gaps.index(max(gaps))]}s and {ts[gaps.index(max(gaps)) + 1]}s")
 
-    chk("frame 0 is not an empty stage", ink0 >= T["poster_ink_pct"],
+    chk("frame 0 is not an empty stage", ink0 >= T["gate.poster_ink_pct"],
         f"{ink0}% of the frame carries content at t=0")
     chk("captions clear of the platform UI band",
-        pill_bottom is None or pill_bottom >= T["safe_bottom_pct"],
+        pill_bottom is None or pill_bottom >= T["gate.safe_bottom_pct"],
         f"caption pill bottom {pill_bottom}% up from the frame bottom" if pill_bottom is not None
         else "no text below the safe line")
-    chk("subject separates from the stage", subj_contrast >= T["min_subject_contrast"],
+    chk("subject separates from the stage", subj_contrast >= T["gate.min_subject_contrast"],
         f"best non-background contrast against the stage {subj_contrast}:1")
-    chk("loudness in band", lufs_v is not None and T["lufs"][0] <= lufs_v <= T["lufs"][1],
+    chk("loudness in band", lufs_v is not None and T["gate.lufs"][0] <= lufs_v <= T["gate.lufs"][1],
         f"{lufs_v} LUFS, peak {peak_v} dBFS")
-    chk("no clipping", (au.get("clipped_share") or 0) < T["clipped_share_max"] and peak_v is not None and peak_v < T["peak_dbfs"],
+    chk("no clipping", (au.get("clipped_share") or 0) < T["gate.clipped_share_max"] and peak_v is not None and peak_v < T["gate.peak_dbfs"],
         f"clipped share {au.get('clipped_share')}, peak {peak_v} dBFS")
 
     if is_continuous_cmp and nch == 0:
         chk("every picture change is heard", bool(au) and (au.get("onset_count", 0) >= 1),
             f"continuous bed+foley active (onsets={au.get('onset_count')}, median flux {med})")
     else:
-        chk("every picture change is heard", nch and hit / nch >= T["accent_share"],
+        chk("every picture change is heard", nch and hit / nch >= T["gate.accent_share"],
             f"{hit}/{nch} changes carry an accent (median ratio {med})")
 
     bar_pct, black_pct = letterbox(a.mp4)
-    chk(f"not letterboxed: black bars under {T['letterbox_max_bar_pct']}% of the frame height",
-        bar_pct is not None and bar_pct < T["letterbox_max_bar_pct"],
+    chk(f"not letterboxed: black bars under {T['gate.letterbox_max_bar_pct']}% of the frame height",
+        bar_pct is not None and bar_pct < T["gate.letterbox_max_bar_pct"],
         f"median top+bottom black bars {bar_pct}% of height, near-black pixels {black_pct}%")
 
     fz = subprocess.run(
-        ["ffmpeg", "-v", "info", "-i", a.mp4, "-vf", f"freezedetect=n=0.003:d={T['freeze_s']}", "-an", "-f", "null", "-"],
+        ["ffmpeg", "-v", "info", "-i", a.mp4, "-vf", f"freezedetect=n=0.003:d={T['gate.freeze_s']}", "-an", "-f", "null", "-"],
         capture_output=True, text=True,
     ).stderr
     fzd = [float(x) for x in re.findall(r"freeze_duration:\s*([\d.]+)", fz)]
-    chk(f"freezedetect: no whole-frame freeze over {T['freeze_s']}s", not fzd,
+    chk(f"freezedetect: no whole-frame freeze over {T['gate.freeze_s']}s", not fzd,
         f"freezes of {fzd}s" if fzd else "none")
 
     pz = subprocess.run(
-        ["ffmpeg", "-v", "info", "-i", a.mp4, "-vf", f"crop=iw:ih*0.7:0:0,freezedetect=n=0.003:d={T['freeze_s']}", "-an", "-f", "null", "-"],
+        ["ffmpeg", "-v", "info", "-i", a.mp4, "-vf", f"crop=iw:ih*0.7:0:0,freezedetect=n=0.003:d={T['gate.freeze_s']}", "-an", "-f", "null", "-"],
         capture_output=True, text=True,
     ).stderr
     pzd = [float(x) for x in re.findall(r"freeze_duration:\s*([\d.]+)", pz)]
-    chk(f"picture-only (caption band excluded) no freeze over {T['freeze_s']}s", not pzd,
+    chk(f"picture-only (caption band excluded) no freeze over {T['gate.freeze_s']}s", not pzd,
         f"picture freezes of {pzd}s" if pzd else "none")
 
     labels_path = os.path.splitext(a.mp4)[0] + ".labels.json"
@@ -547,7 +564,7 @@ def main():
             kframes = json.load(fh)
         try:
             kin_fails = motion_qa.audit(kframes, mp4_path=a.mp4, dur=dur,
-                                        min_roll_deg_per_3s=T["min_roll_deg_per_3s"])
+                                        min_roll_deg_per_3s=T["gate.min_roll_deg_per_3s"])
         except TypeError:
             kin_fails = motion_qa.audit(kframes)
         chk("kinematic + 3s roll window + encoded-MP4 asymmetry", not kin_fails,
@@ -578,16 +595,16 @@ def main():
         chk("caption schedule", True,
             "no captions declared for this film (the source carries none): the four caption checks have nothing to read")
     if caps:
-        chk(f"first caption within {T['hook_caption_s']}s", caps[0][0] <= T["hook_caption_s"], f"first caption at {caps[0][0]}s")
+        chk(f"first caption within {T['gate.hook_caption_s']}s", caps[0][0] <= T["gate.hook_caption_s"], f"first caption at {caps[0][0]}s")
         longest = max(caps, key=lambda c: c[1] - c[0])
-        chk(f"no caption held over {T['max_caption_dwell_s']}s", (longest[1] - longest[0]) <= T["max_caption_dwell_s"],
+        chk(f"no caption held over {T['gate.max_caption_dwell_s']}s", (longest[1] - longest[0]) <= T["gate.max_caption_dwell_s"],
             f'longest caption {round(longest[1] - longest[0], 2)}s: "{longest[2]}"')
         bare = [i + 1 for i, c in enumerate(caps) if not c[3]]
         chk("every caption carries one emphasised word", not bare,
             f"no emphasis on caption(s) {bare}" if bare else f"all {len(caps)} captions emphasised")
-        over = [(i + 1, len(c[2])) for i, c in enumerate(caps) if len(c[2]) > T["caption_max_chars"]]
+        over = [(i + 1, len(c[2])) for i, c in enumerate(caps) if len(c[2]) > T["gate.caption_max_chars"]]
         chk("no caption line absurdly long for one line", not over,
-            f"over {T['caption_max_chars']} chars: {over}" if over else f"longest line {max(len(c[2]) for c in caps)} chars")
+            f"over {T['gate.caption_max_chars']} chars: {over}" if over else f"longest line {max(len(c[2]) for c in caps)} chars")
 
     # -- MindFrame playbook checks (2026-12-12) --------------------------------
     # Distilled from a user-pasted case study of @mindframeanim, evidence (b)
@@ -597,28 +614,28 @@ def main():
     _fp = (plan or {}).get("first_payoff") or {}
     _fp_t = _fp.get("t_s")
     _fp_what = str(_fp.get("what") or "").strip()
-    _fp_cap = max(float(T["first_payoff_max_s"]), float(T["first_payoff_max_pct"]) / 100.0 * dur)
+    _fp_cap = max(float(T["gate.first_payoff_max_s"]), float(T["gate.first_payoff_max_pct"]) / 100.0 * dur)
     if _fp_t is None or not _fp_what:
         chk("first payoff lands early (plan-declared)", False,
             "plan declares no first_payoff {t_s, what}: the first reward beat is unnamed, "
             "which is not a pass (declare it in build/plan.py --first-payoff-s/--first-payoff-what)")
     else:
-        chk(f"first payoff lands early (<= {_fp_cap:.1f}s: max of {T['first_payoff_max_s']}s, "
-            f"{T['first_payoff_max_pct']}% of runtime)",
+        chk(f"first payoff lands early (<= {_fp_cap:.1f}s: max of {T['gate.first_payoff_max_s']}s, "
+            f"{T['gate.first_payoff_max_pct']}% of runtime)",
             float(_fp_t) <= _fp_cap,
             f"plan-declared first payoff at {float(_fp_t):g}s: {_fp_what[:70]}")
 
     if caps:
         _long_caps = [(i + 1, len(c[2].split()), c[2]) for i, c in enumerate(caps)
-                      if len(c[2].split()) > int(T["caption_max_words"])]
-        chk(f"captions are thoughts, not sentences (<= {int(T['caption_max_words'])} words)",
+                      if len(c[2].split()) > int(T["gate.caption_max_words"])]
+        chk(f"captions are thoughts, not sentences (<= {int(T['gate.caption_max_words'])} words)",
             not _long_caps,
-            f"over {int(T['caption_max_words'])} words: {[(i, n) for i, n, _ in _long_caps]} "
+            f"over {int(T['gate.caption_max_words'])} words: {[(i, n) for i, n, _ in _long_caps]} "
             f"e.g. \"{_long_caps[0][2]}\"" if _long_caps
             else f"longest parsed caption {max(len(c[2].split()) for c in caps)} words "
                  f"across {len(caps)} captions parsed from the build source")
     else:
-        chk(f"captions are thoughts, not sentences (<= {int(T['caption_max_words'])} words)", True,
+        chk(f"captions are thoughts, not sentences (<= {int(T['gate.caption_max_words'])} words)", True,
             "no captions parsed from the build source: nothing to count (the caption "
             "schedule check above carries the no-captions verdict)")
 
@@ -632,7 +649,7 @@ def main():
         "plan declares no closing_question {where: verdict|description|pinned_comment, "
         "text with a question mark}: the comment engine is unnamed, which is not a pass")
 
-    _f1_cap = float(T["frame1_text_max_s"])
+    _f1_cap = float(T["gate.frame1_text_max_s"])
     _f1_first = None
     _lp1 = os.path.splitext(a.mp4)[0] + ".labels.json"
     if os.path.exists(_lp1):
@@ -666,11 +683,11 @@ def main():
     _hk = _leg.get("hook") or {}
     _hk_t, _hk_text = _hk.get("t_s"), str(_hk.get("text") or "").strip()
     _hk_mech = str(_hk.get("mechanism") or "").strip().lower()
-    _hk_ok = (_hk_t is not None and float(_hk_t) <= float(T["hook_max_s"])
+    _hk_ok = (_hk_t is not None and float(_hk_t) <= float(T["gate.hook_max_s"])
               and bool(_hk_text)
               and _hk_mech in ("pain", "enemy", "identity", "number",
                                "curiosity", "contrast", "story"))
-    chk(f"legendary hook declared and lands by {T['hook_max_s']}s (plan-declared)",
+    chk(f"legendary hook declared and lands by {T['gate.hook_max_s']}s (plan-declared)",
         _hk_ok,
         f"hook at {float(_hk_t):g}s [{_hk_mech}]: {_hk_text[:70]}" if _hk_ok else
         "plan declares no legendary.hook {t_s<=1.5, text, mechanism in "
@@ -691,16 +708,16 @@ def main():
     _frame0 = str(_pkg.get("frame0") or "").strip()
     _norm = lambda s: {w.strip("?!.,#").lower() for w in s.split() if len(w.strip("?!.,#")) > 2}
     _dup = _norm(_title) & _norm(_thumb)
-    _pkg_ok = (int(T["title_min_chars"]) <= len(_title) <= int(T["title_max_chars"])
-               and 0 < len(_thumb.split()) <= int(T["thumbnail_hook_max_words"])
+    _pkg_ok = (int(T["gate.title_min_chars"]) <= len(_title) <= int(T["gate.title_max_chars"])
+               and 0 < len(_thumb.split()) <= int(T["gate.thumbnail_hook_max_words"])
                and bool(_frame0) and not _dup)
     chk("packaging trio declared: title/thumbnail/Frame 0, zero duplication (plan-declared)",
         _pkg_ok,
         f"title {len(_title)} chars, thumbnail hook {len(_thumb.split())} words, "
         f"duplicated words: {sorted(_dup) if _dup else 'none'}" if _pkg_ok else
         f"legendary.packaging incomplete or out of bounds: title {len(_title)} chars "
-        f"(want {int(T['title_min_chars'])}-{int(T['title_max_chars'])}), thumbnail hook "
-        f"{len(_thumb.split())} words (want 1-{int(T['thumbnail_hook_max_words'])}), "
+        f"(want {int(T['gate.title_min_chars'])}-{int(T['gate.title_max_chars'])}), thumbnail hook "
+        f"{len(_thumb.split())} words (want 1-{int(T['gate.thumbnail_hook_max_words'])}), "
         f"frame0 {'declared' if _frame0 else 'missing'}, duplicated words {sorted(_dup)}")
     _cta = _leg.get("cta_offer") or {}
     _cta_ok = bool(str(_cta.get("cta") or "").strip()) and bool(str(_cta.get("offer") or "").strip())
@@ -726,9 +743,9 @@ def main():
         try:
             _ints = [float(b.get("intensity")) for b in _arc]
             _arc_ok = (all(0 <= i <= 10 for i in _ints)
-                       and max(_ints) >= float(T["voice_peak_min_intensity"])
+                       and max(_ints) >= float(T["gate.voice_peak_min_intensity"])
                        and _ints.count(max(_ints)) == 1
-                       and (max(_ints) - min(_ints)) >= float(T["voice_arc_min_range"]))
+                       and (max(_ints) - min(_ints)) >= float(T["gate.voice_arc_min_range"]))
         except (TypeError, ValueError, AttributeError):
             _arc_ok = False
     chk("emotion arc declared: lane, >=3 beats, one peak, real contrast (plan-declared)",
@@ -737,7 +754,7 @@ def main():
          + "->".join(f"{b.get('emotion')}:{float(b.get('intensity')):g}" for b in _arc))
         if _arc_ok else
         "plan declares no valid voice {lane vo|silent|mixed, emotion_arc >=3 beats, "
-        f"one peak >={T['voice_peak_min_intensity']}, range >={T['voice_arc_min_range']}}}: "
+        f"one peak >={T['gate.voice_peak_min_intensity']}, range >={T['gate.voice_arc_min_range']}}}: "
         "a film with no declared feeling arc has events, not immersion")
     _sheet = str(_voice.get("sheet") or "").strip()
     _sheet_ok = False
@@ -746,8 +763,8 @@ def main():
         for _cand in (_sheet, os.path.join(os.path.dirname(os.path.abspath(__file__)), _sheet)):
             if os.path.isfile(_cand):
                 _sz = os.path.getsize(_cand)
-                _sheet_ok = _sz >= int(T["voice_sheet_min_bytes"])
-                _sheet_detail = f"{_sheet} {_sz} bytes (want >={T['voice_sheet_min_bytes']})"
+                _sheet_ok = _sz >= int(T["gate.voice_sheet_min_bytes"])
+                _sheet_detail = f"{_sheet} {_sz} bytes (want >={T['gate.voice_sheet_min_bytes']})"
                 break
         else:
             _sheet_detail = f"voice sheet not found: {_sheet}"
@@ -801,7 +818,7 @@ def main():
         chk("plan names the written spec it derives from", _ok,
             sv_err or f"{EX['derived_from']['path']} sha256 {EX_SHA[:12]}; this film has no source video")
     else:
-        if not T["plan_requires_source"]:
+        if not T["gate.plan_requires_source"]:
             sv_err = None
         elif not src.get("id"):
             sv_err = "no source video in the plan: an invented premise is refused"
@@ -816,7 +833,7 @@ def main():
     # details law: the plan names which of the three details the film carries
     dl_err = None
     details = (plan or {}).get("details") or {}
-    fields = T["details_law_fields"]
+    fields = T["gate.details_law_fields"]
     if fields:
         missing = [f for f in fields if not str(details.get(f) or "").strip()]
         if missing:
@@ -830,7 +847,7 @@ def main():
 
     # Egyptian Arabic tells: every on-screen Arabic string is scanned against the house list
     tell_err = None
-    tell_path = T.get("ar_ai_tells_file")
+    tell_path = T.get("gate.ar_ai_tells_file")
     if tell_path:
         try:
             with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), tell_path), encoding="utf-8") as fh:
@@ -855,7 +872,7 @@ def main():
 
     # LISTEN.md: a film with sound ships three timestamps and what was heard
     ls_err = None
-    if T["listen_md_required"]:
+    if T["gate.listen_md_required"]:
         lp = os.path.splitext(a.mp4)[0] + "_LISTEN.md"
         if not os.path.exists(lp):
             ls_err = f"no {os.path.basename(lp)} beside the film"
@@ -917,16 +934,16 @@ def main():
             peak = float(best[1])
             travel = float(roll.get("travel_px") or 0.0)
             exp = fid.expected_rotation(travel, rad) if travel else None
-            floor = float(T["rolling_min_rotation_deg"])
+            floor = float(T["gate.rolling_min_rotation_deg"])
             # The search reports an angle in (-180, 180], so a 210 degree turn arrives as -150.
             # Compare on the circle: a straight difference calls a correct turn wrong by 360.
             def _circ(a_, b_):
                 return abs(((a_ - b_ + 180.0) % 360.0) - 180.0)
             if abs(meas) < floor:
                 roll_err = f"measured {meas:.0f} deg over {t1 - t0:.1f}s, floor {floor:.0f} deg: the surface does not turn"
-            elif exp is not None and _circ(meas, exp) > exp * float(T["rolling_rate_tolerance_pct"]) / 100.0:
+            elif exp is not None and _circ(meas, exp) > exp * float(T["gate.rolling_rate_tolerance_pct"]) / 100.0:
                 roll_err = (f"measured {meas:.0f} deg but rolling without slipping over {travel:.0f}px "
-                            f"expects {exp:.0f} deg (tolerance {T['rolling_rate_tolerance_pct']}%, "
+                            f"expects {exp:.0f} deg (tolerance {T['gate.rolling_rate_tolerance_pct']}%, "
                             f"circular difference {_circ(meas, exp):.0f} deg)")
             detail_ok = (f"measured {meas:.0f} deg over {t1 - t0:.1f}s, expected {exp:.0f} deg for "
                          f"{travel:.0f}px travel (corr {peak:.2f})") if exp is not None else f"measured {meas:.0f} deg"
@@ -947,7 +964,7 @@ def main():
             spec = _ilu.spec_from_file_location("fidelity2", os.path.join(os.path.dirname(os.path.abspath(__file__)), "build", "fidelity.py"))
             fid = _ilu.module_from_spec(spec); spec.loader.exec_module(fid)
             import numpy as _np
-            tol = T["pose_tolerance"] or {}
+            tol = T["gate.pose_tolerance"] or {}
             worst = None
             for beat in sp:
                 raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(beat["t"]), "-i", a.mp4, "-frames:v", "1",
@@ -1183,7 +1200,7 @@ def main():
                 f"plan {pnl.get('count')}/{pnl.get('layout')} vs source {src_pnl.get('count')}/{src_pnl.get('layout')}")
         declared_cuts = int(((plan or {}).get("hard_cuts")) if (plan or {}).get("hard_cuts") is not None else 0)
         measured_cuts = len(changes)
-        _sct = int(T["comparison_state_change_tolerance"])
+        _sct = int(T["gate.comparison_state_change_tolerance"])
         if EX_SPEC is not None:
             pass                       # the state changes, the header and the payoff are measured above
         elif declared_cuts > 0:
