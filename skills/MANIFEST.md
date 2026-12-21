@@ -6,7 +6,7 @@ Changelog: `skills/CHANGELOG.md`
 Path: `skills/<name>/SKILL.md`, relative to the repository root. This is the only copy of the skills.
 Every lesson inside carries its source video id and view count. A rule with no source is not a rule.
 
-Manifest generated 2026-12-21 11:02 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
+Manifest generated 2026-12-21 11:03 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
 
 **Library digest: `8f0bbdd435152a5b076b72dbd33f1b33cc0c62e579ebdf75306880e943ebf389`**
 
@@ -127,7 +127,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | build_rules.py | 158 | `8331bd15a378db45d5ea13f374f28aeae1e92658ee9663a64922d9cf6a27cafc` | 2026-12-21 11:02 |
 | build_manifest.py | 158 | `b44222f49adf8e2668af829246f50dbfbfd88d83e8537230c5f3935da3f007ef` | 2026-12-21 11:02 |
 | gate_rules.src.json | 727 | `0ff2cc6ec4c992d457b7640c1d7c60c322caecac752ecd8dc59246eb1481ce0f` | 2026-12-21 11:02 |
-| rules.json | 5529 | `81e330199bf2175c14f3e1ad2dc21af42bd97b54180aed6c9968e8bea2101bb9` | 2026-12-21 11:02 |
+| rules.json | 5529 | `81e330199bf2175c14f3e1ad2dc21af42bd97b54180aed6c9968e8bea2101bb9` | 2026-12-21 11:03 |
 
 ## Every file, with its hash
 
@@ -306,7 +306,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | ricksclips-color-and-light/SKILL.md | 112 | 8424 | `ef45c6d0a8fdbf642149e2bae59e25c8657c4e20cf6e966b86cac51d7988a7ca` | 2026-12-21 11:02 |
 | ricksclips-color-and-light/color-proof-before-after.png | - | 33753 | `6bffe3ff0b9093364e927a9447f2cd5c43d68006af1915f8ac0479c5a241654e` | 2026-12-21 11:02 |
 | roblox-story-system/SKILL.md | 135 | 16752 | `3ad8c47e1259c1c99b97893c59108fa354b61f19f28397fbc6d1f60bdfebf925` | 2026-12-21 11:02 |
-| rules.json | 5529 | 256737 | `81e330199bf2175c14f3e1ad2dc21af42bd97b54180aed6c9968e8bea2101bb9` | 2026-12-21 11:02 |
+| rules.json | 5529 | 256737 | `81e330199bf2175c14f3e1ad2dc21af42bd97b54180aed6c9968e8bea2101bb9` | 2026-12-21 11:03 |
 | safety-and-ethics/SKILL.md | 82 | 7105 | `9009f2df75891c655bfb3ce8980fd19852f9cd693be32b0d13f3fb2c4895845a` | 2026-12-21 11:02 |
 | scene-composition/SKILL.md | 98 | 6231 | `3d89f14ff7f180065c97f64b2f4be161721c95592489f115db5be2612ef549f8` | 2026-12-21 11:02 |
 | scene-composition/references/sources.md | 16 | 1468 | `70bcdf59f00e10ccd4c6e3db60857dd55f14ceeca3502ff080070954ca4e9099` | 2026-12-21 11:02 |
