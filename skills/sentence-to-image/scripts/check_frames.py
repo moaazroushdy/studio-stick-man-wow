@@ -28,7 +28,7 @@ SHORT_MAX = 4.5      # a sentence longer than this is split (owner's rule, 21 De
 FRAME_MIN = 1.8
 FRAME_MAX = 4.5
 TIMING_TOL = 0.02
-MUTE_VALUES = {"pass", "fail"}
+MUTE_VALUES = {"pass", "fail", "unverified"}
 
 FIELDS = {
     "id": str, "sentence_index": int, "sentence": str, "hinge": str, "why": str,
@@ -93,13 +93,19 @@ def check(data, delivery=None, render=False):
         if not re.fullmatch(r"s\d{2}[a-z]?", str(f.get("id", ""))):
             bad.append(f"{fid}: id must look like s03 or s03b")
         mt = f.get("mute_test") or {}
-        if mt.get("verdict") not in MUTE_VALUES:
-            bad.append(f"{fid}: mute_test.verdict must be pass or fail")
-        elif mt.get("verdict") == "fail":
+        verdict = mt.get("verdict")
+        if verdict not in MUTE_VALUES:
+            bad.append(f"{fid}: mute_test.verdict must be pass, fail or unverified")
+        elif verdict == "fail":
             bad.append(f"{fid}: mute read failed - fix the object, then the gaze, then the pose, then the camera")
-        if render and mt.get("independent") is not True:
-            bad.append(f"{fid}: mute read is not independent - the frame's author cannot read it, "
-                       f"and a render cannot be paid for on a self-read")
+        if render:
+            if verdict != "pass":
+                bad.append(f"{fid}: no image-based mute read (verdict '{verdict}') - a read of a written "
+                           f"description is not a gate")
+            if mt.get("independent") is not True:
+                bad.append(f"{fid}: mute read is not independent - the frame's author cannot read it")
+            if f.get("generated") is not True or not f.get("image"):
+                bad.append(f"{fid}: the frame has no generated image, so there is nothing to read")
 
     by_sentence = {}
     for f in frames:

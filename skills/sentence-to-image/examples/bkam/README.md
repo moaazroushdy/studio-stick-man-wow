@@ -12,7 +12,9 @@ he called «حلو جدا»: dark green satin blouse with the gathered neckline,
 | `build_frames.py` | the builder: reads the sentences, assembles every prompt from the frame record, writes the two files below |
 | `frames.json` | the frame table — twelve records, the only source of truth for order, timing, cuts and captions |
 | `PROMPTS.md` | the twelve copy-paste prompts, one per frame |
-| `proof/s01b_fear_grip.jpg` | the generated proof frame for `s01b` (delivered as a 1080x1920 PNG; the JPEG here keeps the repository light) |
+| `MUTE_READ.md` / `ANSWER_KEY.md` | the caption-blind design sheet and its key. A design aid, **not evidence**: see the gate section |
+| `proof/s01b_fear_grip.jpg` | the generated frame for `s01b`, read and passed by the owner-side reader (delivered as a 1080x1920 PNG; the JPEG here keeps the repository light) |
+| `proof/s08a_price_away.jpg` | the generated frame for `s08a`, redesigned twice after the owner called the first design passive; its read is still owed |
 
 ## The budget: eight sentences, twelve frames
 
@@ -51,21 +53,25 @@ Twelve frames, 37.40 s of sentences, the audio's own 2.4 s of gaps and 0.8 s tai
 ## The gates, as they actually came back
 
 ```
-$ python3 skills/sentence-to-image/scripts/check_frames.py \
-      skills/sentence-to-image/examples/bkam/frames.json
+$ python3 skills/sentence-to-image/scripts/check_frames.py .../frames.json
 PASS - frame table complete, budgeted, timed, continuous, mute-read recorded
 
-$ python3 skills/sentence-to-image/scripts/check_frames.py ... --render
-REFUSED - 12 problem(s)
-1. s01a: mute read is not independent - the frame's author cannot read it, ...
+$ python3 skills/sentence-to-image/scripts/check_frames.py .../frames.json --render
+REFUSED - 33 problem(s)
+1. s01a: no image-based mute read (verdict 'unverified') - a read of a written description is not a gate
+...
 ```
 
-That refusal is the point. The authoring gate passes; the render gate does not, because the twelve
-mute reads in this file were written by the frame's author. Before a render is paid for, an
-independent reader must be given each frame with the caption band masked plus three candidate
-sentences (the right one and two decoys from the same script) and the verdicts must be written into
-`mute_test`. The builder leaves `independent: false` on purpose so that nobody can mistake an
-author's read for a viewer's.
+That is the honest state of this table on 21 Dec 2026: eleven frames exist as designs and prompts, one
+exists as a picture. The authoring gate passes; the render gate refuses, which is what it is for.
+
+**`s08a` was redesigned because the owner doubted it would survive an image.** The first design was a card sliding off the counter edge with no face in frame; the second was his hand on the card, which rendered as a card payment; the third puts the abandoned card on the counter in the foreground and the box already in his hand, with her face watching him look past it. The generated frame is in `proof/`.
+
+**What the owner-side read proved, and what it did not.** Twelve caption-blind descriptions with three
+candidate sentences each were read on 21 Dec and answered 12/12. That number is worth nothing and is
+not recorded as a pass: the descriptions were written by someone who knows the sentences, so picking
+the sentence back is paraphrase. One frame was read from its generated image alone and passed
+(`s01b`). One image, one pass.
 
 ## The proof frame
 

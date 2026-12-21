@@ -14,6 +14,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 FILM = "bkam"
 
+# frames that exist as images. A read of a written description is not a gate (SKILL.md §7),
+# so a frame without an image can only be unverified.
+GENERATED = {"s01b", "s08a"}
+
 CHARACTER = {
     "name": "Lamis",
     "reference_images": ["closa-shorts-line/assets/f2b-1-mall.png", "closa-shorts-line/assets/f2b-6-roof.png"],
@@ -121,18 +125,18 @@ FRAMES = [
          load_bearing="object", two_shot=False, screen_side="no faces, counter only",
          shot=dict(size="INSERT", angle="high angle 40 degrees", lens_mm=50, height="counter level",
                    reason="the hand-off is the whole beat; a face would dilute it"),
-         action="her right hand pushes the card across the counter; his fingers close on the far edge",
-         pose="not in frame - only her forearm and hand",
+         action="she pushes the card across the counter toward his side before he reaches for it; his open hand rests on the counter and does not move",
+         pose="not in frame - only her forearm and her fingers still on the card's edge",
          face="not in frame",
          gaze=dict(target="not in frame", direction="not in frame"),
-         object=dict(name="the price card sliding across the counter", hand="right, pushing", position="diagonal across the lower half", state="moving, caught mid-slide"),
+         object=dict(name="the price card sliding across the counter", hand="right, just released", position="diagonal across the lower half", state="travelling away from her hand, untouched at the far end"),
          set=SET_TOP,
          composition=dict(subject_box=[0.30, 0.45, 0.42, 0.30], negative_space="upper third clear",
                           safe_zone_check="hand and card inside the middle band, clear of the bottom 24%"),
-         motion=dict(camera="truck right 1.00 -> 1.04", body="the card travelling, the fingers closing"),
+         motion=dict(camera="truck right 1.00 -> 1.04", body="the card travelling, his hand staying put"),
          transition="cut",
          caption=dict(text="ردّيت بالسعر بدري؟", **{"in": 11.22, "out": 13.54}),
-         mute_read="she is handing the price over before anything else",
+         mute_read="she puts the price in front of him before he asks for it",
          file="s03a_price_handed.png"),
 
     dict(id="s03b", sentence_index=3, hinge="whole sentence, second half", duration_s=2.32,
@@ -250,22 +254,22 @@ FRAMES = [
          file="s07_real_problem.png"),
 
     dict(id="s08a", sentence_index=8, hinge="after «سعر»", duration_s=2.46,
-         why="the price is pushed out of the deal",
-         load_bearing="object", two_shot=False, screen_side="no faces, counter only",
-         shot=dict(size="INSERT", angle="counter level", lens_mm=85, height="counter level",
-                   reason="a single object leaving the frame is the cleanest way to say 'not this'"),
-         action="his hand sweeps the card off the counter edge; it falls out of frame",
-         pose="not in frame - a forearm and a flicking wrist",
-         face="not in frame",
-         gaze=dict(target="not in frame", direction="not in frame"),
-         object=dict(name="the price card sliding off the counter edge", hand="his, sweeping", position="lower right, half out of frame", state="moving, slight motion blur"),
-         set=SET_TOP,
-         composition=dict(subject_box=[0.36, 0.52, 0.40, 0.26], negative_space="upper two thirds clear",
-                          safe_zone_check="card clear of the bottom 24% and of the caption band"),
-         motion=dict(camera="truck right 1.00 -> 1.05", body="the card leaving"),
+         why="he is not looking at the price at all: his eyes and his hand are already on the box",
+         load_bearing="gaze", two_shot=True, screen_side="Lamis screen-left, customer screen-right",
+         shot=dict(size="MCU", angle="over her shoulder", lens_mm=50, height="her shoulder",
+                   reason="the refusal is where he looks, so the camera must show the card and what he looks at instead"),
+         action="the card lies face-up on the counter between them, untouched; beyond it his hand is already lifting the cream box and his eyes are on it; she watches him look past the card",
+         pose="her hands still flat on the counter; his forearm reaching past the card",
+         face="her lips parted, brows lifting a little; the line of his jaw at the frame edge, out of focus",
+         gaze=dict(target="his eyes on the box, hers on his face", direction="down-right, past the card"),
+         object=dict(name="the price card lying ignored on the counter", hand="none, abandoned", position="lower centre foreground", state="face-up, untouched, slightly out of focus"),
+         set=SET_COUNTER,
+         composition=dict(subject_box=[0.20, 0.22, 0.62, 0.52], negative_space="upper third for the caption",
+                          safe_zone_check="her face inside the middle 70%, card above the caption band"),
+         motion=dict(camera="push_in 1.00 -> 1.06", body="his hand closing on the box"),
          transition="cut",
          caption=dict(text="العميل مش بيشتري سعر", **{"in": 34.88, "out": 37.34}),
-         mute_read="the price card is being pushed away",
+         mute_read="he has stopped looking at the price and reached for the product",
          file="s08a_price_away.png"),
 
     dict(id="s08b", sentence_index=8, hinge="second half: what he does buy", duration_s=2.46,
@@ -315,11 +319,23 @@ def main():
         f["order"] = n
         f["duration_frames"] = int(round(f["duration_s"] * CHANNEL["fps"]))
         f["prompt"] = prompt(f)
-        f["mute_test"] = {
-            "reader": "sentence-to-image author, caption-blind description written before re-reading the sentence",
-            "independent": False,
-            "verdict": "pass",
-        }
+        generated = f["id"] in GENERATED
+        f["generated"] = generated
+        f["image"] = ("proof/" + f["file"].replace(".png", ".jpg")) if generated else None
+        if f["id"] == "s01b":
+            f["mute_test"] = {
+                "reader": "owner-side reader (Main), 2026-12-21, from the generated image alone",
+                "independent": True,
+                "verdict": "pass",
+                "basis": "image",
+            }
+        else:
+            f["mute_test"] = {
+                "reader": "none yet - a description was read on 2026-12-21 and is not counted",
+                "independent": False,
+                "verdict": "unverified",
+                "basis": "none",
+            }
     data = {
         "film": FILM,
         "language": "ar",

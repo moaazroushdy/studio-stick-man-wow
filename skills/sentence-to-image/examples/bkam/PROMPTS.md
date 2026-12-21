@@ -76,7 +76,7 @@ NEGATIVE: no text, no letters, no numbers, no watermark, no logo, no extra finge
 
 **Sentence:** لما ترد بالسعر بدري، انت حوّلت البيع لمقارنة أرقام.
 
-**Frame reads:** she is handing the price over before anything else
+**Frame reads:** she puts the price in front of him before he asks for it
 
 **Carries it:** object · **Hard cut at the end** · **Camera move:** truck right 1.00 -> 1.04
 
@@ -84,10 +84,10 @@ NEGATIVE: no text, no letters, no numbers, no watermark, no logo, no extra finge
 SHOT: INSERT, high angle 40 degrees, 50mm, camera at counter level
 SUBJECT: the same woman as the reference image - dark brown hair in a loose updo with face-framing strands, warm brown eyes, defined brows, small gold hoops. Keep her face and her outfit exactly as in the reference; change only pose, expression, gaze, hands and background.
 WARDROBE: dark green satin blouse with a high gathered neckline and long sleeves gathered at the cuff, cream high-waisted wide-leg trousers, small gold hoops - the outfit in the reference still
-ACTION: her right hand pushes the card across the counter; his fingers close on the far edge
+ACTION: she pushes the card across the counter toward his side before he reaches for it; his open hand rests on the counter and does not move
 FACE: not in frame
 GAZE: not in frame (not in frame)
-OBJECT: the price card sliding across the counter - hand: right, pushing - at diagonal across the lower half - moving, caught mid-slide
+OBJECT: the price card sliding across the counter - hand: right, just released - at diagonal across the lower half - travelling away from her hand, untouched at the far end
 SET: jewellery showroom counter from above: pale polished stone surface filling the frame, warm gold reflections, a dark blurred floor at the top edge
 COMPOSITION: subject at x 0.30-0.72, y 0.45-0.75 of a 9:16 frame; upper third clear; caption band y 1240-1460 empty
 STYLE: editorial commercial still, 50mm-equivalent, shallow depth of field, warm showroom gold against deep charcoal, natural skin texture, fine film grain, no plastic skin
@@ -230,20 +230,20 @@ NEGATIVE: no text, no letters, no numbers, no watermark, no logo, no extra finge
 
 **Sentence:** العميل مش بيشتري سعر. العميل بيشتري الفرق اللي هيحسه.
 
-**Frame reads:** the price card is being pushed away
+**Frame reads:** he has stopped looking at the price and reached for the product
 
-**Carries it:** object · **Hard cut at the end** · **Camera move:** truck right 1.00 -> 1.05
+**Carries it:** gaze · **Hard cut at the end** · **Camera move:** push_in 1.00 -> 1.06
 
 ```
-SHOT: INSERT, counter level, 85mm, camera at counter level
+SHOT: MCU, over her shoulder, 50mm, camera at her shoulder
 SUBJECT: the same woman as the reference image - dark brown hair in a loose updo with face-framing strands, warm brown eyes, defined brows, small gold hoops. Keep her face and her outfit exactly as in the reference; change only pose, expression, gaze, hands and background.
 WARDROBE: dark green satin blouse with a high gathered neckline and long sleeves gathered at the cuff, cream high-waisted wide-leg trousers, small gold hoops - the outfit in the reference still
-ACTION: his hand sweeps the card off the counter edge; it falls out of frame
-FACE: not in frame
-GAZE: not in frame (not in frame)
-OBJECT: the price card sliding off the counter edge - hand: his, sweeping - at lower right, half out of frame - moving, slight motion blur
-SET: jewellery showroom counter from above: pale polished stone surface filling the frame, warm gold reflections, a dark blurred floor at the top edge
-COMPOSITION: subject at x 0.36-0.76, y 0.52-0.78 of a 9:16 frame; upper two thirds clear; caption band y 1240-1460 empty
+ACTION: the card lies face-up on the counter between them, untouched; beyond it his hand is already lifting the cream box and his eyes are on it; she watches him look past the card
+FACE: her lips parted, brows lifting a little; the line of his jaw at the frame edge, out of focus
+GAZE: his eyes on the box, hers on his face (down-right, past the card)
+OBJECT: the price card lying ignored on the counter - hand: none, abandoned - at lower centre foreground - face-up, untouched, slightly out of focus
+SET: jewellery showroom: polished counter in the lower third, deep charcoal wall behind, soft bokeh of lit glass display cases, warm gold rim light from the left
+COMPOSITION: subject at x 0.20-0.82, y 0.22-0.74 of a 9:16 frame; upper third for the caption; caption band y 1240-1460 empty
 STYLE: editorial commercial still, 50mm-equivalent, shallow depth of field, warm showroom gold against deep charcoal, natural skin texture, fine film grain, no plastic skin
 NEGATIVE: no text, no letters, no numbers, no watermark, no logo, no extra fingers, no face change, no different outfit, no open neckline, no short sleeves, no bare shoulders, no second woman, no cartoon, no illustration
 ```

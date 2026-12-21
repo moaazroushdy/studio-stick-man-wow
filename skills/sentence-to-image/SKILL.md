@@ -118,7 +118,7 @@ A frame record has twelve fields and none of them may be blank:
 }
 ```
 
-Four more fields ride along for the edit and the checks, and they are written by the builder, never by hand: `order`, `file`, `duration_frames`, and the continuity pair `two_shot` / `screen_side` (which side of the axis each person stands on).
+Six more fields ride along for the edit and the checks, and they are written by the builder, never by hand: `order`, `file`, `duration_frames`, the continuity pair `two_shot` / `screen_side` (which side of the axis each person stands on), and the evidence pair `generated` / `image` (whether a frame exists as a picture, and where).
 
 `why` is one line and it is the sentence's job, not a mood. A frame whose `why` cannot be written in one line has no reason to exist and is cut, not illustrated.
 
@@ -154,10 +154,12 @@ Prompt rules that decide whether the frame lands:
 | gate | what it measures | how | pass |
 |---|---|---|---|
 | G-SI-1 completeness | every sentence has its frames; every frame has all twelve fields | `python3 skills/sentence-to-image/scripts/check_frames.py build/frames/<film>/frames.json` | exit 0 |
-| G-SI-2 **mute read** | the frame says the sentence with the caption covered | an independent reader, given the frame with the caption band masked and three candidate sentences (the right one plus two decoys from the same script) | picks the right sentence, or states its idea unprompted. Recorded per frame in `mute_test`; `check_frames.py --render` refuses a table whose reads are self-assessed |
+| G-SI-2 **mute read** | the frame says the sentence with the caption covered | an independent reader, given the **generated image** with the caption band masked and three candidate sentences (the right one plus two decoys from the same script) | picks the right sentence, or states its idea unprompted. Recorded per frame in `mute_test` with `basis: image`. `check_frames.py --render` refuses a frame whose verdict is `unverified`, whose read is self-assessed, or which has no generated image |
 | G-SI-3 budget and timing | `n_frames` per §3, every length in [1.8, 4.5], sum equals the audio within 0.15 s | the same script | exit 0 |
 | G-SI-4 continuity | eyeline side, wardrobe, and no two adjacent frames with the same object and the same gaze | the same script | exit 0 |
 | G-SI-5 delivery | naming, size, order, contact sheet | the same script + `--delivery` | exit 0 |
+
+**A read of a description is not a gate.** A written description of a frame is written by someone who knows the sentence, so choosing that sentence back is paraphrase, not comprehension. On «بكام» twelve descriptions were read on 21 Dec 2026 and scored 12/12; that number counts for nothing. The only read that counted was the one taken from a generated image, and every frame without an image stays `unverified`.
 
 **G-SI-2 is a gate, not advice.** A frame that fails it does not go to the edit. The repair order is cheapest first: change the **object**, then the **gaze**, then the **pose**, then the **camera**; a rewrite of the prompt with the same five channels reproduces the same unreadable frame.
 
