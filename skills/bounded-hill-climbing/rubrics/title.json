@@ -1,0 +1,73 @@
+{
+ "stage": "title",
+ "version": "1.0.0",
+ "objective": "a title that states the idea in the viewer's words and survives being read beside ten others",
+ "checks": [
+  {
+   "id": "title.brief_match",
+   "type": "brief_match",
+   "spec": {},
+   "why": "this film's title"
+  },
+  {
+   "id": "title.chars",
+   "type": "count_max",
+   "spec": {
+    "path": "chars",
+    "max": 60
+   },
+   "why": "a title is read in a feed, not in a page"
+  },
+  {
+   "id": "title.one_idea",
+   "type": "word_max",
+   "spec": {
+    "path": "title",
+    "max": 12
+   },
+   "why": "one idea, not a summary"
+  }
+ ],
+ "criteria": [
+  {
+   "id": "title.specific",
+   "weight": 30,
+   "question": "Is it the film's own image, not a generic motivation phrase?",
+   "anchors": {
+    "0": "generic",
+    "1": "half-specific",
+    "2": "names the film's object or turn"
+   }
+  },
+  {
+   "id": "title.curiosity",
+   "weight": 25,
+   "question": "Does it open the question without lying?",
+   "anchors": {
+    "0": "answers it",
+    "1": "mild",
+    "2": "opens it"
+   }
+  },
+  {
+   "id": "title.repeatable",
+   "weight": 25,
+   "question": "Could a viewer say it to a friend from memory?",
+   "anchors": {
+    "0": "no",
+    "1": "with effort",
+    "2": "yes, in one breath"
+   }
+  },
+  {
+   "id": "title.no_clickbait",
+   "weight": 20,
+   "question": "Is every claim in it true of the film?",
+   "anchors": {
+    "0": "overpromises",
+    "1": "stretches",
+    "2": "true"
+   }
+  }
+ ]
+}

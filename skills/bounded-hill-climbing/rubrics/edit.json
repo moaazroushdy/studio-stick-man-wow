@@ -1,0 +1,83 @@
+{
+ "stage": "edit",
+ "version": "1.0.0",
+ "objective": "one assembled film whose joins are measured, whose length is exact, and whose last frame closes the opening",
+ "checks": [
+  {
+   "id": "edit.brief_match",
+   "type": "brief_match",
+   "spec": {},
+   "why": "this film's cut"
+  },
+  {
+   "id": "edit.duration",
+   "type": "range",
+   "spec": {
+    "path": "duration_s",
+    "min": 15,
+    "max": 60
+   },
+   "why": "gate.length_s"
+  },
+  {
+   "id": "edit.joins",
+   "type": "nonempty",
+   "spec": {
+    "path": "joins"
+   },
+   "why": "an unmeasured join is a guess"
+  }
+ ],
+ "criteria": [
+  {
+   "id": "edit.join_clean",
+   "weight": 30,
+   "question": "Does each join pass without a visible jump in line, paper tone or figure scale?",
+   "anchors": {
+    "0": "visible jump",
+    "1": "one join scrapes",
+    "2": "every join measured and clean"
+   }
+  },
+  {
+   "id": "edit.exact_length",
+   "weight": 20,
+   "question": "Is the length exactly what the brief promised?",
+   "anchors": {
+    "0": "off by more than half a second",
+    "1": "off by frames",
+    "2": "exact"
+   }
+  },
+  {
+   "id": "edit.last_frame_callback",
+   "weight": 25,
+   "question": "Does the last frame return to the opening composition with the answer in it?",
+   "anchors": {
+    "0": "different shot",
+    "1": "similar but not the same framing",
+    "2": "same framing, wall gone, stone in hand"
+   }
+  },
+  {
+   "id": "edit.rhythm",
+   "weight": 15,
+   "question": "Does something change every 2-3 seconds without a metronome?",
+   "anchors": {
+    "0": "long stalls",
+    "1": "even but mechanical",
+    "2": "varied, nothing stalls"
+   }
+  },
+  {
+   "id": "edit.muted",
+   "weight": 10,
+   "question": "Does the film read with sound off, start to end?",
+   "anchors": {
+    "0": "needs sound",
+    "1": "mostly",
+    "2": "complete muted"
+   }
+  }
+ ]
+}

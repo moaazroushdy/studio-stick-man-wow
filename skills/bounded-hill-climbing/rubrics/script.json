@@ -1,0 +1,112 @@
+{
+ "stage": "script",
+ "version": "1.0.0",
+ "objective": "a silent caption script that carries the idea in the fewest words, beat by beat, inside the caption limits",
+ "checks": [
+  {
+   "id": "script.brief_match",
+   "type": "brief_match",
+   "spec": {},
+   "why": "the script answers this film's brief"
+  },
+  {
+   "id": "script.beats",
+   "type": "nonempty",
+   "spec": {
+    "path": "beats"
+   },
+   "why": "a script is a list of beats with a time each"
+  },
+  {
+   "id": "script.caption_chars",
+   "type": "count_max",
+   "spec": {
+    "path": "caption_max_chars",
+    "max": 32
+   },
+   "why": "gate.caption_max_chars"
+  },
+  {
+   "id": "script.first_caption_s",
+   "type": "range",
+   "spec": {
+    "path": "first_caption_s",
+    "min": 0,
+    "max": 0.8
+   },
+   "why": "gate.hook_caption_s: a muted viewer gets words almost immediately"
+  },
+  {
+   "id": "script.no_voice",
+   "type": "enum",
+   "spec": {
+    "path": "audio",
+    "allowed": [
+     "silent"
+    ]
+   },
+   "why": "his rule for this lane"
+  },
+  {
+   "id": "script.cited_shape",
+   "type": "regex_all",
+   "spec": {
+    "path": "cited",
+    "pattern": "^[a-z0-9-]+/L\\d+$"
+   },
+   "why": "a script rule is cited, not invented"
+  }
+ ],
+ "criteria": [
+  {
+   "id": "script.one_idea",
+   "weight": 25,
+   "question": "Does every beat serve the one idea, with nothing that could be cut?",
+   "anchors": {
+    "0": "beats that could be removed without loss",
+    "1": "one detour",
+    "2": "every beat advances the one idea"
+   }
+  },
+  {
+   "id": "script.sayable",
+   "weight": 25,
+   "question": "Would a person say these words out loud, in this order?",
+   "anchors": {
+    "0": "written prose, unreadable at a glance",
+    "1": "correct but stiff",
+    "2": "spoken, short, concrete"
+   }
+  },
+  {
+   "id": "script.state_change",
+   "weight": 20,
+   "question": "Does each beat change the state rather than restate it?",
+   "anchors": {
+    "0": "beats repeat",
+    "1": "some beats only describe",
+    "2": "each beat is a new state"
+   }
+  },
+  {
+   "id": "script.payoff_line",
+   "weight": 15,
+   "question": "Is the last line the idea, and does it land without explanation?",
+   "anchors": {
+    "0": "the last line explains the film",
+    "1": "the idea is implied",
+    "2": "the last line is the idea, in the viewer's words"
+   }
+  },
+  {
+   "id": "script.muted_read",
+   "weight": 15,
+   "question": "Read muted, does the caption sequence alone tell the story?",
+   "anchors": {
+    "0": "needs narration",
+    "1": "mostly readable",
+    "2": "reads complete with sound off"
+   }
+  }
+ ]
+}

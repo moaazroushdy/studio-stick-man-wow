@@ -1,0 +1,72 @@
+{
+ "stage": "thumbnail",
+ "version": "1.0.0",
+ "objective": "a thumbnail that a stranger can read at feed size, that promises the film's actual payoff",
+ "checks": [
+  {
+   "id": "thumbnail.brief_match",
+   "type": "brief_match",
+   "spec": {},
+   "why": "this film's thumbnail"
+  },
+  {
+   "id": "thumbnail.words",
+   "type": "count_max",
+   "spec": {
+    "path": "onscreen_words",
+    "max": 4
+   },
+   "why": "G-OPEN-3 applied to the still"
+  },
+  {
+   "id": "thumbnail.promise_truthful",
+   "type": "nonempty",
+   "spec": {
+    "path": "promise"
+   },
+   "why": "the thumbnail promises what the film delivers"
+  }
+ ],
+ "criteria": [
+  {
+   "id": "thumbnail.reads_at_size",
+   "weight": 30,
+   "question": "Is the subject and the words legible at feed size?",
+   "anchors": {
+    "0": "illegible small",
+    "1": "one element too fine",
+    "2": "reads at 120 px wide"
+   }
+  },
+  {
+   "id": "thumbnail.one_focal",
+   "weight": 25,
+   "question": "Is there one focal point?",
+   "anchors": {
+    "0": "several",
+    "1": "two competing",
+    "2": "one"
+   }
+  },
+  {
+   "id": "thumbnail.curiosity",
+   "weight": 25,
+   "question": "Does the still pose the question without answering it?",
+   "anchors": {
+    "0": "answers it",
+    "1": "vague",
+    "2": "poses it"
+   }
+  },
+  {
+   "id": "thumbnail.look_match",
+   "weight": 20,
+   "question": "Is it the same look as the film?",
+   "anchors": {
+    "0": "different style",
+    "1": "close",
+    "2": "same pen, same paper"
+   }
+  }
+ ]
+}

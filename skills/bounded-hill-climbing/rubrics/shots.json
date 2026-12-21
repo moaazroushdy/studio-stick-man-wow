@@ -1,0 +1,81 @@
+{
+ "stage": "shots",
+ "version": "1.0.0",
+ "objective": "generated clips that match the shot list and the approved look, with the failure that already happened written into the prompt",
+ "checks": [
+  {
+   "id": "shots.brief_match",
+   "type": "brief_match",
+   "spec": {},
+   "why": "this film's clips"
+  },
+  {
+   "id": "shots.clips",
+   "type": "nonempty",
+   "spec": {
+    "path": "clips"
+   },
+   "why": "one entry per shot"
+  },
+  {
+   "id": "shots.negatives",
+   "type": "nonempty",
+   "spec": {
+    "path": "negatives"
+   },
+   "why": "a prompt with no negatives repeats the last failure"
+  }
+ ],
+ "criteria": [
+  {
+   "id": "shots.look_match",
+   "weight": 30,
+   "question": "Does the frame hold the approved look (single-weight line, flat cream, thin outlines)?",
+   "anchors": {
+    "0": "silhouette or filled shape",
+    "1": "close, one element off",
+    "2": "same pen weight, same paper, same line"
+   }
+  },
+  {
+   "id": "shots.continuity",
+   "weight": 25,
+   "question": "Does the clip start where the previous one ended?",
+   "anchors": {
+    "0": "new composition",
+    "1": "same subject, moved camera",
+    "2": "frame-to-frame join measured"
+   }
+  },
+  {
+   "id": "shots.one_figure",
+   "weight": 20,
+   "question": "Is there exactly one figure, with no second person and no shadow of one?",
+   "anchors": {
+    "0": "extra figure or ghost",
+    "1": "ambiguous shape",
+    "2": "one figure, clean"
+   }
+  },
+  {
+   "id": "shots.action_reads",
+   "weight": 15,
+   "question": "Is the action legible in 8 seconds without text?",
+   "anchors": {
+    "0": "unclear",
+    "1": "needs a caption",
+    "2": "reads muted"
+   }
+  },
+  {
+   "id": "shots.cost_honest",
+   "weight": 10,
+   "question": "Is the credit cost of this shot recorded against the budget?",
+   "anchors": {
+    "0": "not recorded",
+    "1": "recorded after",
+    "2": "recorded before the spend"
+   }
+  }
+ ]
+}

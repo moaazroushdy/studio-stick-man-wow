@@ -1,0 +1,82 @@
+{
+ "stage": "shotlist",
+ "version": "1.0.0",
+ "objective": "a shot list where each shot has one job, one camera, one action, and the durations add to the film",
+ "checks": [
+  {
+   "id": "shotlist.brief_match",
+   "type": "brief_match",
+   "spec": {},
+   "why": "this film's shots"
+  },
+  {
+   "id": "shotlist.shots",
+   "type": "nonempty",
+   "spec": {
+    "path": "shots"
+   },
+   "why": "a shot list is a list"
+  },
+  {
+   "id": "shotlist.cited_shape",
+   "type": "regex_all",
+   "spec": {
+    "path": "cited",
+    "pattern": "^[a-z0-9-]+/L\\d+$"
+   },
+   "why": "camera and edit choices cite the library"
+  }
+ ],
+ "criteria": [
+  {
+   "id": "shotlist.one_job",
+   "weight": 25,
+   "question": "Does each shot do exactly one job in the story?",
+   "anchors": {
+    "0": "shots carry several jobs or none",
+    "1": "one shot doubles up",
+    "2": "one job each, named"
+   }
+  },
+  {
+   "id": "shotlist.fixed_frame",
+   "weight": 25,
+   "question": "Do the repeated-day shots hold one camera, one light and one road so only the stone changes?",
+   "anchors": {
+    "0": "camera and light drift between days",
+    "1": "mostly fixed with one drift",
+    "2": "identical frame, only the obstacle differs"
+   }
+  },
+  {
+   "id": "shotlist.camera_named",
+   "weight": 20,
+   "question": "Is the camera position written as a number or a place, not an adjective?",
+   "anchors": {
+    "0": "no camera named",
+    "1": "vague (wide, dramatic)",
+    "2": "height, distance, angle, lens"
+   }
+  },
+  {
+   "id": "shotlist.timing",
+   "weight": 15,
+   "question": "Do the shot durations add to the brief's length?",
+   "anchors": {
+    "0": "no durations",
+    "1": "durations approximate",
+    "2": "sum equals the target length"
+   }
+  },
+  {
+   "id": "shotlist.motion_budget",
+   "weight": 15,
+   "question": "Is each shot's motion small enough to render as a line drawing, and big enough to read?",
+   "anchors": {
+    "0": "unfilmable or static",
+    "1": "one shot asks for more than a stick figure can show",
+    "2": "every motion is one readable action"
+   }
+  }
+ ]
+}

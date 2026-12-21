@@ -313,3 +313,33 @@ callback. Adaptation here: most-exciting-scene cold open for stories; anticipati
 measure VVSA/stayed + APV/completion, predicted vs realised logged.
 Evidence: Sam Foundation reel anticipation/fake-out/danger (creator
 claim, lead-magnet engagement, not proof); no hook guarantees virality.
+
+## The runner (executable half, added 2026-12-21)
+
+The doctrine above is a contract; this directory now carries the thing that executes it, so a
+tournament is a number and a log rather than a claim. Seven stage rubrics (idea, script, shotlist,
+shots, edit, thumbnail, title), each with weights summing to 100, 0/1/2 anchors written as observable
+states, and hard checks that reuse this repo's own gates by id.
+
+```bash
+python3 skills/bounded-hill-climbing/harness/hillclimb.py lint
+python3 skills/bounded-hill-climbing/harness/hillclimb.py freeze --stage idea --brief build/hills/<film>/brief.json
+python3 skills/bounded-hill-climbing/harness/hillclimb.py round  --stage idea --film <film> --candidates build/hills/<film>/cand/*.json
+python3 skills/bounded-hill-climbing/harness/hillclimb.py step   --stage idea --film <film> --candidate <file> --change "one lever"
+python3 skills/bounded-hill-climbing/harness/hillclimb.py report --stage idea --film <film>
+python3 skills/bounded-hill-climbing/harness/hillclimb.py selftest --stage idea --film <film> --good <a> --bad <b>
+```
+
+`freeze` locks the rubric and the brief by sha256 before the first candidate is scored, so the climb
+cannot move the hill it is climbing. `step` accepts only a strict improvement, so a tie reverts, which
+is the same rule as "tie = revert" above. `climb.jsonl` and `CLIMB.md` are the repo-native ledger for a
+stage; `docs/hill-climb-ledger.md` stays the human roll-up across stages.
+
+Worked example, run end to end: `build/hills/road-film/` climbs the idea stage of the NO WAY AROUND
+film - the stock never-give-up idea 27.5, the chronological four days 42.5, the cold open that walks
+the road back 75.0 and wins on curiosity gap and turn, then three accepted steps to 100 and one
+candidate refused for breaking the one-idea rule. Log: `build/hills/road-film/idea/CLIMB.md`.
+
+Method provenance and refusals (gepa 7,899★, hermes-agent-self-evolution 6,014★, reflexion 3,473★,
+prometheus-eval 1,128★, self-refine 859★, hills 25★, skill-trainer 11★; refused: an inference-speed
+hill, an unlicensed repo, three `curl | sh` installers): `references/upstream.md`.
