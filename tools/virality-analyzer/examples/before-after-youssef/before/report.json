@@ -1,0 +1,172 @@
+{
+  "target": "examples/before-after-youssef/script.txt",
+  "platform": "shorts",
+  "meta": {
+    "path": "examples/before-after-youssef/script.txt",
+    "duration_s": 23.8,
+    "aspect": 0.5625,
+    "has_audio": null,
+    "mode": "script-pre-render"
+  },
+  "title_signals": {
+    "title": "تعبت سنين في مشروعك وما كبرش؟ وبعدين؟",
+    "chars": 37,
+    "words": 7,
+    "in_35_50": true,
+    "curiosity_hits": [
+      "وبعدين"
+    ],
+    "has_number": false,
+    "caps_ratio": 0.0,
+    "thumb_duplication": 0.0
+  },
+  "thumbnail_signals": {
+    "available": false
+  },
+  "audio": {
+    "available": false
+  },
+  "silences": [],
+  "frames_sampled": 0,
+  "retention_csv": {
+    "available": false
+  },
+  "warnings": [
+    "Script mode: scored before rendering (cheapest gate); visual/audio dimensions are proxies."
+  ],
+  "score": 64.1,
+  "raw_before_penalties": 64.1,
+  "penalties": [],
+  "rsc_harness_score": 62.5,
+  "hook_score_0_100": 50.0,
+  "sustain_0_100": 100,
+  "peak_second": 0,
+  "verdict": "FIX — one named lever, re-score once",
+  "score_interval": [
+    56.1,
+    72.1
+  ],
+  "viral_probability_interval_pct": [
+    4.9,
+    16.1
+  ],
+  "dimensions": [
+    {
+      "name": "first_frame",
+      "weight": 10,
+      "score_0_10": 6.0,
+      "points": 6.0,
+      "evidence": "pre-render: Frame0 concept declared in brief, proof frame required before render; measured for real at the AFTER gate"
+    },
+    {
+      "name": "hook_0_3s",
+      "weight": 15,
+      "score_0_10": 5.0,
+      "points": 7.5,
+      "evidence": "visual change 0-3s avg 0.0; hook text: 'تعبت سنين في المشروع وما كبرش؟ وبعدين؟ مش هتنجح، بطل تحلم بق'"
+    },
+    {
+      "name": "retention_architecture",
+      "weight": 15,
+      "score_0_10": 6.4,
+      "points": 9.6,
+      "evidence": "pre-render beat plan: 1 script beats over 24s; visual resets ~2s must be declared in storyboard, measured for real at the AFTER gate"
+    },
+    {
+      "name": "emotion_arousal",
+      "weight": 10,
+      "score_0_10": 4.0,
+      "points": 4.0,
+      "evidence": "emotion words 1 (density 0.016), colorfulness 0, motion avg 0.0"
+    },
+    {
+      "name": "story_clarity_density",
+      "weight": 10,
+      "score_0_10": 8.5,
+      "points": 8.5,
+      "evidence": "62 transcript words, 2.6 words/s, 2 questions, 0 numbers"
+    },
+    {
+      "name": "shareability",
+      "weight": 10,
+      "score_0_10": 6,
+      "points": 6.0,
+      "evidence": "emotion + direct-address + curiosity proxies; verify a named recipient would send it"
+    },
+    {
+      "name": "comment_worthiness",
+      "weight": 5,
+      "score_0_10": 9,
+      "points": 4.5,
+      "evidence": "2 spoken questions; closing question present"
+    },
+    {
+      "name": "packaging_title_thumbnail",
+      "weight": 10,
+      "score_0_10": 7,
+      "points": 7.0,
+      "evidence": "title 37 chars (35-50 ideal), curiosity ['وبعدين'], thumb contrast n/a; owner rule: glossy 3D-kids stickman thumbnail, <=4-word hook, zero title duplication"
+    },
+    {
+      "name": "pacing_sound",
+      "weight": 5,
+      "score_0_10": 6.0,
+      "points": 3.0,
+      "evidence": "mean None dB, max None dB, longest silence Nones"
+    },
+    {
+      "name": "platform_fit",
+      "weight": 5,
+      "score_0_10": 10,
+      "points": 5.0,
+      "evidence": "9:16 vertical; 24s within 60s sweet spot; keep text in safe zones (x120-888, y288-1248 on 1080x1920)"
+    },
+    {
+      "name": "originality_context",
+      "weight": 5,
+      "score_0_10": 6.0,
+      "points": 3.0,
+      "evidence": "proxy default 6/10: agent/owner must judge novelty + standalone comprehension from the contact sheet (not machine-measurable)"
+    }
+  ],
+  "ranked_fixes": [
+    {
+      "lever": "hook_0_3s",
+      "score": 5.0,
+      "potential_points": 7.5,
+      "evidence": "visual change 0-3s avg 0.0; hook text: 'تعبت سنين في المشروع وما كبرش؟ وبعدين؟ مش هتنجح، بطل تحلم بق'"
+    },
+    {
+      "lever": "emotion_arousal",
+      "score": 4.0,
+      "potential_points": 6.0,
+      "evidence": "emotion words 1 (density 0.016), colorfulness 0, motion avg 0.0"
+    },
+    {
+      "lever": "retention_architecture",
+      "score": 6.4,
+      "potential_points": 5.4,
+      "evidence": "pre-render beat plan: 1 script beats over 24s; visual resets ~2s must be declared in storyboard, measured for real at the AFTER gate"
+    },
+    {
+      "lever": "first_frame",
+      "score": 6.0,
+      "potential_points": 4.0,
+      "evidence": "pre-render: Frame0 concept declared in brief, proof frame required before render; measured for real at the AFTER gate"
+    },
+    {
+      "lever": "shareability",
+      "score": 6,
+      "potential_points": 4.0,
+      "evidence": "emotion + direct-address + curiosity proxies; verify a named recipient would send it"
+    },
+    {
+      "lever": "packaging_title_thumbnail",
+      "score": 7,
+      "potential_points": 3.0,
+      "evidence": "title 37 chars (35-50 ideal), curiosity ['وبعدين'], thumb contrast n/a; owner rule: glossy 3D-kids stickman thumbnail, <=4-word hook, zero title duplication"
+    }
+  ],
+  "hill_climb_next": "Bounded hill-climbing: change ONLY the top lever (hook_0_3s), re-score, keep only if gain exceeds noise (~3 pts) and no hard gate regresses; max 2 rounds/stage, 3 final-whole.",
+  "disclaimer": "Predictive proxy metrics, not guaranteed performance or clinical measures. Score is a calibrated interval."
+}

@@ -2375,6 +2375,312 @@
      "why": "different format, pacing and narration law, measured separately"
     }
    ]
+  },
+  {
+   "id": "virality-score-gate",
+   "stage": "verdict",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/virality-score-gate/SKILL.md",
+   "en": {
+    "what": "The numeric score on a film before and after render: 0-100 with an interval, a PASS/FIX/REJECT verdict and ranked one-lever fixes, from the analyzer vendored in tools/virality-analyzer/. Report-only until it is calibrated on published films in this lane.",
+    "inputs": "BEFORE: a script plus the exact title, thumbnail words and platform. AFTER: the final mp4 with title, thumbnail and transcript.",
+    "outputs": "score, interval, verdict, ranked fixes, report.md/json, dashboard, contact sheet",
+    "when": "at the script and packaging lock before any spend, on the final file before upload, and after publish for calibration",
+    "not": "not a source-parity gate. It cannot see the figure, the palette, the Arabic, the wardrobe or a lane rule, and it never clears a film gate.py refused."
+   },
+   "ar": {
+    "what": "الدرجة الرقمية للفيلم قبل وبعد الرندر: سكور من ٠ لـ١٠٠ بمجال، وحكم PASS/FIX/REJECT، وإصلاحات مرتبة برافعة واحدة، من المحلل المدمج في tools/virality-analyzer/. مقروءة فقط لحد ما تتعاير على أفلام منشورة في المسار.",
+    "when": "عند تثبيت السكربت والتغليف قبل أى صرف، وعلى الملف النهائي قبل الرفع، وبعد النشر للمعايرة."
+   },
+   "overlaps": [
+    {
+     "with": "skills/viral-video-analyzer/SKILL.md",
+     "winner": "each owns its own question: viral-video-analyzer takes a reference video apart into evidence, virality-score-gate scores our own film",
+     "why": "two different directions. Reading a competitor's video is teardown; scoring ours is a gate. Merging them would put a competitor's numbers into our verdict.",
+     "winner_ar": "كل واحد بيسأل سؤاله: viral-video-analyzer بيفكّ فيديو مرجعي لأدلة، وvirality-score-gate بيقيّم فيلمنا.",
+     "why_ar": "اتجاهين مختلفين. قراءة فيديو منافس تفكيك، وتقييم فيلمنا بوابة. دمجهم يدخّل أرقام منافس في حكمنا."
+    },
+    {
+     "with": "skills/viral-probability-gate/SKILL.md",
+     "winner": "viral-probability-gate owns the wording and the odds discipline; the score here is one input to it",
+     "why": "the interval and the 35% cap are a claim discipline, not a measurement. The gate must not start quoting its own score as a probability.",
+     "winner_ar": "viral-probability-gate بيملك الصياغة وانضباط الأرقام؛ السكور هنا مدخل واحد عنده.",
+     "why_ar": "المجال وسقف ٣٥٪ انضباط في الكلام مش قياس. البوابة مينفعش تبدأ تقتبس سكورها كاحتمال."
+    },
+    {
+     "with": "gate.py",
+     "winner": "gate.py always wins: a REFUSED film is refused at any score",
+     "why": "the score reads pixels and words. The gate reads the encoded file against a measured source profile.",
+     "winner_ar": "gate.py بيكسب دايمًا: فيلم REFUSED يفضل مرفوض بأى سكور.",
+     "why_ar": "السكور بيقرا بكسلات وكلام، والبوابة بتقرا الملف المشفّر مقابل بروفايل مصدر مقيس."
+    }
+   ]
+  },
+  {
+   "id": "viral-mechanism-router",
+   "stage": "idea",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/viral-mechanism-router/SKILL.md",
+   "en": {
+    "what": "Routes the film's mechanism by category, goal, duration and seed viewer before the script exists, with contraindications for each and the two measured daily 100-video studies behind the ranking. Carries the measured rule that a stickman or values film needs a visible task, contest or board that resolves on screen, with the wisdom as the verdict line.",
+    "inputs": "category, goal, duration, platform, seed viewer, the category's primary outcome",
+    "outputs": "chosen mechanisms (opening + retention engine + payoff), contraindication check, tournament result",
+    "when": "Stage 0 and the idea stage, before the script, and whenever the owner asks for ideas",
+    "not": "does not write the hook wording, the script or the look, and does not pull the demand evidence"
+   },
+   "ar": {
+    "what": "بيوجّه ميكانيزم الفيلم حسب النوع والهدف والمدة والمشاهد الأول قبل ما السكربت يتكتب، مع موانع كل ميكانيزم ودراستين مقيسين لـ١٠٠ فيديو.",
+    "when": "المرحلة صفر ومرحلة الفكرة، قبل السكربت، ولما المالك يطلب أفكار."
+   },
+   "overlaps": [
+    {
+     "with": "skills/hook-taxonomy-mandatory/SKILL.md",
+     "winner": "hook-taxonomy-mandatory owns the hook types and the declaration fields",
+     "why": "the router picks which mechanisms surround the hook; the hook itself has one owner with 36 declared types.",
+     "winner_ar": "hook-taxonomy-mandatory بيملك أنواع الهوك وحقول الإعلان.",
+     "why_ar": "الراوتر بيختار الميكانيزمات حوالين الهوك، والهوك نفسه له مالك واحد بـ٣٦ نوع."
+    },
+    {
+     "with": "skills/trend-idea-mining/SKILL.md",
+     "winner": "trend-idea-mining owns where the demand evidence comes from",
+     "why": "the router ranks mechanisms that fit a category. It does not decide whether demand exists.",
+     "winner_ar": "trend-idea-mining بيملك مصدر دليل الطلب.",
+     "why_ar": "الراوتر بيرتب ميكانيزمات مناسبة للنوع، مش بيقرر إذا كان فيه طلب."
+    },
+    {
+     "with": "skills/viral-skill-taxonomy/SKILL.md",
+     "winner": "viral-mechanism-router chooses; viral-skill-taxonomy is the index it chooses from",
+     "why": "a table of 110 mechanisms and a decision about which ones this film uses are different jobs, and the second one must name a winner.",
+     "winner_ar": "الراوتر بيختار، وviral-skill-taxonomy هو الفهرس اللي بيختار منه.",
+     "why_ar": "جدول ١١٠ ميكانيزم قرار مختلف عن اختيار اللي الفيلم بيستخدمه، والتانى لازم يسمّى كسبان."
+    }
+   ]
+  },
+  {
+   "id": "keyword-outlier-recommendations",
+   "stage": "idea",
+   "kind": "skill",
+   "status": "optional",
+   "file": "skills/keyword-outlier-recommendations/SKILL.md",
+   "en": {
+    "what": "Ranks keywords, outliers, titles and tags by a published formula instead of a black-box score: keyword score 0-100 from demand, growth, niche fit and competition; outlier multiple views/channel-median plus VPH; a declared title heuristic with a runnable script.",
+    "inputs": "keyword candidates with their indicators and the source of each, plus a date",
+    "outputs": "ranked keyword table with bands, outlier table, title candidates with scores",
+    "when": "idea and package stages, when choosing between several phrases or between several titles",
+    "not": "does not pull the demand evidence (search-demand does) and does not own the phrase the title leads with"
+   },
+   "ar": {
+    "what": "بيرتب الكيورد والأوت لاير والعنوان والتاجز بمعادلة معلنة بدل سكور صندوق أسود: سكور كيورد ٠-١٠٠ من الطلب والنمو وصلة النيتش والمنافسة، ومضاعف الأوت لاير وVPH، وسكور عنوان معلن بسكربت.",
+    "when": "مرحلة الفكرة والتغليف، لما تختار بين صياغات أو بين عناوين."
+   },
+   "overlaps": [
+    {
+     "with": "skills/search-demand/SKILL.md",
+     "winner": "search-demand owns the pull, the dated file, the 7-day freshness rule and the phrase the title leads with",
+     "why": "the pull is measured evidence from the platform; the score here ranks candidates inside our own list. Ranking must never stand in for the pull.",
+     "winner_ar": "search-demand بيملك السحب والملف المؤرخ وقاعدة الـ٧ أيام والصياغة اللي العنوان بيقودها.",
+     "why_ar": "السحب دليل مقيس من المنصة، والسكور هنا بيرتب مرشحين جوه ليستتنا. الترتيب مينفعش يبقى بديل عن السحب."
+    },
+    {
+     "with": "skills/marketing-and-distribution/SKILL.md",
+     "winner": "marketing-and-distribution owns the package: description, tags, title in place",
+     "why": "this skill hands it a ranked tag list and a scored title; it does not set the package.",
+     "winner_ar": "marketing-and-distribution بيملك الباكدج: الوصف والتاجز والعنوان في مكانه.",
+     "why_ar": "المهارة دي بتسلّمه ليستة تاجز مرتبة وعنوان مسكور، مش بتحدد الباكدج."
+    }
+   ]
+  },
+  {
+   "id": "emotion-prompt-library",
+   "stage": "look",
+   "kind": "skill",
+   "status": "optional",
+   "file": "skills/emotion-prompt-library/SKILL.md",
+   "en": {
+    "what": "One sheet per emotion (14: joy, fear, anger, sadness, surprise, disgust, love, hope, shame, pride, awe, tension, calm, determination) with lighting, sound bed, face, body, voice, camera and colour, plus a fill-in template that turns a declared emotion and intensity into a generation prompt. The music line on every sheet is marked because this repo's lanes are music-free unless the owner orders a score, and the lane modesty rule is stated on the front page.",
+    "inputs": "the declared emotion and intensity per beat, the character reference, the action, the location plate",
+    "outputs": "an assembled generation prompt per beat, a muted still test and a voice-only test",
+    "when": "when a beat's emotion is declared at script or plan stage, and at generation time for any AI still or clip lane",
+    "not": "does not own the voice arc, the performance timing, the music policy or the character and wardrobe locks"
+   },
+   "ar": {
+    "what": "ورقة لكل إحساس (١٤) فيها الإضاءة والصوت والوش والجسم والصوت والكاميرا واللون، وقالب بيتحوّل لبرومبت توليد. سطر الموسيقى معلَّم لأن مسارات المستودع من غير موسيقى إلا لو المالك طلب سكور.",
+    "when": "لما إحساس اللقطة يتعلن في السكربت أو الخطة، ووقت التوليد لأى صورة أو كليب."
+   },
+   "overlaps": [
+    {
+     "with": "skills/emotional-voice-storytelling/SKILL.md",
+     "winner": "emotional-voice-storytelling owns the voice arc and the voice-direction sheet",
+     "why": "the sheet here colours one line; the arc across the film has one owner with its own QC.",
+     "winner_ar": "emotional-voice-storytelling بيملك قوس الصوت وورقة التوجيه الصوتي.",
+     "why_ar": "الورقة هنا بتلوّن سطر واحد، والقوس على مستوى الفيلم له مالك واحد بـQC بتاعه."
+    },
+    {
+     "with": "skills/performance-and-emotion/SKILL.md",
+     "winner": "performance-and-emotion owns how the body performs the beat in motion",
+     "why": "a still-frame prompt and a performed movement are different artifacts. This library wins on the prompt, that skill wins on the motion.",
+     "winner_ar": "performance-and-emotion بيملك أداء الجسم في الحركة.",
+     "why_ar": "برومبت لقطة ساكنة وأداء متحرك حاجتين مختلفين. المكتبة بتكسب في البرومبت، والمهارة دي في الحركة."
+    },
+    {
+     "with": "skills/character-design/SKILL.md",
+     "winner": "character-design, costume-and-wardrobe and production-design own the locks; the lane modesty rule outranks any sheet",
+     "why": "an emotion sheet that changes a face or an outfit breaks a lock that was already approved.",
+     "winner_ar": "character-design وcostume-and-wardrobe وproduction-design بيملكوا الأقفال، وقاعدة الحجاب في المسار بتكسب أى ورقة.",
+     "why_ar": "ورقة إحساس بتغيّر وش أو لبس بتكسر قفل معتمد قبله."
+    }
+   ]
+  },
+  {
+   "id": "viral-skill-taxonomy",
+   "stage": "start",
+   "kind": "skill",
+   "status": "optional",
+   "file": "skills/viral-skill-taxonomy/SKILL.md",
+   "en": {
+    "what": "The 110 viral mechanisms on one page in 11 domains, each with the rule it imposes, the gate it is checked by and the skill in this repo that owns it, plus the 19 that have no owner here. It routes; it owns no threshold.",
+    "inputs": "the beat that is failing, or the mechanism you think applies",
+    "outputs": "the owner skill to load, or the word gap",
+    "when": "when you need the mechanism for a beat, or need to know whether a mechanism has an owner here at all",
+    "not": "does not own any rule it points at, and a gap row is not a licence to invent a threshold mid-film"
+   },
+   "ar": {
+    "what": "الـ١١٠ ميكانيزم في صفحة واحدة على ١١ مجال، وكل واحد بقاعدته وبوابته والمهارة اللي بتملكه هنا، و١٩ مالهمش مالك. بيوجّه ومش بيملك أى رقم.",
+    "when": "لما تحتاج الميكانيزم المناسب للقطة، أو تعرف إذا كان ليه مالك هنا أصلًا."
+   },
+   "overlaps": [
+    {
+     "with": "skills/viral-mechanism-router/SKILL.md",
+     "winner": "viral-mechanism-router chooses which mechanisms this film uses; this page is the index behind it",
+     "why": "an index that also decided would be a second rulebook. The choice needs one owner and a contraindication check.",
+     "winner_ar": "viral-mechanism-router بيختار الميكانيزمات للفيلم، والصفحة دي الفهرس وراه.",
+     "why_ar": "فهرس بيقرر كمان يبقى كتاب قواعد تانى. الاختيار محتاج مالك واحد وفحص موانع."
+    },
+    {
+     "with": "skills/studio-standard/SKILL.md",
+     "winner": "studio-standard wins on everything: the bar, the crew table, the non-negotiables",
+     "why": "the taxonomy is a map of mechanisms, not the house bar.",
+     "winner_ar": "studio-standard بيكسب في كل حاجة: السقف وجدول الطاقم والقواعد غير القابلة للتفاوض.",
+     "why_ar": "التصنيف خريطة ميكانيزمات، مش سقف البيت."
+    }
+   ]
+  },
+  {
+   "id": "virality-analyzer-tool",
+   "stage": "verdict",
+   "kind": "script",
+   "status": "optional",
+   "file": "tools/virality-analyzer/virality/__main__.py",
+   "en": {
+    "what": "The runnable CLI behind the score gate: stdlib plus ffmpeg/ffprobe, no API key, no network. Scores a script before render or a final file after, ranks variants, reads a Studio retention CSV, and uses the exit code as the verdict (0 pass, 2 fix, 3 reject).",
+    "inputs": "a script or an mp4, with title, thumbnail, thumb text, transcript, platform",
+    "outputs": "markdown and json reports, a dashboard, a contact sheet, an exit code",
+    "when": "whenever skills/virality-score-gate/SKILL.md says to run it",
+    "not": "not a source-parity gate, and its vendor/ paths from the upstream library are absent here"
+   },
+   "ar": {
+    "what": "الـCLI اللي بيشغّل بوابة الدرجة: مكتبة قياسية وffmpeg، بدون مفتاح ولا نت. بيقيّم سكربت قبل الرندر أو ملف نهائي بعده، ويرتب نسخ، ويقرا CSV الاحتفاظ، وكود الخروج هو الحكم.",
+    "when": "كل مرة skills/virality-score-gate/SKILL.md يقول شغّله."
+   },
+   "overlaps": [
+    {
+     "with": "skills/virality-score-gate/SKILL.md",
+     "winner": "the skill owns when to run it and how to read the verdict; this entry is the code",
+     "why": "one artifact, one owner. The code cannot decide whether a score stops an upload; the owner's decision does.",
+     "winner_ar": "المهارة بتملك إمتى تشغّله وإزاي تقرا الحكم، والمدخل ده الكود.",
+     "why_ar": "أرتيفاكت واحد ومالك واحد. الكود مش بيقرر إذا كان السكور بيوقف رفع، قرار المالك هو اللي بيقرر."
+    }
+   ]
+  },
+  {
+   "id": "pre-publish-checklist",
+   "stage": "after",
+   "kind": "doc",
+   "status": "mandatory",
+   "file": "docs/PRE_PUBLISH_CHECKLIST.md",
+   "en": {
+    "what": "The final gate before any upload, in ten blocks: the film clears its own gate, demand behind the idea, the hook declared, Frame 0 and thumbnail as one promise, the look and the lane modesty rule, Arabic on screen and spoken, sound and the music rule, the score recorded, upload integrity, and the report. Every item routes to the file that owns it; an unchecked item means do not upload.",
+    "inputs": "the finished film, its brief, its gate verdict, its score report",
+    "outputs": "a go or a named blocker, and a publish report",
+    "when": "before every upload, manual or scheduled",
+    "not": "does not restate any threshold: read the number in skills/gate_rules.src.json or the owner skill"
+   },
+   "ar": {
+    "what": "البوابة الأخيرة قبل أى رفع، في عشرة بنود: الفيلم بيعدّي بوابته، الطلب ورا الفكرة، الهوك المعلن، فريم صفر والثمبنيل وعد واحد، الشكل وقاعدة الحجاب في المسار، العربي المكتوب والمنطوق، الصوت وقاعدة الموسيقى، الدرجة المسجلة، سلامة الرفع، والتقرير. بند مش متأشّر يعني مفيش رفع.",
+    "when": "قبل كل رفع، يدوي أو مجدول."
+   },
+   "overlaps": [
+    {
+     "with": "skills/marketing-and-distribution/SKILL.md",
+     "winner": "marketing-and-distribution owns the package; the checklist only checks that every owner was asked",
+     "why": "a checklist that also wrote the package would become a second owner for the title and the tags.",
+     "winner_ar": "marketing-and-distribution بيملك الباكدج، والقائمة بتتأكد بس إن كل مالك اتسأل.",
+     "why_ar": "قائمة بتكتب الباكدج كمان تبقى مالك تانى للعنوان والتاجز."
+    },
+    {
+     "with": "workflows/studio-pipeline/GATES.md",
+     "winner": "GATES.md owns what runs in the pipeline (G0-G8); this checklist owns what must be true before an upload",
+     "why": "the pipeline gates end at the verdict. The upload has its own failures: wrong channel, duplicate, missing disclosure, a file that will not attach.",
+     "winner_ar": "GATES.md بيملك اللي بيشتغل في الخط (G0-G8)، والقائمة دي بتملك اللي لازم يكون صح قبل الرفع.",
+     "why_ar": "بوابات الخط بتخلص عند الحكم. الرفع له فشله الخاص: قناة غلط، تكرار، إفصاح ناقص، ملف مش بيترفع."
+    }
+   ]
+  },
+  {
+   "id": "video-brief",
+   "stage": "idea",
+   "kind": "doc",
+   "status": "mandatory",
+   "file": "docs/VIDEO_BRIEF.md",
+   "en": {
+    "what": "One page to fill per film before scripting: source, audience, demand, idea and mechanisms, packaging, hook declaration, story, retention, emotion, look, Arabic, sound, both scores, the gate verdict, publish, and the after-publish numbers. Every line names the skill that owns it, and an empty field is a gate fail.",
+    "inputs": "the owner's order and the source video or written spec",
+    "outputs": "a filled brief the plan, the render and the publish report can be checked against",
+    "when": "before the first script line of every film",
+    "not": "does not hold a threshold of its own: the owner skill holds the number"
+   },
+   "ar": {
+    "what": "صفحة تتعبّى لكل فيلم قبل السكربت: المصدر والجمهور والطلب والفكرة والميكانيزمات والتغليف وإعلان الهوك والستوري والاحتفاظ والإحساس والشكل والعربي والصوت والسكورين وحكم البوابة والرفع وأرقام ما بعد النشر. كل سطر بيسمّي المهارة اللي بتملكه، والحقل الفاضي = رسوب.",
+    "when": "قبل أول سطر سكربت في كل فيلم."
+   },
+   "overlaps": [
+    {
+     "with": "build/plans/<film>.plan.json",
+     "winner": "the plan is the machine-readable record build/plan.py writes and gate.py reads; the brief is the human page beside it",
+     "why": "two writers on one artifact is the expensive mistake. The brief never becomes an input to the gate.",
+     "winner_ar": "الخطة هي السجل المقروء للآلة اللي build/plan.py بيكتبه وgate.py بيقراه، والبريف الصفحة اللي جانبه للإنسان.",
+     "why_ar": "كاتبين على أرتيفاكت واحد أغلى غلطة. البريف مش بيبقى مدخل للبوابة."
+    }
+   ]
+  },
+  {
+   "id": "calibration-log",
+   "stage": "after",
+   "kind": "doc",
+   "status": "mandatory",
+   "file": "docs/CALIBRATION_LOG.md",
+   "en": {
+    "what": "One row per published film: BEFORE and AFTER scores, the interval, then 48h and 7d reality from analytics. Weights move only above the 500-view sample floor, one lever at a time, with the two rows as evidence.",
+    "inputs": "the score reports and the channel's own analytics",
+    "outputs": "a calibration record that says whether the score can be trusted yet",
+    "when": "after every publish, at 48h and 7d",
+    "not": "does not predict anything and never back-fills a number from memory"
+   },
+   "ar": {
+    "what": "سطر لكل فيلم منشور: سكور قبل وبعد والمجال، وبعدين أرقام ٤٨ ساعة و٧ أيام من الأناليتكس. الأوزان بتتحرك بس فوق أرضية ٥٠٠ مشاهدة، برافعة واحدة.",
+    "when": "بعد كل نشر، عند ٤٨ ساعة و٧ أيام."
+   },
+   "overlaps": [
+    {
+     "with": "skills/virality-score-gate/SKILL.md",
+     "winner": "the skill says what the score means; the log is where it gets graded",
+     "why": "a score with no recorded outcome is an opinion with decimals.",
+     "winner_ar": "المهارة بتقول معنى السكور، والسجل هو اللي بيتقيّم فيه.",
+     "why_ar": "سكور بدون نتيجة مسجلة رأي بأرقام عشرية."
+    }
+   ]
   }
  ],
  "gaps": [

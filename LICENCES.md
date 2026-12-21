@@ -23,6 +23,16 @@ DejaVu Sans, copyright (c) 2003 Bitstream, Inc.; DejaVu changes are in the
 public domain. Distributed under the Bitstream Vera licence, whose full text is
 in `fonts/LICENSE-DejaVu.txt`. The font is redistributed unmodified.
 
+## tools/virality-analyzer/
+
+MIT, copyright (c) 2026 Moaaz Hegazy (moaazroushdy). The full text is in
+`tools/virality-analyzer/LICENSE`. Redistributed from the viral-video-system
+library; `assets/hero.png` was not copied, nothing else was modified. Its
+`docs/COVERAGE.md` names the five sources whose methods it merges: two were
+reimplemented in original code (no licence found / unclear), and the MIT ones
+were vendored in the upstream repo, not in this copy, so any path it gives
+under `vendor/` does not exist here.
+
 ## Everything else
 
 No code licence has been granted yet: there is no `LICENSE` file at the root, so

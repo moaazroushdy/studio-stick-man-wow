@@ -221,8 +221,11 @@ an existing rule.
 ## Virality Analyzer gates — BEFORE advice + AFTER final test (owner order 2026-12-19)
 
 Every video in this repo passes the measuring instrument twice. Analyzer:
-https://github.com/moaazroushdy/virality-analyzer-pipeline (embedded copy in
-viral-video-system `tools/virality-analyzer/`). This adds measurement; it
+`tools/virality-analyzer/` in this repo (same code as
+https://github.com/moaazroushdy/virality-analyzer-pipeline), and
+`skills/virality-score-gate/SKILL.md` owns when to run it and how to read it.
+Before any upload run `docs/PRE_PUBLISH_CHECKLIST.md` in full; fill
+`docs/VIDEO_BRIEF.md` before scripting. This adds measurement; it
 never lowers any existing rule/gate in this repo — stricter rule wins.
 
 ### BEFORE production (Stage 0 / packaging / script lock — advice loop)
@@ -249,8 +252,8 @@ Exit code = gate: >=75 publish-eligible; 60-74 fix the ONE named lever,
 re-score once (max 3 final-whole rounds); <60 reject/rework; garbled
 Arabic veto at any score. Save report.md/json + contact sheet beside the
 video package. No publish without an AFTER report or a recorded owner
-override. After publishing, log predicted vs real (48h/7d) in the
-viral-video-system calibration log; weights change only above the
+override. After publishing, log predicted vs real (48h/7d) in
+`docs/CALIBRATION_LOG.md`; weights change only above the
 500-view sample floor.
 
 

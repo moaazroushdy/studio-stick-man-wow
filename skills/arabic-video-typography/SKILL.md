@@ -23,6 +23,17 @@ emoji/symbols outside font coverage, text placed in platform UI zones.
   U+0600–U+06FF minimum; if pipeline pre-shapes, also presentation forms
   U+FB50–U+FDFF + U+FE70–U+FEFF. Check every character of the actual string
   against the font cmap (fontTools) — any missing glyph = tofu box = FAIL.
+- **Run the check, do not eyeball it:**
+  `python3 skills/arabic-video-typography/scripts/check_glyphs.py fonts/NotoSansArabic-Bold.ttf --file captions.txt`
+  — exit 0 is full coverage, exit 1 names each missing codepoint and flags
+  presentation-form characters that break shaping. Run it on every string, in
+  the exact face it renders in, before the render.
+- **Measured in this repo (2026-12-21):** `fonts/NotoSansArabic-Bold.ttf` and
+  `-Black.ttf` cover Arabic, Arabic-Indic digits (١٠٠), Western digits (100) and
+  `؟`, and they do **not** cover `%` (U+0025) or Latin letters (`x`, `e`, `s`).
+  So `2x` or `50%` burned in Noto Sans Arabic renders tofu. Either write it in
+  words (مرتين, خمسين في المية) or set that run in `fonts/DejaVuSans-Bold.ttf`,
+  which covers them — never assume the fallback happened.
 - **No emoji in burned captions** unless a color-emoji font is verified in the
   render path; emoji is the #1 tofu source. Put emoji in post caption/comment only.
 - Arabic reads smaller than Latin at same size: set Arabic **10–15% larger**.

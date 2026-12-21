@@ -1,4 +1,55 @@
 <!-- bounded-hill-climbing:v1 -->
+## v1.2.0 (2026-12-21) - the viral-video-system library, ported with our rules intact
+
+**What changed.** Owner order: take https://github.com/moaazroushdy/viral-video-system,
+read it, use it to tune the films, and turn what is in it into skills here. The repo
+was read in full (221 files) and compared against this library before anything was
+copied. Most of it is a re-derivation of skills this repo already owns, so the port
+is narrow and each piece names what it does not own.
+
+**Added.**
+- `skills/virality-score-gate/` + `tools/virality-analyzer/` (MIT, vendored): the
+  numeric BEFORE/AFTER score with an interval, a PASS/FIX/REJECT verdict and ranked
+  one-lever fixes. AGENTS.md has declared this gate since 2026-12-19 while the tool it
+  names was in another repo, so `python3 -m virality` was a dangling command until now.
+  Report-only until calibrated; it never clears a film `gate.py` refused.
+- `skills/viral-mechanism-router/` + two measured daily studies in `references/`: which
+  mechanism fits which category, with contraindications, and the measured finding that
+  stickman action/contest beats quote staging by roughly 69x in the 2026-12-21 study.
+- `skills/keyword-outlier-recommendations/` + `scripts/keyword_score.py`: a published
+  keyword formula and the outlier multiple/VPH math. `search-demand` keeps the pull and
+  the title phrase; this ranks candidates and says so.
+- `skills/emotion-prompt-library/` + 14 per-emotion sheets and a prompt template: the
+  lighting, face, body, voice, camera and colour of each emotion as a generation prompt.
+- `skills/viral-skill-taxonomy/` + `references/110-mechanisms.md`: all 110 mechanisms in
+  one table with the owner of each here, and the 19 that have no owner (the honest gap
+  list). It routes; it owns no threshold, and it did not become 110 duplicate skills.
+- `docs/PRE_PUBLISH_CHECKLIST.md`, `docs/VIDEO_BRIEF.md`, `docs/CALIBRATION_LOG.md`.
+- `skills/arabic-video-typography/scripts/check_glyphs.py`: the tofu gate that skill
+  already described but could not run. First measurement with it: Noto Sans Arabic (both
+  weights) has no `%` (U+0025) and no Latin letters, so `2x` or `50%` burned in Noto is a
+  tofu box; DejaVuSans-Bold covers them. Write it in words or set that run in DejaVu.
+
+**Rules that won where the port touched one.** No music unless the owner orders a score
+(every emotion sheet's sound line is marked, the checklist carries it). Any woman on the
+سر الإشراق lane is veiled in every frame, rejected rather than fixed afterwards, and the
+Closa lane is exempt (stated in `emotion-prompt-library` and the checklist). The
+thumbnail is made from the film's own promise and script. The bright-background rule the
+source repo sets for explainers was **not** imported: it says itself that it must not
+travel to stickman's dark identity. Safe-zone and rhythm numbers in the source library
+conflict with `skills/gate_rules.src.json` and were not imported; the rules file stays the
+authority.
+
+**Not ported, and why.** The 129 numbered skill stubs (generated one-pagers; folded into
+one taxonomy page with owners). The cinema and cinematography set 111-128, the Abdo Builds
+Things set and `motion-graphics-style-clone`, all of which duplicate skills this repo
+already owns. The research catalogues of 200 videos, 200 books and 200 courses
+(catalogue-level by their own label; this repo's standard is a number read off an encoded
+file). The Gemini/Flow paste-once template, which belongs to the AI lane, not this one.
+
+**Gate.** No existing rule lowered, no threshold copied in. `build_manifest.py --check`
+and `docs/build_index.py --check` green on the final tree.
+
 ## 2026-12-21 (what-if story engine)
 **What changed.** Owner order: cartoon exactly like reference XsGxLAZHxaU,
 repo upgraded to write equally gripping stories with the same camera/

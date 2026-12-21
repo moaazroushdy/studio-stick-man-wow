@@ -19,14 +19,14 @@ python3 studio demo                       # يرندر الفيلم المرفق
 
 | المرحلة | عدد المداخل |
 | --- | --- |
-| ابدأ من هنا | 7 |
-| ١. الفكرة والنص | 14 |
-| ٢. الشكل | 16 |
+| ابدأ من هنا | 8 |
+| ١. الفكرة والنص | 17 |
+| ٢. الشكل | 17 |
 | ٣. الحركة | 4 |
 | ٤. البناء | 22 |
 | ٥. المونتاج والصوت | 9 |
-| ٦. الحكم | 14 |
-| ٧. بعد الفيلم | 5 |
+| ٦. الحكم | 16 |
+| ٧. بعد الفيلم | 7 |
 | الطاقم والخط | 6 |
 | السجلات والمكتبة | 14 |
 
@@ -41,6 +41,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | [`AGENTS.md`](AGENTS.md) | مدخل مكتوب للموديل: الترتيب، الافتراضات الإلزامية، مين بيملك كل مرحلة، الأوامر، واللى أى تعديل ممنوع يكسره. |  | لما موديل يفتح الريبو | **إلزامي** |
 | [`AGENT_PLAYBOOK.md`](AGENT_PLAYBOOK.md) | ذاكرة هندسية دائمة: قانون القياس أولًا، السبع مراحل، وقواعد منع الفشل، والفحص الذاتى قبل وبعد الرندر. |  | قبل بناء أو تدقيق أى فيلم | **إلزامي** |
 | [`LICENCES.md`](LICENCES.md) | إيه المرخّص وإيه لأ: الأوديو CC0، الخطوط SIL وBitstream، ومفيش ترخيص كود لسه. |  | قبل أى إعادة توزيع | اختياري |
+| [`skills/viral-skill-taxonomy/SKILL.md`](skills/viral-skill-taxonomy/SKILL.md) | الـ١١٠ ميكانيزم في صفحة واحدة على ١١ مجال، وكل واحد بقاعدته وبوابته والمهارة اللي بتملكه هنا، و١٩ مالهمش مالك. بيوجّه ومش بيملك أى رقم. |  | لما تحتاج الميكانيزم المناسب للقطة، أو تعرف إذا كان ليه مالك هنا أصلًا. | اختياري |
 
 ## ١. الفكرة والنص
 
@@ -60,6 +61,9 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | [`skills/masha-engagement-deconstruction/SKILL.md`](skills/masha-engagement-deconstruction/SKILL.md) | تشريح ماشا والدب: ليه الطفل بيتعلق بيها وإزاي ناخد الشدة للقيم. |  | في كتابة القصة ومراجعتها | اختياري |
 | [`skills/virtues-golden-mean/SKILL.md`](skills/virtues-golden-mean/SKILL.md) | الفضائل كوسط بين طرفين، والأخلاق كنتيجة محسوسة مش خطبة. |  | في كتابة القصة ومراجعتها | اختياري |
 | [`skills/notanextra-whatif-story-engine/SKILL.md`](skills/notanextra-whatif-story-engine/SKILL.md) | محرك قصص ماذا لو (أمر المالك 2026-12-21): كتابة وإخراج كارتون 6-8 دقائق بصيغة المخاطب بنفس جرامر المرجع المقاس — شخصيات سوداء الرأس ببدل ملونة، مسرح لافندر مسطح، أشعة قطرية، نكت لافتات، كاميرا ثابتة، لقطة 2.9 ثانية. قصص أصلية فقط. |  | لما المالك يطلب كارتون أو قصة زي المرجع | **إلزامي** |
+| [`skills/viral-mechanism-router/SKILL.md`](skills/viral-mechanism-router/SKILL.md) | بيوجّه ميكانيزم الفيلم حسب النوع والهدف والمدة والمشاهد الأول قبل ما السكربت يتكتب، مع موانع كل ميكانيزم ودراستين مقيسين لـ١٠٠ فيديو. |  | المرحلة صفر ومرحلة الفكرة، قبل السكربت، ولما المالك يطلب أفكار. | **إلزامي** |
+| [`skills/keyword-outlier-recommendations/SKILL.md`](skills/keyword-outlier-recommendations/SKILL.md) | بيرتب الكيورد والأوت لاير والعنوان والتاجز بمعادلة معلنة بدل سكور صندوق أسود: سكور كيورد ٠-١٠٠ من الطلب والنمو وصلة النيتش والمنافسة، ومضاعف الأوت لاير وVPH، وسكور عنوان معلن بسكربت. |  | مرحلة الفكرة والتغليف، لما تختار بين صياغات أو بين عناوين. | اختياري |
+| [`docs/VIDEO_BRIEF.md`](docs/VIDEO_BRIEF.md) | صفحة تتعبّى لكل فيلم قبل السكربت: المصدر والجمهور والطلب والفكرة والميكانيزمات والتغليف وإعلان الهوك والستوري والاحتفاظ والإحساس والشكل والعربي والصوت والسكورين وحكم البوابة والرفع وأرقام ما بعد النشر. كل سطر بيسمّي المهارة اللي بتملكه، والحقل الفاضي = رسوب. |  | قبل أول سطر سكربت في كل فيلم. | **إلزامي** |
 
 ## ٢. الشكل
 
@@ -81,6 +85,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | [`skills/background-art/SKILL.md`](skills/background-art/SKILL.md) | رسم الخلفية (2026-12-19): منظور، بروبس بتحكي القصة، باليت دافية مقفولة، فصل طبقات بارالاكس، لافتات عربي في طبقة الرندر. |  | مرحلة الشكل قبل الرندر | **إلزامي** |
 | [`skills/element-distribution/SKILL.md`](skills/element-distribution/SKILL.md) | توزيع العناصر (2026-12-19): كل عنصر في مكانه الصح في المكان الحقيقي — لجنة الامتحان صفوف بالطول والعرض وممرات ومنظور، مخطط توزيع قبل الرسم، فحص تصادم وخطوط نظر. |  | مرحلة الستوري بورد والشكل | **إلزامي** |
 | [`skills/reference-image-pull/SKILL.md`](skills/reference-image-pull/SKILL.md) | أكبر صورة حقيقية ممكن تتسحب من بوست عام: تعديل رابط الـCDN بدل تصوير الصفحة، وبعدها الميتاداتا، والاسكرين شوت آخر حل. وبيسجّل صاحب الصورة. | رابط بوست أو بين أو ثامبنيل أو صفحة قناة → أكبر ملف صورة حقيقي + مصدره وصاحبه | وقت بناء ريفرنس بورد أو ثامبنيل، أو لما الريفيرنس يبان سوفت. **مش** لـ: لصور ورا تسجيل دخول من غير متصفح صاحبها المسجّل، ومش تصريح بإعادة استخدام شغل حد | اختياري |
+| [`skills/emotion-prompt-library/SKILL.md`](skills/emotion-prompt-library/SKILL.md) | ورقة لكل إحساس (١٤) فيها الإضاءة والصوت والوش والجسم والصوت والكاميرا واللون، وقالب بيتحوّل لبرومبت توليد. سطر الموسيقى معلَّم لأن مسارات المستودع من غير موسيقى إلا لو المالك طلب سكور. |  | لما إحساس اللقطة يتعلن في السكربت أو الخطة، ووقت التوليد لأى صورة أو كليب. | اختياري |
 
 ## ٣. الحركة
 
@@ -150,6 +155,8 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | [`skills/virality-and-algorithm/SKILL.md`](skills/virality-and-algorithm/SKILL.md) | الناقد: بيقرأ الفيلم النهائى على أنماط مقاسة من فيديوهات فوق ١٣ مليون، ويقدر يرفضه. |  | بعد البوابة الفنية وقبل التغليف | اختياري |
 | [`build/exemptions/tunnels1.exemption.json`](build/exemptions/tunnels1.exemption.json) | إعفاء مسمّى بمثابة سبيك مكتوب: بيقول ليه مفيش فيديو مصدر، وبيثبّت السبيك بالـsha256، وبيحدد الفحوص اللى بتتحول للسبيك. البوابة بترفض الإعفاء القديم أو السبيك المعدّل. |  | فيلم مبني على سبيك مكتوب مش على فيديو مقاس | **إلزامي** |
 | [`skills/safety-and-ethics/SKILL.md`](skills/safety-and-ethics/SKILL.md) | الأمان النفسي والتصميم الأخلاقي: مفيش تخويف ولا إدمان مقصود. |  | من الـ brief لحد النشر | اختياري |
+| [`skills/virality-score-gate/SKILL.md`](skills/virality-score-gate/SKILL.md) | الدرجة الرقمية للفيلم قبل وبعد الرندر: سكور من ٠ لـ١٠٠ بمجال، وحكم PASS/FIX/REJECT، وإصلاحات مرتبة برافعة واحدة، من المحلل المدمج في tools/virality-analyzer/. مقروءة فقط لحد ما تتعاير على أفلام منشورة في المسار. |  | عند تثبيت السكربت والتغليف قبل أى صرف، وعلى الملف النهائي قبل الرفع، وبعد النشر للمعايرة. | **إلزامي** |
+| [`tools/virality-analyzer/virality/__main__.py`](tools/virality-analyzer/virality/__main__.py) | الـCLI اللي بيشغّل بوابة الدرجة: مكتبة قياسية وffmpeg، بدون مفتاح ولا نت. بيقيّم سكربت قبل الرندر أو ملف نهائي بعده، ويرتب نسخ، ويقرا CSV الاحتفاظ، وكود الخروج هو الحكم. |  | كل مرة skills/virality-score-gate/SKILL.md يقول شغّله. | اختياري |
 
 ## ٧. بعد الفيلم
 
@@ -160,6 +167,8 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | [`skills/titan-business-growth/SKILL.md`](skills/titan-business-growth/SKILL.md) | بريف بيزنس بيتحوّل لخطة تسويق وخطة فيلم: سوق، عرض، سعر، اعتراضات، سرد، خطّافات، صفحة هبوط. |  | بيزنس محتاج تمركز وعروض مسعّرة | اختياري |
 | [`skills/titan-business-growth/generate.py`](skills/titan-business-growth/generate.py) | بيولّد خطة التسويق من البريف، والـCI بيشغّله بـ--check عشان أى انحراف يفشّل البيلد. |  | البريف اتغيّر | اختياري |
 | [`skills/titan-business-growth/film_handoff.py`](skills/titan-business-growth/film_handoff.py) | الملف الوحيد فى المهارة اللى يعرف إن فيه خط أفلام: بيحوّل الخطة لبريف فيلم. |  | خطة تسويق لازم تغذّى فيلم | اختياري |
+| [`docs/PRE_PUBLISH_CHECKLIST.md`](docs/PRE_PUBLISH_CHECKLIST.md) | البوابة الأخيرة قبل أى رفع، في عشرة بنود: الفيلم بيعدّي بوابته، الطلب ورا الفكرة، الهوك المعلن، فريم صفر والثمبنيل وعد واحد، الشكل وقاعدة الحجاب في المسار، العربي المكتوب والمنطوق، الصوت وقاعدة الموسيقى، الدرجة المسجلة، سلامة الرفع، والتقرير. بند مش متأشّر يعني مفيش رفع. |  | قبل كل رفع، يدوي أو مجدول. | **إلزامي** |
+| [`docs/CALIBRATION_LOG.md`](docs/CALIBRATION_LOG.md) | سطر لكل فيلم منشور: سكور قبل وبعد والمجال، وبعدين أرقام ٤٨ ساعة و٧ أيام من الأناليتكس. الأوزان بتتحرك بس فوق أرضية ٥٠٠ مشاهدة، برافعة واحدة. |  | بعد كل نشر، عند ٤٨ ساعة و٧ أيام. | **إلزامي** |
 
 ## الطاقم والخط
 
@@ -213,6 +222,24 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | `skills/full-cartoon-film-rehook-system/SKILL.md` | skills/story-and-hook/SKILL.md | what-if long-form lane: notanextra-whatif-story-engine owns premise/script/directing; story-and-hook owns vertical Shorts beats | different format, pacing and narration law, measured separately |
 | `skills/cartoon-sound-layers/SKILL.md` | skills/story-and-hook/SKILL.md | what-if long-form lane: notanextra-whatif-story-engine owns premise/script/directing; story-and-hook owns vertical Shorts beats | different format, pacing and narration law, measured separately |
 | `skills/professional-montage-editing/SKILL.md` | skills/story-and-hook/SKILL.md | what-if long-form lane: notanextra-whatif-story-engine owns premise/script/directing; story-and-hook owns vertical Shorts beats | different format, pacing and narration law, measured separately |
+| `skills/virality-score-gate/SKILL.md` | skills/viral-video-analyzer/SKILL.md | كل واحد بيسأل سؤاله: viral-video-analyzer بيفكّ فيديو مرجعي لأدلة، وvirality-score-gate بيقيّم فيلمنا. | اتجاهين مختلفين. قراءة فيديو منافس تفكيك، وتقييم فيلمنا بوابة. دمجهم يدخّل أرقام منافس في حكمنا. |
+| `skills/virality-score-gate/SKILL.md` | skills/viral-probability-gate/SKILL.md | viral-probability-gate بيملك الصياغة وانضباط الأرقام؛ السكور هنا مدخل واحد عنده. | المجال وسقف ٣٥٪ انضباط في الكلام مش قياس. البوابة مينفعش تبدأ تقتبس سكورها كاحتمال. |
+| `skills/virality-score-gate/SKILL.md` | gate.py | gate.py بيكسب دايمًا: فيلم REFUSED يفضل مرفوض بأى سكور. | السكور بيقرا بكسلات وكلام، والبوابة بتقرا الملف المشفّر مقابل بروفايل مصدر مقيس. |
+| `skills/viral-mechanism-router/SKILL.md` | skills/hook-taxonomy-mandatory/SKILL.md | hook-taxonomy-mandatory بيملك أنواع الهوك وحقول الإعلان. | الراوتر بيختار الميكانيزمات حوالين الهوك، والهوك نفسه له مالك واحد بـ٣٦ نوع. |
+| `skills/viral-mechanism-router/SKILL.md` | skills/trend-idea-mining/SKILL.md | trend-idea-mining بيملك مصدر دليل الطلب. | الراوتر بيرتب ميكانيزمات مناسبة للنوع، مش بيقرر إذا كان فيه طلب. |
+| `skills/viral-mechanism-router/SKILL.md` | skills/viral-skill-taxonomy/SKILL.md | الراوتر بيختار، وviral-skill-taxonomy هو الفهرس اللي بيختار منه. | جدول ١١٠ ميكانيزم قرار مختلف عن اختيار اللي الفيلم بيستخدمه، والتانى لازم يسمّى كسبان. |
+| `skills/keyword-outlier-recommendations/SKILL.md` | skills/search-demand/SKILL.md | search-demand بيملك السحب والملف المؤرخ وقاعدة الـ٧ أيام والصياغة اللي العنوان بيقودها. | السحب دليل مقيس من المنصة، والسكور هنا بيرتب مرشحين جوه ليستتنا. الترتيب مينفعش يبقى بديل عن السحب. |
+| `skills/keyword-outlier-recommendations/SKILL.md` | skills/marketing-and-distribution/SKILL.md | marketing-and-distribution بيملك الباكدج: الوصف والتاجز والعنوان في مكانه. | المهارة دي بتسلّمه ليستة تاجز مرتبة وعنوان مسكور، مش بتحدد الباكدج. |
+| `skills/emotion-prompt-library/SKILL.md` | skills/emotional-voice-storytelling/SKILL.md | emotional-voice-storytelling بيملك قوس الصوت وورقة التوجيه الصوتي. | الورقة هنا بتلوّن سطر واحد، والقوس على مستوى الفيلم له مالك واحد بـQC بتاعه. |
+| `skills/emotion-prompt-library/SKILL.md` | skills/performance-and-emotion/SKILL.md | performance-and-emotion بيملك أداء الجسم في الحركة. | برومبت لقطة ساكنة وأداء متحرك حاجتين مختلفين. المكتبة بتكسب في البرومبت، والمهارة دي في الحركة. |
+| `skills/emotion-prompt-library/SKILL.md` | skills/character-design/SKILL.md | character-design وcostume-and-wardrobe وproduction-design بيملكوا الأقفال، وقاعدة الحجاب في المسار بتكسب أى ورقة. | ورقة إحساس بتغيّر وش أو لبس بتكسر قفل معتمد قبله. |
+| `skills/viral-skill-taxonomy/SKILL.md` | skills/viral-mechanism-router/SKILL.md | viral-mechanism-router بيختار الميكانيزمات للفيلم، والصفحة دي الفهرس وراه. | فهرس بيقرر كمان يبقى كتاب قواعد تانى. الاختيار محتاج مالك واحد وفحص موانع. |
+| `skills/viral-skill-taxonomy/SKILL.md` | skills/studio-standard/SKILL.md | studio-standard بيكسب في كل حاجة: السقف وجدول الطاقم والقواعد غير القابلة للتفاوض. | التصنيف خريطة ميكانيزمات، مش سقف البيت. |
+| `tools/virality-analyzer/virality/__main__.py` | skills/virality-score-gate/SKILL.md | المهارة بتملك إمتى تشغّله وإزاي تقرا الحكم، والمدخل ده الكود. | أرتيفاكت واحد ومالك واحد. الكود مش بيقرر إذا كان السكور بيوقف رفع، قرار المالك هو اللي بيقرر. |
+| `docs/PRE_PUBLISH_CHECKLIST.md` | skills/marketing-and-distribution/SKILL.md | marketing-and-distribution بيملك الباكدج، والقائمة بتتأكد بس إن كل مالك اتسأل. | قائمة بتكتب الباكدج كمان تبقى مالك تانى للعنوان والتاجز. |
+| `docs/PRE_PUBLISH_CHECKLIST.md` | workflows/studio-pipeline/GATES.md | GATES.md بيملك اللي بيشتغل في الخط (G0-G8)، والقائمة دي بتملك اللي لازم يكون صح قبل الرفع. | بوابات الخط بتخلص عند الحكم. الرفع له فشله الخاص: قناة غلط، تكرار، إفصاح ناقص، ملف مش بيترفع. |
+| `docs/VIDEO_BRIEF.md` | build/plans/<film>.plan.json | الخطة هي السجل المقروء للآلة اللي build/plan.py بيكتبه وgate.py بيقراه، والبريف الصفحة اللي جانبه للإنسان. | كاتبين على أرتيفاكت واحد أغلى غلطة. البريف مش بيبقى مدخل للبوابة. |
+| `docs/CALIBRATION_LOG.md` | skills/virality-score-gate/SKILL.md | المهارة بتقول معنى السكور، والسجل هو اللي بيتقيّم فيه. | سكور بدون نتيجة مسجلة رأي بأرقام عشرية. |
 
 ## ثغرات معروفة
 
