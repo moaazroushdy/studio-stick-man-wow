@@ -6,9 +6,9 @@ Changelog: `skills/CHANGELOG.md`
 Path: `skills/<name>/SKILL.md`, relative to the repository root. This is the only copy of the skills.
 Every lesson inside carries its source video id and view count. A rule with no source is not a rule.
 
-Manifest generated 2026-12-21 16:13 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
+Manifest generated 2026-12-21 16:14 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
 
-**Library digest: `2f9ab68d4ebd66456a273f85de1e7931f6442aaad3f04b4ef7cb0a750e27e020`**
+**Library digest: `513c998e5cb4b1ae9f2586e1d2314af05076b4af394b11cbefee179f3e6034fe`**
 
 Digest = sha256 over the sorted `<path> <sha256>` lines of the 293 files below. It changes whenever any file in the library changes. A gate verdict that cites a different digest was gated on a different library.
 
@@ -101,7 +101,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | scene-composition | 2 | 114 | `3d89f14ff7f1` | 2026-12-21 16:11 | Scene Composition — السين (owner order 2026-12-19, classroom reference). Shot staging with foreground/midground/background depth, rule-of-thirds and l |
 | scene-description | 1 | 135 | `c8e423cc00a5` | 2026-12-21 16:11 | The shot spec. Write every shot so a renderer or another person can build it without guessing: what is on screen, where every figure and prop is, the  |
 | search-demand | 2 | 616 | `a23299a67542` | 2026-12-21 16:11 | Choose the film's subject from what people in Egypt actually type into YouTube and Google, and choose the phrase the title leads with, from one dated  |
-| sentence-to-image | 11 | 2251 | `57a86d3183b9` | 2026-12-21 16:13 | Turn each sentence of a script into one frame that says the sentence without its caption — pose, face, gaze, the object in the hand, and the camera —  |
+| sentence-to-image | 11 | 2254 | `57a86d3183b9` | 2026-12-21 16:14 | Turn each sentence of a script into one frame that says the sentence without its caption — pose, face, gaze, the object in the hand, and the camera —  |
 | shared-video-craft | 1 | 66 | `bd8269ec4b1e` | 2026-12-21 16:11 |  |
 | shorts-playbook | 1 | 127 | `1734b1f5278c` | 2026-12-21 16:11 | The six Shorts modules as one connected assembly line — algorithm gate, hook formula, pacing, engagement, titles/thumbnails, upload strategy — and how |
 | shorts-stuck-diagnosis | 1 | 183 | `9235def9b555` | 2026-12-21 16:11 | Diagnose YouTube Shorts stuck at ~1K / low views by metrics, not superstition. Seed-audience waves, VVSA (viewed vs swiped away / stayed to watch), re |
@@ -358,17 +358,17 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | scene-description/SKILL.md | 135 | 11524 | `c8e423cc00a5cac51855ef412a3e5fb781fa35bd3b60191a25b4a0e11a0a2479` | 2026-12-21 16:11 |
 | search-demand/SKILL.md | 211 | 18837 | `a23299a67542036db0d29b9cad52648bb247d4b861ddefa72578ea0d514f9201` | 2026-12-21 16:11 |
 | search-demand/pull_search_demand.py | 405 | 17209 | `ae31369ebd8544599ffae3b17669d150667baa82c872526cae224ca5cace8978` | 2026-12-21 16:11 |
-| sentence-to-image/SKILL.md | 202 | 16158 | `57a86d3183b93ff5820caeac42356ae1d12bbef5daa55fb71a00e2f1a276102c` | 2026-12-21 16:13 |
-| sentence-to-image/SOURCES.md | 116 | 17282 | `ffcb3e8500b3252649dcae8230a5f35b7a9b49cabd409d421b13486586e3de11` | 2026-12-21 16:13 |
-| sentence-to-image/examples/bkam/ANSWER_KEY.md | 16 | 1432 | `cd7375db1a176a563856343865dc71f91919ae98d0205ffddbe56aa0b34d50ff` | 2026-12-21 16:13 |
-| sentence-to-image/examples/bkam/MUTE_READ.md | 125 | 6420 | `65242947e1e15a025033414fd39ea8f6ab75f2fddc7f4b05f729f6682fd4c515` | 2026-12-21 16:13 |
-| sentence-to-image/examples/bkam/PROMPTS.md | 271 | 23310 | `787e42eba5eb9abf5aff0b14bae7546ee6424e9c7d6076b60dc628470c115a8e` | 2026-12-21 16:13 |
-| sentence-to-image/examples/bkam/README.md | 94 | 5776 | `cf04b75033bbef05ec50ddda82e99eb81aa9a8e3d9d4049375cba806f8e10424` | 2026-12-21 16:13 |
-| sentence-to-image/examples/bkam/build_frames.py | 369 | 26054 | `fb3d80c2ff5bf73d1ccb180f408b37a7fa26c1e68a9b8b5a5bb2b1c3ee02f401` | 2026-12-21 16:13 |
-| sentence-to-image/examples/bkam/frames.json | 864 | 47616 | `b69035ceb31952e0930453856212275a5e05003d2984de25be2990c1ba78e2e6` | 2026-12-21 16:13 |
-| sentence-to-image/examples/bkam/proof/s01b_fear_grip.jpg | - | 328741 | `6541678304cf2f18382d9b84105f9eefb9393fe23a88f618216ce5828307b2a9` | 2026-12-21 16:13 |
-| sentence-to-image/examples/bkam/proof/s08a_price_away.jpg | - | 312013 | `52d006ea8565860e84b8bb7557d834d25ea27d2de09b66d185092d611b02201e` | 2026-12-21 16:13 |
-| sentence-to-image/scripts/check_frames.py | 194 | 8111 | `d93cb37a373d005e1c2f894a9699f2ae0da49af698b7009ceacaed798903e919` | 2026-12-21 16:13 |
+| sentence-to-image/SKILL.md | 202 | 16158 | `57a86d3183b93ff5820caeac42356ae1d12bbef5daa55fb71a00e2f1a276102c` | 2026-12-21 16:14 |
+| sentence-to-image/SOURCES.md | 116 | 17282 | `ffcb3e8500b3252649dcae8230a5f35b7a9b49cabd409d421b13486586e3de11` | 2026-12-21 16:14 |
+| sentence-to-image/examples/bkam/ANSWER_KEY.md | 16 | 1432 | `cd7375db1a176a563856343865dc71f91919ae98d0205ffddbe56aa0b34d50ff` | 2026-12-21 16:14 |
+| sentence-to-image/examples/bkam/MUTE_READ.md | 125 | 6420 | `65242947e1e15a025033414fd39ea8f6ab75f2fddc7f4b05f729f6682fd4c515` | 2026-12-21 16:14 |
+| sentence-to-image/examples/bkam/PROMPTS.md | 271 | 23310 | `787e42eba5eb9abf5aff0b14bae7546ee6424e9c7d6076b60dc628470c115a8e` | 2026-12-21 16:14 |
+| sentence-to-image/examples/bkam/README.md | 94 | 5814 | `f16ff305fa43d37d86e83197aba4e15b08ad54f6e15774a2d7bc4c08cbefd912` | 2026-12-21 16:14 |
+| sentence-to-image/examples/bkam/build_frames.py | 371 | 26324 | `fae8a85a57b879dfade7a655a35dfb75682b40264d863f7230ecc43c220ff001` | 2026-12-21 16:14 |
+| sentence-to-image/examples/bkam/frames.json | 865 | 47808 | `337a5a33d1664f7d8b6b8b258df12334ae57f752309d4ec4c1388c5310afdfbb` | 2026-12-21 16:14 |
+| sentence-to-image/examples/bkam/proof/s01b_fear_grip.jpg | - | 328741 | `6541678304cf2f18382d9b84105f9eefb9393fe23a88f618216ce5828307b2a9` | 2026-12-21 16:14 |
+| sentence-to-image/examples/bkam/proof/s08a_price_away.jpg | - | 312013 | `52d006ea8565860e84b8bb7557d834d25ea27d2de09b66d185092d611b02201e` | 2026-12-21 16:14 |
+| sentence-to-image/scripts/check_frames.py | 194 | 8111 | `d93cb37a373d005e1c2f894a9699f2ae0da49af698b7009ceacaed798903e919` | 2026-12-21 16:14 |
 | shared-video-craft/SKILL.md | 66 | 6042 | `bd8269ec4b1eab9377b25b7f6e9a5592c5cd35f1933eca3dc3126e5f0fae7ab0` | 2026-12-21 16:11 |
 | shorts-playbook/SKILL.md | 127 | 18604 | `1734b1f5278cbd36cbdd3013dbccaa64334babec59f6845b25fc51b8455411e9` | 2026-12-21 16:11 |
 | shorts-stuck-diagnosis/SKILL.md | 183 | 12815 | `9235def9b555e6f30c0c7b6e7f583fc5fb4e046f68594aae00ae345680769ff9` | 2026-12-21 16:11 |

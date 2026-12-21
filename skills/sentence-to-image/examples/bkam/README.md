@@ -70,8 +70,8 @@ exists as a picture. The authoring gate passes; the render gate refuses, which i
 **What the owner-side read proved, and what it did not.** Twelve caption-blind descriptions with three
 candidate sentences each were read on 21 Dec and answered 12/12. That number is worth nothing and is
 not recorded as a pass: the descriptions were written by someone who knows the sentences, so picking
-the sentence back is paraphrase. One frame was read from its generated image alone and passed
-(`s01b`). One image, one pass.
+the sentence back is paraphrase. Two frames were read from their generated images alone and passed
+(`s01b`, `s08a`). Two images, two passes, ten still unverified.
 
 ## The proof frame
 

@@ -789,10 +789,11 @@
    "generated": true,
    "image": "proof/s08a_price_away.jpg",
    "mute_test": {
-    "reader": "none yet - a description was read on 2026-12-21 and is not counted",
-    "independent": false,
-    "verdict": "unverified",
-    "basis": "none"
+    "reader": "owner-side reader (Main), 2026-12-21, from the generated image alone",
+    "independent": true,
+    "verdict": "pass",
+    "basis": "image",
+    "note": "the calm smile and the hand under her chin read as 'she knows something', which would also fit sentence 5; the sentence was carried by the card left on the counter, not by her face"
    }
   },
   {

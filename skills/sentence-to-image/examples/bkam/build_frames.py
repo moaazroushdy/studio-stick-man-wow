@@ -322,13 +322,15 @@ def main():
         generated = f["id"] in GENERATED
         f["generated"] = generated
         f["image"] = ("proof/" + f["file"].replace(".png", ".jpg")) if generated else None
-        if f["id"] == "s01b":
+        if f["id"] in ("s01b", "s08a"):
             f["mute_test"] = {
                 "reader": "owner-side reader (Main), 2026-12-21, from the generated image alone",
                 "independent": True,
                 "verdict": "pass",
                 "basis": "image",
             }
+            if f["id"] == "s08a":
+                f["mute_test"]["note"] = ("the calm smile and the hand under her chin read as 'she knows something', which would also fit sentence 5; the sentence was carried by the card left on the counter, not by her face")
         else:
             f["mute_test"] = {
                 "reader": "none yet - a description was read on 2026-12-21 and is not counted",
