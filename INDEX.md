@@ -21,7 +21,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | --- | --- |
 | Start here | 9 |
 | 1. The idea and the script | 18 |
-| 2. The look | 20 |
+| 2. The look | 21 |
 | 3. The motion | 6 |
 | 4. The build | 22 |
 | 5. The cut and the sound | 9 |
@@ -91,6 +91,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | [`skills/sentence-to-image/SKILL.md`](skills/sentence-to-image/SKILL.md) | One frame per sentence: pose, face, gaze, the object in the hand and the camera, assembled into a copy-paste image prompt per frame, with a frame budget (a sentence over 4.5 s is split at its hinge), a mute-read gate that refuses a frame which needs its caption, hard-cut continuity rules, and a delivery folder the edit drops in. Carries the owner's rule of 21 Dec 2026 and fifty sourced rules R01-R50 in SOURCES.md. | the script with sentence timings, the character reference image and wardrobe look, the channel identity and safe zones → build/frames/<film>/frames.json, one PNG per frame named sNN_slug.png, PROMPTS.md, contact sheet | after the script and before any still is generated or paid for, and whenever a film reads as captions over unrelated pictures. **Not** for: does not write the script, choose the wardrobe, render the film or add the voice; the film render stays with the render owner | **mandatory** |
 | [`skills/character-beauty-law/SKILL.md`](skills/character-beauty-law/SKILL.md) | Character beauty law, explicit standalone (owner order 2026-12-21): every character beautiful first — proportions, big expressive eyes, clean 168px silhouette, groomed hair/hijab, elegant trait-coded costume, facial hair declared (young hero clean-shaven default); proof-frame rubric face/proportions/silhouette/hair/costume/colour avg >=8, no axis <7, before render; rig must preserve approved beauty at pose extremes. Extracted without contradiction from character-design + character-rigging sections; mirrors ai-cinema-director Flow version, adapted to local proof/start-frame + rig proof. | cast sheet, character lineup + face close-up + full-body proof frames, pose-extreme strip → beauty rubric scores filed in film package, locked cast reference, GBEAUTY PASS/FAIL | cast/design stage of every film with characters, before full render. **Not** for: construction depth (character-design, fine-arts-character-drawing) or motion easing (anti-robotic-natural-motion) | **mandatory** |
 | [`skills/natural-colour-palettes/SKILL.md`](skills/natural-colour-palettes/SKILL.md) | Natural colour palettes library, explicit standalone (owner order 2026-12-21): 8 nature-derived families with HEX locks at 60/30/10, VIVID cartoon colour law (CIELAB L50>=52, chroma p90>=52, highlight 2-5% >L90, warmth b*~+16, saturated violet-indigo shadows, no ACES on painted colour), vivid-but-natural hierarchical chroma, palette tournament 5-8 -> beam 3, cohesive grade; references/palette-families.md harmony ramps. Extracted without contradiction from palette-and-costume-casting sections; mirrors ai-cinema-director Flow version, adapted to local HEX lock sheet + grade measurement. | film/scene mood, cast costume traits, same proof frame rendered in candidate palettes → declared palette family + HEX lock sheet, tournament record, measured L50/chroma/highlight on proof + final strip, GPALETTE PASS/FAIL | art-direction stage before render; re-measured on final strip. **Not** for: costume casting itself (palette-and-costume-casting) or grade execution (ricksclips-color-and-light, colour-and-grade) | **mandatory** |
+| [`skills/platform-text-safe-zones/SKILL.md`](skills/platform-text-safe-zones/SKILL.md) | Where burned text may sit on 9:16 video: platform safe zones with pixel values, overlay templates and a QC gate. Owner order 2026-12-21 (reel عبدالرحمن خالد, explainer excluded): the text hook sits at the TOP in the pill zone x140-760, y300-420 (a declared two-line hook may reach y560, never below the eye line); eye-line lock at y640, band 600-700, box centre within +-20 px across cuts and zoom; captions lower-middle y990-1240; green safe zone x120-888, y288-1248 (below y840 x120-780); the red error zone - top y<288, bottom y1248-1920, right rail x780-1080 below y840 - is a hard veto, not a warning. | the measured MASTER 1080x1920 frame and every box to place, each tagged hook, eyes or caption → a placement verdict per box from qc_safe_zones.py; any box in the red error zone fails | at plan and at QC, before render, for every lane that burns text. **Not** for: a second source of these rules: skills/platform-text-safe-zones/SKILL.md owns them and wins on any conflict; and not for explainer films, which the 2026-12-21 order excludes | **mandatory** |
 
 ## 3. The motion
 
@@ -284,18 +285,3 @@ What the map found wrong, and what happened to it. `open` means it is still wron
 ## How this file stays true
 
 `INDEX.json` is the source. `python3 docs/build_index.py` renders both maps; `--check` fails when a map on disk disagrees with the JSON. A new skill, workflow or script that is not in the JSON is invisible here, so add it in the same commit that adds it.
-
-<!-- text-placement-reel-2026-12-21 -->
-## Text Placement — أماكن الكتابة (owner order 2026-12-21, reel عبدالرحمن خالد)
-Mandatory at plan + QC via `skills/platform-text-safe-zones/SKILL.md` (all video repos EXCEPT explainer;
-reel gave positions qualitatively, pixels = measured MASTER 1080x1920):
-- TEXT HOOK at TOP: pill/banner x140-760, y300-420; 2-line hook may extend
-  to y560 only if pill zone insufficient — declare which; never below eye line.
-- EYE-LINE LOCK: eyes y≈640 (band y600-700, face y560-900), eye y within
-  ±20px across cuts AND zoom/punch-in; zoom scales around the eye line.
-- CAPTIONS lower-middle: x140-760, y990-1240, word-by-word synced.
-- GREEN SAFE ZONE: MASTER x120-888, y288-1248 (below y840 x120-780).
-- RED ERROR ZONE = HARD VETO / QC hard fail: top y<288, bottom y1248-1920,
-  right rail x780-1080 below y840 — no text, no eyes/face-critical, no
-  product-critical content there under any circumstances.
-Source: https://www.facebook.com/reel/1546305397326050/ (2026-12-14 as shown).

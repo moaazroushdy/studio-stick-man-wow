@@ -2814,6 +2814,28 @@
    ]
   },
   {
+   "id": "platform-text-safe-zones",
+   "stage": "look",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/platform-text-safe-zones/SKILL.md",
+   "en": {
+    "what": "Where burned text may sit on 9:16 video: platform safe zones with pixel values, overlay templates and a QC gate. Owner order 2026-12-21 (reel عبدالرحمن خالد, explainer excluded): the text hook sits at the TOP in the pill zone x140-760, y300-420 (a declared two-line hook may reach y560, never below the eye line); eye-line lock at y640, band 600-700, box centre within +-20 px across cuts and zoom; captions lower-middle y990-1240; green safe zone x120-888, y288-1248 (below y840 x120-780); the red error zone - top y<288, bottom y1248-1920, right rail x780-1080 below y840 - is a hard veto, not a warning.",
+    "inputs": "the measured MASTER 1080x1920 frame and every box to place, each tagged hook, eyes or caption",
+    "outputs": "a placement verdict per box from qc_safe_zones.py; any box in the red error zone fails",
+    "when": "at plan and at QC, before render, for every lane that burns text",
+    "not": "a second source of these rules: skills/platform-text-safe-zones/SKILL.md owns them and wins on any conflict; and not for explainer films, which the 2026-12-21 order excludes"
+   },
+   "ar": {
+    "what": "مكان الكتابة على فيديو 9:16: مناطق آمنة لكل منصة بأرقام البكسل، قوالب أوفرلاي، وبوابة QC. أمر مالك 2026-12-21 (ريل عبدالرحمن خالد، والشرح مستثنى): هوك النص فوق في منطقة الـpill x140-760 وy300-420 (سطرين معلنين ممكن يوصلوا y560، وممنوع ينزل تحت خط العين)؛ قفل خط العين y640 والباند 600-700 ومركز الصندوق في ±20px عبر القطع والزووم؛ الكابشن وسط-تحت y990-1240؛ المنطقة الخضراء x120-888 وy288-1248 (تحت y840 من x120 لـ780)؛ والمنطقة الحمرا — فوق y<288، تحت y1248-1920، والريل اليمين x780-1080 تحت y840 — فيتو صريح مش تحذير.",
+    "inputs": "فريم الماستر 1080x1920 المقاس وكل صندوق نص متحدد hook أو eyes أو caption",
+    "outputs": "حكم مكان لكل صندوق من qc_safe_zones.py؛ أي صندوق في المنطقة الحمرا يفشل",
+    "when": "وقت التخطيط والـQC قبل الرندر، لأي لاين بيحرق نص",
+    "not": "مش مصدر تاني للقواعد: السكيل هو الحاكم عند أي تعارض، ومش للشرح/الإكسبلينر"
+   },
+   "overlaps": []
+  },
+  {
    "id": "anti-robotic-natural-motion",
    "stage": "motion",
    "kind": "skill",

@@ -128,6 +128,12 @@ jobs:
         # days: a stage named a gate that was never defined and nothing ran the checker that says so.
         run: python3 workflows/studio-pipeline/check_pipeline.py
 
+      - name: The two index maps match INDEX.json
+        # INDEX.md and INDEX.ar.md are generated from INDEX.json. A block written into them by hand
+        # survives until the next build_index.py run, then disappears in silence - which is how the
+        # owner's text-placement order nearly went. AGENTS.md forbids the edit; this is the check.
+        run: python3 docs/build_index.py --check
+
       - name: The generated numbers may only move with their inputs
         # A generated file may only change when something it is generated from changed. A guard that
         # fails on its own blindness and one that passes on its own blindness are the same fault.
