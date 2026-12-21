@@ -1239,25 +1239,6 @@
    ]
   },
   {
-   "id": "shorts-systems-2026",
-   "stage": "after",
-   "kind": "workflow",
-   "status": "optional",
-   "file": "workflows/shorts-systems-2026/SKILL.md",
-   "en": {
-    "what": "What happens to a Short after it is rendered: six systems (distribution gate, first seconds, pacing, engagement, cover, upload clock), each tagged CONFIRMED by a platform source or DECK'S OWN, with three refused modules at the bottom.",
-    "inputs": "a finished film",
-    "outputs": "a distribution plan with evidence status per rule",
-    "when": "planning distribution or the opening of a film",
-    "not": "to overrule the gate: it wins on nothing it does not own"
-   },
-   "ar": {
-    "what": "اللى بيحصل للشورت بعد الرندر: ست أنظمة، كل واحدة متوسمة إما مؤكدة بمصدر أو كلام بتاعنا، وتلات موديولات مرفوضة فى الآخر.",
-    "when": "وقت تخطيط التوزيع"
-   },
-   "overlaps": []
-  },
-  {
    "id": "titan-business-growth",
    "stage": "after",
    "kind": "skill",
@@ -2220,6 +2201,28 @@
    "ar": {
     "what": "توزيع العناصر (2026-12-19): كل عنصر في مكانه الصح في المكان الحقيقي — لجنة الامتحان صفوف بالطول والعرض وممرات ومنظور، مخطط توزيع قبل الرسم، فحص تصادم وخطوط نظر.",
     "when": "مرحلة الستوري بورد والشكل"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "reference-image-pull",
+   "stage": "look",
+   "kind": "skill",
+   "status": "optional",
+   "file": "skills/reference-image-pull/SKILL.md",
+   "en": {
+    "what": "The biggest image a public post will actually give up: rewrite the CDN URL instead of screenshotting the rendered page, then the page's own metadata, and a screenshot only when no file exists. Records who owns the image.",
+    "inputs": "a post, pin, thumbnail or channel page URL",
+    "outputs": "the largest real image file, its source URL and its owner",
+    "when": "building a reference board or a thumbnail, or when a reference looks soft",
+    "not": "for images behind a login without the owner's signed-in browser, and not a licence to reuse someone's work"
+   },
+   "ar": {
+    "what": "أكبر صورة حقيقية ممكن تتسحب من بوست عام: تعديل رابط الـCDN بدل تصوير الصفحة، وبعدها الميتاداتا، والاسكرين شوت آخر حل. وبيسجّل صاحب الصورة.",
+    "inputs": "رابط بوست أو بين أو ثامبنيل أو صفحة قناة",
+    "outputs": "أكبر ملف صورة حقيقي + مصدره وصاحبه",
+    "when": "وقت بناء ريفرنس بورد أو ثامبنيل، أو لما الريفيرنس يبان سوفت",
+    "not": "لصور ورا تسجيل دخول من غير متصفح صاحبها المسجّل، ومش تصريح بإعادة استخدام شغل حد"
    },
    "overlaps": []
   },

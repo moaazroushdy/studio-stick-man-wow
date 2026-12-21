@@ -21,12 +21,12 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | --- | --- |
 | Start here | 7 |
 | 1. The idea and the script | 14 |
-| 2. The look | 15 |
+| 2. The look | 16 |
 | 3. The motion | 4 |
 | 4. The build | 22 |
 | 5. The cut and the sound | 9 |
 | 6. The verdict | 14 |
-| 7. After the film | 6 |
+| 7. After the film | 5 |
 | The crew and the line | 6 |
 | Records and library | 14 |
 
@@ -80,6 +80,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | [`skills/scene-composition/SKILL.md`](skills/scene-composition/SKILL.md) | Scene composition / السين (2026-12-19): three-plane staging FG/MG/BG, thirds + leading lines, hero placement/scale vs props, crowd cast, continuity, 16:9+9:16 framing, 168px silent-read hard gate. | script, cast, location → staging plan, proof frame, silent-read verdict | storyboard/proof-frame stage of every film. **Not** for: the set art itself (background-art) or ambient loops (background-motion) | **mandatory** |
 | [`skills/background-art/SKILL.md`](skills/background-art/SKILL.md) | Background art / الخلفية (2026-12-19): perspective architecture, story props (clock/board/posters/trophies), warm light palette HEX system, texture/grain, L0/L1 parallax separation, Arabic signage in render layer, focus discipline. | location, palette, prop list → layered background set, palette lock, proof frame | look stage, before render. **Not** for: staging (scene-composition) or ambient motion (background-motion) | **mandatory** |
 | [`skills/element-distribution/SKILL.md`](skills/element-distribution/SKILL.md) | Element distribution / spatial layout (2026-12-19): every element where it belongs in the real place — classroom/exam desk grid rows x columns with aisles + perspective scale, layout sketch gate before art, collision/sightline/hierarchy checks. Flat side-by-side row for a grid place = reject. | location, cast, prop list → layout sketch, grid overlay, proof frame | storyboard/look stage of every scene. **Not** for: camera staging (scene-composition) or set look (background-art) | **mandatory** |
+| [`skills/reference-image-pull/SKILL.md`](skills/reference-image-pull/SKILL.md) | The biggest image a public post will actually give up: rewrite the CDN URL instead of screenshotting the rendered page, then the page's own metadata, and a screenshot only when no file exists. Records who owns the image. | a post, pin, thumbnail or channel page URL → the largest real image file, its source URL and its owner | building a reference board or a thumbnail, or when a reference looks soft. **Not** for: images behind a login without the owner's signed-in browser, and not a licence to reuse someone's work | optional |
 
 ## 3. The motion
 
@@ -156,7 +157,6 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | --- | --- | --- | --- | --- |
 | [`skills/marketing-and-distribution/SKILL.md`](skills/marketing-and-distribution/SKILL.md) | The packaging: title, thumbnail frame, description, hashtags, channel handle. Every rule cites a measured teardown by video id; a rule with no measured source does not belong here. | the cut film → title, thumbnail frame, description, tags | after the cut and before anything is uploaded. **Not** for: publishing: nothing publishes without his go-ahead | **mandatory** |
 | [`skills/viral-thumbnail-design/SKILL.md`](skills/viral-thumbnail-design/SKILL.md) | Thumbnail and packaging design with a priority order (hook and Frame 0, title, custom thumbnail, beauty polish), a core 10 rules and evidence-labelled reference: curiosity-gap tests, the 3-element rule, one governing safe-zone pixel box, sticker-lift typography, stamp and grayscale tests, golden-ratio craft, niche variants for motivation and sales psychology, a pre-production scoring rubric, and format-correct measurement (Test & Compare is long-form only; Shorts are excluded). | the cut film, its title, and the niche shelf → the Frame 0 poster, the custom thumbnail, and the audit verdict | before scripting or rendering, so packaging drives the video; again at packaging time. **Not** for: publishing: nothing publishes without his go-ahead | **mandatory** |
-| [`workflows/shorts-systems-2026/SKILL.md`](workflows/shorts-systems-2026/SKILL.md) | What happens to a Short after it is rendered: six systems (distribution gate, first seconds, pacing, engagement, cover, upload clock), each tagged CONFIRMED by a platform source or DECK'S OWN, with three refused modules at the bottom. | a finished film → a distribution plan with evidence status per rule | planning distribution or the opening of a film. **Not** for: to overrule the gate: it wins on nothing it does not own | optional |
 | [`skills/titan-business-growth/SKILL.md`](skills/titan-business-growth/SKILL.md) | A business brief into a marketing plan and a film plan: market, offer, price, objections, sales narrative, hooks, landing page, then distribution. Frameworks are doctrine, not measurement; every claim is labelled verified, assumed or hypothesis. | a business brief → a marketing plan, a portable film brief | a business needs positioning and priced offers, or a film needs the marketing around it. **Not** for: a single film with no business behind it | optional |
 | [`skills/titan-business-growth/generate.py`](skills/titan-business-growth/generate.py) | Generates the marketing plan from the brief. CI runs it with --check, so a committed plan that differs from a fresh run fails the build. | --brief, --check → the plan documents | the brief changes. **Not** for: to hand-edit the output: edit the brief | optional |
 | [`skills/titan-business-growth/film_handoff.py`](skills/titan-business-growth/film_handoff.py) | The only file in the skill that knows a film pipeline exists: turns the plan into a portable film brief and back. | the plan → a film brief | a marketing plan has to feed a film. **Not** for: from inside any other part of the skill | optional |
