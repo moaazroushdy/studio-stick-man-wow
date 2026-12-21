@@ -165,3 +165,67 @@ Gate rules: `rig.engine_required`, `rig.proof_clip_required`,
 `rig.safe_zone_unified`, `rig.midform_rehook_s=[15,22]`.
 After skills/ change: build_rules.py + build_manifest.py + build_index.py
 + stats_guard.py before push (repo AGENTS.md §5).
+
+## Gemini round-2 rig/camera/sound upgrades (2026-12-21)
+
+Source: Gemini Helium Extra High round-2 review of «خطوة واحدة تكفي»
+(scores camera 6, colour 5.5, voice 5, sound 6.5, montage 6, rig 5.5;
+full list: tawakkul-step-film/GEMINI_REVIEW_V3.md). These are DEFAULTS
+for every rigged cartoon film in this studio — apply without per-film
+request; deviations declared in the film package with a reason.
+Owner laws unchanged: Egyptian dialect when declared, no narrator,
+no music unless ordered, vivid colour, Quran recitation Alafasy only
+never TTS, no false attribution.
+
+### Rig ROI (in return order)
+- [ ] Ambient tint + rim light + contact shadow on every character
+      (figure lit by scene light, grounded — never pasted-on flat).
+- [ ] Unified outline: one outline weight/colour law across body,
+      limbs, hair, props.
+- [ ] Walk phase derived from world_x (phase = f(distance travelled));
+      speed changes never cause foot skate/slide.
+- [ ] Spring/back easing + anticipation on gestures, steps, landings;
+      linear interpolation banned for acting motion.
+- [ ] Eye-leads-head everywhere: gaze saccade first, head follows
+      (dialogue, walk, reactions — not dialogue only).
+- [ ] Secondary motion: scarf/sleeves/hair/lantern lag, overshoot,
+      settle after the body stops.
+- [ ] Squash-and-stretch on steps/landings/emphasis, volume preserved;
+      never whole-torso scaleY instead of joint motion.
+- [ ] On-twos option declared per film (2-frame holds for hand-drawn
+      cadence) — deliberate, never accidental judder.
+
+### Camera depth
+- [ ] Foreground occlusion wipes for transitions where staging allows.
+- [ ] DOF rack focus between planes on story beats.
+- [ ] God rays / dust motes in light shafts for atmosphere depth.
+- [ ] Impact-only camera shake (landings/impacts); no constant
+      handheld noise.
+
+### Verse-page law (Quran/hadith cards)
+- [ ] NO reciter credit without recitation audio in the film (false
+      attribution = veto). Recitation, when present, is Alafasy only,
+      never TTS. Label = surah/ayah only.
+- [ ] Verse text verified character-by-character against the mushaf
+      before render; mismatch = veto (garbled-Arabic class).
+- [ ] Verse font Amiri/Scheherazade (naskh), never Kufi.
+- [ ] Verse pages total 8-12s, 4-6s per page max, live animated
+      background under a translucent layer (never a frozen dead card),
+      J-cut in/out.
+
+### Text & render
+- [ ] Native 1080 text: captions/verse/title rendered at final 1080
+      resolution, never upscaled.
+- [ ] Subtle film grain (kill flat banding); multiprocessing frame
+      render by default.
+- [ ] Hook A/B variant = separate file only, one variable, measured
+      keep/kill; never silently replaces the master.
+
+### Sound mastering defaults
+- [ ] loudnorm -14 LUFS integrated, true-peak ceiling -1.5 dBTP,
+      measured on the final file (not assumed).
+- [ ] Wider LRA: dynamics preserved, no crushed flat wall.
+- [ ] J/L cuts as default dialogue/verse edit grammar; strategic
+      silence before verdicts/payoffs (ledger reason required).
+- [ ] EQ carving for dialogue (SFX/ambience yield in voice band,
+      not volume-duck only); mono fold-down check passed.

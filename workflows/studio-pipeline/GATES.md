@@ -279,3 +279,34 @@ No rig proof = no full render. Banned: pose plates / moving stills / Ken Burns
 as primary character motion. Rules `rig.*` in `skills/gate_rules.src.json`
 (required in gate.py NEEDED); engine `skills/character-rigging/scripts/rig_engine.py`,
 proof `skills/character-rigging/proof/rig_test.mp4` + `rig_sheet.jpg`.
+
+## Gemini round-2 rig/camera/sound upgrades (2026-12-21)
+
+BY DEFAULT in every rigged cartoon film (Gemini Helium Extra High
+round-2, «خطوة واحدة تكفي»: camera 6, colour 5.5, voice 5, sound 6.5,
+montage 6, rig 5.5; full list tawakkul-step-film/GEMINI_REVIEW_V3.md;
+detail: `skills/character-rigging/SKILL.md` same heading). Deviations
+declared in the film package with a reason. Owner laws unchanged:
+Egyptian dialect when declared, no narrator, no music unless ordered,
+vivid colour, Quran recitation Alafasy only never TTS, no false
+attribution.
+
+Default checklist (plan -> render -> QC evidence):
+- Rig ROI: ambient tint + rim light + contact shadow; unified outline;
+  walk phase from world_x (no foot skate); spring/back easing +
+  anticipation; eye-leads-head; secondary motion (scarf/lantern/hair);
+  squash-and-stretch (volume preserved); on-twos option declared.
+- Camera depth: FG occlusion wipes; DOF rack focus; god rays/dust;
+  impact-only shake (no constant handheld noise).
+- Verse-page law: NO reciter credit without recitation audio (false
+  attribution = veto); surah/ayah label only; verse text verified vs
+  mushaf; Amiri/Scheherazade font, never Kufi; pages total 8-12s,
+  4-6s/page max, live animated bg under translucent layer, J-cut.
+- Text/render: native 1080 text (never upscaled); subtle grain;
+  multiprocessing render; hook A/B variant as separate file only.
+- Sound mastering: loudnorm -14 LUFS / TP -1.5 dBTP measured on final;
+  wider LRA; J/L cuts; strategic silence (ledger reason); EQ carving
+  for dialogue; mono fold-down check.
+- Egyptian register gate: dialect leaks fixed before voice/render
+  (e.g. «مش عارف... بس هسعى», «هقدر على النجاح؟»,
+  «ده علّمنا، مش نهاية السكة»); minimal tashkeel only.
