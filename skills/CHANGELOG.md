@@ -50,6 +50,9 @@ file). The Gemini/Flow paste-once template, which belongs to the AI lane, not th
 **Gate.** No existing rule lowered, no threshold copied in. `build_manifest.py --check`
 and `docs/build_index.py --check` green on the final tree.
 
+## 2026-12-21 — character-rigging v2 + rig engine (owner rejection)
+What changed: owner rejected film v1 (~3 images, no rigging, no full directing); character-rigging upgraded to v2 cutout-puppet rig with runnable PIL/numpy engine `skills/character-rigging/scripts/rig_engine.py` (joint pivots, walk/gesture/Arabic viseme/blink/expression, props on hand bone, painted FG/MG/BG) + proof clip/sheet. Lane router, egyptian_cairo register gate (mismatch=veto), palette presets, mid-form 90s-4min rehook 15-22s, unified safe zone. Wired BY DEFAULT: PIPELINE S6.5 lane router + rig proof stage, GATES rig gate, AGENTS/README/AGENT_PLAYBOOK cartoon lists, INDEX, gate rules `rig.*` (required in gate.py NEEDED). No existing rule lowered; pose plates/moving stills/Ken Burns banned as primary motion.
+
 ## 2026-12-21 (what-if story engine)
 
 ## 2026-12-21 — hollywood-camera-movement (owner order)

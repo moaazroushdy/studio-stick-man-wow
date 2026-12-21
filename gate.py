@@ -147,6 +147,12 @@ NEEDED = [
     "whatif.mean_shot_min_s", "whatif.mean_shot_max_s",
     "whatif.locked_camera_min_pct", "whatif.second_person_min_per100",
     "whatif.sentence_mean_max_words", "whatif.start_frame_approval_required",
+    # Character rigging v2 (owner rejection 2026-12-21): rig thresholds must
+    # exist in rules.json; enforcement is the rig proof gate (GATES.md).
+    "rig.engine_required", "rig.proof_clip_required", "rig.max_still_s",
+    "rig.head_neck_gap_px", "rig.foot_slide_px", "rig.register_gate",
+    "rig.palette_preset_required", "rig.safe_zone_unified",
+    "rig.midform_rehook_s", "rig.banned_primary_motion",
 ]
 MISSING = [i for i in NEEDED if i not in RULES]
 if MISSING:

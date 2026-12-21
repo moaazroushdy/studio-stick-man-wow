@@ -1,209 +1,167 @@
 ---
 name: character-rigging
-description: Comprehensive 2D character rigging (owner order 2026-12-19 "جمع منهم كلهم سكيل ريج شاملة") — stickman skeleton underneath + illustrated character skin + professional wardrobe layers on top, synthesised in own words from the best mechanics of Rive, DragonBones, Spine, Lottie, GSAP+SVG, Live2D, Synfig/OpenToonz and the wow joint system. FULL ANIMATION ONLY: articulated joints, IK/FK, facial rig, secondary motion, walk/action cycles. BANNED as primary motion: pose plates, moving stills, Ken Burns, crossfades, parallax-only, static cutout sliding. Mandatory whenever a recurring character must act in this repo.
+description: Cutout-puppet character rigging for studio-stick-man-wow — painted articulated parts on explicit joint pivots (head/torso/upper+lower arms/hands/upper+lower legs/feet/hair/eyelid blink/brows/Arabic lip-sync visemes), FK pose dict + two-bone IK, walk cycle, gesture presets (point/hold lantern-map-compass-boat-plank/step/kneel/build/talk/think/wave/celebrate), idle breathing, head turns, expressions, props riding the hand bone, painted FG/MG/BG parallax scenes. Runnable engine scripts/rig_engine.py (PIL/numpy). FULL ANIMATION ONLY — banned as primary motion: pose plates, moving stills, Ken Burns, crossfades, parallax-only, static cutout sliding. Mandatory BY DEFAULT whenever a recurring character acts in this repo.
 ---
 
-# Character Rigging — سكيل الريج الشاملة
+# Character Rigging — سكيل الريج الشاملة (v2, owner rejection 2026-12-21)
 
-Owner orders 2026-12-19: "انميشن كامل مش صور بتتحرك" + "ارسم الاستيك مان زي
-الشخصية وحركها" + "تلبيس احترافي جدا" + "بافضل اسكيلز ريج على جيت هاب اعمله
-واستخدمه" + "جمع منهم كلهم سكيل ريج شاملة وحطها في ريبو الاستيك مان".
+Owner rejected film v1: «~3 images, no rigging, no full directing». This
+skill is the fix and it is **wired BY DEFAULT**: no cartoon/dialogue film in
+studio-stick-man-wow renders characters any other way. It builds on the
+2026-12-19 rig skill (GSAP/SVG synthesis of Rive/DragonBones/Spine/Lottie/
+Live2D mechanics, anatomy invariants below — none lowered) and adds the
+missing piece: a **runnable local engine** (`scripts/rig_engine.py`,
+PIL/numpy only, deterministic seek(t)) so rigging is code the film renderer
+imports, not advice. GSAP/SVG template remains for explainer presenters;
+PIL engine is the cartoon-film lane.
 
-Construction lock: **stickman skeleton rig underneath** (neck / shoulder /
-elbow / wrist / hip / knee / ankle pivots, walk cycle, anticipation →
-action → follow-through/settle, squash-stretch) **+ character skin on top**
-(face, hair, beard, expressions) **+ wardrobe layers over the rig**
-(blazer/shirt/trousers/shoes/watch for the Kafka presenter; sleeves follow
-elbow/wrist, hem secondary motion). Movement quality = stickman studio
-animation; appearance = the approved character illustration. Never a bare
-stick figure, never a moving picture.
+## Lane router (Gemini P0 — declare before script/render)
+Every film declares in its plan: `style_lane` (`vivid_3d_cartoon` |
+`flat_vector` | `stickman_identity`), `render_engine` (`rig_engine` |
+`gsap_svg` | `flow`), `voice_mode` (`dialogue_no_narrator` default),
+`dialogue_register` (see gate below). Locked-camera + second-person
+narration belong ONLY to `flat_vector` (what-if lane); `vivid_3d_cartoon`
+uses hollywood-camera-movement blocks per shot and skips black-head rules.
+Mixing lanes inside one film without a declared transition = FAIL.
 
-## Source synthesis (own words; attribution + licenses in references/sources.md)
-| Source | Mechanic adopted | Not adopted / why |
-|---|---|---|
-| Rive (rive-wasm, MIT) | state-machine thinking: named states (idle/walk/point/celebrate) + transitions; mesh deformation concept | .riv authoring needs Rive editor GUI — not drivable headless |
-| DragonBones (MIT) | bone hierarchy + IK chains + slot/attachment swapping (wardrobe, props) | armature export needs its editor |
-| Spine runtimes (proprietary editor) | skins/attachments, mesh weights, IK constraints, draw-order keying | editor is proprietary/paid; runtime license restricts — concepts only, no code/assets |
-| Lottie (lottie-web, MIT) | shape-layer paths, trim/morph of vector shapes, keyframe easing curves | authoring via After Effects/Bodymovin; playback ≠ rig authoring |
-| GSAP (free standard license) | **chosen runtime**: deterministic paused timeline, seek(t) frame-stepped render, back/sine/power easings, stagger, transformOrigin pivots on SVG groups | — |
-| Live2D Cubism (proprietary) | facial parameter rig: blink, brow, mouth shapes, head tilt/turn as named parameters | proprietary editor/format — parameter concept only |
-| Synfig / OpenToonz (GPL / BSD-ish) | cutout hierarchy, warp/deform regions, onion-skin QC mindset | GUI-first authoring, heavy export path |
-| wow joint system | pivot naming, walk cycle, anticipation/follow-through, squash-stretch, motion reset ~2s, still ≤3s | — |
+## Dialogue register gate (Gemini P0)
+`dialogue_register: egyptian_cairo` is the DEFAULT for owner films
+(Egyptian/Cairene as spoken, selective tashkeel, golden-announcer control
+for announcer lines; Gulf/fusha drift = veto). A film may declare
+`msa_warm` (e.g. Quran-adjacent dialogue) only explicitly in its plan;
+register mismatch between plan, script and voice = VETO regardless of
+score. No narrator by default (story-voice-casting); each character speaks
+with their own distinct voice, separation ≥3 semitones / 20wpm.
 
-Runtime decision (bounded hill-climbing, frozen criteria: articulation
-incl. IK/FK + deformation, deterministic 1920×1080 frame-stepped render,
-license, maintenance, integration cost): GSAP + layered SVG rig wins for
-this house — fully programmatic (no editor GUI), seek-deterministic,
-Arabic text typeset in our render layer. Beam: Rive (best state machines,
-editor-locked), DragonBones (best open bones/IK, editor-export). Full
-scored table + verified repo stats: references/sources.md.
+## Palette presets (Gemini P0)
+- `vivid_3d_cartoon`: flat vivid fields, chroma p90 ≥52, L50 ≥52,
+  highlight 2–5% >L90, warmth b*≈+16, saturated violet-indigo shadows
+  (never grey), lamps are real light (core L≥85 + halo + warm pool).
+  Cast locks: Youssef teal #0E7C86, Salem amber #E08A1E + burgundy scarf,
+  Layan coral #FF6B4A (CAST_AND_PLACES.md).
+- `flat_pastel`: what-if lane only (lavender #B8A7D7 / navy #353556).
+Per-scene CIELAB day/night check at QC; grade contrast+sat×1.3+warmth,
+no ACES on painted colour (ricksclips-color-and-light).
 
-## Rig architecture (templates/rig-template.html is the working starter)
-1. **Skeleton**: nested groups, one per bone, pivot at the joint:
-   hip → torso → neck → head; shoulder → elbow → wrist → hand(+prop slot);
-   hip → knee → ankle → shoe. GSAP transformOrigin as fill-box % at the
-   joint (e.g. arm '50% 0%', head '50% 92%', torso-at-hip '50% 56%').
-   ⚠️ transformOrigin px in SVG = bbox-relative, NOT joint coords — the
-   #1 rig bug (detached limbs/gaps). Verify on a pose sheet before render.
-2. **IK/FK**: FK keyframing default (presenter gestures); two-bone IK
-   (law-of-cosines solve for shoulder/elbow or hip/knee) when a hand/foot
-   must hit a target (place receipt, step plant). Declare per action.
-3. **Skin + deformation**: vector shapes per bone; squash-stretch on torso
-   scaleY around hip pivot; cloth = separate paths (blazer panels, lapels,
-   hem) with lagged rotation = secondary motion; hair cluster bounce;
-   shirt cuff + watch ride the wrist bone. Mesh-weight idea simplified:
-   overlapping tapered limb shapes hide joint seams at all angles.
-4. **Facial rig (Live2D-style parameters)**: blink (eye scaleY), brow
-   raise/angle, mouth shapes (worry/smile/open — opacity swap), pupil
-   look-at, head tilt/turn. Expression change is mandatory in proof strip.
-5. **Wardrobe lock (Kafka presenter, all scenes)**: tailored deep-teal
-   blazer open, clean lapels, cream shirt, no tie, tailored trousers with
-   crease, brown shoes, wristwatch, gold buttons accent. Fabric shading,
-   seams, collar — professional read at 168px. Identity unchanged:
-   short curly hair, trimmed beard, same face.
-6. **Cycles**: walk = thigh/shin swing ±30°/38° sine, arm counter-swing,
-   body bob, weight shift; action = anticipation (crouch/wind-up) →
-   action (back.out overshoot) → follow-through/settle. Breathing idle:
-   torso scale ±0.8% sine. No still >3s; reset ~2s; beat-sync to words.
-7. **Elements animate internally**: rollers rotate, receipts flow, stamp
-   squash-down, phone buzz, alarm rotate, bookmark slide. Camera
-   (push/pan/parallax) is seasoning, never the motion itself.
-8. **Deterministic render**: paused GSAP timeline + window.seek(t);
-   continuous systems (rollers, flow, breathing, secondary) computed from
-   t inside seek() so any frame is reproducible. Headless Chromium
-   (playwright-core) screenshots → FFmpeg H.264/AAC. Arabic RTL: svg
-   dir=ltr, text direction:rtl, text-anchor:start = right edge.
+## Mid-form tier (Gemini P0)
+90s–4min films: rehook every 15–22s (colour/word/event channels,
+full-cartoon-film-rehook-system), mean shot 3.0–4.5s, camera block per
+shot (hollywood-camera-movement), visual state change inside the shot
+every ~2–3s (fog drift, lantern sway, expression, step lighting) — a
+living shot is never a held plate. Shorts tier keeps 7–10s rehooks.
 
-## QC gates (all must pass; evidence saved with package)
-- [ ] Rig diagram frame: skeleton/joints visible under skin, labelled
-- [ ] Pose sheet ≥5 poses + frame strip ≥12 frames proving articulation
-      + expression change (not just translation)
-- [ ] Motion QA: mean frame change measured, zero still steps
-- [ ] No banned motion (plates/Ken Burns/crossfade/parallax-only/cutout)
-- [ ] Wardrobe follows joints (sleeves/hem/watch), 168px + grayscale read
-- [ ] Owner MOTION approval on 8–12s proof clip before full-scene render
+## Safe zone (unified)
+Vertical 720×1280 (scale ×1.5 for 1080×1920): text/captions x 80–640,
+captions end ≤ y1240/1280-scaled equivalent (≤97% height minus platform
+UI band 15% for Shorts), faces/hands/props clear of bottom-third +
+right rail, Frame-0 hook text 0–4 words, zero title duplication.
+Arabic shaping words-only, glyph-check PASS before render (anti-tofu).
 
-## Proven use
-Kafka explainer v3 proof (2026-12-19): ~/workspace/your_files/kafka-explainer-v3/
-proof-motion/ — 11s clip, rig diagram, pose sheet, frame strip; rig source
-work2/rig.html (GSAP timeline + seek render). Owner chose illustration
-direction C + full animation + professional wardrobe; motion approval gate
-before the 14-scene render.
+## The rig (engine contract)
+Parts, each a separate painted shape on an explicit joint pivot:
+head, neck trapezoid, torso garment (coat/jacket/dress panels), upper
+arm (sleeve), forearm, hand (palm+4 fingers+thumb ON the forearm axis),
+thigh, shin, shoe, hair mass (style per character), beard, scarf/backpack
+(secondary lag), eyes (white/iris/pupil/catchlight + EYELID blink),
+brows, nose, cheeks, mouth viseme. Draw order: back arm → back leg →
+backpack → front leg → torso → neck/scarf → head/face/hair → front arm →
+hand → prop. Back limbs darker (depth), warm rim light on light side,
+violet-indigo shadow side, contact shadow under feet.
 
-## ANATOMY / RIG INVARIANTS — HARD GATES (owner rejection 2026-12-19)
-Golden negative example: Kafka proof v1 — owner: «راسه بتنفصل، وضع جسمه مش
-مظبوط، رجليه مش مظبوطة، الرسمة كلها مش مظبوطة خالص». Motion approved,
-drawing vetoed. Maker had predicted pass → predicted-vs-owner ledger entry:
-anatomy axes are MEASURED, never vibe-scored. Full defect list:
-kafka-explainer-v3/proof-motion-v2/FAILURE_LEDGER.md. These invariants are
-vetoes; a clip violating any one is not shown to the owner.
+Pose dict (degrees; limbs from straight down, + = forward; torso/head
+from straight up): `torso_lean, head_tilt, head_turn(-1..1), shoulder_f,
+elbow_f, shoulder_b, elbow_b, hip_f, knee_f, hip_b, knee_b, root_drop,
+squash`. FK keyframing default; `two_bone_ik(root,target,l1,l2)` when a
+hand/foot must hit a world target (plant foot, grip prop, step stone).
+Interpolate poses with `interpolate_pose` (eased, never branch-switch).
 
-### Attachment integrity (gap = 0px, every frame)
-- Head-neck: neck is a TRAPEZOID (wide at shoulders, narrower at jaw),
-  drawn UNDER head and OVER torso; shirt collar + blazer lapels overlap
-  the neck base; beard/jaw overlaps neck top. Head pivot sits INSIDE the
-  neck mass (atlanto-occipital point, ~jaw level), never at chin edge.
-  Measured check: sample the neck column in rendered frames — skin/collar
-  pixels continuous from jaw to shoulder line, gap 0px at all head angles.
-- Every joint gets a CAP: shoulder ball (sleeve), elbow/knee overlap
-  discs, hip covered by trouser seat/pelvis piece, wrist cuff+watch.
-  Limb shapes are tapered capsules centred on the bone line, extended
-  ≥40% of limb width past each joint so rotation can never open a notch.
-- Pivots are EXPLICIT joint coordinates (nested group translate to joint,
-  children drawn relative, rotate about origin). GSAP bbox-% transformOrigin
-  is BANNED for character bones (bbox includes children → wrong pivot =
-  detached limbs, the v1 root cause). svgOrigin with measured joint coords
-  or analytic seek() kinematics only.
+Cycles & gestures (presets in engine, all with anticipation/settle and
+micro-motion so no frame is dead):
+- `walk_phase`: hip swing ±25°, knee flex on swing, arm counter-swing,
+  double bob; stance foot planted, ground scroll tied to stride phase.
+- Gestures: `idle` (breathing ±0.6% torso), `talk` (hand beats on words),
+  `point`, `hold_lantern` (sway + real light), `hold_map`,
+  `hold_compass`, `hold_boat`, `hold_plank`, `step` (foot raised to
+  stone, balance arms), `kneel`, `build` (kneel + hammer cycle),
+  `think`, `wave`, `celebrate`.
+- Face: `blink_amount(t)` eyelid blink 150ms every ~3s (+double blink),
+  gaze saccade before head turn, expressions neutral/happy/worried/wow/
+  sad/determined (brows+mouth corners+eye aperture move together).
+- Mouth visemes `closed/small/open/wide/round`; Arabic phoneme map
+  `VISEMES_AR` (بم=closed, فتث=small, اأعه=open, ي=wide, وو=round) —
+  drive from real voice timing when the track exists, `talk_viseme(t)`
+  is rehearsal only. Verse/recitation: mouth stills, no lip-sync theatre.
 
-### Proportion chart (declare before drawing; measure on pose sheet)
-- Hero presenter: 6 head-units total. Landmarks: chin→shoulder 0.35H,
-  shoulder width ≈1.15 head-widths, elbow at waist, wrist at hip,
-  fingertips mid-thigh, pelvis at 3.1H from crown, knee at 4.55H,
-  ankle 5.85H. Neck width ≈0.45 head-width. Hands ≈0.75 face height,
-  with palm + 4 fingers + thumb (fist-circle hands banned).
-- Silhouette check at 168px + grayscale: head/neck/shoulder mass reads
-  as ONE connected shape; legs separate with negative space between.
+## Part-asset rules (beauty bar, never lowered)
+Painted, vivid, identity-locked: same silhouette/hair/costume/prop every
+shot (cast lock word-for-word). Gradients/shading/rim light on every
+part; flat single-colour limbs = kindergarten = banned as final art.
+Character sheet scored avg ≥8, no axis <7 (fine-arts-character-drawing)
+before full render; owner start-frame approval before generation/render.
+Engine characters are the directing/proof rig; if a film's beauty gate
+demands generated/painted part assets, the SAME skeleton/pose/gesture
+contract drives those parts — rig first, skin second, never plates.
 
-### Posture + legs (foot planting is physics, not swing decoration)
-- Spine curve + pelvis tilt declared per pose; centre of mass over the
-  support foot (drop a plumb line in QC frame); crouch = hip hinge +
-  knee bend, never whole-torso scaleY.
-- Walk = foot TARGETS planted in world space + two-bone IK: stance foot
-  locked (slide ≤2px/frame measured), heel-strike → flat → toe-off roll,
-  swing foot arcs with knee flexion, knee angle limits 0–120°, no
-  hyperextension, thighs offset ±hip-width (never one centre column,
-  never crossing through each other).
-- Shoes stay flat in stance; ankle joint visible between shin and shoe.
+## Anatomy invariants (hard gates, from 2026-12-19 rejections)
+- Attachment gap = 0px every frame: neck trapezoid under head over torso,
+  collar/scarf overlaps neck base, joint caps + tapered capsules extended
+  past joints, pivots are explicit joint coordinates (bbox-% origins banned).
+- Proportions declared + measured on pose sheet (±5%): hero ≈5.7 head
+  units in engine cast, child bigger head; elbow at waist, wrist at hip.
+- Square-knee/elbow banned: round-cap tapered limbs, silhouette rounded
+  through the bend; zoom crops of knee/elbow/hands in proof package.
+- Broken-hand banned: hand on forearm axis, wrist deviation ≤±25° unless
+  acting beat declares more, grip fingers curl over prop edge.
+- Foot planting is physics: stance slide ≤2px/frame, heel→flat→toe roll,
+  knee 0–120°, no hyperextension, centre of mass over support foot.
+- Eyes are organs: gaze targets, saccade 80–140ms before head turn,
+  eyelid blink (whole-eye scaleY banned), brow/mouth with emotion arc.
+- Motion: anticipation → action → follow-through, nothing linear, joint
+  travel <8% body height/frame, still ≤3s, reset ~2s, beat-sync to words.
 
-### Eye system — mandatory (owner: «حركة العين كمان وهي بترمش»)
-Eyes are animated organs, not painted dots:
-- Gaze: pupils + iris move to look-targets (receipt → lanes → camera);
-  saccade (80–120ms) BEFORE head turn; head follows gaze, not vice versa.
-- Blink: EYELIDS (upper lid path descends, lash line), 120–180ms total,
-  every 2–4s, double-blink on emotion beat, blink on head-turn settle.
-  Whole-eye scaleY squash is banned (reads as eye shrinking, v1 defect).
-- Brows + mouth transition with emotion arc; eye white, iris, pupil,
-  catchlight all present at proof resolution.
+## Scenes (painted, parallax FG/MG/BG)
+`draw_scene(name,w,h,t,camera_x)`: fog_path, workshop, lighthouse_dock,
+dawn_summit, village_lane, sea. Layers travel 0.25/0.55/1.0; fog/light/
+water drift with t; camera moves are seasoning (hollywood blocks), never
+the motion itself. One idea per place, colour script per CAST_AND_PLACES.
 
-### Automated QC before owner view (evidence in package)
-- [ ] Head-neck gap = 0px sampled across ≥14 strip frames
-- [ ] Foot-slide ≤2px/frame during stance; plumb-line posture frame
-- [ ] Proportion landmarks measured vs chart (±5%)
-- [ ] Frame strip ≥14 frames INSPECTED by maker, defects named honestly
-- [ ] Eye proof: gaze targets + ≥2 blinks visible in strip/clip
-- [ ] Old-vs-new side-by-side when redoing a rejected proof
+## API (film renderer import)
+```python
+from rig_engine import draw_scene, draw_character, blink_amount, talk_viseme
+frame = draw_scene("fog_path", 720, 1280, t=2.0, camera_x=40)
+joints = draw_character(frame, "youssef", x=360, ground_y=1080, height=620,
+                        gesture="point", walk_phase=t*5.2, t=t,
+                        blink=blink_amount(t), mouth=talk_viseme(t),
+                        expression="worried")   # flip=, pose=, prop=, gaze=
+```
 
-## Faces cross-reference (2026-12-19 owner critique)
-Kafka proof rejected: head detached, posture/legs/drawing wrong, no eye
-movement/blinking. Binding fix lives in skills/faces-expressions/SKILL.md:
-neck overlap + collar covers joint (zero gap every frame, QC neck crops at
-extreme poses), pupil saccade 80-140ms before head turn, blink 120-180ms
-every ~2-4s. Rig QC must include the gaze/blink test clip; a rig that
-cannot pass it does not render.
+## QC gates (evidence in package, all must pass)
+- [ ] Rig proof clip 12–15s: each character walks, talks (mouth moves),
+      gestures (point/hold/step/kneel/build), blinks — contact sheet ≥12
+- [ ] Pose sheet ≥5 poses/character + knee/elbow/hand zoom crops
+- [ ] Head-neck gap 0px sampled ≥14 frames; foot slide ≤2px/frame
+- [ ] Motion measured: mean frame change >0 every 0.5s, no still >3s
+- [ ] 168px + grayscale silhouette read; palette preset measured
+- [ ] Register gate: plan = script = voice; garbled Arabic = veto
+- [ ] Owner start-frame + motion approval before full render
 
-## Square-knee + broken-hand fix (owner rejection 2026-12-19 20:31)
-Owner on proof v2 screenshot: «ليه ركبه عاملة مربع كده وليه ايده مكسورة كده».
-Golden negatives — these constructions are BANNED:
-- **Square knee/elbow:** limb drawn as straight quad/polygon capsule.
-  Polygon corners protrude past the joint circle when bent and read as a
-  square joint. LAW: limbs are tapered shapes with true semicircular arc
-  caps (arc outline, correct sweep) or round-cap strokes; silhouette must
-  stay continuous and rounded through the bend at every angle; add a soft
-  trouser/sleeve crease across the inside of knee/elbow. QC: zoom crops
-  of knee + elbow at max bend in every proof package — any corner/square
-  silhouette = fail, no owner view.
-- **Broken hand:** hand rotated independently of the forearm (fixed pose
-  angle) so wrist bends unnaturally and fingers point against the arm.
-  LAW: hand is built ON the forearm axis (local +x = wrist→fingertips,
-  angle derived from elbow→wrist direction every frame); wrist deviation
-  only within natural limits (±25° unless acting beat declares more);
-  palm elongated along axis, 4 fingers continue axis with spread/curl,
-  thumb on inner side, grip fingers curl over prop edge; hand ≈0.75 face
-  height. QC: zoom crops of both hands (open + grip) in proof package.
-- **Prop/head/title collision:** background props (wall clock) must keep
-  safe separation from hero head path and title block in ALL frames
-  (scene-composition cross-ref); check strip frames, not one still.
-- **Voice+SFX together:** narration and element/transition/ambience layers
-  are mixed TOGETHER, ducked — never cancel the speaker to show SFX or
-  vice versa (owner: «فين صوت الشخص اللي بيتكلم مع الاصوات التانية ليه
-  بتلغي واحد»). Egyptian-dialect voice gate still applies to the speaker.
+## Viral-repo advisor critique (adopted / rejected)
+Adopted: packaging-before-render + Frame0=thumbnail unity, declared hook
++ payoff contract, visual reset inside shot ~2–3s, retention-by-action
+(boat-building B-story), diegetic progress (lit steps, not counters),
+clean caption safe-zone/anti-tofu, virality BEFORE/AFTER report-only.
+Rejected: score/keyword gates blocking owner-ordered films, music beds
+(owner law: none unless ordered), golden-announcer template over
+dialogue cast, incomplete-list table inside a dialogue film, progress
+counters/points, Beast-pop captions over verse, borrowed publish times.
+Full table: tawakkul-step-film/VIRAL_ADVISOR_CRITIQUE.md.
 
-<!-- hook-taxonomy-mandatory:v1 -->
-## Hooks Mandatory (owner order 2026-12-20)
-Every video/output here MUST pass the hook gate
-(`skills/hook-taxonomy-mandatory/SKILL.md`, 36 hook types:
-anticipation, fake-out, danger, curiosity gap, incomplete list,
-process-first, before/after, impossible number, villain, confession,
-wrong-answer, countdown, comparison, shock, question, pattern
-interrupt, audio/text hooks, and more). No script/render without
-declared hook: types, source scene, Frame 0, 0-4 word text, first
-line, first sound, open question, stakes, partial/full payoff times.
-STORY LAW: open at the MOST EXCITING scene (cold open / in medias
-res), withhold its outcome, then rewind/continue and return to that
-scene for payoff; never setup/greeting/logo/title/definition first.
-Muted 2s: topic+stakes+question. Hill-climb 5-8 hook TYPES -> beam 3
--> blind pairwise; partial payoff ~25%, re-hook 40-60%, full payoff +
-callback. Adaptation here: most-exciting-scene cold open for stories; anticipation/fake-out/danger where they fit; wisdom/verdict as payoff. Truth/Arabic veto;
-measure VVSA/stayed + APV/completion, predicted vs realised logged.
-Evidence: Sam Foundation reel anticipation/fake-out/danger (creator
-claim, lead-magnet engagement, not proof); no hook guarantees virality.
+## Wiring BY DEFAULT
+PIPELINE: lane router + rig proof stage before render. GATES: rig.*
+rules (below). AGENTS/README/INDEX: this skill named in cartoon system.
+Gate rules: `rig.engine_required`, `rig.proof_clip_required`,
+`rig.max_still_s=3`, `rig.head_neck_gap_px=0`, `rig.foot_slide_px=2`,
+`rig.register_gate`, `rig.palette_preset_required`,
+`rig.safe_zone_unified`, `rig.midform_rehook_s=[15,22]`.
+After skills/ change: build_rules.py + build_manifest.py + build_index.py
++ stats_guard.py before push (repo AGENTS.md §5).

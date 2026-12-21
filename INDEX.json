@@ -2097,15 +2097,15 @@
    "status": "mandatory",
    "file": "skills/character-rigging/SKILL.md",
    "en": {
-    "what": "Comprehensive 2D character rigging (2026-12-19): stickman skeleton + character skin + professional wardrobe layers, synthesised from Rive/DragonBones/Spine/Lottie/GSAP/Live2D/Synfig/OpenToonz mechanics; GSAP+SVG deterministic runtime; FULL ANIMATION only — pose plates/moving stills/Ken Burns banned; rig diagram + pose sheet + motion proof clip gates.",
-    "inputs": "character identity reference, wardrobe lock, action list",
-    "outputs": "rigged character, rig diagram, pose sheet, proof clip, gated render",
-    "when": "any recurring character must act, before render",
-    "not": "bare stick figures or static cutouts"
+    "what": "Character rigging v2 (owner rejection 2026-12-21): cutout-puppet rig + runnable PIL/numpy engine scripts/rig_engine.py (joint pivots, walk/gesture/Arabic viseme/blink/expression, props on hand bone, painted FG/MG/BG); lane router, egyptian_cairo register gate, palette presets, mid-form rehook tier, unified safe zone; FULL ANIMATION only, rig proof clip before render.",
+    "inputs": "cast locks, pose/gesture/viseme declarations, lane/register/palette declarations",
+    "outputs": "rigged frames, rig proof clip + pose sheet, gated render",
+    "when": "any acting character (default), before render",
+    "not": "pose plates/moving stills/Ken Burns (banned as primary motion)"
    },
    "ar": {
-    "what": "ريج شخصيات شامل (2026-12-19): هيكل استيك مان + جلد الشخصية + طبقات تلبيس احترافي، متجمع من أفضل ميكانيكا Rive/DragonBones/Spine/Lottie/GSAP/Live2D/Synfig/OpenToonz؛ أنيميشن كامل فقط — الصور المتحركة ممنوعة؛ بوابات مخطط الريغ وورقة الأوضاع وكليب إثبات الحركة.",
-    "when": "أي شخصية متكررة لازم تمثّل، قبل الرندر"
+    "what": "ريج شخصيات v2 (رفض المالك 2026-12-21): ريج دمية مفصلية + محرك PIL شغال scripts/rig_engine.py (مفاصل، مشي/إيماءات/فيزيم عربي/رمش/تعابير، بروب على عظمة الإيد، سينات مرسومة FG/MG/BG)؛ موجّه لينات، بوابة لهجة مصرية قاهرية، بريسيت ألوان، ري-هوك للميد-فورم، سيف زون موحدة؛ أنيميشن كامل فقط وكليب إثبات ريج قبل الرندر.",
+    "when": "أي شخصية بتمثّل (افتراضي)، قبل الرندر"
    },
    "overlaps": []
   },
