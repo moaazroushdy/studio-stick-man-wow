@@ -435,3 +435,7 @@ stranger's question, Vonnegut line not flat.
 candidates, no inversion tried, non-diverse beam, no pairwise log,
 undeclared timeline, any hard veto unaddressed — no script/render spend
 until fixed or owner override logged with reason.
+
+## Rig/camera/drawing gate (owner v3 rejection 2026-12-21)
+**Measures:** H landmarks ±5%; palm thumb-side table; neck/hand/knee/foot gap=0px crops; stance slide <=2px/frame; contact shadow present; shot-size distribution (wide>=25%, medium>=35%, MCU<=25%, close<=15%, tight streak<=2); beauty proof avg>=8/no axis<7/anatomy+palm>=8.
+**Refusal:** any veto in `skills/professional-rig-anatomy/`, distribution fail in `skills/camera-framing-distribution/`, or proof fail in `skills/drawing-beauty-proof-gate/` — numbers/crops recorded, no owner view of a vetoed proof.

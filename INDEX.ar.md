@@ -23,7 +23,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | ١. الفكرة والنص | 18 |
 | ٢. الشكل | 21 |
 | ٣. الحركة | 6 |
-| ٤. البناء | 22 |
+| ٤. البناء | 25 |
 | ٥. المونتاج والصوت | 9 |
 | ٦. الحكم | 16 |
 | ٧. بعد الفيلم | 7 |
@@ -130,6 +130,9 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | [`skills/3d-to-ai-pipeline/SKILL.md`](skills/3d-to-ai-pipeline/SKILL.md) | تثبيت الشخصية والوضعية والكاميرا في 3D قبل التوليد بالذكاء الاصطناعي. |  | في كل لقطة قبل التوليد | اختياري |
 | [`skills/explainer-motion-graphics/SKILL.md`](skills/explainer-motion-graphics/SKILL.md) | أدابتر الشرح والموشن جرافكس (2026-12-19): بايبلاين storytelling-explainer + لغة الموشن الرقمية مدموجين في wow — بوابة Stage 0 للشرح، بوابة اعتماد صورة البداية، طبقات L0-L4، كاميرا 2.5D، صوت ذهبي، ودفتر أصوات عناصر متعدد الطبقات. إلزامي لأي فيلم شرح 16:9. |  | أي فيلم شرح، قبل السكربت والرندر | **إلزامي** |
 | [`skills/character-rigging/SKILL.md`](skills/character-rigging/SKILL.md) | ريج شخصيات v2 (رفض المالك 2026-12-21): ريج دمية مفصلية + محرك PIL شغال scripts/rig_engine.py (مفاصل، مشي/إيماءات/فيزيم عربي/رمش/تعابير، بروب على عظمة الإيد، سينات مرسومة FG/MG/BG)؛ موجّه لينات، بوابة لهجة مصرية قاهرية، بريسيت ألوان، ري-هوك للميد-فورم، سيف زون موحدة؛ أنيميشن كامل فقط وكليب إثبات ريج قبل الرندر. |  | أي شخصية بتمثّل (افتراضي)، قبل الرندر | **إلزامي** |
+| [`skills/professional-rig-anatomy/SKILL.md`](skills/professional-rig-anatomy/SKILL.md) | Professional rig anatomy (owner v3 rejection 2026-12-21): declared H proportions, true joint pivots, palm/thumb orientation veto, feet grounding/contact shadow, gap=0px, Disney-12 measurable natural movement. |  | any character film, before render | **إلزامي** |
+| [`skills/camera-framing-distribution/SKILL.md`](skills/camera-framing-distribution/SKILL.md) | Camera framing distribution gate (2026-12-21): wide/full >=25% runtime, medium >=35%, MCU <=25%, close <=15%, tight streak <=2, eye-line y640, hook y300-420, captions y990-1240. |  | shot list + final cut | **إلزامي** |
+| [`skills/drawing-beauty-proof-gate/SKILL.md`](skills/drawing-beauty-proof-gate/SKILL.md) | Drawing beauty proof gate (2026-12-21): lineup/turnaround/hand/pose/expression/start-frame proof, avg>=8/no axis<7, anatomy+palm>=8, owner start-frame approval. |  | before generation/render spend | **إلزامي** |
 
 ## ٥. المونتاج والصوت
 

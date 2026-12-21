@@ -23,7 +23,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | 1. The idea and the script | 18 |
 | 2. The look | 21 |
 | 3. The motion | 6 |
-| 4. The build | 22 |
+| 4. The build | 25 |
 | 5. The cut and the sound | 9 |
 | 6. The verdict | 16 |
 | 7. After the film | 7 |
@@ -130,6 +130,9 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | [`skills/3d-to-ai-pipeline/SKILL.md`](skills/3d-to-ai-pipeline/SKILL.md) | 3D-to-AI block-out: lock character, pose, camera and light in 3D first, then generate guided by the block-out, with an honest list of what runs here today. Imported from animation-studio. | the film brief and beat sheet → named checks and fixes for this lane | on every shot before generation. **Not** for: as a measured threshold: adapt to the studio gate first | optional |
 | [`skills/explainer-motion-graphics/SKILL.md`](skills/explainer-motion-graphics/SKILL.md) | Explainer + motion-graphics adapter (2026-12-19): storytelling-explainer pipeline + motion-graphics numeric language merged into wow — Stage 0 explainer rubric, start-frame proof gate, L0-L4 layers, 2.5D camera, golden voice, multi-layer element SFX ledger. Mandatory for any 16:9 explainer/teaching film in this repo. | topic, recurring character identity reference, baseline film → V0 + climb contract, script, storyboard, SFX ledger, proof frames, gated render | any explainer film, before script/render. **Not** for: vertical stickman shorts (story-and-hook lane) | **mandatory** |
 | [`skills/character-rigging/SKILL.md`](skills/character-rigging/SKILL.md) | Character rigging v2 (owner rejection 2026-12-21): cutout-puppet rig + runnable PIL/numpy engine scripts/rig_engine.py (joint pivots, walk/gesture/Arabic viseme/blink/expression, props on hand bone, painted FG/MG/BG); lane router, egyptian_cairo register gate, palette presets, mid-form rehook tier, unified safe zone; FULL ANIMATION only, rig proof clip before render. | cast locks, pose/gesture/viseme declarations, lane/register/palette declarations → rigged frames, rig proof clip + pose sheet, gated render | any acting character (default), before render. **Not** for: pose plates/moving stills/Ken Burns (banned as primary motion) | **mandatory** |
+| [`skills/professional-rig-anatomy/SKILL.md`](skills/professional-rig-anatomy/SKILL.md) | Professional rig anatomy (owner v3 rejection 2026-12-21): declared H proportions, true joint pivots, palm/thumb orientation veto, feet grounding/contact shadow, gap=0px, Disney-12 measurable natural movement. | cast sheet, action list → measured proof package, gated motion | any character film, before render. **Not** for: static/stick-only lanes | **mandatory** |
+| [`skills/camera-framing-distribution/SKILL.md`](skills/camera-framing-distribution/SKILL.md) | Camera framing distribution gate (2026-12-21): wide/full >=25% runtime, medium >=35%, MCU <=25%, close <=15%, tight streak <=2, eye-line y640, hook y300-420, captions y990-1240. | shot list with sizes/durations → distribution audit table | shot list + final cut. **Not** for: declared talking-head exception only | **mandatory** |
+| [`skills/drawing-beauty-proof-gate/SKILL.md`](skills/drawing-beauty-proof-gate/SKILL.md) | Drawing beauty proof gate (2026-12-21): lineup/turnaround/hand/pose/expression/start-frame proof, avg>=8/no axis<7, anatomy+palm>=8, owner start-frame approval. | character lock, style bible → scored proof package | before generation/render spend. **Not** for: no characters in film | **mandatory** |
 
 ## 5. The cut and the sound
 

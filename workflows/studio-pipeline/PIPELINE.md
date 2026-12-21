@@ -333,3 +333,10 @@ mystery-reveal; Vonnegut shape diagnostic), Frame-0 image and the
 stranger's question. No declared winner = no script/render spend (logged
 owner override only). Feeds story-excitement audit + declared hook;
 rejected candidates banked with method numbers and reasons.
+
+## Professional rig/camera/drawing gates (owner v3 rejection 2026-12-21)
+Movement wrong + camera always tight = golden negative. Mandatory by default:
+- `skills/professional-rig-anatomy/` — declared H proportions, true pivots, palm/thumb orientation veto, feet grounding/contact shadow, gap=0px, Disney-12 measurable motion (plan S4/S6, QC S8).
+- `skills/camera-framing-distribution/` — wide/full >=25% runtime, medium >=35%, MCU <=25%, CU/ECU <=15%, no >2 tight streak, establishing per location, eye-line y640 close, hook pill y300-420, captions y990-1240 (shot list S4, final audit S9/S12).
+- `skills/drawing-beauty-proof-gate/` — lineup/turnaround/hand/pose/expression/start-frame proof, avg>=8/no axis<7, anatomy+palm >=8, owner start-frame approval before render (S4.5).
+No render spend before proof + distribution table pass; final cut re-audited.

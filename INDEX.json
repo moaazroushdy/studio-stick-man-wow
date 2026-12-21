@@ -2954,6 +2954,63 @@
     "when": "كل مرحلة على الخط، ومرة على الفيلم كله"
    },
    "overlaps": []
+  },
+  {
+   "id": "professional-rig-anatomy",
+   "stage": "build",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/professional-rig-anatomy/SKILL.md",
+   "en": {
+    "what": "Professional rig anatomy (owner v3 rejection 2026-12-21): declared H proportions, true joint pivots, palm/thumb orientation veto, feet grounding/contact shadow, gap=0px, Disney-12 measurable natural movement.",
+    "inputs": "cast sheet, action list",
+    "outputs": "measured proof package, gated motion",
+    "when": "any character film, before render",
+    "not": "static/stick-only lanes"
+   },
+   "ar": {
+    "what": "Professional rig anatomy (owner v3 rejection 2026-12-21): declared H proportions, true joint pivots, palm/thumb orientation veto, feet grounding/contact shadow, gap=0px, Disney-12 measurable natural movement.",
+    "when": "any character film, before render"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "camera-framing-distribution",
+   "stage": "build",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/camera-framing-distribution/SKILL.md",
+   "en": {
+    "what": "Camera framing distribution gate (2026-12-21): wide/full >=25% runtime, medium >=35%, MCU <=25%, close <=15%, tight streak <=2, eye-line y640, hook y300-420, captions y990-1240.",
+    "inputs": "shot list with sizes/durations",
+    "outputs": "distribution audit table",
+    "when": "shot list + final cut",
+    "not": "declared talking-head exception only"
+   },
+   "ar": {
+    "what": "Camera framing distribution gate (2026-12-21): wide/full >=25% runtime, medium >=35%, MCU <=25%, close <=15%, tight streak <=2, eye-line y640, hook y300-420, captions y990-1240.",
+    "when": "shot list + final cut"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "drawing-beauty-proof-gate",
+   "stage": "build",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/drawing-beauty-proof-gate/SKILL.md",
+   "en": {
+    "what": "Drawing beauty proof gate (2026-12-21): lineup/turnaround/hand/pose/expression/start-frame proof, avg>=8/no axis<7, anatomy+palm>=8, owner start-frame approval.",
+    "inputs": "character lock, style bible",
+    "outputs": "scored proof package",
+    "when": "before generation/render spend",
+    "not": "no characters in film"
+   },
+   "ar": {
+    "what": "Drawing beauty proof gate (2026-12-21): lineup/turnaround/hand/pose/expression/start-frame proof, avg>=8/no axis<7, anatomy+palm>=8, owner start-frame approval.",
+    "when": "before generation/render spend"
+   },
+   "overlaps": []
   }
  ],
  "gaps": [
