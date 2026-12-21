@@ -1,0 +1,221 @@
+{
+ "stage": "idea",
+ "brief": "build/hills/road-film/brief.json",
+ "brief_sha256": "548fdb7b0972e5d2a42c0562968604854065499fa112ebf6dab96a25d0b73ae6",
+ "rubric_file": "skills/bounded-hill-climbing/rubrics/idea.json",
+ "rubric_sha256": "eef63d43ece4053612ad4b79d77dae25ffb72a53a1a936e0a9ec3aaf8c3421fb",
+ "frozen_at": "2026-12-19T17:45:16+02:00",
+ "supersedes": [],
+ "rubric": {
+  "stage": "idea",
+  "version": "1.0.0",
+  "objective": "the strongest film idea for the brief: one idea a stranger can repeat, visible in frame 0, paid off at the end",
+  "note": "Hard checks are his own gates, reused rather than restated: G1's four details, the 0-4 words of G-OPEN-3, the 15-60 s band of gate.length_s, the silent rule, and cited ids that resolve to a skill. A candidate that fails one is ineligible, not merely low-scoring.",
+  "checks": [
+   {
+    "id": "idea.brief_match",
+    "type": "brief_match",
+    "spec": {},
+    "why": "a candidate scored against another film's brief is not a candidate"
+   },
+   {
+    "id": "idea.message",
+    "type": "nonempty",
+    "spec": {
+     "path": "message"
+    },
+    "why": "the film states its lesson in one sentence, or it has no lesson"
+   },
+   {
+    "id": "idea.repeat_back",
+    "type": "word_max",
+    "spec": {
+     "path": "repeat_back",
+     "max": 8
+    },
+    "why": "one idea a stranger can repeat in a few words"
+   },
+   {
+    "id": "idea.hook_frame0",
+    "type": "nonempty",
+    "spec": {
+     "path": "hook.frame0"
+    },
+    "why": "the first frame is a composed image, written before the script"
+   },
+   {
+    "id": "idea.hook_type",
+    "type": "enum",
+    "spec": {
+     "path": "hook.type",
+     "allowed": [
+      "3AM Incident",
+      "Impossible Number",
+      "Villain",
+      "Wrong-Answer Question",
+      "Before/After Contrast",
+      "Confession/Reversal",
+      "5-Second Moment",
+      "Process-First"
+     ]
+    },
+    "why": "presentation-opening-video: one named opener, chosen on purpose"
+   },
+   {
+    "id": "idea.onscreen_words",
+    "type": "count_max",
+    "spec": {
+     "path": "onscreen_words",
+     "max": 4
+    },
+    "why": "G-OPEN-3: 0-4 words on screen in frame 0"
+   },
+   {
+    "id": "idea.length_s",
+    "type": "range",
+    "spec": {
+     "path": "length_s",
+     "min": 15,
+     "max": 60
+    },
+    "why": "gate.length_s"
+   },
+   {
+    "id": "idea.cited_shape",
+    "type": "regex_all",
+    "spec": {
+     "path": "cited",
+     "pattern": "^[a-z0-9-]+/L\\d+$"
+    },
+    "why": "a rule id is skill/Lnn, so it can be looked up"
+   },
+   {
+    "id": "idea.cited_resolves",
+    "type": "resolves",
+    "spec": {
+     "path": "cited"
+    },
+    "why": "a cited rule that names no skill in the repo is a citation to nothing"
+   },
+   {
+    "id": "idea.details",
+    "type": "keys",
+    "spec": {
+     "path": "details",
+     "keys": [
+      "environmental_pressure",
+      "micro_action",
+      "motif",
+      "final_image"
+     ]
+    },
+    "why": "G1's details law: pressure, micro-action, motif, final image"
+   },
+   {
+    "id": "idea.payoff",
+    "type": "nonempty",
+    "spec": {
+     "path": "payoff"
+    },
+    "why": "G-OPEN-5: an open loop that is never paid off is a cheat"
+   },
+   {
+    "id": "idea.payoff_differs",
+    "type": "distinct",
+    "spec": {
+     "a": "payoff",
+     "b": "hook.frame0"
+    },
+    "why": "a payoff that repeats the hook answers nothing"
+   },
+   {
+    "id": "idea.numbers_sourced",
+    "type": "numbers_sourced",
+    "spec": {
+     "paths": [
+      "idea",
+      "hook.frame0",
+      "message",
+      "repeat_back",
+      "payoff"
+     ],
+     "sources_path": "numbers"
+    },
+    "why": "G-OPEN-6: a number on screen is sourced or it is not used"
+   },
+   {
+    "id": "idea.audio_silent",
+    "type": "enum",
+    "spec": {
+     "path": "audio",
+     "allowed": [
+      "silent"
+     ]
+    },
+    "why": "his rule for this lane: no voice, no song"
+   }
+  ],
+  "criteria": [
+   {
+    "id": "idea.curiosity_gap",
+    "weight": 20,
+    "question": "Is a question opened in the first frame whose answer is withheld?",
+    "anchors": {
+     "0": "the opening states a conclusion; nothing is withheld",
+     "1": "a question exists but the frame also hints the answer, or the question is generic",
+     "2": "the frame poses one concrete question and the film visibly withholds the answer"
+    }
+   },
+   {
+    "id": "idea.concreteness",
+    "weight": 20,
+    "question": "Is the idea one visible scene with a named object, not a theme?",
+    "anchors": {
+     "0": "abstractions only (discipline, growth, consistency)",
+     "1": "a scene is named but the object that carries the idea is vague",
+     "2": "one object and one action a viewer could draw in a single frame"
+    }
+   },
+   {
+    "id": "idea.stakes",
+    "weight": 15,
+    "question": "Are the stakes in the viewer's terms, not the creator's?",
+    "anchors": {
+     "0": "no consequence named",
+     "1": "consequence named but abstract or about the film",
+     "2": "a cost the viewer pays in time, money, standing or a missed chance"
+    }
+   },
+   {
+    "id": "idea.turn",
+    "weight": 15,
+    "question": "Does the idea contain an escalation or reversal that earns the message?",
+    "anchors": {
+     "0": "a flat sequence; the ending is the middle continued",
+     "1": "one change of state, but the message could be read from the middle alone",
+     "2": "a turn that makes the last beat mean the opposite of the first"
+    }
+   },
+   {
+    "id": "idea.callback",
+    "weight": 15,
+    "question": "Does the final image return to the opening composition with the answer in it?",
+    "anchors": {
+     "0": "the film ends somewhere else entirely",
+     "1": "a thematic echo only",
+     "2": "the same framing, and what changed inside it is the answer"
+    }
+   },
+   {
+    "id": "idea.ours",
+    "weight": 15,
+    "question": "Is what is ours specific enough that it is not a copy of the source?",
+    "anchors": {
+     "0": "empty, or the source structure restated as ours",
+     "1": "a general claim of difference",
+     "2": "the exact scene, object and ending that are ours, named"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "brief": "road-film-v1",
+ "origin": "original",
+ "idea": "A man walks the same road every day. The stone he steps around each morning is the same stone, still there the next day and bigger. One morning the stones are stacked into a wall that closes the road. He stops, turns, walks the road backwards to the first small stone, and picks it up.",
+ "message": "The thing you keep walking around is the thing that will stop you, and the same is true of people and of conversations you keep avoiding, so go back and deal with it before it closes the road.",
+ "repeat_back": "avoid problems and people and hard conversations, they all become walls eventually",
+ "hook": {
+  "frame0": "A wall built out of the stones he walked around, filling the frame; a small figure at its foot, and the only thing moving is his shadow.",
+  "type": "5-Second Moment"
+ },
+ "onscreen_words": 3,
+ "length_s": 40,
+ "audio": "silent",
+ "payoff": "He bends at the first stone, straightens, and we are on the opening composition again - same road, same framing - except the wall is gone and he walks toward the camera with the stone in his hand.",
+ "details": {
+  "environmental_pressure": "the road narrows a little each morning, and he is never late",
+  "micro_action": "he steps around the stone without breaking stride",
+  "motif": "the same stone, five sizes, same place on the same road",
+  "final_image": "the opening framing, wall gone, road clear, the stone in his hand, him walking toward the camera"
+ },
+ "what_is_ours": "our own road, our own wall, and the walk backwards is ours; the source supplies only the growing obstacle",
+ "cited": [
+  "story-and-hook/L28",
+  "presentation-opening-video/L1",
+  "attention-and-curiosity/L1",
+  "edit-and-rhythm/L16",
+  "viral-stickman-shorts/L1"
+ ],
+ "numbers": {}
+}

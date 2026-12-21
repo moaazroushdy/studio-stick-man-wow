@@ -1,0 +1,28 @@
+{
+ "scores": {
+  "idea.curiosity_gap": {
+   "score": 0,
+   "why": "the opening explains the situation before posing any question"
+  },
+  "idea.concreteness": {
+   "score": 2,
+   "why": "a road, a stone, a man: one visible scene"
+  },
+  "idea.stakes": {
+   "score": 1,
+   "why": "'in your way' is a consequence without a cost"
+  },
+  "idea.turn": {
+   "score": 1,
+   "why": "the ending is the sequence continued, not a reversal"
+  },
+  "idea.callback": {
+   "score": 0,
+   "why": "the film ends at the wall, not at the opening"
+  },
+  "idea.ours": {
+   "score": 1,
+   "why": "only the four-day count is ours"
+  }
+ }
+}

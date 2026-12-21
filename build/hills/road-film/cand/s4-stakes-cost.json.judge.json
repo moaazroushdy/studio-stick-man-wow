@@ -1,0 +1,28 @@
+{
+ "scores": {
+  "idea.curiosity_gap": {
+   "score": 2,
+   "why": "frame 0 poses 'what closed the road and can he get past it' and withholds the answer"
+  },
+  "idea.concreteness": {
+   "score": 2,
+   "why": "the wall is visibly the same stones he walked around, so one object carries the idea in a single frame"
+  },
+  "idea.stakes": {
+   "score": 2,
+   "why": "the cost is a job lost, paid in money and standing, not a habit described"
+  },
+  "idea.turn": {
+   "score": 2,
+   "why": "the walk backwards inverts the film: the last beat undoes the first"
+  },
+  "idea.callback": {
+   "score": 2,
+   "why": "the last frame is the first frame with the answer inside it: same framing, wall gone, stone in hand"
+  },
+  "idea.ours": {
+   "score": 2,
+   "why": "the walk back and the five-size stone in one fixed frame are ours, named exactly"
+  }
+ }
+}

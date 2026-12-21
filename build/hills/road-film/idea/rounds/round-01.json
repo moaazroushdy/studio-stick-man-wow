@@ -1,0 +1,323 @@
+{
+ "round": 1,
+ "at": "2026-12-19T17:45:16+02:00",
+ "rubric_sha256": "eef63d43ece4053612ad4b79d77dae25ffb72a53a1a936e0a9ec3aaf8c3421fb",
+ "results": [
+  {
+   "candidate": "c1-first-idea.json",
+   "eligible": true,
+   "total": 27.5,
+   "checks": [
+    {
+     "id": "idea.brief_match",
+     "ok": true,
+     "detail": "brief 'road-film-v1' == 'road-film-v1'"
+    },
+    {
+     "id": "idea.message",
+     "ok": true,
+     "detail": "message set"
+    },
+    {
+     "id": "idea.repeat_back",
+     "ok": true,
+     "detail": "repeat_back 6 words (max 8)"
+    },
+    {
+     "id": "idea.hook_frame0",
+     "ok": true,
+     "detail": "hook.frame0 set"
+    },
+    {
+     "id": "idea.hook_type",
+     "ok": true,
+     "detail": "hook.type '5-Second Moment' in allowed list"
+    },
+    {
+     "id": "idea.onscreen_words",
+     "ok": true,
+     "detail": "onscreen_words 3 (max 4)"
+    },
+    {
+     "id": "idea.length_s",
+     "ok": true,
+     "detail": "length_s 40.0 in [15, 60]"
+    },
+    {
+     "id": "idea.cited_shape",
+     "ok": true,
+     "detail": "cited 5 ids match"
+    },
+    {
+     "id": "idea.cited_resolves",
+     "ok": true,
+     "detail": "cited all 5 ids resolve to a skill"
+    },
+    {
+     "id": "idea.details",
+     "ok": true,
+     "detail": "details has 4 fields"
+    },
+    {
+     "id": "idea.payoff",
+     "ok": true,
+     "detail": "payoff set"
+    },
+    {
+     "id": "idea.payoff_differs",
+     "ok": true,
+     "detail": "payoff differs from hook.frame0"
+    },
+    {
+     "id": "idea.numbers_sourced",
+     "ok": true,
+     "detail": "no numbers in the text"
+    },
+    {
+     "id": "idea.audio_silent",
+     "ok": true,
+     "detail": "audio 'silent' in allowed list"
+    }
+   ],
+   "judge": {
+    "idea.curiosity_gap": {
+     "score": 0,
+     "why": "frame 0 states the goal and the film states its conclusion; nothing is withheld"
+    },
+    "idea.concreteness": {
+     "score": 2,
+     "why": "a mountain, a man, a fall: one drawable scene"
+    },
+    "idea.stakes": {
+     "score": 1,
+     "why": "'your dream' is a stake in the creator's language, not a cost the viewer pays"
+    },
+    "idea.turn": {
+     "score": 0,
+     "why": "the film is the same beat three times, louder"
+    },
+    "idea.callback": {
+     "score": 0,
+     "why": "it opens at the foot of the mountain and ends on the peak; nothing returns"
+    },
+    "idea.ours": {
+     "score": 0,
+     "why": "nothing here is ours: it is the stock motivation film"
+    }
+   },
+   "judge_error": null,
+   "max": 100
+  },
+  {
+   "candidate": "c2-four-days.json",
+   "eligible": true,
+   "total": 42.5,
+   "checks": [
+    {
+     "id": "idea.brief_match",
+     "ok": true,
+     "detail": "brief 'road-film-v1' == 'road-film-v1'"
+    },
+    {
+     "id": "idea.message",
+     "ok": true,
+     "detail": "message set"
+    },
+    {
+     "id": "idea.repeat_back",
+     "ok": true,
+     "detail": "repeat_back 5 words (max 8)"
+    },
+    {
+     "id": "idea.hook_frame0",
+     "ok": true,
+     "detail": "hook.frame0 set"
+    },
+    {
+     "id": "idea.hook_type",
+     "ok": true,
+     "detail": "hook.type '5-Second Moment' in allowed list"
+    },
+    {
+     "id": "idea.onscreen_words",
+     "ok": true,
+     "detail": "onscreen_words 3 (max 4)"
+    },
+    {
+     "id": "idea.length_s",
+     "ok": true,
+     "detail": "length_s 40.0 in [15, 60]"
+    },
+    {
+     "id": "idea.cited_shape",
+     "ok": true,
+     "detail": "cited 5 ids match"
+    },
+    {
+     "id": "idea.cited_resolves",
+     "ok": true,
+     "detail": "cited all 5 ids resolve to a skill"
+    },
+    {
+     "id": "idea.details",
+     "ok": true,
+     "detail": "details has 4 fields"
+    },
+    {
+     "id": "idea.payoff",
+     "ok": true,
+     "detail": "payoff set"
+    },
+    {
+     "id": "idea.payoff_differs",
+     "ok": true,
+     "detail": "payoff differs from hook.frame0"
+    },
+    {
+     "id": "idea.numbers_sourced",
+     "ok": true,
+     "detail": "no numbers in the text"
+    },
+    {
+     "id": "idea.audio_silent",
+     "ok": true,
+     "detail": "audio 'silent' in allowed list"
+    }
+   ],
+   "judge": {
+    "idea.curiosity_gap": {
+     "score": 0,
+     "why": "the opening explains the situation before posing any question"
+    },
+    "idea.concreteness": {
+     "score": 2,
+     "why": "a road, a stone, a man: one visible scene"
+    },
+    "idea.stakes": {
+     "score": 1,
+     "why": "'in your way' is a consequence without a cost"
+    },
+    "idea.turn": {
+     "score": 1,
+     "why": "the ending is the sequence continued, not a reversal"
+    },
+    "idea.callback": {
+     "score": 0,
+     "why": "the film ends at the wall, not at the opening"
+    },
+    "idea.ours": {
+     "score": 1,
+     "why": "only the four-day count is ours"
+    }
+   },
+   "judge_error": null,
+   "max": 100
+  },
+  {
+   "candidate": "c3-road-back.json",
+   "eligible": true,
+   "total": 75.0,
+   "checks": [
+    {
+     "id": "idea.brief_match",
+     "ok": true,
+     "detail": "brief 'road-film-v1' == 'road-film-v1'"
+    },
+    {
+     "id": "idea.message",
+     "ok": true,
+     "detail": "message set"
+    },
+    {
+     "id": "idea.repeat_back",
+     "ok": true,
+     "detail": "repeat_back 7 words (max 8)"
+    },
+    {
+     "id": "idea.hook_frame0",
+     "ok": true,
+     "detail": "hook.frame0 set"
+    },
+    {
+     "id": "idea.hook_type",
+     "ok": true,
+     "detail": "hook.type '5-Second Moment' in allowed list"
+    },
+    {
+     "id": "idea.onscreen_words",
+     "ok": true,
+     "detail": "onscreen_words 3 (max 4)"
+    },
+    {
+     "id": "idea.length_s",
+     "ok": true,
+     "detail": "length_s 40.0 in [15, 60]"
+    },
+    {
+     "id": "idea.cited_shape",
+     "ok": true,
+     "detail": "cited 5 ids match"
+    },
+    {
+     "id": "idea.cited_resolves",
+     "ok": true,
+     "detail": "cited all 5 ids resolve to a skill"
+    },
+    {
+     "id": "idea.details",
+     "ok": true,
+     "detail": "details has 4 fields"
+    },
+    {
+     "id": "idea.payoff",
+     "ok": true,
+     "detail": "payoff set"
+    },
+    {
+     "id": "idea.payoff_differs",
+     "ok": true,
+     "detail": "payoff differs from hook.frame0"
+    },
+    {
+     "id": "idea.numbers_sourced",
+     "ok": true,
+     "detail": "no numbers in the text"
+    },
+    {
+     "id": "idea.audio_silent",
+     "ok": true,
+     "detail": "audio 'silent' in allowed list"
+    }
+   ],
+   "judge": {
+    "idea.curiosity_gap": {
+     "score": 2,
+     "why": "frame 0 poses 'what closed the road and can he get past it' and withholds the answer"
+    },
+    "idea.concreteness": {
+     "score": 1,
+     "why": "the obstacle is called a wall of stone but its relation to the stones he walked around is not yet named"
+    },
+    "idea.stakes": {
+     "score": 1,
+     "why": "the cost is stated as 'never late', a habit rather than a loss the viewer feels"
+    },
+    "idea.turn": {
+     "score": 2,
+     "why": "the walk backwards inverts the film: the last beat undoes the first"
+    },
+    "idea.callback": {
+     "score": 1,
+     "why": "the payoff returns to the road but not yet to the exact opening composition"
+    },
+    "idea.ours": {
+     "score": 2,
+     "why": "the walk back and the five-size stone in one fixed frame are ours, named exactly"
+    }
+   },
+   "judge_error": null,
+   "max": 100
+  }
+ ],
+ "winner": "c3-road-back.json"
+}

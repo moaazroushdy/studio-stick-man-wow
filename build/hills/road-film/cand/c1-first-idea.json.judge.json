@@ -1,0 +1,28 @@
+{
+ "scores": {
+  "idea.curiosity_gap": {
+   "score": 0,
+   "why": "frame 0 states the goal and the film states its conclusion; nothing is withheld"
+  },
+  "idea.concreteness": {
+   "score": 2,
+   "why": "a mountain, a man, a fall: one drawable scene"
+  },
+  "idea.stakes": {
+   "score": 1,
+   "why": "'your dream' is a stake in the creator's language, not a cost the viewer pays"
+  },
+  "idea.turn": {
+   "score": 0,
+   "why": "the film is the same beat three times, louder"
+  },
+  "idea.callback": {
+   "score": 0,
+   "why": "it opens at the foot of the mountain and ends on the peak; nothing returns"
+  },
+  "idea.ours": {
+   "score": 0,
+   "why": "nothing here is ours: it is the stock motivation film"
+  }
+ }
+}

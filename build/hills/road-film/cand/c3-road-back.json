@@ -1,0 +1,30 @@
+{
+ "brief": "road-film-v1",
+ "origin": "original",
+ "idea": "A man walks the same road every day. A stone in the road grows a little each day until one morning it closes the way entirely; he stops, turns, walks the whole road backwards to the first small stone and picks it up.",
+ "message": "The thing you keep walking around is the thing that will stop you, and the only way on is back.",
+ "repeat_back": "walk around it and it stops you",
+ "hook": {
+  "frame0": "A wall of stone fills the frame; a small figure stands at its foot, the only thing moving is his shadow.",
+  "type": "5-Second Moment"
+ },
+ "onscreen_words": 3,
+ "length_s": 40,
+ "audio": "silent",
+ "payoff": "He bends at the first stone, straightens, and the road behind him is clear.",
+ "details": {
+  "environmental_pressure": "the road narrows a little each morning, and he is never late",
+  "micro_action": "he steps around the stone without breaking stride",
+  "motif": "the same stone, five sizes, same place on the same road",
+  "final_image": "the wall gone, the road clear, the stone in his hand"
+ },
+ "what_is_ours": "our own road, our own wall, and the walk backwards is ours; the source supplies only the growing obstacle",
+ "cited": [
+  "story-and-hook/L28",
+  "presentation-opening-video/L1",
+  "attention-and-curiosity/L1",
+  "edit-and-rhythm/L16",
+  "viral-stickman-shorts/L1"
+ ],
+ "numbers": {}
+}

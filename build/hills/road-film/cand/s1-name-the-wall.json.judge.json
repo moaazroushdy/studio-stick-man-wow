@@ -1,0 +1,28 @@
+{
+ "scores": {
+  "idea.curiosity_gap": {
+   "score": 2,
+   "why": "frame 0 poses 'what closed the road and can he get past it' and withholds the answer"
+  },
+  "idea.concreteness": {
+   "score": 2,
+   "why": "the wall is visibly the same stones he walked around, so one object carries the idea in a single frame"
+  },
+  "idea.stakes": {
+   "score": 1,
+   "why": "the cost is stated as 'never late', a habit rather than a loss the viewer feels"
+  },
+  "idea.turn": {
+   "score": 2,
+   "why": "the walk backwards inverts the film: the last beat undoes the first"
+  },
+  "idea.callback": {
+   "score": 1,
+   "why": "the payoff returns to the road but not yet to the exact opening composition"
+  },
+  "idea.ours": {
+   "score": 2,
+   "why": "the walk back and the five-size stone in one fixed frame are ours, named exactly"
+  }
+ }
+}

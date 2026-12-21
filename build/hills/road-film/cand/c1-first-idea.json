@@ -1,0 +1,30 @@
+{
+ "brief": "road-film-v1",
+ "origin": "original",
+ "idea": "A man climbs a mountain. He falls. He gets up and climbs again, higher, and at the top he stands with his arms raised.",
+ "message": "Never give up on your dream, no matter how many times you fall.",
+ "repeat_back": "never give up on the climb",
+ "hook": {
+  "frame0": "A man at the foot of a mountain, looking up at the peak.",
+  "type": "5-Second Moment"
+ },
+ "onscreen_words": 3,
+ "length_s": 40,
+ "audio": "silent",
+ "payoff": "He stands on the peak with his arms raised.",
+ "details": {
+  "environmental_pressure": "the mountain is tall",
+  "micro_action": "he plants a foot and pulls himself up",
+  "motif": "the mountain",
+  "final_image": "him on the peak, arms raised"
+ },
+ "what_is_ours": "our own mountain and our own stick figure",
+ "cited": [
+  "story-and-hook/L28",
+  "presentation-opening-video/L1",
+  "attention-and-curiosity/L1",
+  "edit-and-rhythm/L16",
+  "viral-stickman-shorts/L1"
+ ],
+ "numbers": {}
+}

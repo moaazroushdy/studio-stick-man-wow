@@ -1,0 +1,21 @@
+{
+ "id": "road-film-v1",
+ "title": "NO WAY AROUND",
+ "length_s": 40,
+ "format": "9:16, 1080x1920, silent, three on-screen words in the first two seconds and nothing else",
+ "lane": "stickman motivation, English",
+ "look": "single-weight pen line on flat cream paper, thin even outlines, not filled",
+ "story_owner": "a man walks the same road every day; the stone he walks around grows until it closes the road",
+ "must": [
+  "opens on the blocked road",
+  "the last frame returns to the opening composition",
+  "no voice, no music, no logo, no title card",
+  "one figure on screen"
+ ],
+ "banned": [
+  "a second person",
+  "a shadow of a person",
+  "gradient, vignette or glow",
+  "an invented number"
+ ]
+}

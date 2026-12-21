@@ -1,0 +1,30 @@
+{
+ "brief": "road-film-v1",
+ "origin": "original",
+ "idea": "Four days on one road told in order: the stone grows, he gets past it each day, and on the fifth morning the road is closed.",
+ "message": "Small problems you ignore become the wall in your way.",
+ "repeat_back": "ignore it and it grows",
+ "hook": {
+  "frame0": "A man walking a road with a small stone ahead of him.",
+  "type": "5-Second Moment"
+ },
+ "onscreen_words": 3,
+ "length_s": 40,
+ "audio": "silent",
+ "payoff": "He stands in front of the closed road.",
+ "details": {
+  "environmental_pressure": "the stone grows each day",
+  "micro_action": "he steps over it",
+  "motif": "four days, one road",
+  "final_image": "the closed road"
+ },
+ "what_is_ours": "our four-day structure",
+ "cited": [
+  "story-and-hook/L28",
+  "presentation-opening-video/L1",
+  "attention-and-curiosity/L1",
+  "edit-and-rhythm/L16",
+  "viral-stickman-shorts/L1"
+ ],
+ "numbers": {}
+}
