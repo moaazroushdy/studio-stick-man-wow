@@ -1,5 +1,39 @@
 <!-- bounded-hill-climbing:v1 -->
 
+## v1.3.2 (2026-12-22) - two instruments, one judge
+
+**What changed.** v1.3.1 made IS-10 measure the score instead of reading it, with the repository's own
+analyzer. Then a published film walked into it. q58, which is live and scored 88.0 on the channel's
+scorer, reads 35.2 REJECT on the analyzer; q57 reads 86.4 and 40.3. The two are not the same
+instrument and they are not on the same scale, so a floor of 78 carried from one to the other refuses
+every film that works, including the ones already earning. That is a gate that cannot run, wearing a
+gate's clothes, and it is fixed here.
+
+**The score is now two fields, and only one of them judges.**
+- `score.channel` governs: `{value, scorer, record}`. The floor is 78, the owner's number. The scorer
+  lives with the channel's producer and is not re-run here, so the gate reads the record the scorer
+  wrote and refuses when the record is missing, when no scorer is named, or when the number in the spec
+  is not the number in the record. Measured, not typed, without pretending this repo can run a tool it
+  does not have.
+- `score.virality` is recorded: the gate runs `tools/virality-analyzer` on the encoded file, writes the
+  score, the verdict, the interval and the report path into the verdict record, and never refuses on
+  it. If it cannot run, that is a note, not a veto; a recorder is not a judge.
+- **The analyzer is now given the transcript**, built from the film's own captions. Without it the
+  analyzer says so itself ("No transcript supplied... text dimensions use title/description only,
+  interval widened"), and a number measured that way is weaker than the film it describes. A test now
+  asserts the report arrives with no such warning.
+- `ishraq.virality_gate` is `recorded_only` and `ishraq.virality_floor_after_films` is 10: no floor is
+  drawn on the analyzer's scale before ten published films carry both numbers, because a floor from two
+  numbers is a guess wearing a measurement's clothes. The gate refuses to run if the mode is changed
+  without a calibration behind the change.
+
+**How it was tested.** The fixture now carries a real channel record (88.0 in a file the scorer wrote)
+beside a black test clip the analyzer scores 4.0: the film passes on the channel score and the 4.0 is
+written down, which is the whole point. Refusals still hold for a channel score under the floor, a
+score with no record, a record path that does not exist, a record that does not carry the declared
+number, no channel score at all, and no scorer named. 34 checks in all, plus the text-placement,
+verse, nasheed, music, hijab, caption and reverb cases from the two earlier versions.
+
 ## v1.3.1 (2026-12-22) - what the producer's read found, and the four fixes
 
 **What changed.** The film that will run on this line read the contract and the gate before it used

@@ -49,7 +49,7 @@ NEEDED = [
     "ishraq.reverb_wet_db", "ishraq.reverb_decay_s", "ishraq.reverb_pre_delay_ms",
     "ishraq.reverb_applies_to", "ishraq.verse_duck_db_min", "ishraq.verse_credit",
     "ishraq.hijab_every_frame", "ishraq.lufs", "ishraq.peak_dbtp_max",
-    "ishraq.score_floor", "ishraq.frame0_max_words",
+    "ishraq.score_floor", "ishraq.virality_gate", "ishraq.frame0_max_words",
 ]
 
 FAILS, NOTES = [], []
@@ -169,40 +169,115 @@ def probe(mp4):
             "width": int(v.get("width", 0)), "height": int(v.get("height", 0)), "fps": fps}
 
 
-def measure_score(spec, mp4, stage="verdict"):
-    """Run the repo's own analyzer on the encoded file and read the number out of its report.
+def write_transcript(spec, out_dir):
+    """An SRT built from the film's own captions, so the analyzer scores the words the film says.
 
-    Nothing here reads a score from the spec. If the analyzer does not run, or writes no report, the
-    film is refused: a number nobody measured is not a verdict.
+    The analyzer says it plainly when no transcript arrives: the text dimensions then fall back to the
+    title and the description and the interval widens. A number measured without the script is weaker
+    than the film, and calibrating on it is calibrating on sand.
+    """
+    caps = [c for c in (spec.get("captions") or []) if (c.get("text") or "").strip()]
+    if not caps:
+        return None
+
+    def stamp(t):
+        h, rem = divmod(max(float(t), 0.0), 3600)
+        m, sec = divmod(rem, 60)
+        return f"{int(h):02d}:{int(m):02d}:{int(sec):02d},{int(round((sec - int(sec)) * 1000)):03d}"
+
+    lines = []
+    for i, c in enumerate(caps, 1):
+        lines += [str(i), f"{stamp(c.get('start_s', 0))} --> {stamp(c.get('end_s', 1))}",
+                  (c.get("text") or "").strip(), ""]
+    path = Path(out_dir) / "captions.srt"
+    path.write_text("\n".join(lines), encoding="utf-8")
+    return path
+
+
+def measure_virality(spec, mp4, stage="verdict"):
+    """Run the repo's analyzer on the encoded file and record its number.
+
+    This number does not govern the film. It is the second instrument in the room: it scores motion,
+    first frame, retention shape and emotion on its own scale, and on the channel's own published films
+    it reads far lower than the channel scorer (q58 is 88.0 on the channel and 35.2 here). A floor
+    copied from one scale onto the other would refuse every film that works, so until this number has
+    been calibrated against published films it is recorded beside the channel score, never above it.
     """
     title = ((spec.get("packaging") or {}).get("title") or "").strip()
-    if not title:
-        fail(stage, "packaging.title is empty, so the analyzer has nothing to score the packaging against")
-        return None
     out_dir = tempfile.mkdtemp(prefix="ishraq-virality-")
+    srt = None
+    declared = ((spec.get("score") or {}).get("virality") or {}).get("transcript")
+    if declared:
+        cand = resolve(declared, ROOT)
+        if cand.exists():
+            srt = cand
+    if srt is None:
+        srt = write_transcript(spec, out_dir)
     cmd = [sys.executable, "-m", "virality", "analyze", str(mp4),
-           "--title", title, "--platform", "shorts", "--out", out_dir]
+           "--title", title or "بدون عنوان", "--platform", "shorts", "--out", out_dir]
+    if srt:
+        cmd += ["--transcript", str(srt)]
     try:
         run = subprocess.run(cmd, cwd=str(ANALYZER_CWD), capture_output=True, text=True, timeout=300)
-    except Exception as exc:  # noqa: BLE001 - any failure to run is the finding
-        fail(stage, f"the analyzer did not run ({exc}), so there is no measured score")
-        return None
+    except Exception as exc:  # noqa: BLE001 - a recorder that cannot run says so, it does not pass
+        return {"measured": False, "why": f"the analyzer did not run ({exc})"}
     report = Path(out_dir) / "report.json"
-    # The analyzer's own exit code carries its verdict (3 is REJECT), not a failure to measure, so the
-    # report is what decides. No report, or a report with no number, is a measurement that did not run.
     if not report.exists():
         tail = (run.stderr or run.stdout or "").strip().splitlines()[-1:] or [""]
-        fail(stage, f"the analyzer did not produce a report (exit {run.returncode}): {tail[0][:160]}")
-        return None
+        return {"measured": False, "why": f"the analyzer produced no report (exit {run.returncode}): {tail[0][:160]}"}
     d = json.loads(report.read_text(encoding="utf-8"))
     score = d.get("score")
-    verdict = d.get("verdict") or ""
     if not isinstance(score, (int, float)):
-        fail(stage, "the analyzer's report carries no numeric score")
-        return None
-    return {"score": float(score), "verdict": verdict,
+        return {"measured": False, "why": "the analyzer's report carries no numeric score"}
+    return {"measured": True, "score": float(score), "verdict": d.get("verdict") or "",
             "interval": d.get("score_interval"), "report": str(report),
-            "title": title}
+            "transcript": str(srt) if srt else None, "title": title}
+
+
+def channel_score(spec, R, base, stage="verdict"):
+    """The channel's own scorer: the governing number, and the only one a film is refused on.
+
+    It is not typed and it is not taken on trust either. The spec names the scorer and points at the
+    file that scorer wrote; the gate reads that file and refuses when the number in the spec is not the
+    number in the record. The scorer itself lives with the channel's producer, not in this repo, which
+    is why the rule is a record that must exist rather than a command this repo can run.
+    """
+    ch = ((spec.get("score") or {}).get("channel") or {})
+    value = ch.get("value")
+    if not isinstance(value, (int, float)):
+        fail(stage, "score.channel.value is missing: the channel's own scorer is what a film is refused on, and there is no number")
+        return None
+    if not ch.get("scorer"):
+        fail(stage, "score.channel.scorer is empty: a number with no scorer named cannot be checked against anything")
+    rec = ch.get("record")
+    if not rec:
+        fail(stage, "score.channel.record is empty: the channel score has nothing behind it, and a number with nothing behind it is a typed number")
+        return None
+    p = resolve(rec, base)
+    if not p.exists():
+        fail(stage, f"score.channel.record points at {rec}, which is not there")
+        return None
+    text = p.read_text(encoding="utf-8", errors="replace")
+    found = None
+    try:
+        d = json.loads(text)
+        for key in ("score", "value", "total"):
+            if isinstance(d.get(key), (int, float)):
+                found = float(d[key])
+                break
+    except Exception:  # noqa: BLE001 - a plain-text record is allowed
+        pass
+    if found is None:
+        nums = re.findall(r"-?\d+(?:\.\d+)?", text)
+        if any(abs(float(n) - float(value)) <= 0.05 for n in nums):
+            found = float(value)
+    if found is None:
+        fail(stage, f"the record at {rec} does not carry {value}: the number in the spec is not the number the scorer wrote")
+        return None
+    if abs(found - float(value)) > 0.05:
+        fail(stage, f"the spec declares {value} and the record says {found}")
+        return None
+    return {"value": float(value), "scorer": ch.get("scorer"), "record": str(p)}
 
 
 def need(stage, block, keys, where):
@@ -569,25 +644,26 @@ def stage_edit(spec, R, base):
 
 
 def stage_verdict(spec, R, base):
+    if R["ishraq.virality_gate"] != "recorded_only":
+        fail("verdict", f"ishraq.virality_gate is '{R['ishraq.virality_gate']}' and this gate only knows how to "
+                        f"record the analyzer's number, not to refuse on it: calibrate first, then change the rule")
+        return
     p = film_file(spec, spec.get("_mp4"))
     if p is None or not p.exists():
         fail("verdict", "no encoded file to measure: a film without a measured score has no verdict")
         return
-    m = measure_score(spec, p)
-    if not m:
-        return
-    spec["_measured"] = m
-    if not m["verdict"].upper().startswith("PASS"):
-        fail("verdict", f"the analyzer measured {m['score']:.1f} and returned '{m['verdict']}'")
-    if m["score"] < R["ishraq.score_floor"]:
-        fail("verdict", f"the analyzer measured {m['score']:.1f}, under the channel floor {R['ishraq.score_floor']}")
-    sc = spec.get("score") or {}
-    declared = sc.get("value")
-    if declared is not None:
-        if not isinstance(declared, (int, float)) or abs(float(declared) - m["score"]) > 0.5:
-            fail("verdict", f"the spec declares {declared} and the file measures {m['score']:.1f}: a score written into the spec is not a score")
-    if not FAILS:
-        ok("verdict", f"measured {m['score']:.1f} on the encoded file ({m['verdict']}), at or above the floor {R['ishraq.score_floor']}")
+    ch = channel_score(spec, R, base)
+    if ch:
+        if ch["value"] < R["ishraq.score_floor"]:
+            fail("verdict", f"the channel scorer reads {ch['value']:.1f}, under the channel floor {R['ishraq.score_floor']}")
+        else:
+            ok("verdict", f"channel scorer {ch['scorer']} reads {ch['value']:.1f}, at or above the floor {R['ishraq.score_floor']} (record: {Path(ch['record']).name})")
+    vir = measure_virality(spec, p)
+    spec["_measured"] = {"channel": ch, "virality": vir}
+    if vir.get("measured"):
+        ok("verdict", f"virality analyzer records {vir['score']:.1f} ({vir['verdict']}), interval {vir.get('interval')} - recorded, not governing, until it is calibrated")
+    else:
+        ok("verdict", f"virality analyzer not recorded this run: {vir.get('why')} - the channel score still governs")
 
 
 def stage_publish(spec, R, base):

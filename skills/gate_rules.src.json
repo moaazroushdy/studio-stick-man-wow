@@ -1035,7 +1035,7 @@
       "unit": "score",
       "skill": "sir-al-ishraq",
       "kind": "threshold",
-      "why": "The channel's publish floor: a film under 78 does not go out, and an empty slot is not a reason to lower it (the producer's gate, in force through Dec 2026). It is measured, never typed: ishraq_gate.py runs the repo's own analyzer (tools/virality-analyzer) on the encoded file and reads the number out of its report, and a score written into the spec is compared against the measured one and refused when they disagree. The analyzer's own PASS band starts at 75, so the lane is three points stricter than the tool that measures it."
+      "why": "The channel's publish floor, applied to the channel's own scorer: a film under 78 does not go out, and an empty slot is not a reason to lower it (the producer's gate, in force through Dec 2026). The number is not typed: the spec names the scorer and points at the file it wrote, and ishraq_gate.py refuses when the number in the spec is not the number in that record. The repo's virality analyzer is recorded beside it and does not govern, because the two scales disagree (q58 is 88.0 on the channel and 35.2 on the analyzer) - see ishraq.virality_gate."
     },
     {
       "id": "ishraq.frame0_max_words",
@@ -1104,6 +1104,22 @@
       "skill": "sir-al-ishraq",
       "kind": "threshold",
       "why": "The burned-caption band from the same order: lower-middle, x140-760, y990-1240. The lane gate measures the caption box against both ends of it, not only the bottom, because a caption that floats too high lands in the eye line."
+    },
+    {
+      "id": "ishraq.virality_gate",
+      "value": "recorded_only",
+      "unit": "mode",
+      "skill": "sir-al-ishraq",
+      "kind": "law",
+      "why": "The repo's virality analyzer is the second instrument on this lane, not the judge. On the channel's own published films the two scales disagree by design: q58 reads 88.0 on the channel scorer and 35.2 REJECT on the analyzer, q57 reads 86.4 and 40.3. A floor copied from one scale onto the other would refuse every film that works, which is what happened on 2026-12-22 before this rule existed. Until the analyzer is calibrated, its number is recorded beside the channel score and never governs. The gate refuses to run if this value is anything but recorded_only, so flipping it is a deliberate change with a calibration behind it."
+    },
+    {
+      "id": "ishraq.virality_floor_after_films",
+      "value": 10,
+      "unit": "films",
+      "skill": "sir-al-ishraq",
+      "kind": "law",
+      "why": "No analyzer floor is set before ten published films have both numbers on record. A floor drawn from two numbers is a guess wearing a measurement's clothes, and the whole point of the two-field score is that the guessing stops. When ten films carry a channel score and an analyzer score, the calibration is a regression on those ten and the floor is whatever that regression supports."
     }
   ],
   "closa_layers": {

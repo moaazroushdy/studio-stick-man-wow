@@ -16,11 +16,12 @@ here, not in `workflows/studio-pipeline/`.
 
 1. **The repository is the only shared layer.** A stage that does not write its artifact into the repo
    did not happen, and the next role does not start.
-2. **A check that cannot run is not a pass, and a number nobody measured is not a verdict.**
+2. **A check that cannot run is not a pass, and a number with nothing behind it is not a verdict.**
    `ishraq_gate.py` exits 2 and names the rule id when the library is missing a rule, and refuses the
-   film when a file it has to measure is not there. IS-10 runs the repository's own analyzer on the
-   encoded file and reads the score out of its report; a score typed into the spec is compared with
-   the measured one and refused when the two disagree.
+   film when a file it has to measure is not there. IS-10 refuses on the channel's own score, checked
+   against the record that scorer wrote, and records the repository analyzer's number beside it without
+   letting it govern: the two instruments disagree by design (q58 is 88.0 on the channel, 35.2 on the
+   analyzer), so the analyzer's floor waits for ten published films to calibrate against.
 3. **The channel's four vetoes outrank every repo this line is built from**: the verse text
    character-for-character, no sung voice under a recitation, the glyph check on every Arabic line,
    and a declared hijab on every frame with a woman in it.
@@ -117,7 +118,9 @@ was deleted shows up as a hard stop rather than a quiet default.
 | `ishraq.verse_duck_db_min` | 12 dB | `skills/quran-and-hadith` §4 |
 | `ishraq.reverb_wet_db` | -24 to -14 dB | the owner's "light reverb", made measurable |
 | `ishraq.lufs` | -17.0 to -15.5 LUFS | measured on q23 (-16.4) and q29 (-16.3) |
-| `ishraq.score_floor` | 78 | the producer's publish floor, three points above the analyzer's own PASS line at 75 |
+| `ishraq.score_floor` | 78 | the producer's publish floor, applied to the channel scorer only |
+| `ishraq.virality_gate` | recorded_only | the analyzer's number is written down, not refused on, until calibrated |
+| `ishraq.virality_floor_after_films` | 10 | no floor on the analyzer's scale before ten published films carry both numbers |
 | `ishraq.text_column_x` | 140 to 760 | the same order, the lane's text column |
 | `ishraq.hook_box_y` | 300 to 420 | owner order 2026-12-21, the hook pill at the top |
 | `ishraq.hook_box_y_two_line` | 300 to 560 | the same order, when a film declares `two_line` |

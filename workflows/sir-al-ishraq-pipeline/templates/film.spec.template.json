@@ -167,8 +167,15 @@
     "artifact_path": "<fill: path to the encoded film, inside the repo or outside it>"
   },
   "score": {
-    "_note": "No number here. IS-10 runs tools/virality-analyzer on the encoded file and reads the score from its report. A value written here is compared with the measured one and refused when they disagree.",
-    "floor": 78
+    "_note": "Two instruments, one judge. score.channel is the channel's own scorer: it governs, the floor is 78, and it must point at the file that scorer wrote. score.virality is the repository analyzer: the gate runs it on the film with a transcript built from the captions, records the number, and never refuses on it until it is calibrated against ten published films.",
+    "channel": {
+      "value": "<fill: the number the channel scorer gave this film>",
+      "scorer": "<fill: which scorer, e.g. basair-machine scorer v3>",
+      "record": "<fill: path to the file that scorer wrote>"
+    },
+    "virality": {
+      "transcript": "<fill: optional SRT; otherwise the gate builds one from the captions>"
+    }
   },
   "packaging": {
     "title": "<fill>",

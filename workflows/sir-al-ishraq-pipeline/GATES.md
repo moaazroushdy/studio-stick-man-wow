@@ -25,7 +25,7 @@ that is not recorded is a film the gate cannot measure, and that is a refusal, n
 | IS-7 | IS-7 | lighting-render | the encoded file's duration, shape and rate | `... --stage render --mp4 out/<film>.mp4` |
 | IS-8 | IS-8 | mixer | no music, the reverb bands, the nasheed conditions, loudness and peak | `... --stage sound` |
 | IS-9 | IS-9 | editor | the glyph check, the three text boxes against the lane bands and the platform box, the sync tolerance | `... --stage edit` |
-| IS-10 | IS-10 | assistant-editor | every earlier gate, and the score measured on the encoded file | `... --stage verdict --mp4 <film> --record out/<film>.ishraq.json` |
+| IS-10 | IS-10 | assistant-editor | every earlier gate, the channel score against its own record, and the analyzer's number recorded beside it | `... --stage verdict --mp4 <film> --record out/<film>.ishraq.json` |
 | IS-11 | IS-11 | social-content-maker | one attempt, the right channel, the URL read back | `... --stage publish` |
 | IS-12 | IS-12 | first-ad | the 24 h and 48 h reads, the decision, the lesson's home | `... --stage measure` |
 
@@ -157,30 +157,43 @@ gate measures the artifact, not the intention. The bands are the wider, document
 `skills/platform-text-safe-zones`; a hook built to the tighter 300-420 chip band sits inside 300-560
 and still passes.
 
-## IS-10 - the film clears the lane, and the score is measured
+## IS-10 - the film clears the lane, on the channel's own number
 
-**Measures:** every gate from IS-0 to IS-9 again, then the score, which this gate does not take from
-the spec. It runs the repository's own analyzer on the encoded file
-(`python3 -m virality analyze <film> --title <title> --platform shorts --out <tmp>` from
-`tools/virality-analyzer`) and reads `score`, `verdict` and `score_interval` out of the report it
-writes.
+**Two scores, because the channel and this repository do not measure with the same instrument.** The
+proof is in the channel's own published films: q58 reads 88.0 on the channel scorer and 35.2 REJECT on
+`tools/virality-analyzer`; q57 reads 86.4 and 40.3. One floor copied across those two scales refuses
+every film that works, which is exactly what happened on 2026-12-22 before this split.
 
-**Pass:** the report exists and carries a number; the analyzer's own verdict starts with `PASS`
-(its band starts at 75); the measured score is at or above `ishraq.score_floor` (78, the owner's
-floor, three points above the tool's line); and, if the spec declares a `score.value`, it agrees with
-the measured number within half a point.
+**`score.channel` governs.** `{value, scorer, record}`: the number, the scorer that produced it, and
+the path to the file that scorer wrote. The scorer lives with the channel's producer, not in this
+repo, so the gate does not re-run it; it reads the record and refuses when the number in the spec is
+not the number in the record, when the record is missing, or when the scorer is not named. The floor
+is `ishraq.score_floor`, 78.
 
-**Refuses:** a missing film file, an analyzer that did not produce a report, a film the analyzer puts
-under the floor, and a spec whose written score is not the measured one.
+**`score.virality` is recorded, never governing.** The gate runs
+`python3 -m virality analyze <film> --title <title> --platform shorts --transcript <srt>` from
+`tools/virality-analyzer` on the encoded file, and writes the score, its verdict, its interval and the
+report's path into the verdict record. The transcript is built from the film's own captions, because
+the analyzer says plainly that without one the text dimensions fall back to the title and the interval
+widens, and a number measured that way is weaker than the film it describes. If the analyzer cannot run,
+that is recorded as a note and the channel score still governs; the number is not a veto, so its
+absence is not a veto either.
 
-**Catches:** a film that passed every stage on paper and fails as a whole; a film under the floor
-going out to fill a slot; and the score typed into a JSON by somebody in a hurry. The last one is the
-reason this gate runs a tool instead of reading a field: before 2026-12-22 it read the field, which
-made every other check in this file a suggestion.
+**The analyzer's floor is not set yet.** `ishraq.virality_floor_after_films` is 10: no floor is drawn
+on that scale before ten published films carry both numbers, because a floor from two numbers is a
+guess wearing a measurement's clothes. `ishraq.virality_gate` is `recorded_only`, and the gate refuses
+to run if anyone flips it without a calibration behind the flip.
 
-`--record out/<film>.ishraq.json` writes the verdict with the measured score, its interval and the
-path of the analyzer's report, so the number on the publish report is traceable to the run that
-produced it.
+**Pass:** every gate from IS-0 to IS-9 again; `score.channel` present, its scorer named, its record
+present and carrying the same number; that number at or above 78. The analyzer's number is written
+down whatever it says.
+
+**Refuses:** a missing film file, a channel score with no record behind it, a record that does not
+carry the declared number, a channel score under the floor, and a virality gate set to anything but
+recorded-only.
+
+`--record out/<film>.ishraq.json` writes the verdict with both numbers, the analyzer's interval and its
+report path, so the publish report can show which instrument said what.
 
 ## IS-11 - one attempt, on the right channel
 

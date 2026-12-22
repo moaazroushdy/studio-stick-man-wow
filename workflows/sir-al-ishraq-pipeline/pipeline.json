@@ -44,7 +44,8 @@
     "caption_max_words_key": "ishraq.caption_max_words",
     "caption_max_chars_key": "ishraq.caption_max_chars",
     "music": "none, at all (ishraq.music_allowed)",
-    "note": "Loudness and peak are this lane's own band, not the studio's -14/-1. The lane masters quieter because the recitation is the primary element and every published film has measured -16.4 to -16.3 LUFS. See the balance table in the skill."
+    "note": "Loudness and peak are this lane's own band, not the studio's -14/-1. The lane masters quieter because the recitation is the primary element and every published film has measured -16.4 to -16.3 LUFS. See the balance table in the skill.",
+    "score": "two instruments: the channel scorer governs at ishraq.score_floor, the repo analyzer is recorded until ishraq.virality_floor_after_films films carry both numbers"
   },
   "shared_layer": {
     "rule": "the repository is the only shared layer",
@@ -316,10 +317,10 @@
     {
       "id": "IS-10",
       "name_en": "The film clears the lane and the floor",
-      "measure": "every earlier gate again, and the score measured on the encoded file by the repository's own analyzer (tools/virality-analyzer), with its interval",
+      "measure": "every earlier gate again; the channel's own score checked against the record that scorer wrote; and the repository analyzer's number recorded beside it, with its interval, without governing until it is calibrated",
       "command": "python3 workflows/sir-al-ishraq-pipeline/ishraq_gate.py build/ishraq/<film>.spec.json --stage verdict --mp4 <film> --record out/<film>.ishraq.json",
-      "pass": "the analyzer wrote a report carrying a number, its verdict starts with PASS, the measured score is at or above ishraq.score_floor, and any score declared in the spec agrees with the measured one within half a point",
-      "catches": "a score typed into the spec, a film the gate cannot find or measure, and a film under the channel floor"
+      "pass": "score.channel present with its scorer named and its record carrying the same number, at or above ishraq.score_floor; the analyzer's number written down whatever it says",
+      "catches": "a channel score with nothing behind it, a record that does not carry the declared number, a film under the channel floor, and a second instrument quietly promoted to judge"
     },
     {
       "id": "IS-11",
