@@ -545,6 +545,19 @@ def normalize_ar(s):
     return re.sub(r"\s+", " ", s).strip()
 
 
+VERSE_WORD_EXEMPT = {"الله", "الا", "اله", "لا", "من", "في", "علي", "الي", "هو", "هم", "ما", "ان", "اذا", "الذين", "كانوا"}
+
+
+def verse_words(spec):
+    """The words of every verse in the film, so a narrator line can be checked against them."""
+    out = {}
+    for v in (spec.get("verses") or []):
+        ref = str(v.get("reference") or "")
+        words = [w for w in normalize_ar(v.get("text_uthmani") or "").split() if len(w) >= 4 and w not in VERSE_WORD_EXEMPT]
+        out[ref] = set(words)
+    return out
+
+
 def stage_vo(spec, R, base):
     """Every voiced line is transcribed and compared with the text before anything is mixed.
 
@@ -579,9 +592,22 @@ def stage_vo(spec, R, base):
             continue
         if not ln.get("transcribed_at"):
             fail("vo", f"{lid}: transcribed_at is missing, so the transcript has no date behind it")
+        if kind not in ("verse", "hadith") and text:
+            # A narrator does not read the Quran. The reciter says the verse; the narrator says what
+            # it means. A line that carries a word of the verse's own text is refused and reworded.
+            said = set(w for w in normalize_ar(text).split() if len(w) >= 4)
+            for ref, vw in verse_words(spec).items():
+                shared = sorted(said & vw)
+                if shared:
+                    fail("vo", f"{lid}: the narrator's line carries {len(shared)} word(s) from the text of {ref}: {' '.join(shared[:6])}. The reciter says the verse, the narrator says what it means - reword the line, do not record it")
         if kind in ("verse", "hadith"):
             if normalize_ar(text) != normalize_ar(tr):
                 fail("vo", f"{lid}: {kind} transcript does not match the text letter for letter. STOP and report to the owner; do not fix it in place. text='{normalize_ar(text)[:70]}' transcript='{normalize_ar(tr)[:70]}'")
+            checked += 1
+            continue
+        # Spaces out: «ما فيش» and «مفيش» are the same words said the same way, and a word-level
+        # comparison of a machine transcript against a written script drowns in tokenisation noise.
+        if normalize_ar(text).replace(" ", "") == normalize_ar(tr).replace(" ", ""):
             checked += 1
             continue
         want = normalize_ar(text).split()

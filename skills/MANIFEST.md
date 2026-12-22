@@ -6,9 +6,9 @@ Changelog: `skills/CHANGELOG.md`
 Path: `skills/<name>/SKILL.md`, relative to the repository root. This is the only copy of the skills.
 Every lesson inside carries its source video id and view count. A rule with no source is not a rule.
 
-Manifest generated 2026-12-22 05:04 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
+Manifest generated 2026-12-22 08:01 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
 
-**Library digest: `18ed4333e464315feb5c034a98771d1925fe6c7893b2f3028fe678b90b2e5f15`**
+**Library digest: `23c8ac60f1b816589e2a83088cb2266ca8ab118f383ea922ce9072f5ea6dd55a`**
 
 Digest = sha256 over the sorted `<path> <sha256>` lines of the 307 files below. It changes whenever any file in the library changes. A gate verdict that cites a different digest was gated on a different library.
 
@@ -111,7 +111,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | shared-video-craft | 1 | 66 | `bd8269ec4b1e` | 2026-12-22 05:04 |  |
 | shorts-playbook | 1 | 127 | `1734b1f5278c` | 2026-12-22 05:04 | The six Shorts modules as one connected assembly line — algorithm gate, hook formula, pacing, engagement, titles/thumbnails, upload strategy — and how |
 | shorts-stuck-diagnosis | 1 | 183 | `9235def9b555` | 2026-12-22 05:04 | Diagnose YouTube Shorts stuck at ~1K / low views by metrics, not superstition. Seed-audience waves, VVSA (viewed vs swiped away / stayed to watch), re |
-| sir-al-ishraq | 1 | 322 | `c6b2d33f0a8d` | 2026-12-22 05:04 | "عقد تنفيذ قناة سر الإشراق (القناة الدعوية): تجميع وموازنة من تلات ريبوهات - studio-stick-man-wow وviral-video-system وai-cinema-director - في سكيل وا |
+| sir-al-ishraq | 1 | 334 | `c192050b8e2c` | 2026-12-22 08:01 | "عقد تنفيذ قناة سر الإشراق (القناة الدعوية): تجميع وموازنة من تلات ريبوهات - studio-stick-man-wow وviral-video-system وai-cinema-director - في سكيل وا |
 | sound-and-music | 3 | 208 | `a0ebc8d78117` | 2026-12-22 05:04 | Design the sound of a film: the bed, the foley on every visible action, the silences, and the mix levels. Load it for every film with sound, and when  |
 | sound-library-sfx | 8 | 1898 | `811629e241d1` | 2026-12-22 05:04 | مكتبة أصوات شاملة — fetch/select/synthesise ANY sound (footsteps خطوات, clock ticks دقة ساعة, whoosh, paper, printer, conveyor, stamp, SMS, ambience,  |
 | story-and-hook | 4 | 372 | `ca66793177e6` | 2026-12-22 05:04 | Write the idea, the hook, the beat sheet and the caption script for a short film, and rewrite a film that a viewer did not understand. Load it before  |
@@ -144,7 +144,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | build_rules.py | 158 | `8331bd15a378db45d5ea13f374f28aeae1e92658ee9663a64922d9cf6a27cafc` | 2026-12-22 05:04 |
 | build_manifest.py | 158 | `b44222f49adf8e2668af829246f50dbfbfd88d83e8537230c5f3935da3f007ef` | 2026-12-22 05:04 |
 | gate_rules.src.json | 1149 | `8b09a6a057084ea18873a4d477939411424d0a7b8cee59b199214dbdb3858c05` | 2026-12-22 05:04 |
-| rules.json | 6121 | `2c3c101005d38077a7777622c3816db502c39edd1d68e14578b5fe89a53990a8` | 2026-12-22 05:04 |
+| rules.json | 6121 | `2cd770c18860e62248caeee93b16cdb55675d3c16875b996b906479477ac75da` | 2026-12-22 08:01 |
 
 ## Every file, with its hash
 
@@ -368,7 +368,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | ricksclips-color-and-light/SKILL.md | 112 | 8424 | `ef45c6d0a8fdbf642149e2bae59e25c8657c4e20cf6e966b86cac51d7988a7ca` | 2026-12-22 05:04 |
 | ricksclips-color-and-light/color-proof-before-after.png | - | 33753 | `6bffe3ff0b9093364e927a9447f2cd5c43d68006af1915f8ac0479c5a241654e` | 2026-12-22 05:04 |
 | roblox-story-system/SKILL.md | 135 | 16752 | `3ad8c47e1259c1c99b97893c59108fa354b61f19f28397fbc6d1f60bdfebf925` | 2026-12-22 05:04 |
-| rules.json | 6121 | 281731 | `2c3c101005d38077a7777622c3816db502c39edd1d68e14578b5fe89a53990a8` | 2026-12-22 05:04 |
+| rules.json | 6121 | 281731 | `2cd770c18860e62248caeee93b16cdb55675d3c16875b996b906479477ac75da` | 2026-12-22 08:01 |
 | safety-and-ethics/SKILL.md | 82 | 7105 | `9009f2df75891c655bfb3ce8980fd19852f9cd693be32b0d13f3fb2c4895845a` | 2026-12-22 05:04 |
 | scene-composition/SKILL.md | 98 | 6231 | `3d89f14ff7f180065c97f64b2f4be161721c95592489f115db5be2612ef549f8` | 2026-12-22 05:04 |
 | scene-composition/references/sources.md | 16 | 1468 | `70bcdf59f00e10ccd4c6e3db60857dd55f14ceeca3502ff080070954ca4e9099` | 2026-12-22 05:04 |
@@ -389,7 +389,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | shared-video-craft/SKILL.md | 66 | 6042 | `bd8269ec4b1eab9377b25b7f6e9a5592c5cd35f1933eca3dc3126e5f0fae7ab0` | 2026-12-22 05:04 |
 | shorts-playbook/SKILL.md | 127 | 18604 | `1734b1f5278cbd36cbdd3013dbccaa64334babec59f6845b25fc51b8455411e9` | 2026-12-22 05:04 |
 | shorts-stuck-diagnosis/SKILL.md | 183 | 12815 | `9235def9b555e6f30c0c7b6e7f583fc5fb4e046f68594aae00ae345680769ff9` | 2026-12-22 05:04 |
-| sir-al-ishraq/SKILL.md | 322 | 36202 | `c6b2d33f0a8d76fb720d3a46c01de84a3b2342c797a625c516af37e07d17f085` | 2026-12-22 05:04 |
+| sir-al-ishraq/SKILL.md | 334 | 37365 | `c192050b8e2c9698b3505c5d335e4aa1335bfdea24d3b01a9232543b21cc54f3` | 2026-12-22 08:01 |
 | sound-and-music/SKILL.md | 124 | 11362 | `a0ebc8d781179eda7a64ee4b75dbb4ccd1beced11940faaf5a5dedb00dc3575c` | 2026-12-22 05:04 |
 | sound-and-music/evals/evals.json | 24 | 1002 | `79e1fb1def6d73fc49eeae0244414f7725265439329533146ec74287e53c866e` | 2026-12-22 05:04 |
 | sound-and-music/references/audio-by-number.md | 60 | 2897 | `a45e32a1f0dd6fb30f673099a4c8c13ad1bfdb0959da2025dd49748f249b5d29` | 2026-12-22 05:04 |
