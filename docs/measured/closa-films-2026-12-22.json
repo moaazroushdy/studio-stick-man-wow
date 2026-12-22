@@ -1,0 +1,11 @@
+{
+ "_note": "The pace three finished Closa films actually run at, reported by the owner on 2026-12-22. It replaces gate.pace_words_per_s_by_lane.push, which said 2.6 words a second and was never measured on one of our films. These are the owner's figures, not a re-measurement done in this repo: per-film word counts and cue times are not recorded here because they were not given, so the range is the record.",
+ "read_on": "2026-12-22",
+ "reported_by": "owner",
+ "films": ["v6e", "call_v4", "v12b"],
+ "lane": "push",
+ "words_per_s_speech": {"min": 1.80, "max": 1.85, "basis": "measured on the spoken audio of the three films"},
+ "words_per_s_film": {"min": 1.67, "max": 1.74, "basis": "measured across the whole film, silence included"},
+ "used_as": "gate.pace_words_per_s_by_lane.push = [1.75, 1.9]: the measured band with a 0.05 margin on each side, so a film at the top of the measurement is not refused for being at it.",
+ "not_measured": "gate.pace_words_per_s_by_lane.comparison carries the same 2.6 it inherited. No comparison film has been measured for pace, so that number is an estimate and is marked as one."
+}

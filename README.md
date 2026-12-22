@@ -76,7 +76,7 @@ The live page, at [moaazroushdy.github.io/shorts-studio](https://moaazroushdy.gi
 | lessons, each tied to the teardown that produced it | 339 |
 | skills | 115 |
 | library version | 2026-12-13.4 |
-| library content digest | `7770b623c268` |
+| library content digest | `6d89f0057f2b` |
 | gate on `out/film7_en.mp4` | 36 of 48 checks passed, **REFUSED** |
 | the check it fails | motion at parity with the source, grain-thresholded (ratio >= 1.0) |
 | the check it fails | first payoff lands early (plan-declared) |
