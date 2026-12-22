@@ -31,7 +31,7 @@
    "value": 0.8,
    "unit": "s",
    "skill": "studio-standard",
-   "why": "First caption inside the opening beat, so a muted viewer gets words almost immediately."
+   "why": "[house, unproven: no measurement behind 0.8 s. To measure: the time of the first caption on the three finished Closa films (v6e, call_v4, v12b); three is enough.] First caption inside the opening beat, so a muted viewer gets words almost immediately."
   },
   {
    "id": "gate.max_still_s",
@@ -118,7 +118,7 @@
    "value": 3.0,
    "unit": "x median flux",
    "skill": "sound-and-music",
-   "why": "An accent counts as heard when spectral flux near the change is three times the film's own median, not an absolute level."
+   "why": "[house, unproven: the 3x-median factor is a convention, not a reading. To measure: the analyzer's spectral-flux ratio at picture changes on the same three films.] An accent counts as heard when spectral flux near the change is three times the film's own median, not an absolute level."
   },
   {
    "id": "gate.accent_share",
@@ -157,21 +157,21 @@
    ],
    "unit": "plan fields",
    "skill": "cinematography",
-   "why": "A principal shot with none of the three reads as a diagram. The plan names which of the three the film carries before any asset is built."
+   "why": "[process rule: it checks that a plan names the fields, not a measured threshold.] A principal shot with none of the three reads as a diagram. The plan names which of the three the film carries before any asset is built."
   },
   {
    "id": "gate.ar_ai_tells_file",
    "value": "skills/creative-script/references/ar-ai-tells.src.json",
    "unit": "path",
    "skill": "creative-script",
-   "why": "An Arabic channel that sounds machine-written loses before the picture is judged. Every on-screen Arabic string is scanned against this list."
+   "why": "[process rule: it checks that the tells list exists and is scanned, not a measured threshold.] An Arabic channel that sounds machine-written loses before the picture is judged. Every on-screen Arabic string is scanned against this list."
   },
   {
    "id": "gate.listen_md_required",
    "value": true,
    "unit": "bool",
    "skill": "sound-and-music",
-   "why": "A film with sound is not finished until someone listened to it at three timestamps and wrote down what was heard. The gate refuses a film with audio and no LISTEN.md."
+   "why": "[process rule: existence of a LISTEN.md, not a measurement.] A film with sound is not finished until someone listened to it at three timestamps and wrote down what was heard. The gate refuses a film with audio and no LISTEN.md."
   },
   {
    "id": "gate.rolling_min_rotation_deg",
@@ -235,7 +235,7 @@
    "value": 6.5,
    "unit": "px",
    "skill": "movement-and-animation",
-   "why": "Use the 6.5 px planted-foot limit between consecutive 0.2 s samples specified in build/plans/film10.plan.json, which agrees with the temporal check in build/motion_qa.py. Film 10 recorded 7.1 px at 10.4 s as an accepted deviation, not as the limit. The previous 6.0 px pose-audit default had no documented basis."
+   "why": "[measured: build/plans/film10.plan.json with build/motion_qa.py; film 10 recorded 7.1 px at 10.4 s as an accepted deviation.] Use the 6.5 px planted-foot limit between consecutive 0.2 s samples specified in build/plans/film10.plan.json, which agrees with the temporal check in build/motion_qa.py. Film 10 recorded 7.1 px at 10.4 s as an accepted deviation, not as the limit. The previous 6.0 px pose-audit default had no documented basis."
   },
   {
    "id": "gate.stone_rot_min_deg",
@@ -280,7 +280,7 @@
    "value": 84.0,
    "unit": "px",
    "skill": "movement-and-animation",
-   "why": "Step span the walk needs between day 75 and day 98, with clear alternating legs and opposite arm swing, settling at day 100."
+   "why": "[house, unproven: 84 px is a drawing choice for this rig. To measure: the step span on the sample film's walk frames, day 75 to 100.] Step span the walk needs between day 75 and day 98, with clear alternating legs and opposite arm swing, settling at day 100."
   },
   {
    "id": "gate.source_top_panel_blur",
@@ -334,7 +334,7 @@
   {
    "id": "gate.comparison_min_length_s",
    "value": 10,
-   "why": "A comparison film replicates a source, and the sources in this lane run 14 to 33 s. This floor is a LOOSENING, from 15 s to 10 s, and it is taken because the lane's sources are shorter, not because the films are better. Say it that way whenever the number is quoted. It applies only to the comparison lane, and only when the source's length is on file in profiles/<id>.json: the gate reads the length from the profile and fails when it is absent, so a film can no longer pass this check by declaring its own source length in the plan.",
+   "why": "[derived: the lane's own sources run 14 to 33 s; this floor is read from that band, not measured on a film.] A comparison film replicates a source, and the sources in this lane run 14 to 33 s. This floor is a LOOSENING, from 15 s to 10 s, and it is taken because the lane's sources are shorter, not because the films are better. Say it that way whenever the number is quoted. It applies only to the comparison lane, and only when the source's length is on file in profiles/<id>.json: the gate reads the length from the profile and fails when it is absent, so a film can no longer pass this check by declaring its own source length in the plan.",
    "skill": "qa-gate",
    "kind": "threshold"
   },
@@ -385,7 +385,7 @@
    "value": 15.0,
    "unit": "% of runtime",
    "skill": "story-and-hook",
-   "why": "Proportional reading of the same rule for longer films: first payoff within the first 15% of runtime satisfies the check when 5s would be tighter than the format allows. The gate accepts t_s <= max(5s, 15% of duration)."
+   "why": "[derived: proportional reading of gate.first_payoff_max_s, which is the owner's number.] Proportional reading of the same rule for longer films: first payoff within the first 15% of runtime satisfies the check when 5s would be tighter than the format allows. The gate accepts t_s <= max(5s, 15% of duration)."
   },
   {
    "id": "gate.caption_max_words",
@@ -545,7 +545,7 @@
    "value": 400,
    "unit": "bytes",
    "skill": "emotional-voice-storytelling",
-   "why": "A voice-direction sheet (inner state, body/breath, pace, pitch, volume, pause, emphasis per beat) must exist as a real file, not a token. Plan-declared voice.sheet path, gate checks existence and size."
+   "why": "[process rule: existence and size of a sheet, not a measured threshold.] A voice-direction sheet (inner state, body/breath, pace, pitch, volume, pause, emphasis per beat) must exist as a real file, not a token. Plan-declared voice.sheet path, gate checks existence and size."
   },
   {
    "id": "closa.animation_required",
@@ -752,7 +752,7 @@
    "value": true,
    "unit": "bool",
    "skill": "character-rigging",
-   "why": "Owner rejection 2026-12-21 (film v1: ~3 images, no rigging): every acting character is driven by the cutout-puppet rig engine skills/character-rigging/scripts/rig_engine.py (or declared gsap_svg/flow lane), never pose plates.",
+   "why": "[process rule: which engine drives the character, not a measurement.] Owner rejection 2026-12-21 (film v1: ~3 images, no rigging): every acting character is driven by the cutout-puppet rig engine skills/character-rigging/scripts/rig_engine.py (or declared gsap_svg/flow lane), never pose plates.",
    "evidence": "[owner order 2026-12-21]"
   },
   {
@@ -760,7 +760,7 @@
    "value": true,
    "unit": "bool",
    "skill": "character-rigging",
-   "why": "12-15s rig proof clip (walk/talk/gesture/blink per character) + contact sheet inspected before full render; no rig proof = no full render.",
+   "why": "[process rule: existence of a proof clip, not a measurement.] 12-15s rig proof clip (walk/talk/gesture/blink per character) + contact sheet inspected before full render; no rig proof = no full render.",
    "evidence": "[owner order 2026-12-21]"
   },
   {
@@ -768,7 +768,7 @@
    "value": 3,
    "unit": "s",
    "skill": "character-rigging",
-   "why": "No still >3s inside a rigged shot; living shot carries micro-motion (breathing/blink/fog/expression).",
+   "why": "[house, unproven: 3 s is a declared taste floor. To measure: the longest still inside a rigged shot on the three finished films.] No still >3s inside a rigged shot; living shot carries micro-motion (breathing/blink/fog/expression).",
    "evidence": "[owner order 2026-12-21]"
   },
   {
@@ -776,7 +776,7 @@
    "value": 0,
    "unit": "px",
    "skill": "character-rigging",
-   "why": "Head-neck attachment gap 0px every sampled frame (neck trapezoid under head over torso); detached head banned.",
+   "why": "[definitional: a gap is a detached head, a defect by definition, not a tuned number.] Head-neck attachment gap 0px every sampled frame (neck trapezoid under head over torso); detached head banned.",
    "evidence": "[owner order 2026-12-21]"
   },
   {
@@ -784,7 +784,7 @@
    "value": 2,
    "unit": "px/frame",
    "skill": "character-rigging",
-   "why": "Stance foot planted: slide <=2px/frame, heel-flat-toe roll, ground scroll tied to stride phase.",
+   "why": "[house, unproven: 2 px/frame is a declared tolerance; gate.foot_slip_max_px is the measured neighbour at 6.5 px over 0.2 s.] Stance foot planted: slide <=2px/frame, heel-flat-toe roll, ground scroll tied to stride phase.",
    "evidence": "[owner order 2026-12-21]"
   },
   {
@@ -792,7 +792,7 @@
    "value": "egyptian_cairo_default_mismatch_veto",
    "unit": "enum",
    "skill": "character-rigging",
-   "why": "dialogue_register egyptian_cairo default for owner films; msa_warm only when explicitly declared; plan/script/voice register mismatch = veto, Gulf/fusha drift = veto.",
+   "why": "[process rule: which register the gate enforces, not a measurement.] dialogue_register egyptian_cairo default for owner films; msa_warm only when explicitly declared; plan/script/voice register mismatch = veto, Gulf/fusha drift = veto.",
    "evidence": "[owner order 2026-12-21]"
   },
   {
@@ -808,7 +808,7 @@
    "value": true,
    "unit": "bool",
    "skill": "character-rigging",
-   "why": "Unified vertical safe zone: text/captions clear of bottom-third + right rail, Frame-0 hook 0-4 words, Arabic words-only shaping with glyph check.",
+   "why": "[process rule: one safe zone for every lane, not a measurement.] Unified vertical safe zone: text/captions clear of bottom-third + right rail, Frame-0 hook 0-4 words, Arabic words-only shaping with glyph check.",
    "evidence": "[owner order 2026-12-21]"
   },
   {
@@ -819,7 +819,7 @@
    ],
    "unit": "s",
    "skill": "character-rigging",
-   "why": "Mid-form tier 90s-4min: rehook every 15-22s (colour/word/event); Shorts tier keeps 7-10s.",
+   "why": "[house, unproven: 15-22 s is a declared window. To measure: where the rehook lands in the three finished films.] Mid-form tier 90s-4min: rehook every 15-22s (colour/word/event); Shorts tier keeps 7-10s.",
    "evidence": "[owner order 2026-12-21]"
   },
   {
@@ -833,7 +833,7 @@
    ],
    "unit": "list",
    "skill": "character-rigging",
-   "why": "Banned as primary character motion; camera/parallax is seasoning, never the motion itself.",
+   "why": "[house, unproven: the banned list is a declared taste rule, not a measurement. It is kept because it encodes what the owner rejected.] Banned as primary character motion; camera/parallax is seasoning, never the motion itself.",
    "evidence": "[owner order 2026-12-21]"
   },
   {
