@@ -31,7 +31,7 @@
    "value": 0.8,
    "unit": "s",
    "skill": "studio-standard",
-   "why": "[house, unproven: no measurement behind 0.8 s. To measure: the time of the first caption on the three finished Closa films (v6e, call_v4, v12b); three is enough.] First caption inside the opening beat, so a muted viewer gets words almost immediately."
+   "why": "[house, unproven: no measurement behind 0.8 s. To measure: the time of the first caption on the three finished Closa films (v6e, call_v4, v12b); three is enough.] First caption inside the opening beat, so a muted viewer gets words almost immediately. Three films would be a sample of the lane, not the lane: if that reading is taken, it is recorded as measured on three named films."
   },
   {
    "id": "gate.max_still_s",
@@ -118,7 +118,7 @@
    "value": 3.0,
    "unit": "x median flux",
    "skill": "sound-and-music",
-   "why": "[house, unproven: the 3x-median factor is a convention, not a reading. To measure: the analyzer's spectral-flux ratio at picture changes on the same three films.] An accent counts as heard when spectral flux near the change is three times the film's own median, not an absolute level."
+   "why": "[house, unproven: the 3x-median factor is a convention, not a reading. To measure: the analyzer's spectral-flux ratio at picture changes on the same three films.] An accent counts as heard when spectral flux near the change is three times the film's own median, not an absolute level. Three films would be a sample of the lane, not the lane: if that reading is taken, it is recorded as measured on three named films."
   },
   {
    "id": "gate.accent_share",
@@ -280,7 +280,7 @@
    "value": 84.0,
    "unit": "px",
    "skill": "movement-and-animation",
-   "why": "[house, unproven: 84 px is a drawing choice for this rig. To measure: the step span on the sample film's walk frames, day 75 to 100.] Step span the walk needs between day 75 and day 98, with clear alternating legs and opposite arm swing, settling at day 100."
+   "why": "[house, unproven: 84 px is a drawing choice for this rig. To measure: the step span on the sample film's walk frames, day 75 to 100.] Step span the walk needs between day 75 and day 98, with clear alternating legs and opposite arm swing, settling at day 100. Three films would be a sample of the lane, not the lane: if that reading is taken, it is recorded as measured on three named films."
   },
   {
    "id": "gate.source_top_panel_blur",
@@ -768,7 +768,7 @@
    "value": 3,
    "unit": "s",
    "skill": "character-rigging",
-   "why": "[house, unproven: 3 s is a declared taste floor. To measure: the longest still inside a rigged shot on the three finished films.] No still >3s inside a rigged shot; living shot carries micro-motion (breathing/blink/fog/expression).",
+   "why": "[house, unproven: 3 s is a declared taste floor. To measure: the longest still inside a rigged shot on the three finished films.] No still >3s inside a rigged shot; living shot carries micro-motion (breathing/blink/fog/expression). Three films would be a sample of the lane, not the lane: if that reading is taken, it is recorded as measured on three named films.",
    "evidence": "[owner order 2026-12-21]"
   },
   {
@@ -819,7 +819,7 @@
    ],
    "unit": "s",
    "skill": "character-rigging",
-   "why": "[house, unproven: 15-22 s is a declared window. To measure: where the rehook lands in the three finished films.] Mid-form tier 90s-4min: rehook every 15-22s (colour/word/event); Shorts tier keeps 7-10s.",
+   "why": "[house, unproven: 15-22 s is a declared window. To measure: where the rehook lands in the three finished films.] Mid-form tier 90s-4min: rehook every 15-22s (colour/word/event); Shorts tier keeps 7-10s. Three films would be a sample of the lane, not the lane: if that reading is taken, it is recorded as measured on three named films.",
    "evidence": "[owner order 2026-12-21]"
   },
   {
@@ -833,7 +833,7 @@
    ],
    "unit": "list",
    "skill": "character-rigging",
-   "why": "[house, unproven: the banned list is a declared taste rule, not a measurement. It is kept because it encodes what the owner rejected.] Banned as primary character motion; camera/parallax is seasoning, never the motion itself.",
+   "why": "[owner-stated: the list encodes what the owner rejected. A rejection is a decision, not a missing number.] Banned as primary character motion; camera/parallax is seasoning, never the motion itself.",
    "evidence": "[owner order 2026-12-21]"
   },
   {
@@ -861,7 +861,7 @@
    "unit": "px",
    "skill": "sir-al-ishraq",
    "kind": "threshold",
-   "why": "Delivery width for this lane, matching the vertical surface every published film on the channel has used (1080x1920). Declared here so the render gate reads a rule instead of a document."
+   "why": "[observed on the channel's own published films: every one publishes 1080x1920. Not a platform minimum.] Delivery width for this lane, matching the vertical surface every published film on the channel has used (1080x1920). Declared here so the render gate reads a rule instead of a document."
   },
   {
    "id": "ishraq.height_px",
@@ -869,7 +869,7 @@
    "unit": "px",
    "skill": "sir-al-ishraq",
    "kind": "threshold",
-   "why": "Delivery height for this lane. Same source as ishraq.width_px: the shape the channel actually publishes, not a platform minimum."
+   "why": "[observed on the channel's own published films, same reading as ishraq.width_px.] Delivery height for this lane. Same source as ishraq.width_px: the shape the channel actually publishes, not a platform minimum."
   },
   {
    "id": "ishraq.fps",
@@ -877,7 +877,7 @@
    "unit": "fps",
    "skill": "sir-al-ishraq",
    "kind": "threshold",
-   "why": "Delivery frame rate for this lane. A 30 fps film that arrives at 24 or 60 is a different encode and breaks the cut timing the sound was mixed against."
+   "why": "[house, unproven: 30 fps is this lane's declared delivery rate. To measure: the frame rate of the channel's published films.] Delivery frame rate for this lane. A 30 fps film that arrives at 24 or 60 is a different encode and breaks the cut timing the sound was mixed against. Three films would be a sample of the lane, not the lane: if that reading is taken, it is recorded as measured on three named films."
   },
   {
    "id": "ishraq.caption_max_sentences",
@@ -917,7 +917,7 @@
    "unit": "px",
    "skill": "sir-al-ishraq",
    "kind": "threshold",
-   "why": "The caption block must end above y1240 in a 1080x1920 frame, the platform safe band already declared in docs/PRE_PUBLISH_CHECKLIST.md section 6. Repeated as a rule so the lane gate can measure it instead of citing prose."
+   "why": "[owner-stated: the owner's caption placement, 2026-12-21. Stricter than the measured platform edge (y1498).] The caption block must end above y1240 in a 1080x1920 frame, the platform safe band already declared in docs/PRE_PUBLISH_CHECKLIST.md section 6. Repeated as a rule so the lane gate can measure it instead of citing prose."
   },
   {
    "id": "ishraq.music_allowed",
@@ -949,7 +949,7 @@
    "unit": "string",
    "skill": "sir-al-ishraq",
    "kind": "law",
-   "why": "The credit string the channel puts on screen when a verse is recited, from skills/quran-and-hadith section 6. Held as a rule so the gate compares the credit character for character instead of trusting a transcription of it."
+   "why": "[content rule: the credit string itself, from skills/quran-and-hadith section 6. No measurement applies.] The credit string the channel puts on screen when a verse is recited, from skills/quran-and-hadith section 6. Held as a rule so the gate compares the credit character for character instead of trusting a transcription of it."
   },
   {
    "id": "ishraq.verse_duck_db_min",
@@ -968,7 +968,7 @@
    "unit": "dB",
    "skill": "sir-al-ishraq",
    "kind": "threshold",
-   "why": "Owner asked for «ريفيرب خفيف يناسب نوع الفيديو» (2026-12-21). 'Light' is not a number, so the lane gives it one: below -24 dB it is inaudible, above -14 dB the narrator becomes a room instead of a voice. The reverb touches narration only."
+   "why": "[house, unproven: the owner asked for light reverb on 2026-12-21 and light is not a number. These dB are this lane's reading of it, not a measurement.] Owner asked for «ريفيرب خفيف يناسب نوع الفيديو» (2026-12-21). 'Light' is not a number, so the lane gives it one: below -24 dB it is inaudible, above -14 dB the narrator becomes a room instead of a voice. The reverb touches narration only."
   },
   {
    "id": "ishraq.reverb_decay_s",
@@ -979,7 +979,7 @@
    "unit": "s",
    "skill": "sir-al-ishraq",
    "kind": "threshold",
-   "why": "A 30-45 s film does not need a cathedral tail. 0.4 s is the shortest decay that still reads as a space; 1.2 s is the longest before the tail starts competing with the next line."
+   "why": "[house, unproven: a decay band chosen for a 30-45 s film, not measured on one.] A 30-45 s film does not need a cathedral tail. 0.4 s is the shortest decay that still reads as a space; 1.2 s is the longest before the tail starts competing with the next line."
   },
   {
    "id": "ishraq.reverb_pre_delay_ms",
@@ -990,7 +990,7 @@
    "unit": "ms",
    "skill": "sir-al-ishraq",
    "kind": "threshold",
-   "why": "Below 20 ms the reverb reads as a doubled voice; above 40 ms it separates from the mouth. The band keeps the space behind the narrator rather than around the words."
+   "why": "[house, unproven: a pre-delay band chosen for a narrator's mouth, not measured on one.] Below 20 ms the reverb reads as a doubled voice; above 40 ms it separates from the mouth. The band keeps the space behind the narrator rather than around the words."
   },
   {
    "id": "ishraq.reverb_applies_to",
@@ -1000,7 +1000,7 @@
    "unit": "layers",
    "skill": "sir-al-ishraq",
    "kind": "law",
-   "why": "The recitation takes no filter at all (skills/quran-and-hadith section 4: only adelay). Naming the layers here means a reverb applied to the verse is a refusal with a rule id, not an opinion."
+   "why": "[content rule: which layers take the filter, from skills/quran-and-hadith section 4. No measurement applies.] The recitation takes no filter at all (skills/quran-and-hadith section 4: only adelay). Naming the layers here means a reverb applied to the verse is a refusal with a rule id, not an opinion."
   },
   {
    "id": "ishraq.hijab_every_frame",
@@ -1008,7 +1008,7 @@
    "unit": "bool",
    "skill": "sir-al-ishraq",
    "kind": "law",
-   "why": "Standing rule for this channel since 11 Dec 2026, restated in docs/PRE_PUBLISH_CHECKLIST.md section 5: any woman in any frame is veiled, in modest loose clothing, and a frame without it is rejected rather than fixed afterwards. The lane gate reads a declaration per frame, because a declaration that is missing is the failure mode a human eye misses at contact-sheet size."
+   "why": "[owner-stated: standing rule for this channel since 2026-12-11, restated in docs/PRE_PUBLISH_CHECKLIST.md section 5.] Standing rule for this channel since 11 Dec 2026, restated in docs/PRE_PUBLISH_CHECKLIST.md section 5: any woman in any frame is veiled, in modest loose clothing, and a frame without it is rejected rather than fixed afterwards. The lane gate reads a declaration per frame, because a declaration that is missing is the failure mode a human eye misses at contact-sheet size."
   },
   {
    "id": "ishraq.lufs",
@@ -1035,7 +1035,7 @@
    "unit": "score",
    "skill": "sir-al-ishraq",
    "kind": "threshold",
-   "why": "The channel's publish floor, applied to the channel's own scorer: a film under 78 does not go out, and an empty slot is not a reason to lower it (the producer's gate, in force through Dec 2026). The number is not typed: the spec names the scorer and points at the file it wrote, and ishraq_gate.py refuses when the number in the spec is not the number in that record. The repo's virality analyzer is recorded beside it and does not govern, because the two scales disagree (q58 is 88.0 on the channel and 35.2 on the analyzer) - see ishraq.virality_gate."
+   "why": "[owner-stated: the channel's publish floor on the channel's own scorer, set by the producer's gate and not by a reading here.] The channel's publish floor, applied to the channel's own scorer: a film under 78 does not go out, and an empty slot is not a reason to lower it (the producer's gate, in force through Dec 2026). The number is not typed: the spec names the scorer and points at the file it wrote, and ishraq_gate.py refuses when the number in the spec is not the number in that record. The repo's virality analyzer is recorded beside it and does not govern, because the two scales disagree (q58 is 88.0 on the channel and 35.2 on the analyzer) - see ishraq.virality_gate."
   },
   {
    "id": "ishraq.frame0_max_words",
@@ -1103,7 +1103,7 @@
    "unit": "px",
    "skill": "sir-al-ishraq",
    "kind": "threshold",
-   "why": "The burned-caption band from the same order: lower-middle, x140-760, y990-1240. The lane gate measures the caption box against both ends of it, not only the bottom, because a caption that floats too high lands in the eye line."
+   "why": "[owner-stated: the caption band from the owner's text-placement order, 2026-12-21.] The burned-caption band from the same order: lower-middle, x140-760, y990-1240. The lane gate measures the caption box against both ends of it, not only the bottom, because a caption that floats too high lands in the eye line."
   },
   {
    "id": "ishraq.virality_gate",
@@ -1111,7 +1111,7 @@
    "unit": "mode",
    "skill": "sir-al-ishraq",
    "kind": "law",
-   "why": "The repo's virality analyzer is the second instrument on this lane, not the judge. On the channel's own published films the two scales disagree by design: q58 reads 88.0 on the channel scorer and 35.2 REJECT on the analyzer, q57 reads 86.4 and 40.3. A floor copied from one scale onto the other would refuse every film that works, which is what happened on 2026-12-22 before this rule existed. Until the analyzer is calibrated, its number is recorded beside the channel score and never governs. The gate refuses to run if this value is anything but recorded_only, so flipping it is a deliberate change with a calibration behind it."
+   "why": "[measured: on the channel's own published films the two scales disagree by design (q58 reads 88.0 on the channel scorer), so the analyzer is recorded and does not judge.] The repo's virality analyzer is the second instrument on this lane, not the judge. On the channel's own published films the two scales disagree by design: q58 reads 88.0 on the channel scorer and 35.2 REJECT on the analyzer, q57 reads 86.4 and 40.3. A floor copied from one scale onto the other would refuse every film that works, which is what happened on 2026-12-22 before this rule existed. Until the analyzer is calibrated, its number is recorded beside the channel score and never governs. The gate refuses to run if this value is anything but recorded_only, so flipping it is a deliberate change with a calibration behind it."
   },
   {
    "id": "ishraq.virality_floor_after_films",
@@ -1119,7 +1119,7 @@
    "unit": "films",
    "skill": "sir-al-ishraq",
    "kind": "law",
-   "why": "No analyzer floor is set before ten published films have both numbers on record. A floor drawn from two numbers is a guess wearing a measurement's clothes, and the whole point of the two-field score is that the guessing stops. When ten films carry a channel score and an analyzer score, the calibration is a regression on those ten and the floor is whatever that regression supports."
+   "why": "[policy rule: no floor is set until ten published films carry both numbers. It withholds a number instead of inventing one.] No analyzer floor is set before ten published films have both numbers on record. A floor drawn from two numbers is a guess wearing a measurement's clothes, and the whole point of the two-field score is that the guessing stops. When ten films carry a channel score and an analyzer score, the calibration is a regression on those ten and the floor is whatever that regression supports."
   },
   {
    "id": "ishraq.vo_transcript_required",
