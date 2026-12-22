@@ -253,6 +253,12 @@ older films in `build/` (`film1.py` to `film6.py`) still write to `/downloads/st
 create that directory or copy film7's `S.resolve_out` calls. And `build/plan.py` will refuse a source
 id the library has never measured: that refusal is the feature, not a setup step to work around.
 
+## Where the film specs live
+
+A spec is the film: its script, its captions, its verse. Specs are written locally in `build/specs/`
+and `build/ishraq/`, and both directories are gitignored. They stay on the machine that makes the film.
+A spec committed to a public repo publishes a film before it ships.
+
 ## What each check protects against
 
 | Check | What it protects against |
