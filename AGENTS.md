@@ -76,9 +76,12 @@ One artifact, one owner. Two writers on one file is the most expensive mistake i
   on every push in CI as "The generated numbers may only move with their inputs". Its inputs are
   `skills/`, `build/make_stats.py` and `build/gates/`, so a commit that records a verdict moves the
   verdict into `build/gates/` and passes honestly.
+- **Before every push, on the tree CI will see:** `bash build/check_tracked_tree.sh`. It writes the
+  index into a temp dir and runs the index, manifest and stats checks there, with no untracked and no
+  ignored file on the disk. On 22 Dec 2026 `build_index.py --check` passed on the working tree and
+  failed in ci on the same commit, because the file it named was gitignored but still on the disk here.
 
 ## 6. When something fails
-
 Read the refusal, not the summary. `gate.py` names the check and the file it failed against. `build/motion_qa.py` names the joint. `build/density_check.py` names the axis. The gap between our films and their sources is measured in `skills/art-direction/GAP-STUDY.md`; the current guarantee is the top entry of `skills/CHANGELOG.md`.
 
 ## 7. When there is no source video: the written-spec exemption
