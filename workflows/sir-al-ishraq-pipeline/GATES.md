@@ -247,6 +247,8 @@ and a `lesson_home` that is a file in this repo.
 not own this channel.
 
 <!-- text-placement-reel-2026-12-21 -->
+**Known false positive (2026-12-22):** the local scorer's frame text detector reads a bright sky in the top band as text; the highest drawn element sits at y822, 534px below it.
+
 ## Text Placement — أماكن الكتابة (owner order 2026-12-21, reel عبدالرحمن خالد)
 Mandatory at plan + QC via `skills/platform-text-safe-zones/SKILL.md` (all video repos EXCEPT explainer;
 reel gave positions qualitatively, pixels = measured MASTER 1080x1920):
