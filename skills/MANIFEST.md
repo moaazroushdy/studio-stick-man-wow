@@ -6,9 +6,9 @@ Changelog: `skills/CHANGELOG.md`
 Path: `skills/<name>/SKILL.md`, relative to the repository root. This is the only copy of the skills.
 Every lesson inside carries its source video id and view count. A rule with no source is not a rule.
 
-Manifest generated 2026-12-22 11:12 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
+Manifest generated 2026-12-22 14:13 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
 
-**Library digest: `0a824b4dbd90decaaa91198a059a2c744ec7d05bdf94490a6e243f6d89e3ee6f`**
+**Library digest: `14e0b8b71792fe3b793e2f2a845a44847ddc0902ceb8a12aa2d31e797b414b73`**
 
 Digest = sha256 over the sorted `<path> <sha256>` lines of the 307 files below. It changes whenever any file in the library changes. A gate verdict that cites a different digest was gated on a different library.
 
@@ -89,7 +89,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | palette-and-costume-casting | 5 | 920 | `0a964b0b4320` | 2026-12-22 05:04 | إزاي تختار الألوان المناسبة للفيديو واللبس — choose the palette family and cast each character's suit colour + costume for flat black-round-head suit  |
 | performance-and-emotion | 1 | 107 | `31f45d0be976` | 2026-12-22 05:04 | "التمثيل والإيموشن في الأنيميشن: إزاي الشخصية تحس من غير حوار (الوش، العين، الحواجب، خط الجسم، الوضعية، التوقيت والثبات، التوقع والمتابعة، الجاذبية).  |
 | pixar-grade-motion-craft | 1 | 150 | `13ad98f7e76f` | 2026-12-22 05:04 | Disney/Pixar-grade drawing + excellent motion graphics for stickman films — measured style bible (5 HEX colours, line, shadow, head ratio, set density |
-| platform-text-safe-zones | 6 | 198 | `e5f8f4c955a9` | 2026-12-22 11:12 | Where on-screen text, captions, hooks, disclaimers, logos and CTAs may sit on 9:16 video per platform (TikTok, YouTube Shorts, Facebook/Instagram Reel |
+| platform-text-safe-zones | 6 | 204 | `4f1e882725c3` | 2026-12-22 14:13 | Where on-screen text, captions, hooks, disclaimers, logos and CTAs may sit on 9:16 video per platform (TikTok, YouTube Shorts, Facebook/Instagram Reel |
 | presentation-opening-video | 1 | 88 | `cc7cbc8319ae` | 2026-12-22 05:04 |  |
 | product-3d-modeling | 1 | 192 | `21c53e615b10` | 2026-12-22 05:04 | Enterprise 3D product modeling for supplement packaging and rotationally symmetric products: measurement-first, engine selection (CAD lathe vs TRELLIS |
 | production-design | 2 | 147 | `932a0fbc8e06` | 2026-12-22 05:04 | Build the world of the film: the set, the props, the scale, the layout and where the eye lands. Load it after the script and before the shot list, and |
@@ -144,7 +144,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | build_rules.py | 158 | `8331bd15a378db45d5ea13f374f28aeae1e92658ee9663a64922d9cf6a27cafc` | 2026-12-22 05:04 |
 | build_manifest.py | 158 | `b44222f49adf8e2668af829246f50dbfbfd88d83e8537230c5f3935da3f007ef` | 2026-12-22 05:04 |
 | gate_rules.src.json | 1149 | `8b09a6a057084ea18873a4d477939411424d0a7b8cee59b199214dbdb3858c05` | 2026-12-22 05:04 |
-| rules.json | 6121 | `e1d428225923a4d7d8a3ec6465db36208e2bed730ab2a292a104b8b2c7a88eba` | 2026-12-22 11:12 |
+| rules.json | 6121 | `15bf9b2b2532aa1da549514caa54da6816c78cdcf30c0ce3fa574c2ae61fdc36` | 2026-12-22 14:13 |
 
 ## Every file, with its hash
 
@@ -335,8 +335,8 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | palette-and-costume-casting/references/worked-example-thoughts-city.md | 121 | 7380 | `c682e4f4fd0010d5ef3a6523ec8b1f07411db4e1de1c2147fdff31b7986e939d` | 2026-12-22 05:04 |
 | performance-and-emotion/SKILL.md | 107 | 12805 | `31f45d0be976f3e1a1901f4d62be8286d97ca2c45daa624dbcebc784f03aaeb3` | 2026-12-22 05:04 |
 | pixar-grade-motion-craft/SKILL.md | 150 | 9900 | `13ad98f7e76fd562cf59b22fe5ec8c221a1167ace619aba5c1cf43e27340a662` | 2026-12-22 05:04 |
-| platform-text-safe-zones/SKILL.md | 142 | 10213 | `e5f8f4c955a92eed1d997994ad53fff82aa8e37140415fd5ad549c8618025dd9` | 2026-12-22 11:12 |
-| platform-text-safe-zones/qc_safe_zones.py | 52 | 2984 | `5e7d2b9b4a8744fdeca4ed1d4643a3ccca34669c5accc2238e77f820f198b298` | 2026-12-22 11:11 |
+| platform-text-safe-zones/SKILL.md | 143 | 10436 | `4f1e882725c37eb7892c6c1a1d9ea83a100a70ee684b67250d8b0d961bb56c18` | 2026-12-22 14:13 |
+| platform-text-safe-zones/qc_safe_zones.py | 57 | 3299 | `bc5155985dcf8a07d05b07ff9832ad055e88e40db694e5f7ed372426559c5bd9` | 2026-12-22 14:13 |
 | platform-text-safe-zones/templates/safe-zone-master-1080x1920.svg | 1 | 1303 | `6923ca3b3fc1f58cd4aa4524ebfc516313ddb4bb26d3772777bdffa61bc54583` | 2026-12-22 05:04 |
 | platform-text-safe-zones/templates/safe-zone-meta-1080x1920.svg | 1 | 793 | `7290d99f3a33896237171129b521802a06a15a04bd512afc3b97cfbecdea4d86` | 2026-12-22 05:04 |
 | platform-text-safe-zones/templates/safe-zone-tiktok-1080x1920.svg | 1 | 799 | `93aa4eb5a16891d6c4b73204335ceb6c2fa38f32f5b4eda64c848c9ead92183b` | 2026-12-22 05:04 |
@@ -368,7 +368,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | ricksclips-color-and-light/SKILL.md | 112 | 8424 | `ef45c6d0a8fdbf642149e2bae59e25c8657c4e20cf6e966b86cac51d7988a7ca` | 2026-12-22 05:04 |
 | ricksclips-color-and-light/color-proof-before-after.png | - | 33753 | `6bffe3ff0b9093364e927a9447f2cd5c43d68006af1915f8ac0479c5a241654e` | 2026-12-22 05:04 |
 | roblox-story-system/SKILL.md | 135 | 16752 | `3ad8c47e1259c1c99b97893c59108fa354b61f19f28397fbc6d1f60bdfebf925` | 2026-12-22 05:04 |
-| rules.json | 6121 | 281731 | `e1d428225923a4d7d8a3ec6465db36208e2bed730ab2a292a104b8b2c7a88eba` | 2026-12-22 11:12 |
+| rules.json | 6121 | 281731 | `15bf9b2b2532aa1da549514caa54da6816c78cdcf30c0ce3fa574c2ae61fdc36` | 2026-12-22 14:13 |
 | safety-and-ethics/SKILL.md | 82 | 7105 | `9009f2df75891c655bfb3ce8980fd19852f9cd693be32b0d13f3fb2c4895845a` | 2026-12-22 05:04 |
 | scene-composition/SKILL.md | 98 | 6231 | `3d89f14ff7f180065c97f64b2f4be161721c95592489f115db5be2612ef549f8` | 2026-12-22 05:04 |
 | scene-composition/references/sources.md | 16 | 1468 | `70bcdf59f00e10ccd4c6e3db60857dd55f14ceeca3502ff080070954ca4e9099` | 2026-12-22 05:04 |

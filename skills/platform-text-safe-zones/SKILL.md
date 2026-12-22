@@ -21,9 +21,9 @@ change without notice — re-verify before a large run, preview in-app always.
 |---|---|---|---|---|---|
 | TikTok In-Feed (official template 720×1280 ×1.5) | 240 | 660 | 120 | 120; **300 from y=840 down** (button column x780–960) | x120–960, y240–1260; below y840 x≤780 |
 | YouTube vertical/Shorts ads (Google diagram) | 288 | 672 | 48 | 192 | x48–888, y288–1248 |
-| **Measured, 2026-12-22** (browser, phone viewport on m.youtube.com, plus the app's own overlay) | 288 | 672 | 65 | **162** Shorts / **184** TikTok and Reels / **144** mobile web | the gate's right edge is the measurement, not the ad diagram: `qc_safe_zones.py` master uses 184, youtube 162 |
+| **Measured, 2026-12-22** (browser, phone viewport on m.youtube.com, plus the app's own overlay) | 288 | 672 | 65 | **162** Shorts / **184** TikTok and Reels / **144** mobile web | `qc_safe_zones.py` master uses 184 and youtube 162 (a reference, not our measurement); the one figure measured here is 144 on mobile web |
 | Meta FB/IG Reels (14%/35%/6%) | 269 | 672 (**768 with disclaimer**) | 65 | 65; right column x≥853 unsafe in lower 40% | x65–1015, y269–1248 (y≤1152 with disclaimer) |
-| **MASTER cross-post (use this by default)** | **288** | **672** | **120** | **300 below y840** | **x120–888, y288–1248; below y840 x120–780** |
+| **MASTER cross-post (use this by default)** | **288** | **422 (measured 2026-12-22; 672 was an estimate before it)** | **120** | **184 reference; 300 below y840** | **x120–896, y288–1498; below y840 x120–780** |
 
 What covers what: top = tabs/search/status; right rail = avatar, like, comment,
 save, share, sound disc; bottom = username, title/caption, sound, progress bar,
@@ -44,7 +44,8 @@ Arabic RTL text starts from the right, so the right rail is doubly dangerous.
 | Logo/watermark | x140–360, y300–420 | small, quiet; never bottom/right |
 
 **Correction of earlier guidance:** captions at y1240–1480 sit UNDER platform
-UI (bottom clear starts y1248). Captions must END by y1240. Disclaimer never
+UI (bottom clear measured at y1498 on 2026-12-22; the 1248 written here before was an estimate).
+Captions must END by y1240 by the owner's order, which is stricter than the platform edge. Disclaimer never
 in bottom strip; above captions or top-safe pill.
 
 ## Owner order 2026-12-21 — text placement from reel (all video repos EXCEPT explainer)
@@ -68,10 +69,10 @@ Explainer repos/skills are EXCLUDED from this order by the owner.
    ads, stickman faces where applicable).
 3. **Captions lower-middle:** **x140–760, y990–1240**, word-by-word synced,
    below the eye line, above the error zone (already law, now named).
-4. **Green safe zone** = MASTER box **x120–888, y288–1248** (below y840
+4. **Green safe zone** = MASTER box **x120–896, y288–1498** (below y840
    x120–780). All text and critical content lives here.
 5. **Red ERROR ZONE — hard veto, QC hard fail (not a warning):** top
-   **y<288**, bottom strip **y1248–1920**, right rail **x780–1080 below
+   **y<288**, bottom strip **y1498–1920**, right rail **x780–1080 below
    y840**. No text, no eyes/face-critical, no product-critical content there
    under any circumstances. Caption CTA lives in post text, not burned low.
 

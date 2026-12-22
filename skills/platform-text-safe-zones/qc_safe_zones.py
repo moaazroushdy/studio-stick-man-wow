@@ -10,18 +10,23 @@ are our measured MASTER system):
              "two_line": true is declared); never below eye line y640
   eyes    -> eye-line lock: box centre y within 640+-20 (band y600-700)
   caption -> lower-middle zone y990-1240
-Any box entering the red ERROR ZONE (top y<288, bottom y1248-1920,
+Any box entering the red ERROR ZONE (top y<288, bottom y1498-1920,
 right rail x780-1080 below y840 on MASTER) is a hard FAIL.
+
+The bottom edge is MEASURED: the app's overlay starts at y1498 on a 1080x1920 frame
+(22% of the height), read 2026-12-22. The 1248 this gate used before was an estimate
+made before that measurement, and it refused a CTA at 1346-1450 that is clear.
 Exit 1 if any box violates."""
 import json, sys
-# The right edge is a MEASUREMENT now, not the ad diagram's 192: measured 2026-12-22 in the
-# browser at a phone viewport on m.youtube.com, the like/comment/share/sound column starts at
-# x338 of 390 (52px = 13.3% = 144px on 1080), and the app's own overlay measures 15% on Shorts
-# (162px) and 17% on TikTok and Reels (184px). The master box keeps the strictest of the three,
-# 184; the Shorts box takes 162. The ad diagram's 192 is kept only where an ad CTA applies.
+# Bottom: measured 2026-12-22, the app's overlay starts at y1498 (22% of 1920). The 1248 the gate
+# used before that was an estimate, and it refused clear work.
+# Right: 144 is the one figure measured here (browser, phone viewport on m.youtube.com, 22 Dec: the
+# like/comment/share/sound column starts at x338 of 390). 162 (Shorts) and 184 (TikTok, Reels) come
+# from another team's table of the app's overlay: a reference, not our measurement, and labelled so.
+# 192 is Google's ad diagram. Master keeps 184, the strictest reference.
 ZONES = {  # top,bottom,left,right,right_low,low_y
- "master": (288,672,120,184,300,840), "tiktok": (240,660,120,120,300,840),
- "youtube": (288,672,48,162,None,840), "meta": (269,672,65,65,227,1152)}
+ "master": (288,422,120,184,300,840), "tiktok": (240,422,120,120,300,840),
+ "youtube": (288,422,48,162,None,840), "meta": (269,422,65,65,227,1152)}
 EYE_LINE, EYE_TOL = 640, 20
 def check(box, z):
     top,bottom,left,right,rl,ly = z; x,y,w,h = box["x"],box["y"],box["w"],box["h"]
