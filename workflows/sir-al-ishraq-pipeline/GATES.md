@@ -147,6 +147,22 @@ the film for the owner.
 exists for - «قال آه» recorded as «قال لا», where the meaning is inverted and nothing mechanical in
 the film would have noticed.
 
+### The archive was migrated on 2026-12-22, on a local archive that is not in this repo
+
+`migrate_audio_lines.py` gave the old specs an `audio.lines[]` block from transcripts that were actually
+produced (`tools read` on each wav), never from memory. It was run once against the producer's local
+archive of 59 specs, which lives outside this repo, so no count from that run is recorded here: a number
+nobody can open is not documentation.
+
+- The migration never edits a film's text. A line that does not match is marked and left refused.
+- `legacy_matched` and `legacy_mismatch` are REPORT LABELS. They print in the log and they decide nothing:
+  the `vo` gate compares every line it is given, and a line it cannot compare - no text, no transcript -
+  is refused with "فرّغ السطر أو صلّح السكربت". No field in a spec buys a pass.
+- The archive has no per-line mapping between a wav and a line of a script, and most per-line wavs are
+  gone - only the assembled track survives - so the migration compares the film's whole narration against
+  the film's whole script, spaces out, because a word-level comparison of a machine transcript against a
+  written script drowns in tokenisation noise («وما فيش» against «ومفيش»).
+
 ## IS-9 - the Arabic survives its own font, and the text sits where it was placed
 
 **Measures:** three things about the text, and one about time.

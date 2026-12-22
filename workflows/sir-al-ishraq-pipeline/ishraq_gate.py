@@ -542,8 +542,14 @@ def stage_vo(spec, R, base):
         text = (ln.get("text") or "").strip()
         tr = (ln.get("transcript") or "").strip()
         kind = (ln.get("kind") or "narration").strip().lower()
+        # legacy_matched and legacy_mismatch are report labels, not permissions. No field in a spec
+        # buys a pass: a spec can be written by hand or by another tool, and a boolean that skips the
+        # comparison is exactly the hole this gate exists to close.
+        labels = [k for k in ("legacy_matched", "legacy_mismatch") if ln.get(k) is True]
+        if labels:
+            NOTES.append(f"[vo] {lid}: carries {', '.join(labels)} from the migration - a report label, not evidence; the line is compared like any other")
         if not text:
-            fail("vo", f"{lid}: text is empty, so there is nothing to compare the audio against")
+            fail("vo", f"{lid}: no text to compare the audio against. فرّغ السطر أو صلّح السكربت - transcribe the line or fix the script. A line that cannot be compared is refused, not passed")
             continue
         if not ln.get("wav"):
             fail("vo", f"{lid}: wav is empty, so the transcript is tied to no file")
