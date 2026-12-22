@@ -24,6 +24,7 @@ that is not recorded is a film the gate cannot measure, and that is a refusal, n
 | IS-6 | IS-6 | director | one frame per caption, a declared hijab on every frame with a woman | `... --stage frames` |
 | IS-7 | IS-7 | lighting-render | the encoded file's duration, shape and rate | `... --stage render --mp4 out/<film>.mp4` |
 | IS-8 | IS-8 | mixer | no music, the reverb bands, the nasheed conditions, loudness and peak | `... --stage sound` |
+| IS-8 (vo) | IS-8 | mixer | every voiced line transcribed and matched against its text, negation included | `... --stage vo` |
 | IS-9 | IS-9 | editor | the glyph check, the three text boxes against the lane bands and the platform box, the sync tolerance | `... --stage edit` |
 | IS-10 | IS-10 | assistant-editor | every earlier gate, the channel score against its own record, and the analyzer's number recorded beside it | `... --stage verdict --mp4 <film> --record out/<film>.ishraq.json` |
 | IS-11 | IS-11 | social-content-maker | one attempt, the right channel, the URL read back | `... --stage publish` |
@@ -131,6 +132,20 @@ recitation; integrated loudness and true peak inside the lane's band.
 
 **Catches:** a bed under a recitation, a reverb that turns the narrator into a room, a nasheed with no
 rights behind it, and a master louder than the lane actually ships.
+
+## IS-8 (vo) - the transcript is the judge, not how the audio sounds
+
+**Measures:** every entry in `audio.lines[]` for `text`, `wav`, `transcript` and `transcribed_at`.
+Narration lines are compared word by word after normalisation (diacritics, punctuation and the
+alef/hamza/ya forms out of the way): a missing intended word, an extra word, or a flipped negation
+refuses the line. A `verse` or `hadith` line is compared letter for letter and any difference stops
+the film for the owner.
+
+**Pass:** every line transcribed and matched, with the verse and hadith lines exact.
+
+**Catches:** a line the model mispronounced while it sounded fine, and the specific case this gate
+exists for - «قال آه» recorded as «قال لا», where the meaning is inverted and nothing mechanical in
+the film would have noticed.
 
 ## IS-9 - the Arabic survives its own font, and the text sits where it was placed
 

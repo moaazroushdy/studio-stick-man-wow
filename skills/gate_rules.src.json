@@ -1120,6 +1120,22 @@
       "skill": "sir-al-ishraq",
       "kind": "law",
       "why": "No analyzer floor is set before ten published films have both numbers on record. A floor drawn from two numbers is a guess wearing a measurement's clothes, and the whole point of the two-field score is that the guessing stops. When ten films carry a channel score and an analyzer score, the calibration is a regression on those ten and the floor is whatever that regression supports."
+    },
+    {
+      "id": "ishraq.vo_transcript_required",
+      "value": true,
+      "unit": "bool",
+      "skill": "sir-al-ishraq",
+      "kind": "gate",
+      "why": "Every voiced line is transcribed before the mix and the transcript is compared with the intended text. Owner order 2026-12-22 after a Closa film shipped with four of eight lines mispronounced, one of them flipping «قال آه» into «قال لا». How the audio sounds is not evidence: the model says «آه» and the file says «لا»."
+    },
+    {
+      "id": "ishraq.vo_verse_exact",
+      "value": true,
+      "unit": "bool",
+      "skill": "sir-al-ishraq",
+      "kind": "veto",
+      "why": "A verse or a hadith line is compared letter for letter, and any difference stops the film and goes to the owner. Owner order 2026-12-22: on a dawah channel a flipped word in an ayah is not a quality defect, it is a published religious error."
     }
   ],
   "closa_layers": {

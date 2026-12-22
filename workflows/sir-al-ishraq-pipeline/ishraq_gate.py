@@ -21,6 +21,7 @@ Two things this gate does not take on trust:
 Exit: 0 pass, 1 refused, 2 cannot check (the rule library is missing).
 """
 import argparse
+from collections import Counter
 import hashlib
 import json
 import os
@@ -36,7 +37,7 @@ SAFE_ZONES = ROOT / "skills" / "platform-text-safe-zones" / "qc_safe_zones.py"
 ANALYZER_CWD = ROOT / "tools" / "virality-analyzer"
 
 STAGES = ["brief", "source", "story", "hook", "script", "verse", "frames",
-          "render", "sound", "edit", "verdict", "publish", "measure"]
+          "render", "vo", "sound", "edit", "verdict", "publish", "measure"]
 
 # Every rule this gate cannot run without. Missing id = cannot check, not pass.
 NEEDED = [
@@ -50,6 +51,7 @@ NEEDED = [
     "ishraq.reverb_applies_to", "ishraq.verse_duck_db_min", "ishraq.verse_credit",
     "ishraq.hijab_every_frame", "ishraq.lufs", "ishraq.peak_dbtp_max",
     "ishraq.score_floor", "ishraq.virality_gate", "ishraq.frame0_max_words",
+    "ishraq.vo_transcript_required", "ishraq.vo_verse_exact",
 ]
 
 FAILS, NOTES = [], []
@@ -506,6 +508,74 @@ def stage_render(spec, R, base):
         ok("render", f"{p.name}: {pr['duration_s']:.2f}s, {pr['width']}x{pr['height']}, {pr['fps']:.3f} fps")
 
 
+
+AR_DIACRITICS = re.compile(r"[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]")
+NEGATION = {"لا", "ما", "لم", "لن", "مش", "مفيش", "غير", "ليس", "بدون"}
+
+
+def normalize_ar(s):
+    """Diacritics, punctuation and the alef/hamza/ya forms out of the way before any comparison."""
+    s = str(s or "")
+    s = AR_DIACRITICS.sub("", s)
+    for a, b in (("أ", "ا"), ("إ", "ا"), ("آ", "ا"), ("ٱ", "ا"), ("ى", "ي"),
+                 ("ئ", "ي"), ("ؤ", "و"), ("ة", "ه")):
+        s = s.replace(a, b)
+    s = re.sub(r"[^\u0621-\u064a0-9A-Za-z\s]", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def stage_vo(spec, R, base):
+    """Every voiced line is transcribed and compared with the text before anything is mixed.
+
+    The audio sounding right is not evidence: the model says «آه» and the file says «لا». The
+    transcript is the judge. A verse or a hadith is compared letter for letter and is never fixed in
+    place: a difference stops the film and goes to the owner.
+    """
+    a = spec.get("audio") or {}
+    lines = a.get("lines") or []
+    if not lines:
+        fail("vo", "audio.lines is empty: every voiced line carries its text, its wav and its transcript before the mix, or nothing here can be checked")
+        return
+    checked = 0
+    for i, ln in enumerate(lines, 1):
+        lid = ln.get("id") or f"line{i}"
+        text = (ln.get("text") or "").strip()
+        tr = (ln.get("transcript") or "").strip()
+        kind = (ln.get("kind") or "narration").strip().lower()
+        if not text:
+            fail("vo", f"{lid}: text is empty, so there is nothing to compare the audio against")
+            continue
+        if not ln.get("wav"):
+            fail("vo", f"{lid}: wav is empty, so the transcript is tied to no file")
+        if not tr:
+            fail("vo", f"{lid}: no transcript. How the audio sounds is not evidence; the transcript is the judge")
+            continue
+        if not ln.get("transcribed_at"):
+            fail("vo", f"{lid}: transcribed_at is missing, so the transcript has no date behind it")
+        if kind in ("verse", "hadith"):
+            if normalize_ar(text) != normalize_ar(tr):
+                fail("vo", f"{lid}: {kind} transcript does not match the text letter for letter. STOP and report to the owner; do not fix it in place. text='{normalize_ar(text)[:70]}' transcript='{normalize_ar(tr)[:70]}'")
+            checked += 1
+            continue
+        want = normalize_ar(text).split()
+        got = normalize_ar(tr).split()
+        cw, cg = Counter(want), Counter(got)
+        missing = [w for w in cw if cw[w] > cg.get(w, 0)]
+        extra = [w for w in cg if cg[w] > cw.get(w, 0)]
+        tn = sorted({w for w in want if w in NEGATION})
+        rn = sorted({w for w in got if w in NEGATION})
+        if tn != rn:
+            fail("vo", f"{lid}: the negation flipped. text carries {tn or 'no negation'}, the audio carries {rn or 'no negation'} - the meaning is inverted, not misspoken; the line is re-recorded and the film stops here")
+            continue
+        if missing:
+            fail("vo", f"{lid}: the audio is missing {len(missing)} intended word(s): {' '.join(missing[:6])} - the line is re-recorded, not patched")
+        if extra:
+            fail("vo", f"{lid}: the audio carries {len(extra)} word(s) that are not in the text: {' '.join(extra[:6])}")
+        checked += 1
+    if not FAILS:
+        ok("vo", f"{checked} voiced line(s) transcribed and matched; verse and hadith lines compared letter for letter")
+
+
 def stage_sound(spec, R, base):
     a = spec.get("audio") or {}
     music = a.get("music")
@@ -694,7 +764,7 @@ def stage_measure(spec, R, base):
 CHECKS = {
     "brief": stage_brief, "source": stage_source, "story": stage_story, "hook": stage_hook,
     "script": stage_script, "verse": stage_verse, "frames": stage_frames, "render": stage_render,
-    "sound": stage_sound, "edit": stage_edit, "verdict": stage_verdict,
+    "vo": stage_vo, "sound": stage_sound, "edit": stage_edit, "verdict": stage_verdict,
     "publish": stage_publish, "measure": stage_measure,
 }
 

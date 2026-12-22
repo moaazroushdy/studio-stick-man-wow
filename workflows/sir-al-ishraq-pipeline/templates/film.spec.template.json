@@ -120,7 +120,8 @@
       }
     ],
     "lufs": -16.0,
-    "true_peak_dbtp": -2.0
+    "true_peak_dbtp": -2.0,
+    "lines": []
   },
   "typography": {
     "font": "<fill: the exact face the captions are burned in>",
