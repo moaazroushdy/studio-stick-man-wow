@@ -21,6 +21,7 @@ change without notice — re-verify before a large run, preview in-app always.
 |---|---|---|---|---|---|
 | TikTok In-Feed (official template 720×1280 ×1.5) | 240 | 660 | 120 | 120; **300 from y=840 down** (button column x780–960) | x120–960, y240–1260; below y840 x≤780 |
 | YouTube vertical/Shorts ads (Google diagram) | 288 | 672 | 48 | 192 | x48–888, y288–1248 |
+| **Measured, 2026-12-22** (browser, phone viewport on m.youtube.com, plus the app's own overlay) | 288 | 672 | 65 | **162** Shorts / **184** TikTok and Reels / **144** mobile web | the gate's right edge is the measurement, not the ad diagram: `qc_safe_zones.py` master uses 184, youtube 162 |
 | Meta FB/IG Reels (14%/35%/6%) | 269 | 672 (**768 with disclaimer**) | 65 | 65; right column x≥853 unsafe in lower 40% | x65–1015, y269–1248 (y≤1152 with disclaimer) |
 | **MASTER cross-post (use this by default)** | **288** | **672** | **120** | **300 below y840** | **x120–888, y288–1248; below y840 x120–780** |
 

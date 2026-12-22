@@ -14,9 +14,14 @@ Any box entering the red ERROR ZONE (top y<288, bottom y1248-1920,
 right rail x780-1080 below y840 on MASTER) is a hard FAIL.
 Exit 1 if any box violates."""
 import json, sys
+# The right edge is a MEASUREMENT now, not the ad diagram's 192: measured 2026-12-22 in the
+# browser at a phone viewport on m.youtube.com, the like/comment/share/sound column starts at
+# x338 of 390 (52px = 13.3% = 144px on 1080), and the app's own overlay measures 15% on Shorts
+# (162px) and 17% on TikTok and Reels (184px). The master box keeps the strictest of the three,
+# 184; the Shorts box takes 162. The ad diagram's 192 is kept only where an ad CTA applies.
 ZONES = {  # top,bottom,left,right,right_low,low_y
- "master": (288,672,120,192,300,840), "tiktok": (240,660,120,120,300,840),
- "youtube": (288,672,48,192,None,840), "meta": (269,672,65,65,227,1152)}
+ "master": (288,672,120,184,300,840), "tiktok": (240,660,120,120,300,840),
+ "youtube": (288,672,48,162,None,840), "meta": (269,672,65,65,227,1152)}
 EYE_LINE, EYE_TOL = 640, 20
 def check(box, z):
     top,bottom,left,right,rl,ly = z; x,y,w,h = box["x"],box["y"],box["w"],box["h"]
