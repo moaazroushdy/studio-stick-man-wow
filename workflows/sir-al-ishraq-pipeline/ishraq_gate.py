@@ -3,14 +3,22 @@
 
     python3 workflows/sir-al-ishraq-pipeline/ishraq_gate.py build/ishraq/<film>.spec.json
     python3 workflows/sir-al-ishraq-pipeline/ishraq_gate.py build/ishraq/<film>.spec.json --stage verse
-    python3 workflows/sir-al-ishraq-pipeline/ishraq_gate.py build/ishraq/<film>.spec.json --stage render --mp4 out/<film>.mp4
+    python3 workflows/sir-al-ishraq-pipeline/ishraq_gate.py build/ishraq/<film>.spec.json --stage render --mp4 <path>
+    python3 workflows/sir-al-ishraq-pipeline/ishraq_gate.py build/ishraq/<film>.spec.json --stage verdict --record out/<film>.ishraq.json
 
 Every check reads a rule from skills/rules.json (compiled from skills/gate_rules.src.json). A rule
-this gate needs and cannot find is not a pass: the gate exits 2 and says which id is missing, the
-way gate.py and build/plan.py already do. The same rule applies to an input it cannot measure: a
-recitation file that is not on this machine is a refusal with that reason, never a silent pass.
+this gate needs and cannot find is not a pass: the gate exits 2 and says which id is missing, the way
+gate.py and build/plan.py already do.
 
-Exit: 0 pass, 1 refused, 2 cannot check.
+Two things this gate does not take on trust:
+- **The score.** IS-10 runs the repo's own analyzer on the encoded file and reads the number out of
+  its report. A score typed into the spec is compared against the measured one and refused when the
+  two disagree. A file that is missing, or a measurement that did not run, is a refusal, not a pass.
+- **Where the text sits.** IS-9 takes the film's own text boxes and measures them against the
+  platform safe zone (skills/platform-text-safe-zones/qc_safe_zones.py) and against the lane's three
+  bands: hook, eye line, caption. A film with no hook box is refused by name.
+
+Exit: 0 pass, 1 refused, 2 cannot check (the rule library is missing).
 """
 import argparse
 import hashlib
@@ -19,10 +27,13 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 RULES = ROOT / "skills" / "rules.json"
+SAFE_ZONES = ROOT / "skills" / "platform-text-safe-zones" / "qc_safe_zones.py"
+ANALYZER_CWD = ROOT / "tools" / "virality-analyzer"
 
 STAGES = ["brief", "source", "story", "hook", "script", "verse", "frames",
           "render", "sound", "edit", "verdict", "publish", "measure"]
@@ -32,6 +43,8 @@ NEEDED = [
     "ishraq.lane", "ishraq.duration_s", "ishraq.width_px", "ishraq.height_px", "ishraq.fps",
     "ishraq.caption_max_sentences", "ishraq.caption_max_words", "ishraq.caption_max_chars",
     "ishraq.caption_dwell_max_s", "ishraq.caption_bottom_max_px",
+    "ishraq.text_column_x", "ishraq.hook_box_y", "ishraq.hook_box_y_two_line",
+    "ishraq.eye_line_y", "ishraq.eye_line_tolerance_px", "ishraq.caption_box_y",
     "ishraq.music_allowed", "ishraq.nasheed_allowed", "ishraq.nasheed_under_recitation",
     "ishraq.reverb_wet_db", "ishraq.reverb_decay_s", "ishraq.reverb_pre_delay_ms",
     "ishraq.reverb_applies_to", "ishraq.verse_duck_db_min", "ishraq.verse_credit",
@@ -85,6 +98,14 @@ def resolve(path, base):
     return base / p
 
 
+def film_file(spec, arg):
+    """The encoded film. It may live outside the repository; its path is recorded in the spec."""
+    cand = arg or (spec.get("render") or {}).get("artifact_path")
+    if not cand:
+        return None
+    return resolve(cand, ROOT)
+
+
 def probe(mp4):
     try:
         out = subprocess.run(
@@ -92,9 +113,8 @@ def probe(mp4):
              "-show_format", "-show_streams", str(mp4)],
             capture_output=True, text=True, timeout=60)
     except FileNotFoundError:
-        print("CANNOT CHECK: ffprobe is not on this machine, so the encoded file cannot be measured",
-              file=sys.stderr)
-        sys.exit(2)
+        fail("render", "ffprobe is not on this machine, so the encoded file cannot be measured")
+        return None
     if out.returncode != 0:
         fail("render", f"ffprobe cannot read {mp4}: {out.stderr.strip()[:160]}")
         return None
@@ -107,6 +127,42 @@ def probe(mp4):
     fps = float(num) / float(den) if den and float(den) else 0.0
     return {"duration_s": float(d.get("format", {}).get("duration", 0) or 0),
             "width": int(v.get("width", 0)), "height": int(v.get("height", 0)), "fps": fps}
+
+
+def measure_score(spec, mp4, stage="verdict"):
+    """Run the repo's own analyzer on the encoded file and read the number out of its report.
+
+    Nothing here reads a score from the spec. If the analyzer does not run, or writes no report, the
+    film is refused: a number nobody measured is not a verdict.
+    """
+    title = ((spec.get("packaging") or {}).get("title") or "").strip()
+    if not title:
+        fail(stage, "packaging.title is empty, so the analyzer has nothing to score the packaging against")
+        return None
+    out_dir = tempfile.mkdtemp(prefix="ishraq-virality-")
+    cmd = [sys.executable, "-m", "virality", "analyze", str(mp4),
+           "--title", title, "--platform", "shorts", "--out", out_dir]
+    try:
+        run = subprocess.run(cmd, cwd=str(ANALYZER_CWD), capture_output=True, text=True, timeout=300)
+    except Exception as exc:  # noqa: BLE001 - any failure to run is the finding
+        fail(stage, f"the analyzer did not run ({exc}), so there is no measured score")
+        return None
+    report = Path(out_dir) / "report.json"
+    # The analyzer's own exit code carries its verdict (3 is REJECT), not a failure to measure, so the
+    # report is what decides. No report, or a report with no number, is a measurement that did not run.
+    if not report.exists():
+        tail = (run.stderr or run.stdout or "").strip().splitlines()[-1:] or [""]
+        fail(stage, f"the analyzer did not produce a report (exit {run.returncode}): {tail[0][:160]}")
+        return None
+    d = json.loads(report.read_text(encoding="utf-8"))
+    score = d.get("score")
+    verdict = d.get("verdict") or ""
+    if not isinstance(score, (int, float)):
+        fail(stage, "the analyzer's report carries no numeric score")
+        return None
+    return {"score": float(score), "verdict": verdict,
+            "interval": d.get("score_interval"), "report": str(report),
+            "title": title}
 
 
 def need(stage, block, keys, where):
@@ -312,13 +368,12 @@ def stage_frames(spec, R, base):
 
 
 def stage_render(spec, R, base):
-    mp4 = spec.get("_mp4")
-    if not mp4:
-        print("CANNOT CHECK: --mp4 is required for the render stage", file=sys.stderr)
-        sys.exit(2)
-    p = Path(mp4)
+    p = film_file(spec, spec.get("_mp4"))
+    if p is None:
+        fail("render", "no encoded file: pass --mp4 or record render.artifact_path in the spec")
+        return
     if not p.exists():
-        fail("render", f"{mp4} does not exist")
+        fail("render", f"{p} does not exist")
         return
     pr = probe(p)
     if not pr:
@@ -333,15 +388,13 @@ def stage_render(spec, R, base):
     if spec.get("duration_s") and abs(float(spec["duration_s"]) - pr["duration_s"]) > 0.2:
         fail("render", f"the file is {pr['duration_s']:.2f}s and the spec says {spec['duration_s']}s")
     if not FAILS:
-        ok("render", f"{pr['duration_s']:.2f}s, {pr['width']}x{pr['height']}, {pr['fps']:.3f} fps")
+        ok("render", f"{p.name}: {pr['duration_s']:.2f}s, {pr['width']}x{pr['height']}, {pr['fps']:.3f} fps")
 
 
 def stage_sound(spec, R, base):
     a = spec.get("audio") or {}
     music = a.get("music")
-    if music in (None, []):
-        pass
-    else:
+    if music not in (None, []):
         fail("sound", f"audio.music carries {len(music) if isinstance(music, list) else 1} entry: this channel runs no music at all")
     rev = a.get("reverb") or {}
     if not rev:
@@ -400,27 +453,101 @@ def stage_edit(spec, R, base):
     need("edit", gc, ["command", "at"], "typography.glyph_check")
     if not t.get("font"):
         fail("edit", "typography.font is empty, so the check cannot name the face it proved")
+
+    boxes = t.get("boxes") or []
+    if not boxes:
+        fail("edit", "typography.boxes is empty: where the text sits has to be an artifact, not a habit")
+        return
+    # The owner's text-placement order (2026-12-21) names three roles, not three names: a hook at the
+    # top, the eyes on the line, the caption in the lower middle. The role is what is measured.
+    by_role = {}
+    for b in boxes:
+        role = b.get("role") or b.get("name")
+        by_role.setdefault(role, b)
+    for role in ("hook", "eyes", "caption"):
+        if role not in by_role:
+            fail("edit", f"no '{role}' box: the lane measures the hook, the eye line and the caption, and a film with no {role} box cannot be measured")
+
+    col_lo, col_hi = R["ishraq.text_column_x"]
+    for b in boxes:
+        name = b.get("role") or b.get("name") or "?"
+        if not all(isinstance(b.get(k), (int, float)) for k in ("x", "y", "w", "h")):
+            fail("edit", f"box '{name}' has no x/y/w/h")
+            continue
+        if b["x"] < col_lo or b["x"] + b["w"] > col_hi:
+            fail("edit", f"box '{name}' runs x{b['x']} to x{b['x'] + b['w']}, outside the lane's text column {col_lo} to {col_hi}")
+
+    hook = by_role.get("hook")
+    if hook and all(isinstance(hook.get(k), (int, float)) for k in ("y", "h")):
+        lo, hi = R["ishraq.hook_box_y"]
+        if hook.get("two_line"):
+            hi = R["ishraq.hook_box_y_two_line"][1]
+        if hook["y"] < lo or hook["y"] + hook["h"] > hi:
+            fail("edit", f"the hook box sits y{hook['y']} to y{hook['y'] + hook['h']}, outside its band y{lo} to y{hi}"
+                         + (" (declared two_line)" if hook.get("two_line") else ""))
+        if hook["y"] + hook["h"] > R["ishraq.eye_line_y"]:
+            fail("edit", f"the hook box ends at y{hook['y'] + hook['h']}, below the eye line y{R['ishraq.eye_line_y']}")
+
+    eyes = by_role.get("eyes")
+    if eyes and all(isinstance(eyes.get(k), (int, float)) for k in ("y", "h")):
+        centre = eyes["y"] + eyes["h"] / 2
+        if abs(centre - R["ishraq.eye_line_y"]) > R["ishraq.eye_line_tolerance_px"]:
+            fail("edit", f"the eyes box centres on y{centre:.0f}, outside the lock y{R['ishraq.eye_line_y']} "
+                         f"+-{R['ishraq.eye_line_tolerance_px']}")
+
+    cap = by_role.get("caption")
+    if cap and all(isinstance(cap.get(k), (int, float)) for k in ("y", "h")):
+        lo, hi = R["ishraq.caption_box_y"]
+        if cap["y"] < lo or cap["y"] + cap["h"] > hi:
+            fail("edit", f"the caption box sits y{cap['y']} to y{cap['y'] + cap['h']}, outside its band y{lo} to y{hi}")
+        bottom = cap["y"] + cap["h"]
+        if bottom > R["ishraq.caption_bottom_max_px"]:
+            fail("edit", f"the caption block ends at y{bottom}, the platform band starts at y{R['ishraq.caption_bottom_max_px']}")
+        if eyes and isinstance(eyes.get("y"), (int, float)) and isinstance(eyes.get("h"), (int, float)):
+            if cap["y"] < eyes["y"] + eyes["h"]:
+                fail("edit", f"the caption box starts at y{cap['y']}, inside the eye-line box that ends at y{eyes['y'] + eyes['h']}")
+
+    if SAFE_ZONES.exists():
+        tmp = Path(tempfile.mkdtemp(prefix="ishraq-boxes-")) / "boxes.json"
+        tmp.write_text(json.dumps(boxes, ensure_ascii=False), encoding="utf-8")
+        run = subprocess.run([sys.executable, str(SAFE_ZONES), str(tmp)],
+                             capture_output=True, text=True, timeout=60)
+        if run.returncode != 0:
+            bad = [l.strip() for l in (run.stdout or "").splitlines() if l.strip().startswith("FAIL")]
+            for line in bad:
+                fail("edit", f"platform safe zone: {line[5:].strip()}")
+        elif not FAILS:
+            ok("edit", f"every text box clears the platform safe zone and the owner's placement order ({len(boxes)} boxes)")
+    else:
+        fail("edit", "skills/platform-text-safe-zones/qc_safe_zones.py is not there, so the platform box was not measured")
+
     e = spec.get("edit") or {}
-    bottom = e.get("caption_bottom_px")
-    if not isinstance(bottom, (int, float)) or bottom > R["ishraq.caption_bottom_max_px"]:
-        fail("edit", f"the caption block reaches y{bottom}, the platform band starts at y{R['ishraq.caption_bottom_max_px']}")
     if not e.get("sync_tolerance_ms"):
         fail("edit", "edit.sync_tolerance_ms is empty")
     if not FAILS:
-        ok("edit", f"glyph check passed in {t.get('font')}, captions end at y{bottom}")
+        ok("edit", f"glyph check passed in {t.get('font')}, hook y{hook['y']}, eyes centre y{eyes['y'] + eyes['h'] / 2:.0f}, caption ends y{cap['y'] + cap['h']}")
 
 
 def stage_verdict(spec, R, base):
+    p = film_file(spec, spec.get("_mp4"))
+    if p is None or not p.exists():
+        fail("verdict", "no encoded file to measure: a film without a measured score has no verdict")
+        return
+    m = measure_score(spec, p)
+    if not m:
+        return
+    spec["_measured"] = m
+    if not m["verdict"].upper().startswith("PASS"):
+        fail("verdict", f"the analyzer measured {m['score']:.1f} and returned '{m['verdict']}'")
+    if m["score"] < R["ishraq.score_floor"]:
+        fail("verdict", f"the analyzer measured {m['score']:.1f}, under the channel floor {R['ishraq.score_floor']}")
     sc = spec.get("score") or {}
-    v = sc.get("value")
-    if not isinstance(v, (int, float)):
-        fail("verdict", "score.value is missing: a film without a score is a film nobody measured")
-    elif v < R["ishraq.score_floor"]:
-        fail("verdict", f"score {v} is under the channel floor {R['ishraq.score_floor']}")
-    if sc.get("verdict") != "PASS":
-        fail("verdict", f"score.verdict is '{sc.get('verdict')}'")
+    declared = sc.get("value")
+    if declared is not None:
+        if not isinstance(declared, (int, float)) or abs(float(declared) - m["score"]) > 0.5:
+            fail("verdict", f"the spec declares {declared} and the file measures {m['score']:.1f}: a score written into the spec is not a score")
     if not FAILS:
-        ok("verdict", f"score {v} at or above the floor {R['ishraq.score_floor']}, verdict PASS")
+        ok("verdict", f"measured {m['score']:.1f} on the encoded file ({m['verdict']}), at or above the floor {R['ishraq.score_floor']}")
 
 
 def stage_publish(spec, R, base):
@@ -460,7 +587,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="the سر الإشراق lane gate")
     ap.add_argument("spec")
     ap.add_argument("--stage", choices=STAGES + ["all"], default="all")
-    ap.add_argument("--mp4")
+    ap.add_argument("--mp4", help="the encoded film; defaults to render.artifact_path in the spec")
+    ap.add_argument("--record", help="write the verdict, with the measured score, to this path")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
 
@@ -473,13 +601,8 @@ def main(argv=None):
     spec["_mp4"] = a.mp4
     base = spec_path.parent
 
-    before_verdict = [s for s in STAGES if s not in ("verdict", "publish", "measure")]
-    if a.stage in ("verdict", "all") and not a.mp4:
-        print("CANNOT CHECK: the render stage needs --mp4; a gate that skips the encoded file is not a gate",
-              file=sys.stderr)
-        return 2
     if a.stage == "verdict":
-        for s in before_verdict:
+        for s in [x for x in STAGES if x not in ("verdict", "publish", "measure")]:
             CHECKS[s](spec, R, base)
         stage_verdict(spec, R, base)
     elif a.stage == "all":
@@ -488,15 +611,23 @@ def main(argv=None):
     else:
         CHECKS[a.stage](spec, R, base)
 
+    verdict = "PASS" if not FAILS else "REFUSED"
+    record = {"verdict": verdict, "spec": str(spec_path), "film": str(film_file(spec, a.mp4) or ""),
+              "stage": a.stage, "notes": NOTES, "fails": FAILS,
+              "measured": spec.get("_measured")}
+    if a.record:
+        rp = Path(a.record)
+        rp.parent.mkdir(parents=True, exist_ok=True)
+        rp.write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")
+
     if a.json:
-        print(json.dumps({"verdict": "PASS" if not FAILS else "REFUSED",
-                          "notes": NOTES, "fails": FAILS}, ensure_ascii=False, indent=1))
+        print(json.dumps(record, ensure_ascii=False, indent=1))
     else:
         for n in NOTES:
             print(f"  ok      {n}")
         for f in FAILS:
             print(f"  REFUSED {f}")
-        print("VERDICT:", "PASS" if not FAILS else "REFUSED")
+        print("VERDICT:", verdict)
     return 0 if not FAILS else 1
 
 

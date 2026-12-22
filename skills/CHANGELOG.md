@@ -1,5 +1,56 @@
 <!-- bounded-hill-climbing:v1 -->
 
+## v1.3.1 (2026-12-22) - what the producer's read found, and the four fixes
+
+**What changed.** The film that will run on this line read the contract and the gate before it used
+them, and found four things. All four are fixed here. The first is the one that mattered: it made
+every other check in the gate a suggestion.
+
+**1. The score was written, not measured.** IS-10 read `score.value` and `score.verdict` out of the
+spec, so a number typed into a JSON passed the gate, and `GATES.md` claimed `gate.py` ran beside it
+when nothing ran at all. Now the gate runs the repository's own analyzer
+(`python3 -m virality analyze <film> --title ... --platform shorts` from `tools/virality-analyzer`) on
+the encoded file and reads `score`, `verdict` and `score_interval` from the report it writes. A
+missing film, an analyzer that produced no report, a film under the floor, or a spec whose written
+score disagrees with the measured one are all refusals. The analyzer's exit code carries its verdict
+(3 is REJECT), so the report decides, not the exit code. `--record` writes the verdict with the
+measured number, its interval and the report's path, so the number on a publish report is traceable.
+The floor stays 78, the owner's number, three points above the analyzer's own PASS line at 75.
+`gate.py` is no longer named as part of this lane: its checks measure parity against a source video,
+and this lane ships written-spec films.
+
+**2. Nothing measured where the text sits.** The placement bands were written in the lane's documents
+and no stage measured them: IS-9 checked only the caption's bottom edge, so a film with no hook text
+at all passed. The film's text boxes are now an artifact (`typography.boxes`, one
+`{name, role, x, y, w, h}` each, with the three roles `hook`, `eyes` and `caption` required by name),
+and IS-9 measures them against the owner's text-placement order of 2026-12-21 (commit f6662e8, which
+landed while this was being written): hook pill y300-420 and never below the eye line, a two-line hook
+to y560 only when the film declares `two_line`, eyes locked on y640 within 20 px, caption in the lower
+middle y990-1240, everything inside the column x140-760, and the red error zone a hard veto. The boxes
+are measured by `skills/platform-text-safe-zones/qc_safe_zones.py`, which the same order extended with
+a `role` field, so the lane calls the checker that owns the rule instead of restating it. Six rules
+carry the numbers: `ishraq.text_column_x`, `ishraq.hook_box_y`, `ishraq.hook_box_y_two_line`,
+`ishraq.eye_line_y`, `ishraq.eye_line_tolerance_px`, `ishraq.caption_box_y`.
+
+**3. Two paths that read as if the file were somewhere it is not.** The skill pointed at
+`templates/film.spec.example.json`; the file is `film.spec.template.json`. The IS-10 row named
+`gate.py` without saying it is the repository root's gate and the Closa line's, not this lane's. Both
+corrected.
+
+**4. The line assumed the render lived in the repository.** It does not. The rule now states what was
+always true: the spec and every artifact live in the repo, the encoded film may live outside it, and
+the one condition is that the file the gate measures exists and its path is recorded in
+`render.artifact_path` (or passed with `--mp4`). A path that is not recorded is a refusal, not a skip.
+
+**How the four were tested, on a real encoded file.** 27 checks hold, including a spec that writes 95
+while the file measures 4.0 (refused, both numbers named), no recorded file, a recorded path that does
+not exist, a recorded path that is not a video, no hook box, no eyes box, a hook box above its band, a
+hook that ends below the eye line, a two-line hook without the declaration (refused) and with it
+(passed), eyes off the lock, a caption under the platform band, a caption in the eye line, a box in the
+right rail, plus the verse, nasheed, music, hijab, caption and reverb refusals from v1.3.0. The pass
+branch of IS-10 is proved on a throwaway copy whose analyzer reports a passing measurement, and the
+same copy refuses a spec that writes 95.0 over that 90.0.
+
 ## v1.3.0 (2026-12-21) - سر الإشراق gets a contract and a line of its own
 
 **What changed.** Owner order, voice note 2026-12-21: the dawah channel gets a skill named سر الإشراق

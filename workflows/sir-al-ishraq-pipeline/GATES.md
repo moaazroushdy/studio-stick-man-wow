@@ -8,6 +8,11 @@ entry in `INDEX.json`).
 The command for every gate is one call to [`ishraq_gate.py`](ishraq_gate.py) with a `--stage`. Exit 0
 is a pass, 1 is a refusal with the reason on the line, 2 is "I cannot check this", which is not a pass.
 
+**Where the film lives.** The spec and every artifact live in the repository; the encoded film may
+live outside it, on the machine that rendered it. That is allowed on one condition: the file the gate
+measures exists and its path is recorded in `render.artifact_path`, or passed with `--mp4`. A path
+that is not recorded is a film the gate cannot measure, and that is a refusal, not a skip.
+
 | gate | stage | owner | measures | command |
 | --- | --- | --- | --- | --- |
 | IS-0 | IS-0 | development-producer | lane, channel, film, date, slot, engine | `ishraq_gate.py <spec> --stage brief` |
@@ -19,8 +24,8 @@ is a pass, 1 is a refusal with the reason on the line, 2 is "I cannot check this
 | IS-6 | IS-6 | director | one frame per caption, a declared hijab on every frame with a woman | `... --stage frames` |
 | IS-7 | IS-7 | lighting-render | the encoded file's duration, shape and rate | `... --stage render --mp4 out/<film>.mp4` |
 | IS-8 | IS-8 | mixer | no music, the reverb bands, the nasheed conditions, loudness and peak | `... --stage sound` |
-| IS-9 | IS-9 | editor | the glyph check, the safe band, the sync tolerance | `... --stage edit` |
-| IS-10 | IS-10 | assistant-editor | every earlier gate, the studio gate, the score floor | `... --stage verdict --mp4 out/<film>.mp4` |
+| IS-9 | IS-9 | editor | the glyph check, the three text boxes against the lane bands and the platform box, the sync tolerance | `... --stage edit` |
+| IS-10 | IS-10 | assistant-editor | every earlier gate, and the score measured on the encoded file | `... --stage verdict --mp4 <film> --record out/<film>.ishraq.json` |
 | IS-11 | IS-11 | social-content-maker | one attempt, the right channel, the URL read back | `... --stage publish` |
 | IS-12 | IS-12 | first-ad | the 24 h and 48 h reads, the decision, the lesson's home | `... --stage measure` |
 
@@ -127,24 +132,55 @@ recitation; integrated loudness and true peak inside the lane's band.
 **Catches:** a bed under a recitation, a reverb that turns the narrator into a room, a nasheed with no
 rights behind it, and a master louder than the lane actually ships.
 
-## IS-9 - the Arabic survives its own font
+## IS-9 - the Arabic survives its own font, and the text sits where it was placed
 
-**Measures:** `typography.glyph_check.pass` true with the command and the time it ran, the font named,
-the caption block's bottom edge against `ishraq.caption_bottom_max_px`, and a declared sync tolerance.
+**Measures:** three things about the text, and one about time.
 
-**Pass:** all of the above, captions ending above y1240 in a 1080x1920 frame.
+1. `typography.glyph_check.pass` true, with the command and the time it ran, and the font named.
+2. `typography.boxes`: the film's own text boxes as an artifact, one `{name, x, y, w, h}` each, with
+   `hook`, `face` and `caption` all present. A film with no hook box is refused by name, because the
+   hook is a box that can be measured and a hook that was never placed cannot be.
+3. Those boxes against the lane's three bands (`ishraq.hook_box_y` 300-560, `ishraq.face_box_y`
+   560-900, `ishraq.caption_box_y` 990-1240), against the text column (`ishraq.text_column_x`
+   140-760), against `ishraq.caption_bottom_max_px`, against each other (the caption may not climb
+   into the eye line), and against the platform safe zone by running
+   `skills/platform-text-safe-zones/qc_safe_zones.py` on the same boxes.
+4. `edit.sync_tolerance_ms` declared.
 
-**Catches:** a tofu box, a caption under the platform UI, and captions that drift off the voice.
+**Pass:** every box inside its band, every box inside the platform box, the glyph check green.
 
-## IS-10 - the film clears the lane and the floor
+**Catches:** a tofu box, a caption under the platform UI, a caption that climbs into the face, a box
+that drifts into the right rail, and the film that shipped with no hook text at all.
 
-**Measures:** every gate from IS-0 to IS-9 again, then the score against `ishraq.score_floor` with a
-`PASS` verdict. `gate.py` runs beside it on the encoded file.
+**Why it runs here and not at the plan:** the boxes are recorded by the stage that drew them, and this
+gate measures the artifact, not the intention. The bands are the wider, documented ones from
+`skills/platform-text-safe-zones`; a hook built to the tighter 300-420 chip band sits inside 300-560
+and still passes.
 
-**Pass:** `ishraq_gate.py` exits 0, `gate.py` does not return `REFUSED`, score at or above 78.
+## IS-10 - the film clears the lane, and the score is measured
 
-**Catches:** a film that passed every stage on paper and fails as a whole, and a film under the floor
-going out to fill a slot.
+**Measures:** every gate from IS-0 to IS-9 again, then the score, which this gate does not take from
+the spec. It runs the repository's own analyzer on the encoded file
+(`python3 -m virality analyze <film> --title <title> --platform shorts --out <tmp>` from
+`tools/virality-analyzer`) and reads `score`, `verdict` and `score_interval` out of the report it
+writes.
+
+**Pass:** the report exists and carries a number; the analyzer's own verdict starts with `PASS`
+(its band starts at 75); the measured score is at or above `ishraq.score_floor` (78, the owner's
+floor, three points above the tool's line); and, if the spec declares a `score.value`, it agrees with
+the measured number within half a point.
+
+**Refuses:** a missing film file, an analyzer that did not produce a report, a film the analyzer puts
+under the floor, and a spec whose written score is not the measured one.
+
+**Catches:** a film that passed every stage on paper and fails as a whole; a film under the floor
+going out to fill a slot; and the score typed into a JSON by somebody in a hurry. The last one is the
+reason this gate runs a tool instead of reading a field: before 2026-12-22 it read the field, which
+made every other check in this file a suggestion.
+
+`--record out/<film>.ishraq.json` writes the verdict with the measured score, its interval and the
+path of the analyzer's report, so the number on the publish report is traceable to the run that
+produced it.
 
 ## IS-11 - one attempt, on the right channel
 

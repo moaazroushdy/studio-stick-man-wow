@@ -199,7 +199,6 @@
       "name_ar": "البوابة والسكور",
       "owner": "assistant-editor",
       "artifacts": [
-        "out/<film>.gate.json",
         "out/<film>.ishraq.json"
       ],
       "gate": "IS-10",
@@ -317,10 +316,10 @@
     {
       "id": "IS-10",
       "name_en": "The film clears the lane and the floor",
-      "measure": "every earlier gate again, the studio's own gate on the encoded file, and the score against the floor",
-      "command": "python3 workflows/sir-al-ishraq-pipeline/ishraq_gate.py build/ishraq/<film>.spec.json --stage verdict && python3 gate.py out/<film>.mp4",
-      "pass": "ishraq_gate exit 0, gate.py not REFUSED, score at or above ishraq.score_floor",
-      "catches": "a film that passed each stage on paper and fails as a whole, and a film below the channel's floor going out to fill a slot"
+      "measure": "every earlier gate again, and the score measured on the encoded file by the repository's own analyzer (tools/virality-analyzer), with its interval",
+      "command": "python3 workflows/sir-al-ishraq-pipeline/ishraq_gate.py build/ishraq/<film>.spec.json --stage verdict --mp4 <film> --record out/<film>.ishraq.json",
+      "pass": "the analyzer wrote a report carrying a number, its verdict starts with PASS, the measured score is at or above ishraq.score_floor, and any score declared in the spec agrees with the measured one within half a point",
+      "catches": "a score typed into the spec, a film the gate cannot find or measure, and a film under the channel floor"
     },
     {
       "id": "IS-11",

@@ -39,7 +39,7 @@ description: "عقد تنفيذ قناة سر الإشراق (القناة ال�
 
 ملف واحد لكل فيلم: `build/ishraq/<film>.spec.json`. **خانة فاضية = البوابة ترفض** (زي قاعدة
 `templates/VIDEO_BRIEF.md`: empty field = gate fail). الشكل الكامل في
-`workflows/sir-al-ishraq-pipeline/templates/film.spec.example.json`، والخانات:
+`workflows/sir-al-ishraq-pipeline/templates/film.spec.template.json`، والخانات:
 
 | البلوك | الخانات | مين يكتبه |
 |---|---|---|
@@ -53,9 +53,10 @@ description: "عقد تنفيذ قناة سر الإشراق (القناة ال�
 | `hadith[]` | `text`, `source`, `url`, `grading` | treatment-writer |
 | `frames[]` | `id`, `caption_id`, `women` (٠ أو قائمة), `hijab`, `modest_clothing`, `action` | director |
 | `audio` | `music: []`, `nasheed` (أو `null`), `reverb{}`, `recitation_windows[]`, `narration_windows[]`, `lufs`, `true_peak_dbtp` | mixer |
-| `typography` | `font`, `glyph_check: {pass, command, at}` | editor |
+| `typography` | `font`, `glyph_check: {pass, command, at}`, `boxes[]` (اسم + `role` + x/y/w/h؛ الأدوار التلاتة: `hook`, `eyes`, `caption`) | editor |
 | `engine` | `local-render` أو `flow` (+ `credits_plan` لو Flow) | lighting-render |
-| `score` | `value`, `floor`, `verdict`, `before`, `after` | assistant-editor |
+| `render` | `artifact_path` — مسار الفيلم المشفّر، جوه الريبو أو بره | lighting-render |
+| `score` | `floor` بس. الرقم مش بيتكتب: البوابة بتشغّل `tools/virality-analyzer` على الملف وبتقرا الناتج. لو كتبت `value` ولقته مختلف عن المقيس، البوابة ترفض | assistant-editor |
 | `packaging` | `title`, `thumbnail_promise`, `first_comment`, `site_link` | marketing-manager |
 | `publish` | `url`, `attempts`, `visibility`, `checked_on_screen` | social-content-maker |
 | `measure` | `24h`, `48h`, `lesson`, `lesson_home` | first-ad |
@@ -77,8 +78,8 @@ description: "عقد تنفيذ قناة سر الإشراق (القناة ال�
 | IS-6 الكادرات واللبس | director | هنا: `sentence-to-image` (كادر لكل جملة) + `costume-and-wardrobe` · cinema: `05-character-world-lock-and-accounts` + `character-beauty-law` + `natural-colour-palettes` | كادر واحد لكل جملة، أقفال الشخصية والعالم، روبريك الجمال (متوسط ≥٨ ومفيش محور <٧)، عائلة باليت مقفلة | **إعلان الحجاب لكل كادر ست** بقى خانة إلزامية في الكادر نفسه، والكادر اللي مش معلّن مرفوض | IS-6 |
 | IS-7 الرندر | lighting-render | هنا: محرك الاستوديو (Python/ffmpeg) · cinema: Stage 5 (`hollywood-camera-4cam`, `continuity-transition`, `anti-robotic-natural-motion`) | محرك حتمي، آخر فريم = ستارت الفريم اللي بعده، جسور مشاهد، حركة طبيعية مش روبوتية، تنويع زوايا | المحرك بيتعلن في البريف؛ الافتراضي `local-render`، ولو `flow` بتيجي قواعد الكريدت والأكونت من cinema | IS-7 |
 | IS-8 الصوت | mixer | هنا: `sound-and-music` + `quran-and-hadith` §٤ · cinema: Stage 7 | طبقات منفصلة، ledger تراخيص، خفض الأمبيانس تحت التلاوة، قياس -14/‎-1 | **مفيش موسيقى نهائي**؛ ريفيرب خفيف على الراوي بس؛ النشيد بشرطين؛ واللودنس باند القناة مش باند الاستوديو | IS-8 |
-| IS-9 المونتاج والكابشن المحروق | editor | هنا: `voice-and-captions-sync` + `arabic-video-typography` + `platform-text-safe-zones` · cinema: `06-prompt-and-asset-qc` | مزامنة الكابشن، RTL كلمات فقط، مناطق أمان، فحص جليف | كابشن الجملة/الجملتين بيرتفع سقف حروفه لـ`ishraq.caption_max_chars`، وفحص التوفو شرط مش توصية | IS-9 |
-| IS-10 البوابة والسكور | assistant-editor | هنا: `gate.py` + `build/score.py` + `skills/virality-score-gate` | ٣١ فحص على الملف المُصدَّر، والسكور بفترة، وAFTER تقرير فقط | أرضية السكور ٧٨ للقناة، وبوابة `ishraq_gate.py` بتشتغل قبل السكور وترفض لوحدها | IS-10 |
+| IS-9 المونتاج والكابشن المحروق | editor | هنا: `voice-and-captions-sync` + `arabic-video-typography` + `platform-text-safe-zones` (+ `qc_safe_zones.py`) · cinema: `06-prompt-and-asset-qc` | مزامنة الكابشن، RTL كلمات فقط، مناطق أمان، فحص جليف | **بلوكات النص بقت أرتيفاكت** (`typography.boxes`) والبواية بتقيس التلاتة: الهوك، خط العين، الكابشن — على باندات القناة وعلى صندوق المنصة مع بعض، وبترفض بالاسم | IS-9 |
+| IS-10 البوابة والسكور | assistant-editor | هنا: `tools/virality-analyzer` (بيتشغّل من البوابة) + `skills/virality-score-gate` | السكور بفترة من الملف المشفّر نفسه، والأرضية ٧٨ | **الرقم مقيس مش مكتوب**: `ishraq_gate.py` بينادي المحلل على الملف، بيقرا الرقم من `report.json`، وبيقارن السكور المكتوب في السبك بالمقيس ويرفض لو اختلفوا. ملف غايب أو تحليل ما اشتغلش = رفض، مش عدّى | IS-10 |
 | IS-11 النشر | social-content-maker | هنا: `docs/PRE_PUBLISH_CHECKLIST.md` · viral: `PRE_PUBLISH_CHECKLIST.md` §٩ | فحص القناة والحساب على الشاشة، فحص التكرار، إفصاح AI، ملف بيشتغل كامل | **محاولة رفع واحدة للملف، مفيش إعادة**، ومفيش "Publish anyway" لو ظهر تحذير الفحص؛ والكليم بيتقرأ وبيتسجل | IS-11 |
 | IS-12 القياس والدرس | first-ad | هنا: `docs/CALIBRATION_LOG.md` · viral: Stage 10 · cinema: Stage 11 | stayed/VVSA، APV، مشاركات/حفظ، مقارنة بالتوقع، قرار SEQUEL/REWORK/KILL | الدرس بيرجع **للسكيل ده** بالاسم (`lesson_home`)، مش لسكيل تاني | IS-12 |
 
@@ -101,10 +102,16 @@ description: "عقد تنفيذ قناة سر الإشراق (القناة ال�
 | IS-6 | كل كادر ست معلّن الحجاب واللبس، كادر لكل جملة | `... --stage frames` |
 | IS-7 | المحرك معلن، الملف بيبروب صح، مفيش نص مولّد في الكادر | `... --stage render` |
 | IS-8 | مفيش موسيقى، ريفيرب على الراوي بس، خفض التلاوة ≥١٢dB، اللودنس في الباند | `... --stage sound` |
-| IS-9 | التوفو عدّى بخطه، الكابشن في المنطقة الآمنة، مزامنة في الحد | `... --stage edit` |
-| IS-10 | البوابة كلها + السكور فوق الأرضية | `... --stage verdict` |
+| IS-9 | التوفو عدّى بخطه، وتلات بلوكات النص بأدوارها (هوك/عين/كابشن) جوه باندات المالك وجوه صندوق المنصة | `... --stage edit` |
+| IS-10 | البوابة كلها + **سكور مقيس على الملف** فوق الأرضية | `... --stage verdict --record out/<film>.ishraq.json` |
 | IS-11 | قناة صح، محاولة واحدة، رابط منشور مقروء من الشاشة | `... --stage publish` |
 | IS-12 | أرقام ٢٤/٤٨ ساعة ودرس مكتوب ومكانه | `... --stage measure` |
+
+**أماكن الكتابة** (أمر مالك ٢١ ديسمبر، ريل عبدالرحمن خالد): الهوك فوق في y300-420 (وسطرين لـ٥٦٠ بس لو
+الفيلم معلّم `two_line`)، والعين على خط y640 بـ±20 بكسل، والكابشن في النص التحتاني y990-1240، كله في
+العمود x140-760. والمنطقة الحمرا فيتو: فوق y288، تحت y1248، والريل اليمين تحت y840. الأرقام قواعد في
+`gate_rules.src.json` (`ishraq.hook_box_y`, `ishraq.eye_line_y`, `ishraq.caption_box_y`,
+`ishraq.text_column_x`)، والقياس على الأرتيفاكت بـ`skills/platform-text-safe-zones/qc_safe_zones.py`.
 
 تفصيل كل بوابة (بترفض إيه وبتمسك إيه) في
 [`workflows/sir-al-ishraq-pipeline/GATES.md`](../../workflows/sir-al-ishraq-pipeline/GATES.md).
@@ -239,11 +246,16 @@ description: "عقد تنفيذ قناة سر الإشراق (القناة ال�
 | IS-7 | `out/<film>.mp4` |
 | IS-8 | `out/<film>.mix.json` + `CREDITS.md` |
 | IS-9 | `out/<film>_contact.jpg` + `out/<film>_captions.json` |
-| IS-10 | `out/<film>.gate.json` + `out/<film>.ishraq.json` (حكم `ishraq_gate.py`) |
+| IS-10 | `out/<film>.ishraq.json` (حكم `ishraq_gate.py` + السكور المقيس وفترته ومسار تقرير المحلل) |
 | IS-11 | تقرير نشر فيه الرابط ومحاولات الرفع |
 | IS-12 | `docs/CALIBRATION_LOG.md` + الدرس في السكيل ده |
 
 التسليم: ١٠٨٠×١٩٢٠، ٣٠fps، H.264، مدة ١٥-٥٩ ثانية، صوت في باند القناة، ومفيش موسيقى.
+
+**مكان الملفات:** السبك والأرتيفاكتس (الكادرات، ملف التلاوة، المكس، الكونتاكت شيت، سجل البوابة) بتعيش
+جوه الريبو، لأن الريبو هو الطبقة المشتركة الوحيدة. **الريندر نفسه ممكن يكون بره الريبو** (على جهاز
+المنتج، أو في مجلد `out/` مش متتبَّع)، بشرط واحد: الفيلم اللي البوابة بتقيسه موجود، ومساره مسجّل في
+`render.artifact_path` في السبك. مسار مش مسجّل = مفيش فيلم = رفض.
 
 ---
 
@@ -255,7 +267,9 @@ description: "عقد تنفيذ قناة سر الإشراق (القناة ال�
 - كادر ست من غير حجاب معلّن.
 - كابشن ٣ جمل، أو كارت أطول من ٥ ثواني.
 - سطر عربي عدّى من غير فحص جليف.
+- سكور مكتوب في السبك مش مقيس على الملف المشفّر. الرقم من المحلل، والا مفيش حكم.
 - قصة حقيقية من غير مصدر، أو قصة متخيّلة بتتقدم كحقيقة.
+- بلوك نص من غير خانة: هوك مش متحدد، أو عين مش على الخط، أو كابشن مش متقاس. اللي مش متقاس مش موجود.
 - "أصلحه بعدين". على القناة دي، الرفض قبل الرندر أرخص من الاعتذار بعده.
 
 <!-- bounded-hill-climbing:v1 -->

@@ -1035,7 +1035,7 @@
       "unit": "score",
       "skill": "sir-al-ishraq",
       "kind": "threshold",
-      "why": "The channel's publish floor: a film under 78 does not go out, and an empty slot is not a reason to lower it (producer gate, in force through Dec 2026). Held as a rule so the lane gate refuses a film the producer's own gate would have refused."
+      "why": "The channel's publish floor: a film under 78 does not go out, and an empty slot is not a reason to lower it (the producer's gate, in force through Dec 2026). It is measured, never typed: ishraq_gate.py runs the repo's own analyzer (tools/virality-analyzer) on the encoded file and reads the number out of its report, and a score written into the spec is compared against the measured one and refused when they disagree. The analyzer's own PASS band starts at 75, so the lane is three points stricter than the tool that measures it."
     },
     {
       "id": "ishraq.frame0_max_words",
@@ -1044,6 +1044,66 @@
       "skill": "sir-al-ishraq",
       "kind": "threshold",
       "why": "The house thumbnail hook ceiling (gate.thumbnail_hook_max_words) applied to frame 0 on this lane: frame 0 is the cover, and four words is what survives at 168 px."
+    },
+    {
+      "id": "ishraq.text_column_x",
+      "value": [
+        140,
+        760
+      ],
+      "unit": "px",
+      "skill": "sir-al-ishraq",
+      "kind": "threshold",
+      "why": "The lane's text column on a 1080x1920 frame (x140-760, left of centre at x450 because the right rail eats the rest). Taken from skills/platform-text-safe-zones, whose text-placement order of 2026-12-21 is the owner's. Held as a rule so every burned text box is measured against one column instead of each film choosing one."
+    },
+    {
+      "id": "ishraq.hook_box_y",
+      "value": [
+        300,
+        420
+      ],
+      "unit": "px",
+      "skill": "sir-al-ishraq",
+      "kind": "threshold",
+      "why": "The hook pill/banner band, from the owner order of 2026-12-21 (reel عبدالرحمن خالد, pixels measured on the MASTER 1080x1920 system): TEXT HOOK at TOP, x140-760, y300-420, and never below the eye line. A two-line hook may reach 560 only when the film declares it, which is the next rule."
+    },
+    {
+      "id": "ishraq.hook_box_y_two_line",
+      "value": [
+        300,
+        560
+      ],
+      "unit": "px",
+      "skill": "sir-al-ishraq",
+      "kind": "threshold",
+      "why": "The exception the same owner order names: a two-line hook may extend to y560 when the pill zone is not enough, and the film has to declare which of the two it is. Declared per box as two_line, so a 460 px hook is either inside this band or a refusal, never an accident."
+    },
+    {
+      "id": "ishraq.eye_line_y",
+      "value": 640,
+      "unit": "px",
+      "skill": "sir-al-ishraq",
+      "kind": "threshold",
+      "why": "The eye-line lock from the owner order of 2026-12-21: eyes at y about 640, held across cuts and across zoom/punch-in (zoom scales around the eye line). A caption that climbs into it and a hook that sits below it both break the same lock."
+    },
+    {
+      "id": "ishraq.eye_line_tolerance_px",
+      "value": 20,
+      "unit": "px",
+      "skill": "sir-al-ishraq",
+      "kind": "threshold",
+      "why": "The tolerance on the eye-line lock from the same order: within +-20 px. The eyes box's centre is what is measured, so a box that spans 540-740 passes and a box that spans 560-900 does not."
+    },
+    {
+      "id": "ishraq.caption_box_y",
+      "value": [
+        990,
+        1240
+      ],
+      "unit": "px",
+      "skill": "sir-al-ishraq",
+      "kind": "threshold",
+      "why": "The burned-caption band from the same order: lower-middle, x140-760, y990-1240. The lane gate measures the caption box against both ends of it, not only the bottom, because a caption that floats too high lands in the eye line."
     }
   ],
   "closa_layers": {

@@ -16,8 +16,11 @@ here, not in `workflows/studio-pipeline/`.
 
 1. **The repository is the only shared layer.** A stage that does not write its artifact into the repo
    did not happen, and the next role does not start.
-2. **A check that cannot run is not a pass.** `ishraq_gate.py` exits 2 and names the rule id or the
-   file it could not measure. It never prints a pass it did not earn.
+2. **A check that cannot run is not a pass, and a number nobody measured is not a verdict.**
+   `ishraq_gate.py` exits 2 and names the rule id when the library is missing a rule, and refuses the
+   film when a file it has to measure is not there. IS-10 runs the repository's own analyzer on the
+   encoded file and reads the score out of its report; a score typed into the spec is compared with
+   the measured one and refused when the two disagree.
 3. **The channel's four vetoes outrank every repo this line is built from**: the verse text
    character-for-character, no sung voice under a recitation, the glyph check on every Arabic line,
    and a declared hijab on every frame with a woman in it.
@@ -50,7 +53,7 @@ moved it. The pipeline does not quietly rewrite the table.
 | IS-7 | render | lighting-render | `out/<film>.mp4` | IS-7 |
 | IS-8 | sound | mixer | `out/<film>.mix.json`, `CREDITS.md` | IS-8 |
 | IS-9 | edit and burned captions | editor | `out/<film>_contact.jpg`, `out/<film>_captions.json` | IS-9 |
-| IS-10 | gate and score | assistant-editor | `out/<film>.gate.json`, `out/<film>.ishraq.json` | IS-10 |
+| IS-10 | gate and score | assistant-editor | `out/<film>.ishraq.json` (verdict, measured score, interval, analyzer report path) | IS-10 |
 | IS-11 | publish | social-content-maker | the spec, `publish` block | IS-11 |
 | IS-12 | measure and learn | first-ad | `docs/CALIBRATION_LOG.md` + `measure` | IS-12 |
 
@@ -66,12 +69,25 @@ python3 workflows/sir-al-ishraq-pipeline/ishraq_gate.py build/ishraq/q70.spec.js
 python3 workflows/sir-al-ishraq-pipeline/ishraq_gate.py build/ishraq/q70.spec.json --stage verse
 python3 workflows/sir-al-ishraq-pipeline/ishraq_gate.py build/ishraq/q70.spec.json --stage frames
 
-# the whole film, which needs the encoded file because the render gate is not optional
-python3 workflows/sir-al-ishraq-pipeline/ishraq_gate.py build/ishraq/q70.spec.json --mp4 out/q70.mp4
+# the whole film, which needs the encoded file because the render gate is not optional.
+# --mp4 wins; without it the gate reads render.artifact_path from the spec. A film it cannot find is
+# a refusal, not a skip.
+python3 workflows/sir-al-ishraq-pipeline/ishraq_gate.py build/ishraq/q70.spec.json --mp4 /path/to/q70.mp4
+
+# the verdict, with the measured score written down beside the film
+python3 workflows/sir-al-ishraq-pipeline/ishraq_gate.py build/ishraq/q70.spec.json \
+    --stage verdict --mp4 /path/to/q70.mp4 --record out/q70.ishraq.json
 
 # the line's own definition, checked against the repo
 python3 workflows/studio-pipeline/check_pipeline.py --pipeline workflows/sir-al-ishraq-pipeline/pipeline.json
 ```
+
+## Where the film lives
+
+The spec and every artifact live in the repository, because the repository is the only shared layer.
+The encoded film does not have to: it is often rendered on another machine or in a directory that is
+not tracked. The line allows that on one condition, and it is the condition that matters: the file the
+gate measures exists, and its path is in `render.artifact_path` in the spec or passed with `--mp4`.
 
 ## What this line does not do
 
@@ -101,7 +117,13 @@ was deleted shows up as a hard stop rather than a quiet default.
 | `ishraq.verse_duck_db_min` | 12 dB | `skills/quran-and-hadith` §4 |
 | `ishraq.reverb_wet_db` | -24 to -14 dB | the owner's "light reverb", made measurable |
 | `ishraq.lufs` | -17.0 to -15.5 LUFS | measured on q23 (-16.4) and q29 (-16.3) |
-| `ishraq.score_floor` | 78 | the producer's publish floor |
+| `ishraq.score_floor` | 78 | the producer's publish floor, three points above the analyzer's own PASS line at 75 |
+| `ishraq.text_column_x` | 140 to 760 | the same order, the lane's text column |
+| `ishraq.hook_box_y` | 300 to 420 | owner order 2026-12-21, the hook pill at the top |
+| `ishraq.hook_box_y_two_line` | 300 to 560 | the same order, when a film declares `two_line` |
+| `ishraq.eye_line_y` | 640 | the same order, the eye-line lock |
+| `ishraq.eye_line_tolerance_px` | 20 | the same order, the lock's tolerance |
+| `ishraq.caption_box_y` | 990 to 1240 | the same order, the caption in the lower middle |
 
 <!-- text-placement-reel-2026-12-21 -->
 ## Text Placement — أماكن الكتابة (owner order 2026-12-21, reel عبدالرحمن خالد)

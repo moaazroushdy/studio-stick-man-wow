@@ -22,11 +22,16 @@
     "emotion_sheet": "<fill: one of the 14 sheets, e.g. fear>",
     "rehook_pct": "<fill: 40 to 60>",
     "beats": [
-      { "what": "<fill>", "changes": "<fill: what is different after this beat>" }
+      {
+        "what": "<fill>",
+        "changes": "<fill: what is different after this beat>"
+      }
     ]
   },
   "hook": {
-    "types": ["<fill: hook types from the 36>"],
+    "types": [
+      "<fill: hook types from the 36>"
+    ],
     "source_scene": "<fill: the most exciting scene, which the film opens on>",
     "cold_open": true,
     "frame0_text": "<fill: 4 words or fewer>",
@@ -54,7 +59,10 @@
       "start_s": 7.4,
       "end_s": 12.0,
       "is_verse": true,
-      "window": { "start_s": 7.4, "end_s": 12.0 }
+      "window": {
+        "start_s": 7.4,
+        "end_s": 12.0
+      }
     }
   ],
   "verses": [
@@ -65,20 +73,52 @@
       "text_uthmani": "<fill: exactly the evidence text_uthmani>",
       "credit_on_screen": "تلاوة الشيخ مشاري بن راشد العفاسي",
       "duck_db": 14.0,
-      "window": { "start_s": 7.4, "end_s": 12.0 }
+      "window": {
+        "start_s": 7.4,
+        "end_s": 12.0
+      }
     }
   ],
   "hadith": [],
   "frames": [
-    { "id": "s01", "caption_id": "c1", "women": 0, "action": "<fill>" },
-    { "id": "s02", "caption_id": "c2", "women": 1, "hijab": "verified", "modest_clothing": true, "action": "<fill>" }
+    {
+      "id": "s01",
+      "caption_id": "c1",
+      "women": 0,
+      "action": "<fill>"
+    },
+    {
+      "id": "s02",
+      "caption_id": "c2",
+      "women": 1,
+      "hijab": "verified",
+      "modest_clothing": true,
+      "action": "<fill>"
+    }
   ],
   "audio": {
     "music": [],
     "nasheed": null,
-    "reverb": { "wet_db": -18.0, "decay_s": 0.8, "pre_delay_ms": 30, "applies_to": ["narration"] },
-    "recitation_windows": [{ "start_s": 7.4, "end_s": 12.0 }],
-    "narration_windows": [{ "start_s": 0.4, "end_s": 7.2 }],
+    "reverb": {
+      "wet_db": -18.0,
+      "decay_s": 0.8,
+      "pre_delay_ms": 30,
+      "applies_to": [
+        "narration"
+      ]
+    },
+    "recitation_windows": [
+      {
+        "start_s": 7.4,
+        "end_s": 12.0
+      }
+    ],
+    "narration_windows": [
+      {
+        "start_s": 0.4,
+        "end_s": 7.2
+      }
+    ],
     "lufs": -16.0,
     "true_peak_dbtp": -2.0
   },
@@ -88,11 +128,48 @@
       "pass": false,
       "command": "<fill: python3 skills/arabic-video-typography/scripts/check_glyphs.py <font> --file <captions.txt>>",
       "at": "<fill: ISO time it ran>"
-    }
+    },
+    "boxes": [
+      {
+        "name": "hook",
+        "role": "hook",
+        "x": 140,
+        "y": 300,
+        "w": 620,
+        "h": 120
+      },
+      {
+        "name": "eyes",
+        "role": "eyes",
+        "x": 140,
+        "y": 540,
+        "w": 620,
+        "h": 200
+      },
+      {
+        "name": "caption",
+        "role": "caption",
+        "x": 140,
+        "y": 990,
+        "w": 620,
+        "h": 250
+      }
+    ],
+    "_boxes_note": "role is what the gate measures: hook at the top (y300-420, or 560 when two_line is declared), eyes on the line (centre y640 +-20), caption in the lower middle (y990-1240). Measured by skills/platform-text-safe-zones/qc_safe_zones.py."
   },
-  "edit": { "caption_bottom_px": 1180, "sync_tolerance_ms": 80 },
-  "engine": { "kind": "<fill: local-render | flow>" },
-  "score": { "value": "<fill>", "floor": 78, "verdict": "<fill: PASS>", "before": "<fill>", "after": "<fill>" },
+  "edit": {
+    "sync_tolerance_ms": 80
+  },
+  "engine": {
+    "kind": "<fill: local-render | flow>"
+  },
+  "render": {
+    "artifact_path": "<fill: path to the encoded film, inside the repo or outside it>"
+  },
+  "score": {
+    "_note": "No number here. IS-10 runs tools/virality-analyzer on the encoded file and reads the score from its report. A value written here is compared with the measured one and refused when they disagree.",
+    "floor": 78
+  },
   "packaging": {
     "title": "<fill>",
     "thumbnail_promise": "<fill>",
