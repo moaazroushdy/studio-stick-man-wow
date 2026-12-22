@@ -55,6 +55,27 @@ NEEDED = [
 ]
 
 FAILS, NOTES = [], []
+
+# Which blocks a stage may be asked about. The template says a <fill: ...> is refused, but a stage
+# cannot demand the whole spec: IS-0 runs before there is a score, and publish.url cannot exist before
+# the film is published. The check is scoped to the stage and the stages before it, in STAGES order.
+STAGE_BLOCKS = {
+    "brief": ["lane", "engine"],
+    "source": ["source"],
+    "story": ["idea", "story"],
+    "hook": ["hook"],
+    "script": ["captions", "duration_s"],
+    "verse": ["verses", "hadith"],
+    "frames": ["frames"],
+    "render": ["render", "duration_s", "engine"],
+    "vo": ["audio"],
+    "sound": ["audio"],
+    "edit": ["typography", "captions"],
+    "verdict": ["lane", "engine", "source", "idea", "story", "hook", "captions", "verses", "hadith",
+                "frames", "render", "duration_s", "audio", "typography", "score", "packaging"],
+    "publish": ["publish"],
+    "measure": ["measure"],
+}
 SENTENCE_END = re.compile(r"[.؟!]")
 LATIN = re.compile(r"[A-Za-z]")
 
@@ -791,6 +812,17 @@ def main(argv=None):
         return 2
     spec = json.loads(spec_path.read_text(encoding="utf-8"))
     blanks = unfilled(spec)
+    if a.stage == "all":
+        allowed = None
+    else:
+        allowed = set()
+        for st in STAGES:
+            allowed.update(STAGE_BLOCKS.get(st, []))
+            if st == a.stage:
+                break
+    if allowed is not None:
+        blanks = [(p, v) for (p, v) in blanks
+                  if p.split(".")[0].split("[")[0] in allowed]
     if blanks:
         print(f"REFUSED {spec_path}: {len(blanks)} field(s) still hold a <fill: ...> placeholder")
         for path, value in blanks:

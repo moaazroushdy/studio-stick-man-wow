@@ -1,0 +1,256 @@
+{
+ "_note": "Copy to build/ishraq/<film>.spec.json and fill every field. A field left as <fill: ...> is a field the gate refuses. Schema and the reason for each block: skills/sir-al-ishraq/SKILL.md section 1.",
+ "lane": {
+  "lane": "ishraq",
+  "channel": "سر الإشراق",
+  "film": "q10",
+  "date": "2026-12-22",
+  "slot": "12:15"
+ },
+ "source": {
+  "site_post_url": "https://gadedhayatak.ai.studio/articles/life/%D8%A7%D9%84%D9%87%D9%88%D9%89-%D9%88%D8%A7%D9%84%D8%AD%D8%B1%D9%8A%D8%A9.html",
+  "fetched_at": "2026-12-22T07:46:00",
+  "meaning": "المشكلة مش إنك بتحب، المشكلة إنك تخلي هواك إله."
+ },
+ "idea": {
+  "one_line": "واحد بيحب حاجة، وبيسيبها تاخد القرار مكانه، فبيخسر حريته وهو فاكر إنه حر.",
+  "count": 1
+ },
+ "story": {
+  "kind": "illustrative",
+  "source_url": "",
+  "beats": [
+   {
+    "what": "الموبايل بيقرر أول حاجة في اليوم قبل ما هو يقرر",
+    "changes": "الاختيار مش اختياره"
+   },
+   {
+    "what": "بيسمّي ده حرية ويقاوم كل حد يقول له لأ",
+    "changes": "الحرية بقت شهوة بتتكلم"
+   },
+   {
+    "what": "الآية بتحط الميزان: اللي اتخذ إلهه هواه",
+    "changes": "المعنى بيبان"
+   }
+  ],
+  "emotion_sheet": "رهبة هادية، قرب من وشه، نور دافي من برّه وضلمة جواه",
+  "excitement": {
+   "open_loop": true,
+   "stakes": true,
+   "tension": true,
+   "payoff": true
+  },
+  "rehook_pct": 50
+ },
+ "hook": {
+  "types": [
+   "question",
+   "mirror"
+  ],
+  "source_scene": "الراجل واقف على مفترق طريق وقت الغروب والموبايل في إيده",
+  "cold_open": true,
+  "frame0_text": "إنت حر؟",
+  "first_line": "مين اللي قرر قبل ما تفتح الموبايل الصبح؟",
+  "first_sound": "نَفَس واحد",
+  "open_question": "مين اللي بيختار فعلاً؟",
+  "stakes": "تخسر حريتك وإنت فاكر إنك حر",
+  "payoff_partial_s": 18.0,
+  "payoff_full_s": 31.0
+ },
+ "duration_s": 32.166667,
+ "captions": [
+  {
+   "text": "مين اللي قرر قبل ما تفتح الموبايل الصبح؟",
+   "start_s": 0.0,
+   "end_s": 3.0,
+   "sentences": 1,
+   "words": 8,
+   "chars": 40
+  },
+  {
+   "text": "إنت، ولا اللي جواك اللي عايز على طول؟",
+   "start_s": 3.25,
+   "end_s": 6.66,
+   "sentences": 1,
+   "words": 8,
+   "chars": 37
+  },
+  {
+   "text": "الحرية مش إنك تعمل كل حاجة بتحبها، الحرية إنك تقدر تختار.",
+   "start_s": 6.91,
+   "end_s": 12.28,
+   "sentences": 1,
+   "words": 11,
+   "chars": 57
+  },
+  {
+   "text": "والفرق بينهم سؤال واحد: ده اختيار ولا شهوة بتتكلم؟",
+   "start_s": 12.53,
+   "end_s": 17.55,
+   "sentences": 1,
+   "words": 9,
+   "chars": 50
+  },
+  {
+   "text": "مش محتاج تكسر نفسك، محتاج تعرف مين اللي بيختار.",
+   "start_s": 27.86,
+   "end_s": 32.17,
+   "sentences": 1,
+   "words": 9,
+   "chars": 47
+  }
+ ],
+ "verses": [
+  {
+   "reference": "سورة الجاثية: 23",
+   "text_uthmani": "أَفَرَءَيْتَ مَنِ ٱتَّخَذَ إِلَٰهَهُۥ هَوَىٰهُ وَأَضَلَّهُ ٱللَّهُ عَلَىٰ عِلْمٍۢ وَخَتَمَ عَلَىٰ سَمْعِهِۦ وَقَلْبِهِۦ وَجَعَلَ عَلَىٰ بَصَرِهِۦ غِشَٰوَةًۭ فَمَن يَهْدِيهِ مِنۢ بَعْدِ ٱللَّهِ ۚ أَفَلَا تَذَكَّرُونَ",
+   "evidence": "assets/verses/045023.json",
+   "caption_text": "أَفَرَءَيْتَ مَنِ ٱتَّخَذَ إِلَٰهَهُۥ هَوَىٰهُ وَأَضَلَّهُ ٱللَّهُ عَلَىٰ عِلْمٍۢ وَخَتَمَ عَلَىٰ سَمْعِهِۦ وَقَلْبِهِۦ وَجَعَلَ عَلَىٰ بَصَرِهِۦ غِشَٰوَةًۭ فَمَن يَهْدِيهِ مِنۢ بَعْدِ ٱللَّهِ ۚ أَفَلَا تَذَكَّرُونَ",
+   "audio": "assets/audio/045023.mp3",
+   "sha256": "",
+   "duck_db": 12,
+   "credit_on_screen": "تلاوة: الشيخ مشاري راشد العفاسي"
+  }
+ ],
+ "hadith": [],
+ "frames": [
+  {
+   "id": "f1",
+   "caption_id": "c1",
+   "women": 0,
+   "hijab": "n/a",
+   "modest_clothing": true,
+   "action": "الراجل من ضهره على مفترق الطريق"
+  },
+  {
+   "id": "f2",
+   "caption_id": "c2",
+   "women": 0,
+   "hijab": "n/a",
+   "modest_clothing": true,
+   "action": "قريب من إيده والموبايل"
+  },
+  {
+   "id": "f3",
+   "caption_id": "c3",
+   "women": 0,
+   "hijab": "n/a",
+   "modest_clothing": true,
+   "action": "وشه من الجنب في الضلمة"
+  },
+  {
+   "id": "f4",
+   "caption_id": "c4",
+   "women": 0,
+   "hijab": "n/a",
+   "modest_clothing": true,
+   "action": "الطريق الفاضي"
+  },
+  {
+   "id": "f5",
+   "caption_id": "c5",
+   "women": 0,
+   "hijab": "n/a",
+   "modest_clothing": true,
+   "action": "الغروب من بعيد"
+  }
+ ],
+ "audio": {
+  "music": [],
+  "nasheed": null,
+  "reverb": {
+   "wet_db": -18.0,
+   "decay_s": 0.8,
+   "pre_delay_ms": 30,
+   "applies_to": [
+    "narration"
+   ]
+  },
+  "recitation_windows": [
+   {
+    "start_s": 7.4,
+    "end_s": 12.0
+   }
+  ],
+  "narration_windows": [
+   {
+    "start_s": 0.4,
+    "end_s": 7.2
+   }
+  ],
+  "lufs": -16.0,
+  "true_peak_dbtp": -2.0,
+  "lines": []
+ },
+ "typography": {
+  "font": "NotoNaskhArabic-Bold.ttf",
+  "glyph_check": {
+   "pass": true,
+   "command": "python3 tools/tofu_gate.py \"\" --spec spec_q10.json",
+   "at": "2026-12-22T07:46:00"
+  },
+  "boxes": [
+   {
+    "role": "hook",
+    "x": 140,
+    "y": 300,
+    "w": 620,
+    "h": 120
+   },
+   {
+    "role": "eyes",
+    "x": 300,
+    "y": 600,
+    "w": 480,
+    "h": 80
+   },
+   {
+    "role": "caption",
+    "x": 140,
+    "y": 990,
+    "w": 620,
+    "h": 250
+   }
+  ]
+ },
+ "edit": {
+  "sync_tolerance_ms": 80
+ },
+ "engine": {
+  "kind": "local-render",
+  "artifact_path": "out/q10.mp4"
+ },
+ "render": {
+  "artifact_path": "/downloads/basair-machine/out/q10.mp4"
+ },
+ "score": {
+  "channel": {
+   "value": 0,
+   "scorer": "basair-machine scorer",
+   "record": "/tmp/score_record.json"
+  },
+  "virality": {
+   "transcript": "",
+   "value": null,
+   "verdict": ""
+  }
+ },
+ "packaging": {
+  "title": "إنت حر؟ آية في الجاثية",
+  "thumbnail_promise": "الحرية مش اللي إنت فاكره",
+  "first_comment": "",
+  "site_link": "gadedhayatak.ai.studio"
+ },
+ "publish": {
+  "url": "<fill: read off the page, not remembered>",
+  "attempts": 0,
+  "visibility": "public",
+  "checked_on_screen": false
+ },
+ "measure": {
+  "24h": "<fill>",
+  "48h": "<fill>",
+  "decision": "<fill: SEQUEL | REWORK | KILL | INCONCLUSIVE>",
+  "lesson_home": "<fill: the file in this repo the lesson was written into>"
+ }
+}
