@@ -255,9 +255,11 @@ id the library has never measured: that refusal is the feature, not a setup step
 
 ## Where the film specs live
 
-A spec is the film: its script, its captions, its verse. Specs are written locally in `build/specs/`
-and `build/ishraq/`, and both directories are gitignored. They stay on the machine that makes the film.
-A spec committed to a public repo publishes a film before it ships.
+The repo keeps its own samples. `build/specs/film7.spec.json` stays tracked because ci renders that film
+and the gate refuses it without the spec. It does not keep the owner's channel work: no Closa, no
+سر الإشراق. A spec for one of those is written locally in `build/specs/` or `build/ishraq/`, both
+gitignored, and stays on the disk that makes the film. A spec committed to a public repo publishes a
+film before it ships.
 
 ## What each check protects against
 

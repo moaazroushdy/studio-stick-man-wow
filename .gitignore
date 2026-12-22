@@ -1,5 +1,11 @@
 out/
 __pycache__/
 *.pyc
-build/specs/
+
+# A spec is the film: its script, its captions, its verse. The owner's channel specs are written
+# locally and stay on disk. The repo keeps only its own sample film's contract, because ci renders
+# that film and the gate refuses it without the spec.
+build/specs/*
+!build/specs/film7.spec.json
+!build/specs/film7.spec.json.checked.json
 build/ishraq/
