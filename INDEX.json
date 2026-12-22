@@ -800,16 +800,16 @@
    "stage": "build",
    "kind": "data",
    "status": "mandatory",
-   "file": "build/specs/, build/plans/",
+   "file": "build/plans/",
    "en": {
-    "what": "The shot spec and the plan per film, plus the checked copies the gate compares against.",
+    "what": "The plan per film, plus the checked copies the gate compares against. The shot spec is written locally in build/specs/ and build/ishraq/ and is gitignored: a spec is the film, and this repo is public.",
     "inputs": "plan.py, spec authoring",
     "outputs": "the contract a render is held to",
     "when": "always, before a render",
     "not": "hand-edited after a render: re-run the step"
    },
    "ar": {
-    "what": "مواصفة اللقطات وخطة كل فيلم، ونسخها المفحوصة اللى البوابة بتقارن بيها.",
+    "what": "خطة كل فيلم، ونسخها المفحوصة اللى البوابة بتقارن بيها. مواصفة اللقطات بتتكتب محليًا في build/specs/ وbuild/ishraq/ ومش بتتحفظ في الريبو: المواصفة هي الفيلم، والريبو ده public.",
     "when": "دايمًا قبل الرندر"
    },
    "overlaps": []
