@@ -65,6 +65,46 @@ def ok(stage, msg):
     NOTES.append(f"[{stage}] {msg}")
 
 
+PLACEHOLDER = "<fill"
+
+
+def unfilled(node, path=""):
+    """Every field still holding a `<fill: ...>` placeholder, by its path in the spec.
+
+    The template says "a field left as <fill: ...> is a field the gate refuses". It used to be a
+    crash instead: duration_s was cast with float() and an unfilled spec died on a traceback, which
+    tells a producer neither which field nor whether the spec or the tool is broken.
+    """
+    out = []
+    if isinstance(node, dict):
+        for k, v in node.items():
+            out += unfilled(v, f"{path}.{k}" if path else k)
+    elif isinstance(node, list):
+        for i, v in enumerate(node):
+            out += unfilled(v, f"{path}[{i}]")
+    elif isinstance(node, str) and node.strip().startswith(PLACEHOLDER):
+        out.append((path, node.strip()))
+    return out
+
+
+def num(stage, value, key):
+    """A numeric field, or a refusal that names the field and what it holds."""
+    if isinstance(value, bool) or value is None:
+        fail(stage, f"{key} is {value!r}, and it has to be a number")
+        return 0.0
+    if isinstance(value, (int, float)):
+        return float(value)
+    text = str(value).strip()
+    if text.startswith(PLACEHOLDER):
+        fail(stage, f"{key} is {text!r}: the field is not filled")
+        return 0.0
+    try:
+        return float(text)
+    except ValueError:
+        fail(stage, f"{key} is {text!r}, and it has to be a number")
+        return 0.0
+
+
 def load_rules():
     if not RULES.exists():
         print(f"CANNOT CHECK: {RULES.relative_to(ROOT)} is not there. Run: python3 skills/build_rules.py",
@@ -231,7 +271,7 @@ def stage_hook(spec, R, base):
     words = len(str(h.get("frame0_text") or "").split())
     if words > R["ishraq.frame0_max_words"]:
         fail("hook", f"frame0_text is {words} words, the ceiling is {R['ishraq.frame0_max_words']}")
-    dur = float(spec.get("duration_s") or 0)
+    dur = num("hook", spec.get("duration_s") or 0, "duration_s")
     pp, pf = h.get("payoff_partial_s"), h.get("payoff_full_s")
     if isinstance(pp, (int, float)) and isinstance(pf, (int, float)):
         if not pp < pf:
@@ -385,7 +425,7 @@ def stage_render(spec, R, base):
         fail("render", f"{pr['width']}x{pr['height']} is not {R['ishraq.width_px']}x{R['ishraq.height_px']}")
     if abs(pr["fps"] - R["ishraq.fps"]) > 0.01:
         fail("render", f"{pr['fps']:.3f} fps is not {R['ishraq.fps']}")
-    if spec.get("duration_s") and abs(float(spec["duration_s"]) - pr["duration_s"]) > 0.2:
+    if spec.get("duration_s") and abs(num("render", spec["duration_s"], "duration_s") - pr["duration_s"]) > 0.2:
         fail("render", f"the file is {pr['duration_s']:.2f}s and the spec says {spec['duration_s']}s")
     if not FAILS:
         ok("render", f"{p.name}: {pr['duration_s']:.2f}s, {pr['width']}x{pr['height']}, {pr['fps']:.3f} fps")
@@ -598,6 +638,13 @@ def main(argv=None):
         print(f"CANNOT CHECK: {a.spec} does not exist", file=sys.stderr)
         return 2
     spec = json.loads(spec_path.read_text(encoding="utf-8"))
+    blanks = unfilled(spec)
+    if blanks:
+        print(f"REFUSED {spec_path}: {len(blanks)} field(s) still hold a <fill: ...> placeholder")
+        for path, value in blanks:
+            print(f"  REFUSED [spec] {path} is {value!r}: the field is not filled")
+        print("VERDICT: REFUSED")
+        return 1
     spec["_mp4"] = a.mp4
     base = spec_path.parent
 
