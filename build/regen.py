@@ -6,6 +6,7 @@ There are three generators and they have an order:
     python3 skills/build_rules.py          -> skills/rules.json
     python3 build_manifest.py (in skills/) -> skills/MANIFEST.md
     python3 build/make_stats.py            -> site/stats.json and the README block
+    python3 docs/build_index.py            -> INDEX.md and INDEX.ar.md
 
 skills/rules.json lives inside skills/, so build_manifest.py hashes it and must run
 after it; site/stats.json records the digests both of them produce, so it runs last.
@@ -32,6 +33,7 @@ STEPS = [
     ("rules.json", [sys.executable, os.path.join("skills", "build_rules.py")], ROOT),
     ("MANIFEST.md", [sys.executable, "build_manifest.py"], os.path.join(ROOT, "skills")),
     ("site/stats.json", [sys.executable, os.path.join("build", "make_stats.py")], ROOT),
+    ("INDEX.md", [sys.executable, os.path.join("docs", "build_index.py")], ROOT),
 ]
 
 
@@ -80,7 +82,7 @@ def report(before, after):
 
 
 def main():
-    print(f"build/regen.py: rules -> manifest -> stats, from {ROOT}", flush=True)
+    print(f"build/regen.py: rules -> manifest -> stats -> index maps, from {ROOT}", flush=True)
     before = totals()
     for i, (label, cmd, cwd) in enumerate(STEPS, start=1):
         shown = " ".join(os.path.relpath(c, ROOT) if os.path.isabs(c) else c for c in cmd[1:])
@@ -96,8 +98,8 @@ def main():
     after = totals()
     report(before, after)
     print("")
-    print("All three generated files are current. Commit them together with the library change")
-    print("that moved them; CI checks the manifest, the library fields and the drift.")
+    print("All four generated files are current. Commit them together with the library change")
+    print("that moved them; CI checks the manifest, the library fields, the numbers and the index drift.")
     return 0
 
 

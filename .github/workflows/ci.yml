@@ -44,7 +44,7 @@ jobs:
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           set -e
-          allowed=" skills/MANIFEST.md skills/rules.json site/stats.json README.md "
+          allowed=" skills/MANIFEST.md skills/rules.json site/stats.json README.md INDEX.md INDEX.ar.md "
           digest() { grep -o 'Library digest: `[0-9a-f]*`' skills/MANIFEST.md 2>/dev/null || true; }
 
           check_paths() {
@@ -69,8 +69,12 @@ jobs:
           before_digest="$(digest)"
           cp skills/rules.json /tmp/rules.before
           cp site/stats.json /tmp/stats.before
+          cp INDEX.md /tmp/index.before
+          cp INDEX.ar.md /tmp/index_ar.before
           python3 build/regen.py
-          if [ "$before_digest" = "$(digest)" ] && cmp -s /tmp/rules.before skills/rules.json && cmp -s /tmp/stats.before site/stats.json; then
+          if [ "$before_digest" = "$(digest)" ] && cmp -s /tmp/rules.before skills/rules.json \
+             && cmp -s /tmp/stats.before site/stats.json \
+             && cmp -s /tmp/index.before INDEX.md && cmp -s /tmp/index_ar.before INDEX.ar.md; then
             echo "the generated files were already current; nothing to commit"
             git checkout -- .
             exit 0
