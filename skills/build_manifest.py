@@ -12,7 +12,7 @@ build_manifest.py, library_roots.py and CHANGELOG.md. Compiled artifacts
 The library digest is sha256 over the sorted "<path> <sha256>" lines, so one
 number identifies the exact state of the library that a verdict was gated on.
 """
-import hashlib, os, re, sys, datetime
+import hashlib, os, re, subprocess, sys, datetime
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import library_roots
@@ -55,7 +55,40 @@ def lines(path):
     except UnicodeDecodeError:
         return None
 
+def git_dates():
+    """path -> the date of the last commit that touched it, from one git log pass.
+
+    The column used to be the file's mtime, which is the checkout time on any machine: every run of
+    the repair rewrote all of it (876 changed rows on 23 Dec) while the library had not changed, so
+    the history of the generated file said nothing. A commit date does not depend on when the tree
+    was checked out. A file git does not know (an uncommitted one) still falls back to its mtime.
+    """
+    try:
+        out = subprocess.run(
+            ["git", "-C", REPO, "log", "--no-renames", "--name-only",
+             "--pretty=format:%cd", "--date=format:%Y-%m-%d %H:%M"],
+            capture_output=True, text=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return {}
+    dates, cur = {}, None
+    for line in out.splitlines():
+        t = line.strip()
+        if not t:
+            continue
+        if re.match(r"^\d{4}-\d\d-\d\d \d\d:\d\d$", t):
+            cur = t
+        elif cur and t not in dates:
+            dates[t] = cur
+    return dates
+
+
+DATES = git_dates()
+
+
 def mtime(path):
+    rel = os.path.relpath(path, REPO).replace(os.sep, "/")
+    if rel in DATES:
+        return DATES[rel]
     return datetime.datetime.fromtimestamp(os.path.getmtime(path)).strftime("%Y-%m-%d %H:%M")
 
 def cover(path):
