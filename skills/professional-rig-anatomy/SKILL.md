@@ -168,3 +168,20 @@ Candidates 3 pose/motion variants on same beat; frozen rubric:
 anatomy/palm 30, weight/grounding 25, arcs/timing 20, acting/
 silhouette 15, appeal 10. Hard gates = §§2–6 vetoes. One lever per
 refinement (pose OR timing OR secondary), max 2 rounds/stage.
+
+## Professional movement + clarity addendum (owner v4, 2026-12-21)
+Movement must be professional AND explain the story
+(`../visual-story-clarity/`): anticipation→arc action→overshoot→
+follow-through→settle on every acting beat; weight shift before
+steps/reaches; grip/reaction hands; eye-leads-head with blink law;
+foot planting slide ≤2px/frame; hair (arabic-character-hair styles:
+braids/ponytail/curls/hijab drape) secondary lag without covering
+acting eyes; readable hold on the visible change moment. Proof
+strip + mute-test retell before full render; confusion or robotic/
+weightless motion = FAIL, fix one lever and re-proof.
+
+## Professional Stickman Body Law (owner rejection 2026-12-23)
+- Proportions (heroic chibi-pro): head 1/4.2 body height, neck short, torso 1.15 head, thigh=shin=0.95 head, upper arm=0.75 head, forearm+hand=0.75 head. Joints visible as smooth bends, never single straight scissor legs.
+- Every limb = 2 segments + end effector: thigh→knee→shin→ankle→foot (toe forward), upper arm→elbow→forearm→wrist→hand (fingers hinted). Far-side limbs darker/desaturated 70% value for depth.
+- Torso is a tapered clothed volume (shirt/vest/jacket silhouette, collar, tie/scarf secondary motion), pelvis block, shoulder line. Head profile has nose, brow, ear, hair mass at back/top.
+- QC FAIL: front-facing head on side-running body, both eyes visible in profile run, legs as straight split sticks, arms straight down while running, no feet/hands.
