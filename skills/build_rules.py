@@ -3,7 +3,9 @@
     python3 skills/build_rules.py
 Sources:
   skills/gate_rules.src.json   authored thresholds with their reason and owning skill
-  skills/<name>/SKILL.md       every lesson under "## Lessons from teardowns", in file order
+  <root>/<name>/SKILL.md       every lesson under "## Lessons from teardowns", in file order,
+                               for every skill directory under skills/, docs/ and agents/
+                               (see library_roots.py)
 Lesson ids are <skill>/L<n> in file order. They are positional: a new lesson is appended,
 so an id never moves. Reordering a section changes ids, so do not reorder; append.
 Run this after any lesson is added. gate.py and build/plan.py read only rules.json and
@@ -17,6 +19,8 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, ROOT)
+import library_roots
 SRC = os.path.join(ROOT, "gate_rules.src.json")
 OUT = os.path.join(ROOT, "rules.json")
 BAD_PREFIX = re.compile(r"^- \[[^\]]+\]\s+-\s*\[")
@@ -67,16 +71,14 @@ def main():
         rules.append(r)
     library = []
     lessons = 0
-    for name in sorted(os.listdir(ROOT)):
-        p = os.path.join(ROOT, name, "SKILL.md")
-        if not os.path.isfile(p):
-            continue
+    for name, rel in library_roots.skill_dirs():
+        p = os.path.join(library_roots.REPO, rel, "SKILL.md")
         with open(p, "r", encoding="utf-8") as fh:
             text = fh.read()
         # A repository-relative path, never an absolute one: an absolute path made rules.json a
         # different file on every machine that built it, so its digest changed with the builder's
         # filesystem instead of with the library (11 Dec).
-        library.append({"skill": name, "path": f"skills/{name}/SKILL.md",
+        library.append({"skill": name, "path": f"{rel}/SKILL.md",
                         "sha256": sha(text), "lines": text.count("\n") + 1})
         if "## Lessons from teardowns" not in text:
             continue

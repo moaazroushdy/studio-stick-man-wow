@@ -1,17 +1,26 @@
 #!/usr/bin/env python3
 """build_manifest.py : regenerate MANIFEST.md, hashing EVERY file in the library.
 
-Covers every file inside every skill directory (SKILL.md and any helper script),
+A skill is any directory that holds a SKILL.md, under skills/, docs/ or agents/
+(see library_roots.py): newer skills were written in docs/ and agents/ and the library
+did not see them, so their content never reached the manifest, the rules or the gate.
+Every file inside every skill directory is hashed (SKILL.md and any helper script),
 plus the library-level files: rules.json, gate_rules.src.json, build_rules.py,
-build_manifest.py and CHANGELOG.md. Compiled artifacts (__pycache__, *.pyc) are
-skipped and the skip is stated in the manifest.
+build_manifest.py, library_roots.py and CHANGELOG.md. Compiled artifacts
+(__pycache__, *.pyc) are skipped and the skip is stated in the manifest.
 
 The library digest is sha256 over the sorted "<path> <sha256>" lines, so one
 number identifies the exact state of the library that a verdict was gated on.
 """
 import hashlib, os, re, sys, datetime
 
-ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import library_roots
+
+ROOT = os.path.dirname(os.path.abspath(__file__))   # skills/, where MANIFEST.md lives
+REPO = library_roots.REPO                           # the repository root
+SKILLS = library_roots.skill_dirs()                 # [(name, repo-relative dir)]
+SKILL_RELS = {rel for _, rel in SKILLS}
 def library_version():
     """One number, taken from the top of the changelog. A hand-kept counter beside the changelog
     drifted (the manifest said 1.1.2 while the changelog said v1.1.12) and two people then disagree
@@ -28,8 +37,9 @@ def library_version():
 
 
 VERSION = library_version()
-TOP = ["CHANGELOG.md", "build_rules.py", "build_manifest.py", "gate_rules.src.json", "rules.json"]
-SKIP_DIRS = {"__pycache__"}
+TOP = ["skills/CHANGELOG.md", "skills/build_rules.py", "skills/build_manifest.py",
+       "skills/library_roots.py", "skills/gate_rules.src.json", "skills/rules.json"]
+SKIP_DIRS = library_roots.SKIP_DIRS
 
 def sha(path):
     h = hashlib.sha256()
@@ -60,25 +70,24 @@ def cover(path):
     return ""
 
 files = []
-for name in sorted(os.listdir(ROOT)):
-    d = os.path.join(ROOT, name)
-    if not os.path.isdir(d) or name in SKIP_DIRS:
-        continue
-    for dirpath, dirnames, filenames in os.walk(d):
-        dirnames[:] = sorted(x for x in dirnames if x not in SKIP_DIRS)
+for _name, rel in SKILLS:
+    for dirpath, dirnames, filenames in os.walk(os.path.join(REPO, rel)):
+        rdir = os.path.relpath(dirpath, REPO).replace(os.sep, "/")
+        # A skill nested inside another skill is its own entry, not part of the parent.
+        dirnames[:] = sorted(d for d in dirnames
+                             if d not in SKIP_DIRS and f"{rdir}/{d}" not in SKILL_RELS)
         for fn in sorted(filenames):
             if fn.endswith(".pyc"):
                 continue
-            files.append(os.path.relpath(os.path.join(dirpath, fn), ROOT))
-for fn in TOP:
-    p = os.path.join(ROOT, fn)
-    if os.path.isfile(p):
-        files.append(fn)
+            files.append(f"{rdir}/{fn}")
+for f in TOP:
+    if os.path.isfile(os.path.join(REPO, f)):
+        files.append(f)
 
 files = sorted(set(files))
-digest = hashlib.sha256("\n".join(f"{f} {sha(os.path.join(ROOT, f))}" for f in files).encode()).hexdigest()
+digest = hashlib.sha256("\n".join(f"{f} {sha(os.path.join(REPO, f))}" for f in files).encode()).hexdigest()
 now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
-skills = sorted({f.split(os.sep)[0] for f in files if os.sep in f})
+skills = SKILLS
 
 out = []
 out.append("# Skills library - one library, one standard")
@@ -86,7 +95,7 @@ out.append("")
 out.append(f"Version: {VERSION}")
 out.append("Changelog: `skills/CHANGELOG.md`")
 out.append("")
-out.append("Path: `skills/<name>/SKILL.md`, relative to the repository root. This is the only copy of the skills.")
+out.append("Roots: " + ", ".join(f"`{r}/`" for r in library_roots.ROOTS) + ". A skill is any directory holding a `SKILL.md`, at any depth; a directory without one is not a skill.")
 out.append("Every lesson inside carries its source video id and view count. A rule with no source is not a rule.")
 out.append("")
 out.append(f"Manifest generated {now} in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.")
@@ -101,22 +110,22 @@ out.append("Every file in every skill directory is hashed, helper scripts includ
 out.append("")
 out.append(f"## Skills ({len(skills)})")
 out.append("")
-out.append("| skill | files | lines | skill sha256 | last changed | what it covers |")
-out.append("| --- | --- | --- | --- | --- | --- |")
-for s in skills:
-    sf = [f for f in files if f.startswith(s + os.sep)]
-    tot = sum((lines(os.path.join(ROOT, f)) or 0) for f in sf)
-    main = os.path.join(ROOT, s, "SKILL.md")
+out.append("| skill | where | files | lines | skill sha256 | last changed | what it covers |")
+out.append("| --- | --- | --- | --- | --- | --- | --- |")
+for name, rel in skills:
+    sf = [f for f in files if f.startswith(rel + "/")]
+    tot = sum((lines(os.path.join(REPO, f)) or 0) for f in sf)
+    main = os.path.join(REPO, rel, "SKILL.md")
     sh = sha(main)[:12] if os.path.isfile(main) else "-"
-    last = max(mtime(os.path.join(ROOT, f)) for f in sf)
-    out.append(f"| {s} | {len(sf)} | {tot} | `{sh}` | {last} | {cover(main)} |")
+    last = max(mtime(os.path.join(REPO, f)) for f in sf)
+    out.append(f"| {name} | `{rel}` | {len(sf)} | {tot} | `{sh}` | {last} | {cover(main)} |")
 out.append("")
 out.append("## Library-level files")
 out.append("")
 out.append("| file | lines | sha256 | last changed |")
 out.append("| --- | --- | --- | --- |")
 for f in TOP:
-    p = os.path.join(ROOT, f)
+    p = os.path.join(REPO, f)
     if os.path.isfile(p):
         n = lines(p)
         out.append(f"| {f} | {n if n is not None else '-'} | `{sha(p)}` | {mtime(p)} |")
@@ -126,7 +135,7 @@ out.append("")
 out.append("| file | lines | bytes | sha256 | last changed |")
 out.append("| --- | --- | --- | --- | --- |")
 for f in files:
-    p = os.path.join(ROOT, f)
+    p = os.path.join(REPO, f)
     n = lines(p)
     out.append(f"| {f} | {n if n is not None else '-'} | {os.path.getsize(p)} | `{sha(p)}` | {mtime(p)} |")
 out.append("")
