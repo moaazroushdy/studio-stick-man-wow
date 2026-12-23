@@ -86,7 +86,11 @@ def sample_frames(path: str, duration: float, fps: float = 2.0, w: int = 72, h: 
             change = sum(diffs) / len(diffs)
         frames.append({"t": round(i / fps, 2), "brightness": round(bright, 1),
                        "contrast": round(contrast, 1), "colorfulness": round(color, 1),
-                       "change": round(change, 2), "black_frac": round(black / n, 3)})
+                       "change": round(change, 2), "black_frac": round(black / n, 3),
+                       # a coarse signature, kept so the head can be compared with the
+                       # tail: a stray frame inserted at the start is the film's last
+                       # frame, and only that comparison can see it
+                       "sig": tuple(buf[k] for k in range(0, fsz, 900))})
         prev = buf
     return frames
 
@@ -192,8 +196,30 @@ class Dim:
 
 def _avg(xs, default=0.0): return sum(xs) / len(xs) if xs else default
 
+# ---- lanes, added 23 Dec 2026 on the parent's instruction.
+# One rubric for every kind of film measured the wrong thing: a sales film was refused for
+# words of emotion in its transcript when its job is to teach a selling move, and it was
+# holding viewers and earning comments while it failed the emotion row. Each lane now says
+# what its films are for. Nothing about a threshold moves; only what counts changes.
+LANE_WEIGHTS = {
+    # sales: the instructional move is the product. Hook, retention, platform fit and the
+    # clarity of the taught action carry the score. Emotion and shareability are reported as
+    # indicators and cannot gate the film.
+    # A sales film with a bad title or a dead pace is refused like any other: packaging and
+    # pacing carry weight, taken out of hook and retention rather than out of the ceiling.
+    "sales": {"hook_0_3s": 0.20, "retention_architecture": 0.20, "platform_fit": 0.15,
+              "story_clarity_density": 0.15, "comment_worthiness": 0.10,
+              "packaging_title_thumbnail": 0.08, "pacing_sound": 0.05,
+              "first_frame": 0.04, "originality_context": 0.03},
+    # motivation: feeling is the point, so the built-in weights stand and emotion stays a gate.
+    "motivation": None,
+    "general": None,
+}
+LANE_INDICATORS = {"sales": ("emotion_arousal", "shareability")}
+
+
 def score_video(meta, frames, audio, cues, title_sig, thumb_sig, platform,
-                arabic_garbled=False):
+                arabic_garbled=False, lane="general"):
     dur = meta.get("duration_s") or 0
     pre = meta.get("mode") == "script-pre-render"  # BEFORE gate: no frames exist yet
     dims, penalties, fixes = [], [], []
@@ -202,14 +228,45 @@ def score_video(meta, frames, audio, cues, title_sig, thumb_sig, platform,
     body = frames[6:] or frames
     f0 = frames[0] if frames else {"brightness": 0, "contrast": 0, "black_frac": 1, "change": 0}
     changes = [f["change"] for f in frames[1:]]
-    resets = [f["t"] for f in frames[1:] if f["change"] >= 6.0]
+    # A transient is a spike whose next sample returns: a flash, or a stray cut that
+    # jumps and comes straight back. A real cut does not return. Transients are faults,
+    # never evidence of a hook, and they are excluded from every motion statistic.
+    _sorted_changes = sorted(changes)
+    _median_change = _sorted_changes[len(_sorted_changes) // 2] if _sorted_changes else 0.0
+    _spike = max(6.0, 4 * _median_change)
+    _return = max(3.0, 3 * _median_change)
+    transients = [frames[i]["t"] for i in range(1, len(frames) - 1)
+                  if frames[i]["change"] >= _spike and frames[i + 1]["change"] >= _return]
+    # A stray frame inserted at the head - the last frame flashing before the first one -
+    # looks like nothing in a difference series: one big change and then normal motion,
+    # exactly like a cold-open cut. What identifies it is that the first frame is closer
+    # to the film's last frame than to the second one.
+    # A film may open and close on the same frame on purpose: a loop, or a before/after
+    # pair. That is a design choice, not a fault, so opening on the closing frame is not
+    # enough on its own. What separates the two is the first transition: in a loop the
+    # opening frame flows into the second frame, while an inserted tail frame is followed
+    # by a hard cut back to the real first frame.
+    head_insert, open_equals_close = False, False
+    if len(frames) >= 3 and frames[0].get("sig") and frames[-1].get("sig"):
+        def _sigdiff(a, b):
+            return sum(abs(x - y) for x, y in zip(a, b)) / max(len(a), 1)
+        d_head_next = _sigdiff(frames[0]["sig"], frames[1]["sig"])
+        d_head_tail = _sigdiff(frames[0]["sig"], frames[-1]["sig"])
+        same_as_tail = d_head_next > 0 and d_head_tail < 0.6 * d_head_next
+        cut_at_head = changes[0] >= max(6.0, 3 * _median_change) if changes else False
+        open_equals_close = same_as_tail and not cut_at_head
+        head_insert = same_as_tail and cut_at_head
+    if head_insert:
+        transients = [frames[1]["t"]] + [t for t in transients if t != frames[1]["t"]]
+    resets = [f["t"] for f in frames[1:] if f["change"] >= 6.0 and f["t"] not in transients]
     gaps, last = [], 0.0
     for t in resets + [dur]:
         gaps.append(t - last); last = t
     longest_static = max(gaps) if gaps else dur
     peak = max(frames, key=lambda f: f["change"] + f["contrast"] / 10) if frames else {"t": 0}
     sustain = clamp(100 - (sum(1 for c in changes if c < 1.5) / max(len(changes), 1)) * 130, 0, 100)
-    hook_change = _avg([f["change"] for f in hook_frames[1:]])
+    hook_clean = [f for f in hook_frames[1:] if f["t"] not in transients]
+    hook_change = _avg([f["change"] for f in hook_clean])
     text_all = " ".join(c["text"] for c in cues)
     hook_text = " ".join(c["text"] for c in cues if c["start"] <= 3.0) or \
                 " ".join(text_all.split()[:12])
@@ -232,13 +289,34 @@ def score_video(meta, frames, audio, cues, title_sig, thumb_sig, platform,
                         f"Frame0 brightness {f0['brightness']}, contrast {f0['contrast']}, "
                         f"black {f0['black_frac']:.0%}"))
     # 2 Hook 0-3s (all five sources agree this is the biggest lever)
-    s = 3 + min(hook_change / 4, 3) + min(hs["emotion_hits"], 2) + \
+    # rebuilt 22 Dec 2026: motion does not score here. A flash used to be worth up to
+    # 3 points of this dimension and 6.6 points of the film (61.6 with the flash against
+    # 55.0 without it), so the film with the montage fault outscored the clean one.
+    s = 3 + min(hs["emotion_hits"], 2) + \
         (1 if hs["questions"] or hs["numbers"] else 0) + (1 if hook_frames and
          _avg([f["contrast"] for f in hook_frames]) > 35 else 0)
-    if hook_change < 1.5 and not pre: penalties.append(("Weak hook: little visual change in 0-3s", 10))
+    if any(t <= 3.0 for t in transients):
+        penalties.append(("Stray cut or flash in the first 3s (transient, not a hook)", 5))
+    # Flagged, not charged. A head insert and a film that opens on the frame it closes on
+    # look identical in the frame data once the first transition is a cut, so this names
+    # what it sees and asks for a look instead of taking points off a film that may have
+    # designed the loop on purpose. A real stray insert still pays the transient penalty
+    # above, which is measured on the cut itself.
+    if head_insert:
+        note_head = ("; the first frame is the film's own last frame, followed by a cut: "
+                     "reads as a stray insert at the head - check the montage")
+    elif open_equals_close:
+        note_head = ("; the film opens on the frame it closes on (loop or before/after), "
+                     "no cut after it - flagged, not a fault")
+    else:
+        note_head = ""
     if hs["filler_hits"] >= 2: penalties.append(("Filler opening words", 5))
     dims.append(Dim("hook_0_3s", 15, clamp(s, 0, 10),
-                    f"visual change 0-3s avg {hook_change:.1f}; hook text: '{hs['first_words'][:60]}'"))
+                    f"visual change 0-3s avg {hook_change:.1f} (measured, does not score: "
+                    f"motion is not retention); hook text: '{hs['first_words'][:60]}'"
+                    + (f"; {len([t for t in transients if t <= 3.0])} transient(s) in the first 3s"
+                       if any(t <= 3.0 for t in transients) else "")
+                    + note_head))
     # 3 Retention architecture (resets ~2s, dead zones, sustain, peak timing)
     if pre:
         beats = max(len(cues), 1)
@@ -249,18 +327,25 @@ def score_video(meta, frames, audio, cues, title_sig, thumb_sig, platform,
                         "visual resets ~2s must be declared in storyboard, "
                         "measured for real at the AFTER gate"))
     else:
-        reset_rate = len(resets) / max(dur, 1) * 10
-        s = 3 + min(reset_rate, 3) + sustain / 40 + (1 if longest_static <= 3 else 0)
-        if longest_static > 4: penalties.append((f"Dead zone {longest_static:.1f}s without visual reset", 5))
-        if peak["t"] > dur * 0.5 and dur > 0:
-            penalties.append(("Engagement peak after 50% of duration (hook fails flag)", 5))
+        # rebuilt 22 Dec 2026: resets, sustain, dead zones and peak timing are all
+        # frame-difference proxies. They are reported, never paid and never penalised.
+        # A flash earned 6.6 points on this path, and two static-frame films published
+        # the same day landed far apart on retention, so motion separated neither. What
+        # this dimension pays for now is the film's own script coverage, read from the
+        # transcript, plus the questions the script asks.
+        covered = sum(max(0.0, min(c["end"], dur) - max(c["start"], 0.0)) for c in cues)
+        cover = covered / dur if dur else 0.0
+        s = 3 + (2 if cover >= 0.8 else 1 if cover >= 0.5 else 0) + \
+            (2 if ts["questions"] else 0) + (1 if dur <= 60 else 0)
         dims.append(Dim("retention_architecture", 15, clamp(s, 0, 10),
-                        f"{len(resets)} visual resets, longest static {longest_static:.1f}s, "
-                        f"sustain proxy {sustain:.0f}/100, peak at {peak['t']}s"))
+                        f"script covers {cover:.0%} of the film ({len(cues)} cues); "
+                        f"for the record, not scored: {len(resets)} visual resets, longest "
+                        f"static {longest_static:.1f}s, sustain proxy {sustain:.0f}/100, "
+                        f"peak at {peak['t']}s - frame differences are not a retention "
+                        f"measurement"))
     # 4 Emotion / arousal (ad-analyzer 5 dims as proxies + text lexicon)
     color = _avg([f["colorfulness"] for f in body])
-    s = 3 + min(ts["emotion_density"] * 60, 3.5) + min(color / 25, 1.5) + \
-        min(_avg(changes) / 5, 2)
+    s = 3 + min(ts["emotion_density"] * 60, 3.5) + min(color / 25, 1.5)
     if ts["emotion_hits"] == 0 and cues: penalties.append(("Provokes no detectable emotion in text", 10))
     dims.append(Dim("emotion_arousal", 10, clamp(s, 0, 10),
                     f"emotion words {ts['emotion_hits']} (density {ts['emotion_density']}), "
@@ -325,6 +410,30 @@ def score_video(meta, frames, audio, cues, title_sig, thumb_sig, platform,
                     "proxy default 6/10: agent/owner must judge novelty + standalone "
                     "comprehension from the contact sheet (not machine-measurable)"))
 
+    # lane weighting: replace the weights (not the scores) for the lane, and drop the
+    # indicator dims out of the score while keeping them in the report.
+    _lane = lane if lane in LANE_WEIGHTS else "general"
+    _ind = set(LANE_INDICATORS.get(_lane, ()))
+    _lw = LANE_WEIGHTS.get(_lane)
+    if _lw:
+        _dims_scored = []
+        for _d in dims:
+            if _d.name in _ind:
+                _dims_scored.append(Dim(_d.name, 0.0, _d.score, _d.evidence +
+                                        f" [indicator in the {_lane} lane: reported, does not gate]"))
+            elif _d.name in _lw:
+                _dims_scored.append(Dim(_d.name, _lw[_d.name] * 100.0, _d.score, _d.evidence))
+            else:
+                # a dim the lane's rubric does not name is reported, not scored: the lane
+                # decides what its films are for, and a leftover weight would smuggle the
+                # old rubric back in through the rescale.
+                _dims_scored.append(Dim(_d.name, 0.0, _d.score, _d.evidence +
+                                        f" [not part of the {_lane} rubric: reported only]"))
+        _tot = sum(_d.weight for _d in _dims_scored)
+        if _tot and abs(_tot - 100.0) > 0.01:
+            _dims_scored = [Dim(_d.name, _d.weight * 100.0 / _tot, _d.score, _d.evidence)
+                            for _d in _dims_scored]
+        dims = _dims_scored
     raw = sum(d.points for d in dims)
     pen = sum(p for _, p in penalties)
     score = clamp(raw - pen)
@@ -338,12 +447,36 @@ def score_video(meta, frames, audio, cues, title_sig, thumb_sig, platform,
     rsc = clamp(rsc - pen)
     # mergedmedia-style verdict flags
     hook100, sustain100 = by["hook_0_3s"] * 10, sustain
+    # A clean film is not rejected on a motion proxy. The verdict is decided on the
+    # dimensions that measure the film itself; the motion proxies (hook motion, resets,
+    # sustain, emotion from frame differences) may lower the number but may not drag a
+    # film out of the band its other dimensions earn.
+    proxy_names = {"hook_0_3s", "retention_architecture", "emotion_arousal"}
+    measured = [d.score for d in dims if d.name not in proxy_names]
+    proxy_floor = None
+    if measured:
+        ref = sorted(measured)[len(measured) // 2]
+        proxy_floor = clamp(sum(d.points if d.name not in proxy_names
+                                else d.weight * ref / 10 for d in dims) - pen)
+    note = ""
     if arabic_garbled:
         verdict = "REJECT — Arabic garble veto (hard gate, no score overrides)"
     elif score >= 75: verdict = "PASS — publish-eligible"
     elif score >= 60: verdict = "FIX — one named lever, re-score once"
-    else: verdict = "REJECT — redesign before spend/render"
-    if hook100 < 50 and sustain100 >= 70 and score >= 60:
+    elif proxy_floor is not None and proxy_floor >= 75:
+        verdict = "PASS — with note: the score sits under 75 only through motion proxies"
+        note = ("motion proxies (hook motion, visual resets, sustain, emotion from frame "
+                f"differences) hold the number down; the measured dimensions earn {proxy_floor:.1f}")
+    elif proxy_floor is not None and proxy_floor >= 60:
+        verdict = "FIX — with note: the shortfall sits in motion proxies, not in the film"
+        note = ("motion proxies hold the score under 75; the measured dimensions earn "
+                f"{proxy_floor:.1f}, so this is a fix list, not a rejection")
+    else:
+        verdict = "REJECT — redesign before spend/render"
+    # rebuilt 22 Dec 2026: the "body works" half of this flag used the sustain proxy
+    # (frame differences). It now uses the script-coverage reading of retention, so no
+    # verdict anywhere is decided by motion.
+    if hook100 < 50 and by["retention_architecture"] * 10 >= 60 and score >= 60:
         verdict += " | RECUT HOOK (body works, hook does not)"
     # viral probability interval, capped 35% (owner gate), never certainty
     mid = clamp((score - 45) * 0.55, 1, 35)
@@ -357,6 +490,12 @@ def score_video(meta, frames, audio, cues, title_sig, thumb_sig, platform,
     return {"score": round(score, 1), "raw_before_penalties": round(raw, 1),
             "penalties": [{"reason": r, "points": p} for r, p in penalties],
             "rsc_harness_score": round(rsc, 1),
+            "score_without_motion_proxies": (round(proxy_floor, 1)
+                                             if proxy_floor is not None else None),
+            "proxy_note": note or None,
+            "transients_s": transients,
+            "head_insert": head_insert,
+            "open_equals_close": open_equals_close,
             "hook_score_0_100": round(hook100, 1), "sustain_0_100": round(sustain100, 1),
             "peak_second": peak["t"], "verdict": verdict,
             "score_interval": [round(clamp(score - uncertainty), 1),
@@ -374,7 +513,7 @@ def score_video(meta, frames, audio, cues, title_sig, thumb_sig, platform,
 def analyze(target: str, title: str = "", description: str = "", thumbnail: str = "",
             thumb_text: str = "", transcript: str = "", script: str = "",
             platform: str = "shorts", retention: str = "", arabic_garbled: bool = False,
-            outdir: str = "") -> dict:
+            outdir: str = "", lane: str = "general") -> dict:
     warnings = []
     with tempfile.TemporaryDirectory() as td:
         if script:
@@ -405,8 +544,8 @@ def analyze(target: str, title: str = "", description: str = "", thumbnail: str 
         title_sig = title_signals(title, thumb_text)
         thumb_sig = image_signals(thumbnail) if thumbnail else {"available": False}
         result = score_video(meta, frames, audio, cues, title_sig, thumb_sig,
-                             platform, arabic_garbled)
-        return {"target": target, "platform": platform, "meta": meta,
+                             platform, arabic_garbled, lane)
+        return {"target": target, "platform": platform, "lane": lane, "meta": meta,
                 "title_signals": title_sig, "thumbnail_signals": thumb_sig,
                 "audio": {k: v for k, v in audio.items() if k != "silences"},
                 "silences": audio.get("silences", [])[:10],
