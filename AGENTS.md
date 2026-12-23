@@ -1,6 +1,8 @@
 # AGENTS.md
 
-`INDEX.json` is the source of truth for this repository's map. `INDEX.md` and `INDEX.ar.md` are generated from it by `python3 docs/build_index.py`; never hand-edit them.
+`INDEX.json` is the source of truth for this repository's map. `INDEX.md` and `INDEX.ar.md` are generated from it by `python3 docs/build_index.py`; never hand-edit them. Every directory holding a `SKILL.md` under `skills/`, `docs/` or `agents/` is listed in the map even when nobody wrote it into the JSON.
+
+**Skills are not only in `skills/`.** A skill is any directory holding a `SKILL.md` under `skills/`, `docs/` or `agents/`, at any depth (`skills/library_roots.py`). The manifest, `skills/rules.json` and the two index maps all read those three roots, so a skill written into `docs/` or `agents/` is in the library and in the gate's library digest. A directory without a `SKILL.md` is not a skill, so a plain document under `docs/` never counts. Never move a skill to `skills/` to make a tool see it: fix the tool.
 
 This repo builds short vertical films (1080x1920, 15-60 s) and refuses to ship one that does not measure up to a source video that already worked. Read this file top to bottom before touching anything.
 
