@@ -6,9 +6,9 @@ Changelog: `skills/CHANGELOG.md`
 Roots: `skills/`, `docs/`, `agents/`. A skill is any directory holding a `SKILL.md`, at any depth; a directory without one is not a skill.
 Every lesson inside carries its source video id and view count. A rule with no source is not a rule.
 
-Manifest generated 2026-12-23 14:27 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
+Manifest generated 2026-12-23 14:34 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
 
-**Library digest: `2b4ef0301238483beada523418737332d8b4a9a65ccc5fc4853b2e28c5dc6ad6`**
+**Library digest: `0b8a93d81fa014aeaf33b24a670dd0836a098681fe46dffed9a215db8522bca8`**
 
 Digest = sha256 over the sorted `<path> <sha256>` lines of the 400 files below. It changes whenever any file in the library changes. A gate verdict that cites a different digest was gated on a different library.
 
@@ -81,7 +81,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | background-art | `skills/background-art` | 2 | 113 | `a690bbf83dbc` | 2026-12-23 14:18 | Background Art — الخلفية (owner order 2026-12-19, classroom reference). Environment design that tells the story — perspective walls/floor, story props |
 | background-motion | `skills/background-motion` | 2 | 105 | `eff40704e59b` | 2026-12-23 14:18 | Background Motion — حركة حاجات الخلفية (owner order 2026-12-19: clock, fan, flags, paper plane). Ambient life loops with numeric timing/easing/loop ru |
 | beat-sync-editing | `skills/beat-sync-editing` | 1 | 132 | `e1a3b3a270e4` | 2026-12-23 14:18 | Beat-grid editing for Shorts, ads, lyric and dance videos - analyse beat/energy/onsets, lock cuts to onsets, place function-first SFX on the exact spo |
-| bounded-hill-climbing | `skills/bounded-hill-climbing` | 10 | 1561 | `f5001ebfb7b0` | 2026-12-23 14:18 | Bounded candidate tournaments and measured refinement at every meaningful stage and on the final whole artifact. Use for design, video, ads, presentat |
+| bounded-hill-climbing | `skills/bounded-hill-climbing` | 10 | 1582 | `f5001ebfb7b0` | 2026-12-23 14:34 | Bounded candidate tournaments and measured refinement at every meaningful stage and on the final whole artifact. Use for design, video, ads, presentat |
 | camera-angles | `skills/camera-angles` | 1 | 105 | `1d6a630b6f64` | 2026-12-23 14:18 | Read the camera angle off a source film, write it into the plan as numbers, and refuse a shot whose rendered frame does not match it. Load it before a |
 | camera-framing-distribution | `skills/camera-framing-distribution` | 1 | 91 | `ba4d38217476` | 2026-12-23 14:18 | Camera framing distribution gate — a film may never live in tight close-up. Wide/full >=25% of runtime, medium family the workhorse, close limited, he |
 | cartoon-sound-layers | `skills/cartoon-sound-layers` | 3 | 437 | `d73cb278b91b` | 2026-12-23 14:18 | طبقات صوت الكارتون — 5-stem cartoon sound architecture for dialogue films (NO narrator): L1 dialogue, L2 foley, L3 cartoon SFX, L4 ambience, L5 Qur'an |
@@ -190,10 +190,10 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | --- | --- | --- | --- |
 | skills/CHANGELOG.md | 692 | `1703494dfa6b3f114ce87d475a19918a3c59367931e7bbbd38da305c7649dc1f` | 2026-12-23 14:18 |
 | skills/build_rules.py | 160 | `4d3ace67916c49ef30678ca424e2bd47abc2ea7ab448edd21b6c4f8f7f8132c6` | 2026-12-23 14:27 |
-| skills/build_manifest.py | 167 | `96bcbe02bf8f23fd8d67a1918c84b0f9d58b9d88fc2e16f276f67ebd8e65aba8` | 2026-12-23 14:27 |
+| skills/build_manifest.py | 167 | `96bcbe02bf8f23fd8d67a1918c84b0f9d58b9d88fc2e16f276f67ebd8e65aba8` | 2026-12-23 14:29 |
 | skills/library_roots.py | 44 | `a5869e0915dcab3f493c77cff9bffca23b6db96bf598420cdc0bf59469da6a22` | 2026-12-23 14:27 |
 | skills/gate_rules.src.json | 1149 | `83cb687f44b5d634740324409a5f7c8273ee4ea329d1dda6c69711313cc96b82` | 2026-12-23 14:18 |
-| skills/rules.json | 6421 | `1325339984e7c3d4db425cf0a0b96d9bf972ac576586c3c0f8693e2167332996` | 2026-12-23 14:27 |
+| skills/rules.json | 6421 | `1325339984e7c3d4db425cf0a0b96d9bf972ac576586c3c0f8693e2167332996` | 2026-12-23 14:34 |
 
 ## Every file, with its hash
 
@@ -324,7 +324,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/background-motion/references/sources.md | 16 | 1468 | `70bcdf59f00e10ccd4c6e3db60857dd55f14ceeca3502ff080070954ca4e9099` | 2026-12-23 14:18 |
 | skills/beat-sync-editing/SKILL.md | 132 | 8684 | `e1a3b3a270e4ab48f4216b9083035ea65eb002970cebc89030f5ea4c74eafce4` | 2026-12-23 14:18 |
 | skills/bounded-hill-climbing/SKILL.md | 345 | 19251 | `f5001ebfb7b073e1a1659c615889ec9ba650ab36c5d713da4c92a2903f8e4452` | 2026-12-23 14:18 |
-| skills/bounded-hill-climbing/harness/hillclimb.py | 465 | 21991 | `75bc5712900ecf3f991ee4d9eba6bcab518efb5ecd2597f56c948ecc550800b4` | 2026-12-23 14:18 |
+| skills/bounded-hill-climbing/harness/hillclimb.py | 486 | 22642 | `f3c16bba14580d8275263e2eddad04f714d09677fd58324d96e7151c9cf64bfc` | 2026-12-23 14:34 |
 | skills/bounded-hill-climbing/references/upstream.md | 36 | 5267 | `768f16727ed0a1c077e9fbe259518c13e2187589105fb808b580dc0a8fb81a47` | 2026-12-23 14:18 |
 | skills/bounded-hill-climbing/rubrics/edit.json | 83 | 1842 | `e098dc571cb799ed8118c9c5525d7ecc8231d1eeb64cad14c2a4c8614951dfdc` | 2026-12-23 14:18 |
 | skills/bounded-hill-climbing/rubrics/idea.json | 212 | 5518 | `eef63d43ece4053612ad4b79d77dae25ffb72a53a1a936e0a9ec3aaf8c3421fb` | 2026-12-23 14:18 |
@@ -333,7 +333,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/bounded-hill-climbing/rubrics/shots.json | 81 | 1899 | `91c5fd7c0f49656e70ced7bc700beb1a17caf68fea3b8fe81d769f04f8eed158` | 2026-12-23 14:18 |
 | skills/bounded-hill-climbing/rubrics/thumbnail.json | 72 | 1492 | `96559c9ffc6c86fc769f78cc6957d39bc5beb9d0a9b6c945c331b418c174e676` | 2026-12-23 14:18 |
 | skills/bounded-hill-climbing/rubrics/title.json | 73 | 1454 | `3c637d334be3f808fa1670965e692ab457c5f9a53e27814d943a0a0a9d22afd1` | 2026-12-23 14:18 |
-| skills/build_manifest.py | 167 | 7451 | `96bcbe02bf8f23fd8d67a1918c84b0f9d58b9d88fc2e16f276f67ebd8e65aba8` | 2026-12-23 14:27 |
+| skills/build_manifest.py | 167 | 7451 | `96bcbe02bf8f23fd8d67a1918c84b0f9d58b9d88fc2e16f276f67ebd8e65aba8` | 2026-12-23 14:29 |
 | skills/build_rules.py | 160 | 7093 | `4d3ace67916c49ef30678ca424e2bd47abc2ea7ab448edd21b6c4f8f7f8132c6` | 2026-12-23 14:27 |
 | skills/camera-angles/SKILL.md | 105 | 10660 | `1d6a630b6f645c2ffc864afd63cb184c5812f91151fa0b7cfa3bff5581313c9b` | 2026-12-23 14:18 |
 | skills/camera-framing-distribution/SKILL.md | 91 | 5585 | `ba4d3821747615ebc12bcc8f4185dfc3718da2985f5f22028010dfdde75354a6` | 2026-12-23 14:18 |
@@ -509,7 +509,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/ricksclips-color-and-light/SKILL.md | 112 | 8424 | `ef45c6d0a8fdbf642149e2bae59e25c8657c4e20cf6e966b86cac51d7988a7ca` | 2026-12-23 14:18 |
 | skills/ricksclips-color-and-light/color-proof-before-after.png | - | 33753 | `6bffe3ff0b9093364e927a9447f2cd5c43d68006af1915f8ac0479c5a241654e` | 2026-12-23 14:18 |
 | skills/roblox-story-system/SKILL.md | 135 | 16752 | `3ad8c47e1259c1c99b97893c59108fa354b61f19f28397fbc6d1f60bdfebf925` | 2026-12-23 14:18 |
-| skills/rules.json | 6421 | 295692 | `1325339984e7c3d4db425cf0a0b96d9bf972ac576586c3c0f8693e2167332996` | 2026-12-23 14:27 |
+| skills/rules.json | 6421 | 295692 | `1325339984e7c3d4db425cf0a0b96d9bf972ac576586c3c0f8693e2167332996` | 2026-12-23 14:34 |
 | skills/safety-and-ethics/SKILL.md | 82 | 7105 | `9009f2df75891c655bfb3ce8980fd19852f9cd693be32b0d13f3fb2c4895845a` | 2026-12-23 14:18 |
 | skills/scene-composition/SKILL.md | 98 | 6231 | `3d89f14ff7f180065c97f64b2f4be161721c95592489f115db5be2612ef549f8` | 2026-12-23 14:18 |
 | skills/scene-composition/references/sources.md | 16 | 1468 | `70bcdf59f00e10ccd4c6e3db60857dd55f14ceeca3502ff080070954ca4e9099` | 2026-12-23 14:18 |

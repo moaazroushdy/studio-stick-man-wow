@@ -55,6 +55,27 @@ def now():
     return datetime.datetime.now().astimezone().isoformat(timespec="seconds")
 
 
+SKILL_ROOTS = ("skills", "docs", "agents")
+_SKILL_NAMES = {}
+
+
+def skill_names(root):
+    """Every skill name in a repo, from any directory holding a SKILL.md under the three roots.
+
+    A rule id is `<skill>/L<n>`, so resolving it means knowing the skill exists somewhere, not
+    that it sits in skills/: newer skills are written into docs/ and agents/.
+    """
+    key = str(root)
+    if key not in _SKILL_NAMES:
+        names = set()
+        for r in SKILL_ROOTS:
+            base = Path(key) / r
+            if base.is_dir():
+                names.update(p.parent.name for p in base.rglob("SKILL.md"))
+        _SKILL_NAMES[key] = names
+    return _SKILL_NAMES[key]
+
+
 def get(obj, path):
     """Dotted path read. A trailing [] means the value must be a list; missing returns None."""
     cur = obj
@@ -123,7 +144,7 @@ def check_one(check, cand, brief):
         missing = []
         for rid in val:
             skill = str(rid).split("/")[0]
-            if not (ROOT / "skills" / skill / "SKILL.md").exists():
+            if skill not in skill_names(ROOT):
                 missing.append(rid)
         return not missing, f"{path} unresolved {missing[:3]}" if missing else f"{path} all {len(val)} ids resolve to a skill"
     if t == "numbers_sourced":
