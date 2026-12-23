@@ -14,6 +14,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "skills"))
+import library_roots
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "INDEX.json")
 EN = os.path.join(ROOT, "INDEX.md")
@@ -26,6 +29,85 @@ STATUS_AR = {"mandatory": "**إلزامي**", "optional": "اختياري", "dep
 def load():
     with open(SRC, encoding="utf-8") as fh:
         return json.load(fh)
+
+
+ARABIC = re.compile(r"[\u0600-\u06FF]")
+
+
+def desc_of(path):
+    """(english, arabic) one-liners a skill states about itself, from its own frontmatter.
+
+    A generated row may not invent what a skill is for: it repeats the description the skill
+    carries. Arabic comes from `description_ar`, else the first Arabic line in the file, else the
+    English description, so the Arabic map never shows an empty cell for a skill that exists.
+    """
+    try:
+        with open(path, encoding="utf-8") as fh:
+            text = fh.read()
+    except OSError:
+        return "", ""
+    en = ""
+    m = re.search(r"^description:\s*(.+)$", text[:3000], re.M)
+    if m:
+        en = m.group(1).strip().strip('"').strip("'")
+    ar = ""
+    m = re.search(r"^description_ar:\s*(.+)$", text[:3000], re.M)
+    if m:
+        ar = m.group(1).strip().strip('"').strip("'")
+    if not ar:
+        for line in text.splitlines():
+            t = line.strip()
+            if not t or t.startswith(("---", "```", "|", "-", ">", "!")):
+                continue
+            if ARABIC.search(t):
+                ar = t.lstrip("# ").strip()
+                break
+    def tidy(t):
+        t = re.sub(r"^(description_ar|description):\s*", "", t).strip()
+        if len(t) > 240:
+            t = t[:240].rsplit(" ", 1)[0] + "…"
+        return t
+
+    return tidy(en), tidy(ar or en)
+
+
+def with_library_skills(idx):
+    """Add every skill directory the library can see to the map, so the map cannot fall behind.
+
+    The map claimed 192 paths while the repo held 237: 45 skills written into docs/ and agents/
+    were invisible here, because the index only knew what a person had typed into INDEX.json.
+    A skill the library hashes is a skill the map shows. A generated row repeats what the skill
+    says about itself and stays thin (no inputs, outputs or overlap) until someone writes that
+    detail into INDEX.json, where it wins over the generated row.
+    """
+    # A hand-written entry may name its skill as a directory, as SKILL.md, or as one of several
+    # paths in one cell, so match on the directory the cell resolves to and not on the string.
+    known_dirs = set()
+    for e in idx["entries"]:
+        for p in candidate_paths(e.get("file", "")):
+            p = p.rstrip("/")
+            known_dirs.add(p[:-len("/SKILL.md")] if p.endswith("/SKILL.md") else p)
+    known_ids = {e["id"] for e in idx["entries"]}
+    added = 0
+    for name, rel in library_roots.skill_dirs():
+        path = f"{rel}/SKILL.md"
+        if rel in known_dirs or name in known_ids:
+            continue
+        en, ar = desc_of(os.path.join(ROOT, path))
+        idx["entries"].append({
+            "id": name,
+            "stage": "crew" if rel.startswith("agents/") else "records",
+            "kind": "skill",
+            "status": "optional",
+            "file": path,
+            "auto": True,
+            "en": {"what": en, "inputs": "", "outputs": "", "when": "", "not": ""},
+            "ar": {"what": ar, "inputs": "", "outputs": "", "when": "", "not": ""},
+        })
+        added += 1
+    if added:
+        idx["entries"].sort(key=lambda e: (e["stage"], str(e["file"])))
+    return idx
 
 
 def cell(text):
@@ -114,9 +196,10 @@ def render_en(idx):
         A("")
     A("## How this file stays true")
     A("")
-    A("`INDEX.json` is the source. `python3 docs/build_index.py` renders both maps; "
-      "`--check` fails when a map on disk disagrees with the JSON. A new skill, workflow or script "
-      "that is not in the JSON is invisible here, so add it in the same commit that adds it.")
+    A("`INDEX.json` is the source of the hand-written detail. `python3 docs/build_index.py` renders "
+      "both maps; `--check` fails when a map on disk disagrees. Every directory holding a `SKILL.md` "
+      "under a root the library reads (`skills/library_roots.py`) is listed even when nobody wrote it into the JSON: that "
+      "row repeats the skill's own description and stays thin until someone writes the detail in.")
     A("")
     return "\n".join(L)
 
@@ -192,9 +275,10 @@ def render_ar(idx):
         A("")
     A("## الملف ده بيفضل صح إزاى")
     A("")
-    A("المصدر هو `INDEX.json`. و`python3 docs/build_index.py` بيولّد الخريطتين، "
-      "و`--check` بيفشل لو واحدة منهم على الديسك اتختلفت عن الـJSON. "
-      "أى مهارة أو وركفلو أو سكربت جديد مش فى الـJSON يبقى مش موجود هنا، فضيفه فى نفس الكوميت.")
+    A("المصدر للتفاصيل المكتوبة بإيد هو `INDEX.json`. و`python3 docs/build_index.py` بيولّد الخريطتين، "
+      "و`--check` بيفشل لو واحدة منهم على الديسك اتختلفت. أى مجلد فيه `SKILL.md` تحت أى جذر من "
+      "جذور المكتبة (`skills/library_roots.py`) بيظهر هنا حتى لو محدش كتبه فى الـJSON: السطر ده بيكرر وصف المهارة نفسها، "
+      "وبيفضل مختصر لحد ما حد يكتب تفاصيله فى الـJSON.")
     A("")
     return "\n".join(L)
 
@@ -267,7 +351,7 @@ def index_paths(idx):
 
 
 def main():
-    idx = load()
+    idx = with_library_skills(load())
     check = "--check" in sys.argv
     out = {EN: render_en(idx), AR: render_ar(idx)}
     bad = 0
@@ -275,7 +359,7 @@ def main():
         now = open(path, encoding="utf-8").read() if os.path.exists(path) else None
         if check:
             if now != text:
-                print(f"DRIFT: {os.path.relpath(path, ROOT)} does not match INDEX.json")
+                print(f"DRIFT: {os.path.relpath(path, ROOT)} does not match INDEX.json plus the skill directories")
                 bad += 1
         else:
             with open(path, "w", encoding="utf-8") as fh:

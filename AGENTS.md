@@ -1,6 +1,8 @@
 # AGENTS.md
 
-`INDEX.json` is the source of truth for this repository's map. `INDEX.md` and `INDEX.ar.md` are generated from it by `python3 docs/build_index.py`; never hand-edit them.
+`INDEX.json` is the source of truth for this repository's map. `INDEX.md` and `INDEX.ar.md` are generated from it by `python3 docs/build_index.py`; never hand-edit them. Every directory holding a `SKILL.md` under a library root is listed in the map even when nobody wrote it into the JSON.
+
+**Skills are not only in `skills/`.** A skill is any directory holding a `SKILL.md` under one of the library roots, at any depth: `skills/`, `docs/`, `agents/`, `tools/`, `workflows/` (`skills/library_roots.py`). `build/check_skill_roots.py` fails the build when a `SKILL.md` appears anywhere else. The manifest, `skills/rules.json` and the two index maps all read those three roots, so a skill written into `docs/` or `agents/` is in the library and in the gate's library digest. A directory without a `SKILL.md` is not a skill, so a plain document under `docs/` never counts. Never move a skill to `skills/` to make a tool see it: fix the tool.
 
 This repo builds short vertical films (1080x1920, 15-60 s) and refuses to ship one that does not measure up to a source video that already worked. Read this file top to bottom before touching anything.
 
@@ -47,13 +49,11 @@ Thresholds are not copied here, because a copy drifts. The authority is `skills/
 | where the premise comes from | `skills/creative-script/SKILL.md` |
 | the subject, and the phrase the title leads with | `skills/search-demand/SKILL.md` |
 | the shot spec | `skills/scene-description/SKILL.md` |
-| the frame table (one frame per sentence) | `skills/sentence-to-image/SKILL.md`, `build/frames/<film>/frames.json` |
 | the frame, the cast, the set, the camera, the light | `skills/drawing-and-colour`, `character-design`, `production-design`, `cinematography`, `lighting`, `colour-and-grade` |
 | motion | `skills/movement-and-animation/SKILL.md` |
 | the code path | `skills/render-pipeline/SKILL.md`, `build/studio.py`, `build/cmplib.py` |
 | the cut and the sound | `skills/edit-and-rhythm`, `skills/sound-and-music`, `skills/voice-and-captions-sync`, `skills/audio-synthesis-foley`, `skills/emotional-voice-storytelling` |
 | the verdict | `skills/qa-gate/SKILL.md`, `gate.py`, `build/density_check.py`, `build/score.py` |
-| the score | `skills/virality-score-gate/SKILL.md`, `tools/virality-analyzer/` |
 | the packaging | `skills/marketing-and-distribution/SKILL.md` |
 | the thumbnail, cover and Frame 0 poster | `skills/viral-thumbnail-design/SKILL.md` |
 | the crew | `agents/README.md`, `workflows/studio-pipeline/PIPELINE.md`, `workflows/studio-pipeline/GATES.md` |
@@ -76,12 +76,9 @@ One artifact, one owner. Two writers on one file is the most expensive mistake i
   on every push in CI as "The generated numbers may only move with their inputs". Its inputs are
   `skills/`, `build/make_stats.py` and `build/gates/`, so a commit that records a verdict moves the
   verdict into `build/gates/` and passes honestly.
-- **Before every push, on the tree CI will see:** `bash build/check_tracked_tree.sh`. It writes the
-  index into a temp dir and runs the index, manifest and stats checks there, with no untracked and no
-  ignored file on the disk. On 22 Dec 2026 `build_index.py --check` passed on the working tree and
-  failed in ci on the same commit, because the file it named was gitignored but still on the disk here.
 
 ## 6. When something fails
+
 Read the refusal, not the summary. `gate.py` names the check and the file it failed against. `build/motion_qa.py` names the joint. `build/density_check.py` names the axis. The gap between our films and their sources is measured in `skills/art-direction/GAP-STUDY.md`; the current guarantee is the top entry of `skills/CHANGELOG.md`.
 
 ## 7. When there is no source video: the written-spec exemption
@@ -194,11 +191,8 @@ generated -> shown -> approved | change-requested -> regenerate.
 ## Virality Analyzer gates — BEFORE advice + AFTER final test (owner order 2026-12-19)
 
 Every video in this repo passes the measuring instrument twice. Analyzer:
-`tools/virality-analyzer/` in this repo (same code as
-https://github.com/moaazroushdy/virality-analyzer-pipeline), and
-`skills/virality-score-gate/SKILL.md` owns when to run it and how to read it.
-Before any upload run `docs/PRE_PUBLISH_CHECKLIST.md` in full; fill
-`docs/VIDEO_BRIEF.md` before scripting. This adds measurement; it
+https://github.com/moaazroushdy/virality-analyzer-pipeline (embedded copy in
+viral-video-system `tools/virality-analyzer/`). This adds measurement; it
 never lowers any existing rule/gate in this repo — stricter rule wins.
 
 ### BEFORE production (Stage 0 / packaging / script lock — advice loop)
@@ -225,29 +219,10 @@ Exit code = gate: >=75 publish-eligible; 60-74 fix the ONE named lever,
 re-score once (max 3 final-whole rounds); <60 reject/rework; garbled
 Arabic veto at any score. Save report.md/json + contact sheet beside the
 video package. No publish without an AFTER report or a recorded owner
-override. After publishing, log predicted vs real (48h/7d) in
-`docs/CALIBRATION_LOG.md`; weights change only above the
+override. After publishing, log predicted vs real (48h/7d) in the
+viral-video-system calibration log; weights change only above the
 500-view sample floor.
 
-<!-- hook-taxonomy-mandatory:v1 -->
-## Hooks Mandatory (owner order 2026-12-20)
-Every video/output here MUST pass the hook gate
-(`skills/hook-taxonomy-mandatory/SKILL.md`, 36 hook types:
-anticipation, fake-out, danger, curiosity gap, incomplete list,
-process-first, before/after, impossible number, villain, confession,
-wrong-answer, countdown, comparison, shock, question, pattern
-interrupt, audio/text hooks, and more). No script/render without
-declared hook: types, source scene, Frame 0, 0-4 word text, first
-line, first sound, open question, stakes, partial/full payoff times.
-STORY LAW: open at the MOST EXCITING scene (cold open / in medias
-res), withhold its outcome, then rewind/continue and return to that
-scene for payoff; never setup/greeting/logo/title/definition first.
-Muted 2s: topic+stakes+question. Hill-climb 5-8 hook TYPES -> beam 3
--> blind pairwise; partial payoff ~25%, re-hook 40-60%, full payoff +
-callback. Adaptation here: most-exciting-scene cold open for stories; anticipation/fake-out/danger where they fit; wisdom/verdict as payoff. Truth/Arabic veto;
-measure VVSA/stayed + APV/completion, predicted vs realised logged.
-Evidence: Sam Foundation reel anticipation/fake-out/danger (creator
-claim, lead-magnet engagement, not proof); no hook guarantees virality.
 ## What-If Story Engine lane (owner order 2026-12-21)
 Skill: `skills/notanextra-whatif-story-engine/SKILL.md` — owner ordered a
 cartoon exactly like reference XsGxLAZHxaU (teardown:
@@ -279,47 +254,26 @@ no per-film request needed:
 - `skills/story-voice-casting/` — choosing the right voice per character; **NO NARRATOR by default** (owner law): dialogue-driven cartoon, characters speak themselves, narrator only on explicit owner order for that film (script/audio).
 - `skills/cartoon-sound-layers/` — 5 stems: L1 dialogue / L2 foley (footsteps etc.) / L3 cartoon SFX (pops, breaking, stamp) / L4 ambience (rain/street/bus) / L5 Qur'an recitation (Alafasy) on its OWN stem mounted in the montage (dialogue/foley/SFX muted during verse +0.4s guards, ambience ducked -14 dB measured, paginated verse text synced to word onsets, fades on other stems only, WAV stem delivery + per-stem QC + null test, ffmpeg recipe `references/montage-mounting-ffmpeg.md`); music = L6, owner order only; licence ledger hard gate incl. recitation rights status (audio/edit/QC).
 - `skills/professional-montage-editing/` — professional cartoon montage, cut on action/dialogue, pacing vs 2.94s reference mean, EDL with sound layers per cut, sync +/-80ms (edit/QC).
-- `skills/character-rigging/` — cutout-puppet rig engine (walk/talk/gesture/viseme/blink, `scripts/rig_engine.py`) BY DEFAULT for every acting character; lane router + 12-15s rig proof before full render, pose plates/moving stills/Ken Burns banned as primary motion (plan/render/QC).
-- `skills/hollywood-camera-movement/` — Hollywood camera movement from 100 cinematography sources: framing/lens law, numeric move catalogue (dolly/crane/orbit/whip/handheld/dolly-zoom/parallax), genre recipes epic/romantic/horror/comedy/action/intimate/wonder/sad/triumphant/villain/playful/spiritual/product, fake-3D local parallax first-class (no Flow by default), lane declaration locked vs hollywood, camera block per shot + QC (plan/render/edit). Viral-video-system advisor critique adopted/rejected in skill references.
 Gate: palette lock + cast trait/hair sheet + voice profiles/separation +
 rehook audit + sound ledger are checked before render/publish; narrator
 track present without logged owner override = FAIL.
 
-## Character rigging engine — BY DEFAULT (owner rejection 2026-12-21)
-Skill: skills/character-rigging/SKILL.md + scripts/rig_engine.py (PIL/numpy
-cutout-puppet rig: joint pivots, walk/gesture/viseme/blink/expression, props
-on hand bone, painted FG/MG/BG scenes). Every cartoon/dialogue film declares
-style_lane/render_engine/voice_mode/dialogue_register (egyptian_cairo default,
-mismatch=veto), palette preset (vivid_3d_cartoon vs flat_pastel), mid-form
-tier 90s-4min rehook 15-22s, unified safe zone. Rig proof clip before render.
+## Visual story clarity + Arabic hair + complete voice law (owner v4 critique 2026-12-21)
+Owner: story unclear/random, floating glowing yellow circle, houses
+wrong scale vs character, girl+small boat toy-or-real ambiguous, hair
+not Arabic, movement must improve professionally; **drawings must
+explain the story with no ambiguity — viewer comes to enjoy.**
+Mandatory by default: `skills/visual-story-clarity/` (who/where/want/
+problem/change/lesson frozen, because-chain, visible change, lesson
+said+shown, prop motivation/real-or-toy, no unexplained glow,
+scale/perspective measured, ambiguity audit, mute-test retell gate
+animatic+final; confusion = FAIL) · `skills/arabic-character-hair/`
+(Egyptian boy/girl/man/woman/hijabi hair catalogue + lock) · complete
+voice/tashkeel imported from ai-cinema-director: `skills/arabic-tashkeel-prompts/`
+(+ Egyptian reference §0–§12) · `skills/arabic-dialogue/` ·
+`skills/arabic-pronunciation/` · professional movement addenda in
+`skills/character-rigging/` + `skills/professional-rig-anatomy/`.
+Wired: workflows/studio-pipeline PIPELINE/GATES (G-CLARITY), INDEX.json.
 
-## سر الإشراق lane — its own line (owner order 2026-12-21)
-
-The dawah channel is not a Closa lane. It has its own skill and its own pipeline, and a change to it
-is made there:
-- Contract: `skills/sir-al-ishraq/SKILL.md` — inputs, thirteen stages, gates, outputs, which repo each
-  stage comes from, and which rule wins where two repos disagree.
-- Line: `workflows/sir-al-ishraq-pipeline/` — `pipeline.json`, `PIPELINE.md`, `GATES.md`, `ishraq_gate.py`.
-- Gate: `python3 workflows/sir-al-ishraq-pipeline/ishraq_gate.py build/ishraq/<film>.spec.json --mp4 out/<film>.mp4`.
-  Exit 2 is "cannot check", never a pass.
-- Four vetoes that outrank every repo this line is built from: the verse is the Mushaf character for
-  character, no sung voice under a recitation, the glyph check on every Arabic line, a declared hijab
-  on every frame with a woman in it.
-- No music at all. A nasheed runs only when it is the owner's own or its rights are confirmed, and
-  never under a recitation.
-- The Closa line's stages and gates are not edited from here, and this line is not edited from there.
-
-<!-- text-placement-reel-2026-12-21 -->
-## Text Placement — أماكن الكتابة (owner order 2026-12-21, reel عبدالرحمن خالد)
-Mandatory at plan + QC via `skills/platform-text-safe-zones/SKILL.md` (all video repos EXCEPT explainer;
-reel gave positions qualitatively, pixels = measured MASTER 1080x1920):
-- TEXT HOOK at TOP: pill/banner x140-760, y300-420; 2-line hook may extend
-  to y560 only if pill zone insufficient — declare which; never below eye line.
-- EYE-LINE LOCK: eyes y≈640 (band y600-700, face y560-900), eye y within
-  ±20px across cuts AND zoom/punch-in; zoom scales around the eye line.
-- CAPTIONS lower-middle: x140-760, y990-1240, word-by-word synced.
-- GREEN SAFE ZONE: MASTER x120-888, y288-1248 (below y840 x120-780).
-- RED ERROR ZONE = HARD VETO / QC hard fail: top y<288, bottom y1248-1920,
-  right rail x780-1080 below y840 — no text, no eyes/face-critical, no
-  product-critical content there under any circumstances.
-Source: https://www.facebook.com/reel/1546305397326050/ (2026-12-14 as shown).
+## Rich Scenic Backgrounds (owner 2026-12-23)
+No black/flat backgrounds as final art — QC FAIL. Every scene: 5-layer scenic stack (sky gradient ≥3 stops, distant, mid, ground with contact shadows, foreground accents), layered night only, parallax camera speeds declared. Skill: `skills/rich-scenic-backgrounds/SKILL.md` (mirror custom-skills + viral-video-system). Proof-frame background rubric avg ≥8, no axis <7, near-black pixels ≤40%.

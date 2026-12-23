@@ -11,8 +11,8 @@ This guard is the cheap half of the answer. It does not care whether the numbers
 whether the file had any right to change. If site/stats.json moved and none of its inputs moved, the file
 was edited rather than generated, and the commit is refused with the reason named.
 
-Inputs, from make_stats.py: the rule library (skills/, which is where rules.json, the manifest and the
-skills live), the generator itself, and the committed verdicts in build/gates/. A verdict is evidence,
+Inputs, from make_stats.py: the rule library (skills/, docs/ and agents/, which is where rules.json,
+the manifest and every SKILL.md live), the generator itself, and the committed verdicts in build/gates/. A verdict is evidence,
 so committing one is a change its input made; a verdict left in the gitignored out/ is not.
 """
 import argparse
@@ -25,7 +25,7 @@ import zipfile
 
 MARKER = "stats guard: SKIPPED"
 
-INPUTS = ("skills/", "build/make_stats.py", "build/gates/")
+INPUTS = ("skills/", "docs/", "agents/", "build/make_stats.py", "build/gates/")
 
 
 def git(*args):

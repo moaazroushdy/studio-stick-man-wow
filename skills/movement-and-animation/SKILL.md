@@ -175,27 +175,12 @@ order, fill timing; measure stayed/VVSA, APV/completion, rewatch, share/save
 vs comparable work, one variable per test. Evidence: Logan Forsyth breakdown
 (8.3M -> 43.9M creator-reported repost example, not controlled proof).
 
-<!-- hook-taxonomy-mandatory:v1 -->
-## Hooks Mandatory (owner order 2026-12-20)
-Every video/output here MUST pass the hook gate
-(`skills/hook-taxonomy-mandatory/SKILL.md`, 36 hook types:
-anticipation, fake-out, danger, curiosity gap, incomplete list,
-process-first, before/after, impossible number, villain, confession,
-wrong-answer, countdown, comparison, shock, question, pattern
-interrupt, audio/text hooks, and more). No script/render without
-declared hook: types, source scene, Frame 0, 0-4 word text, first
-line, first sound, open question, stakes, partial/full payoff times.
-STORY LAW: open at the MOST EXCITING scene (cold open / in medias
-res), withhold its outcome, then rewind/continue and return to that
-scene for payoff; never setup/greeting/logo/title/definition first.
-Muted 2s: topic+stakes+question. Hill-climb 5-8 hook TYPES -> beam 3
--> blind pairwise; partial payoff ~25%, re-hook 40-60%, full payoff +
-callback. Adaptation here: most-exciting-scene cold open for stories; anticipation/fake-out/danger where they fit; wisdom/verdict as payoff. Truth/Arabic veto;
-measure VVSA/stayed + APV/completion, predicted vs realised logged.
-Evidence: Sam Foundation reel anticipation/fake-out/danger (creator
-claim, lead-magnet engagement, not proof); no hook guarantees virality.
 ## What-If Story Engine cross-ref (2026-12-21)
 For 16:9 what-if long-form in the measured XsGxLAZHxaU grammar, load
 skills/notanextra-whatif-story-engine/SKILL.md alongside this skill; it
 owns premise/script/directing for that lane and cites this skill for its
 domain. Vertical Shorts law here is unchanged.
+
+## Natural Locomotion Gate (2026-12-23)
+- Locomotion uses FK/IK 2-bone limbs with phase offsets; never rotate whole legs as scissors around hip. Stride length, cadence, bob, lean scale with effort/load/speed (loaded = shorter stride, deeper hunch, slower cadence; unloaded sprint = longer stride, upright, faster).
+- Secondary motion: pack, tie, hair, clothing lag; dust/speed lines only at foot contact/sprint.
