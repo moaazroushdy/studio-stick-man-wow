@@ -196,8 +196,30 @@ class Dim:
 
 def _avg(xs, default=0.0): return sum(xs) / len(xs) if xs else default
 
+# ---- lanes, added 23 Dec 2026 on the parent's instruction.
+# One rubric for every kind of film measured the wrong thing: a sales film was refused for
+# words of emotion in its transcript when its job is to teach a selling move, and it was
+# holding viewers and earning comments while it failed the emotion row. Each lane now says
+# what its films are for. Nothing about a threshold moves; only what counts changes.
+LANE_WEIGHTS = {
+    # sales: the instructional move is the product. Hook, retention, platform fit and the
+    # clarity of the taught action carry the score. Emotion and shareability are reported as
+    # indicators and cannot gate the film.
+    # A sales film with a bad title or a dead pace is refused like any other: packaging and
+    # pacing carry weight, taken out of hook and retention rather than out of the ceiling.
+    "sales": {"hook_0_3s": 0.20, "retention_architecture": 0.20, "platform_fit": 0.15,
+              "story_clarity_density": 0.15, "comment_worthiness": 0.10,
+              "packaging_title_thumbnail": 0.08, "pacing_sound": 0.05,
+              "first_frame": 0.04, "originality_context": 0.03},
+    # motivation: feeling is the point, so the built-in weights stand and emotion stays a gate.
+    "motivation": None,
+    "general": None,
+}
+LANE_INDICATORS = {"sales": ("emotion_arousal", "shareability")}
+
+
 def score_video(meta, frames, audio, cues, title_sig, thumb_sig, platform,
-                arabic_garbled=False):
+                arabic_garbled=False, lane="general"):
     dur = meta.get("duration_s") or 0
     pre = meta.get("mode") == "script-pre-render"  # BEFORE gate: no frames exist yet
     dims, penalties, fixes = [], [], []
@@ -388,6 +410,30 @@ def score_video(meta, frames, audio, cues, title_sig, thumb_sig, platform,
                     "proxy default 6/10: agent/owner must judge novelty + standalone "
                     "comprehension from the contact sheet (not machine-measurable)"))
 
+    # lane weighting: replace the weights (not the scores) for the lane, and drop the
+    # indicator dims out of the score while keeping them in the report.
+    _lane = lane if lane in LANE_WEIGHTS else "general"
+    _ind = set(LANE_INDICATORS.get(_lane, ()))
+    _lw = LANE_WEIGHTS.get(_lane)
+    if _lw:
+        _dims_scored = []
+        for _d in dims:
+            if _d.name in _ind:
+                _dims_scored.append(Dim(_d.name, 0.0, _d.score, _d.evidence +
+                                        f" [indicator in the {_lane} lane: reported, does not gate]"))
+            elif _d.name in _lw:
+                _dims_scored.append(Dim(_d.name, _lw[_d.name] * 100.0, _d.score, _d.evidence))
+            else:
+                # a dim the lane's rubric does not name is reported, not scored: the lane
+                # decides what its films are for, and a leftover weight would smuggle the
+                # old rubric back in through the rescale.
+                _dims_scored.append(Dim(_d.name, 0.0, _d.score, _d.evidence +
+                                        f" [not part of the {_lane} rubric: reported only]"))
+        _tot = sum(_d.weight for _d in _dims_scored)
+        if _tot and abs(_tot - 100.0) > 0.01:
+            _dims_scored = [Dim(_d.name, _d.weight * 100.0 / _tot, _d.score, _d.evidence)
+                            for _d in _dims_scored]
+        dims = _dims_scored
     raw = sum(d.points for d in dims)
     pen = sum(p for _, p in penalties)
     score = clamp(raw - pen)
@@ -467,7 +513,7 @@ def score_video(meta, frames, audio, cues, title_sig, thumb_sig, platform,
 def analyze(target: str, title: str = "", description: str = "", thumbnail: str = "",
             thumb_text: str = "", transcript: str = "", script: str = "",
             platform: str = "shorts", retention: str = "", arabic_garbled: bool = False,
-            outdir: str = "") -> dict:
+            outdir: str = "", lane: str = "general") -> dict:
     warnings = []
     with tempfile.TemporaryDirectory() as td:
         if script:
@@ -498,8 +544,8 @@ def analyze(target: str, title: str = "", description: str = "", thumbnail: str 
         title_sig = title_signals(title, thumb_text)
         thumb_sig = image_signals(thumbnail) if thumbnail else {"available": False}
         result = score_video(meta, frames, audio, cues, title_sig, thumb_sig,
-                             platform, arabic_garbled)
-        return {"target": target, "platform": platform, "meta": meta,
+                             platform, arabic_garbled, lane)
+        return {"target": target, "platform": platform, "lane": lane, "meta": meta,
                 "title_signals": title_sig, "thumbnail_signals": thumb_sig,
                 "audio": {k: v for k, v in audio.items() if k != "silences"},
                 "silences": audio.get("silences", [])[:10],

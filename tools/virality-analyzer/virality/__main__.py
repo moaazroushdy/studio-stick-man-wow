@@ -16,6 +16,10 @@ def main(argv=None):
     a.add_argument("--script", default="", help="score a script before rendering")
     a.add_argument("--platform", default="shorts",
                    choices=["shorts", "tiktok", "reels", "youtube"])
+    a.add_argument("--lane", default="general", choices=["general", "sales", "motivation"],
+                   help="sales: hook, retention, platform fit and taught-action clarity carry "
+                        "the score; emotion and shareability are indicators and cannot gate. "
+                        "motivation: feeling is the point, so emotion stays a gate.")
     a.add_argument("--retention-csv", default="")
     a.add_argument("--arabic-garbled", action="store_true",
                    help="hard veto: garbled Arabic voice/text")
@@ -29,7 +33,7 @@ def main(argv=None):
         r = analyze(t, title=args.title, description=args.description,
                     thumbnail=args.thumbnail, thumb_text=args.thumb_text,
                     transcript=args.transcript, script=args.script if not args.targets else "",
-                    platform=args.platform, retention=args.retention_csv,
+                    platform=args.platform, retention=args.retention_csv, lane=args.lane,
                     arabic_garbled=args.arabic_garbled, outdir=args.out)
         results.append(r)
         print(to_markdown(r))
