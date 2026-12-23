@@ -28,7 +28,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | ٦. الحكم | 16 |
 | ٧. بعد الفيلم | 7 |
 | الطاقم والخط | 47 |
-| السجلات والمكتبة | 66 |
+| السجلات والمكتبة | 67 |
 
 ## ابدأ من هنا
 
@@ -303,6 +303,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | [`skills/viral-video-analyzer/SKILL.md`](skills/viral-video-analyzer/SKILL.md) |  |  |  | اختياري |
 | [`skills/youtube-agent-11/SKILL.md`](skills/youtube-agent-11/SKILL.md) | YouTube Agent 11 — 11 سكيل يوتيوب، متذاكرة ومتركبة بأسلوب معاذ |  |  | اختياري |
 | [`teardowns/INDEX.md, teardowns/PROCESS.md`](teardowns/INDEX.md) | كل فيديو مرجعى اتشرّح: الـid، المشاهدات وقت القراءة، الطول، والمهارات اللى اتغيرت. |  | مصدر جديد بيدخل المكتبة | **إلزامي** |
+| [`tools/virality-analyzer/SKILL.md`](tools/virality-analyzer/SKILL.md) | Score any finished video (or script, before rendering) for virality with one measured pipeline merging five sources — hook/Frame 0, retention architecture, emotion, packaging, platform fit — outputting a 0-100 interval score,… |  |  | اختياري |
 
 ## التقاطعات ومين بيكسب
 
@@ -377,4 +378,4 @@ python3 studio demo                       # يرندر الفيلم المرفق
 
 ## الملف ده بيفضل صح إزاى
 
-المصدر للتفاصيل المكتوبة بإيد هو `INDEX.json`. و`python3 docs/build_index.py` بيولّد الخريطتين، و`--check` بيفشل لو واحدة منهم على الديسك اتختلفت. أى مجلد فيه `SKILL.md` تحت `skills/` أو `docs/` أو `agents/` بيظهر هنا حتى لو محدش كتبه فى الـJSON: السطر ده بيكرر وصف المهارة نفسها، وبيفضل مختصر لحد ما حد يكتب تفاصيله فى الـJSON.
+المصدر للتفاصيل المكتوبة بإيد هو `INDEX.json`. و`python3 docs/build_index.py` بيولّد الخريطتين، و`--check` بيفشل لو واحدة منهم على الديسك اتختلفت. أى مجلد فيه `SKILL.md` تحت أى جذر من جذور المكتبة (`skills/library_roots.py`) بيظهر هنا حتى لو محدش كتبه فى الـJSON: السطر ده بيكرر وصف المهارة نفسها، وبيفضل مختصر لحد ما حد يكتب تفاصيله فى الـJSON.

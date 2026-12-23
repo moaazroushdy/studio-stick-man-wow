@@ -198,7 +198,7 @@ def render_en(idx):
     A("")
     A("`INDEX.json` is the source of the hand-written detail. `python3 docs/build_index.py` renders "
       "both maps; `--check` fails when a map on disk disagrees. Every directory holding a `SKILL.md` "
-      "under `skills/`, `docs/` or `agents/` is listed even when nobody wrote it into the JSON: that "
+      "under a root the library reads (`skills/library_roots.py`) is listed even when nobody wrote it into the JSON: that "
       "row repeats the skill's own description and stays thin until someone writes the detail in.")
     A("")
     return "\n".join(L)
@@ -276,8 +276,8 @@ def render_ar(idx):
     A("## الملف ده بيفضل صح إزاى")
     A("")
     A("المصدر للتفاصيل المكتوبة بإيد هو `INDEX.json`. و`python3 docs/build_index.py` بيولّد الخريطتين، "
-      "و`--check` بيفشل لو واحدة منهم على الديسك اتختلفت. أى مجلد فيه `SKILL.md` تحت `skills/` أو "
-      "`docs/` أو `agents/` بيظهر هنا حتى لو محدش كتبه فى الـJSON: السطر ده بيكرر وصف المهارة نفسها، "
+      "و`--check` بيفشل لو واحدة منهم على الديسك اتختلفت. أى مجلد فيه `SKILL.md` تحت أى جذر من "
+      "جذور المكتبة (`skills/library_roots.py`) بيظهر هنا حتى لو محدش كتبه فى الـJSON: السطر ده بيكرر وصف المهارة نفسها، "
       "وبيفضل مختصر لحد ما حد يكتب تفاصيله فى الـJSON.")
     A("")
     return "\n".join(L)

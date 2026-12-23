@@ -4,9 +4,15 @@
 A skill is any directory that holds a SKILL.md. Three roots are read, because newer skills
 land where they were written rather than where the first ones lived:
 
-    skills/   the original library
-    docs/     skills written beside the docs (docs/skills/<author>/<skill>/ counts too)
-    agents/   one working skill per crew role
+    skills/     the original library
+    docs/       skills written beside the docs (docs/skills/<author>/<skill>/ counts too)
+    agents/     one working skill per crew role
+    tools/      a tool shipped with its own SKILL.md (tools/virality-analyzer/)
+    workflows/  a pipeline shipped with its own SKILL.md
+
+The list is explicit so a directory only enters the library on purpose, and
+build/check_skill_roots.py fails the build when a SKILL.md appears anywhere in the repo that
+this list does not reach: an implicit "walk everything" would make that guard unable to fail.
 
 Depth does not matter, and a directory without a SKILL.md is not a skill, so a plain
 document under docs/ never enters the library. The directory name is the prefix of every
@@ -16,7 +22,7 @@ silently merging two skills' rules under one name.
 import os
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ROOTS = ("skills", "docs", "agents")
+ROOTS = ("skills", "docs", "agents", "tools", "workflows")
 SKIP_DIRS = {"__pycache__"}
 
 

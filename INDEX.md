@@ -28,7 +28,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | 6. The verdict | 16 |
 | 7. After the film | 7 |
 | The crew and the line | 47 |
-| Records and library | 66 |
+| Records and library | 67 |
 
 ## Start here
 
@@ -303,6 +303,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | [`skills/viral-video-analyzer/SKILL.md`](skills/viral-video-analyzer/SKILL.md) |  |  |  | optional |
 | [`skills/youtube-agent-11/SKILL.md`](skills/youtube-agent-11/SKILL.md) | The 11 YouTube channel skills from Jakeschincariol/youtube-agent-skill (MIT, studied in full 2026-12-23), adapted to Moaaz's channels and laws — plan, viral outliers, script/hooks, packaging, retention, shorts extraction, edit list, SEO,… |  |  | optional |
 | [`teardowns/INDEX.md, teardowns/PROCESS.md`](teardowns/INDEX.md) | Every source video torn down: id, views at capture, length, which skills it changed. PROCESS.md is how a capture is taken and what is never estimated. | a candidate video → a lesson per discipline, a row in the index | a new source enters the library. **Not** for: a source already in the index | **mandatory** |
+| [`tools/virality-analyzer/SKILL.md`](tools/virality-analyzer/SKILL.md) | Score any finished video (or script, before rendering) for virality with one measured pipeline merging five sources — hook/Frame 0, retention architecture, emotion, packaging, platform fit — outputting a 0-100 interval score,… |  |  | optional |
 
 ## Where two things overlap, and who wins
 
@@ -377,4 +378,4 @@ What the map found wrong, and what happened to it. `open` means it is still wron
 
 ## How this file stays true
 
-`INDEX.json` is the source of the hand-written detail. `python3 docs/build_index.py` renders both maps; `--check` fails when a map on disk disagrees. Every directory holding a `SKILL.md` under `skills/`, `docs/` or `agents/` is listed even when nobody wrote it into the JSON: that row repeats the skill's own description and stays thin until someone writes the detail in.
+`INDEX.json` is the source of the hand-written detail. `python3 docs/build_index.py` renders both maps; `--check` fails when a map on disk disagrees. Every directory holding a `SKILL.md` under a root the library reads (`skills/library_roots.py`) is listed even when nobody wrote it into the JSON: that row repeats the skill's own description and stays thin until someone writes the detail in.

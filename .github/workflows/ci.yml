@@ -138,6 +138,12 @@ jobs:
         # owner's text-placement order nearly went. AGENTS.md forbids the edit; this is the check.
         run: python3 docs/build_index.py --check
 
+      - name: Every skill directory in the repo is in the manifest
+        # The library reads the roots named in skills/library_roots.py. A skill written into a
+        # directory outside them is invisible to the manifest, the rules and the index - which is
+        # how 90 skills went unseen. This walks the whole tree, so a fourth root cannot hide.
+        run: python3 build/check_skill_roots.py
+
       - name: The generated numbers may only move with their inputs
         # A generated file may only change when something it is generated from changed. A guard that
         # fails on its own blindness and one that passes on its own blindness are the same fault.

@@ -3,18 +3,18 @@
 Version: 1.3.2
 Changelog: `skills/CHANGELOG.md`
 
-Roots: `skills/`, `docs/`, `agents/`. A skill is any directory holding a `SKILL.md`, at any depth; a directory without one is not a skill.
+Roots: `skills/`, `docs/`, `agents/`, `tools/`, `workflows/`. A skill is any directory holding a `SKILL.md`, at any depth; a directory without one is not a skill.
 Every lesson inside carries its source video id and view count. A rule with no source is not a rule.
 
-Manifest generated 2026-12-23 14:34 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
+Manifest generated 2026-12-23 14:45 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
 
-**Library digest: `ae2286b8f9d42c0a7b22ed5b67dc1f3fc59024ab2392da8911d22f75c6a7ed08`**
+**Library digest: `293f355a7f31ff64f7364979688d66369dd1f4bc3f6e66a9b679669a83dc4841`**
 
-Digest = sha256 over the sorted `<path> <sha256>` lines of the 400 files below. It changes whenever any file in the library changes. A gate verdict that cites a different digest was gated on a different library.
+Digest = sha256 over the sorted `<path> <sha256>` lines of the 422 files below. It changes whenever any file in the library changes. A gate verdict that cites a different digest was gated on a different library.
 
 Every file in every skill directory is hashed, helper scripts included (`qa-gate/check.py` and anything beside it). Compiled artifacts (`__pycache__/`, `*.pyc`) are skipped.
 
-## Skills (165)
+## Skills (166)
 
 | skill | where | files | lines | skill sha256 | last changed | what it covers |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -81,7 +81,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | background-art | `skills/background-art` | 2 | 113 | `a690bbf83dbc` | 2026-12-20 10:49 | Background Art — الخلفية (owner order 2026-12-19, classroom reference). Environment design that tells the story — perspective walls/floor, story props |
 | background-motion | `skills/background-motion` | 2 | 105 | `eff40704e59b` | 2026-12-20 10:49 | Background Motion — حركة حاجات الخلفية (owner order 2026-12-19: clock, fan, flags, paper plane). Ambient life loops with numeric timing/easing/loop ru |
 | beat-sync-editing | `skills/beat-sync-editing` | 1 | 132 | `e1a3b3a270e4` | 2026-12-20 10:49 | Beat-grid editing for Shorts, ads, lyric and dance videos - analyse beat/energy/onsets, lock cuts to onsets, place function-first SFX on the exact spo |
-| bounded-hill-climbing | `skills/bounded-hill-climbing` | 10 | 1582 | `f5001ebfb7b0` | 2026-12-21 13:02 | Bounded candidate tournaments and measured refinement at every meaningful stage and on the final whole artifact. Use for design, video, ads, presentat |
+| bounded-hill-climbing | `skills/bounded-hill-climbing` | 10 | 1582 | `f5001ebfb7b0` | 2026-12-23 14:34 | Bounded candidate tournaments and measured refinement at every meaningful stage and on the final whole artifact. Use for design, video, ads, presentat |
 | camera-angles | `skills/camera-angles` | 1 | 105 | `1d6a630b6f64` | 2026-12-20 10:49 | Read the camera angle off a source film, write it into the plan as numbers, and refuse a shot whose rendered frame does not match it. Load it before a |
 | camera-framing-distribution | `skills/camera-framing-distribution` | 1 | 91 | `ba4d38217476` | 2026-12-21 20:00 | Camera framing distribution gate — a film may never live in tight close-up. Wide/full >=25% of runtime, medium family the workhorse, close limited, he |
 | cartoon-sound-layers | `skills/cartoon-sound-layers` | 3 | 437 | `d73cb278b91b` | 2026-12-21 20:17 | طبقات صوت الكارتون — 5-stem cartoon sound architecture for dialogue films (NO narrator): L1 dialogue, L2 foley, L3 cartoon SFX, L4 ambience, L5 Qur'an |
@@ -183,6 +183,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | voice-and-captions-sync | `skills/voice-and-captions-sync` | 1 | 78 | `feecba677a2f` | 2026-12-20 10:49 | Generate neural voiceover audio with word-boundary timestamps using edge-tts (Egyptian Arabic and English), auto-duck background music, enforce the 1. |
 | voice-casting-and-narration | `skills/voice-casting-and-narration` | 1 | 104 | `1791a079763d` | 2026-12-20 10:49 | "الصوت: إزاي نختار أصوات مختلفة فعلاً (مش راوي واحد مسطّح)، وإزاي الراوي يحكي للأطفال ٣-١٠، وإزاي نفحص ده بأرقام مش بالذوق بس. حمّله في مرحلة الصوت (G |
 | youtube-agent-11 | `skills/youtube-agent-11` | 1 | 81 | `a5542a29e0c8` | 2026-12-23 13:31 | The 11 YouTube channel skills from Jakeschincariol/youtube-agent-skill (MIT, studied in full 2026-12-23), adapted to Moaaz's channels and laws — plan, |
+| virality-analyzer | `tools/virality-analyzer` | 22 | 1529 | `9465a0bada7c` | 2026-12-21 14:14 | Score any finished video (or script, before rendering) for virality with one measured pipeline merging five sources — hook/Frame 0, retention architec |
 
 ## Library-level files
 
@@ -191,9 +192,9 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/CHANGELOG.md | 692 | `1703494dfa6b3f114ce87d475a19918a3c59367931e7bbbd38da305c7649dc1f` | 2026-12-22 03:28 |
 | skills/build_rules.py | 160 | `4d3ace67916c49ef30678ca424e2bd47abc2ea7ab448edd21b6c4f8f7f8132c6` | 2026-12-23 14:28 |
 | skills/build_manifest.py | 200 | `a34fd28d419c49f470691d4c7b5b6df273e4279bdc7f93da82e94af4db70b053` | 2026-12-23 14:29 |
-| skills/library_roots.py | 44 | `a5869e0915dcab3f493c77cff9bffca23b6db96bf598420cdc0bf59469da6a22` | 2026-12-23 14:28 |
+| skills/library_roots.py | 50 | `b99a16d0ffeb613a3e921a776bee255f6e77a7fbc835677e1ac77d7e88dcc1d6` | 2026-12-23 14:28 |
 | skills/gate_rules.src.json | 1149 | `83cb687f44b5d634740324409a5f7c8273ee4ea329d1dda6c69711313cc96b82` | 2026-12-22 15:38 |
-| skills/rules.json | 6421 | `1325339984e7c3d4db425cf0a0b96d9bf972ac576586c3c0f8693e2167332996` | 2026-12-23 14:28 |
+| skills/rules.json | 6427 | `faeac344a4401cdc99f118a7698ca2f149abaf8c91209fe77d7cbb2a5882383d` | 2026-12-23 14:28 |
 
 ## Every file, with its hash
 
@@ -324,7 +325,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/background-motion/references/sources.md | 16 | 1468 | `70bcdf59f00e10ccd4c6e3db60857dd55f14ceeca3502ff080070954ca4e9099` | 2026-12-19 21:15 |
 | skills/beat-sync-editing/SKILL.md | 132 | 8684 | `e1a3b3a270e4ab48f4216b9083035ea65eb002970cebc89030f5ea4c74eafce4` | 2026-12-20 10:49 |
 | skills/bounded-hill-climbing/SKILL.md | 345 | 19251 | `f5001ebfb7b073e1a1659c615889ec9ba650ab36c5d713da4c92a2903f8e4452` | 2026-12-21 13:02 |
-| skills/bounded-hill-climbing/harness/hillclimb.py | 486 | 22642 | `f3c16bba14580d8275263e2eddad04f714d09677fd58324d96e7151c9cf64bfc` | 2026-12-21 13:02 |
+| skills/bounded-hill-climbing/harness/hillclimb.py | 486 | 22642 | `f3c16bba14580d8275263e2eddad04f714d09677fd58324d96e7151c9cf64bfc` | 2026-12-23 14:34 |
 | skills/bounded-hill-climbing/references/upstream.md | 36 | 5267 | `768f16727ed0a1c077e9fbe259518c13e2187589105fb808b580dc0a8fb81a47` | 2026-12-21 13:02 |
 | skills/bounded-hill-climbing/rubrics/edit.json | 83 | 1842 | `e098dc571cb799ed8118c9c5525d7ecc8231d1eeb64cad14c2a4c8614951dfdc` | 2026-12-21 13:02 |
 | skills/bounded-hill-climbing/rubrics/idea.json | 212 | 5518 | `eef63d43ece4053612ad4b79d77dae25ffb72a53a1a936e0a9ec3aaf8c3421fb` | 2026-12-21 13:02 |
@@ -428,7 +429,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/kids-story-structure/SKILL.md | 76 | 6612 | `0f5fda53aa68861a675acce548264f01df95e44603ba9279c129e4da21eda06f` | 2026-12-20 10:49 |
 | skills/legendary-viral-shorts/EXAMPLE.md | 72 | 3935 | `d1b218aab43a16d45737d1aa84231b4c3e4388c83c22b93b5800297978c6cce7` | 2026-12-14 18:03 |
 | skills/legendary-viral-shorts/SKILL.md | 362 | 29159 | `f3aad47eebcd7ecb0eeb3c84079d6ec10747d22177ad56e2ed83cb042c046180` | 2026-12-20 10:49 |
-| skills/library_roots.py | 44 | 1803 | `a5869e0915dcab3f493c77cff9bffca23b6db96bf598420cdc0bf59469da6a22` | 2026-12-23 14:28 |
+| skills/library_roots.py | 50 | 2232 | `b99a16d0ffeb613a3e921a776bee255f6e77a7fbc835677e1ac77d7e88dcc1d6` | 2026-12-23 14:28 |
 | skills/lighting/SKILL.md | 111 | 9798 | `6f3ce08165f01816b0f5e3b2aa886551e45fa31edbdf3f1408e4d6812b8c1566` | 2026-12-20 15:07 |
 | skills/marketing-and-distribution/SKILL.md | 90 | 13410 | `125455ec9a64b8a55d1f2d9784f427ed01170b6e82d7e8b0ca55ee811b2057d4` | 2026-12-20 10:49 |
 | skills/masha-engagement-deconstruction/SKILL.md | 107 | 14195 | `b917b7f40e09abff0f4a31e5eccb8498a54e41d38eb63dfdfa9c583b59ea07da` | 2026-12-20 10:49 |
@@ -509,7 +510,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/ricksclips-color-and-light/SKILL.md | 112 | 8424 | `ef45c6d0a8fdbf642149e2bae59e25c8657c4e20cf6e966b86cac51d7988a7ca` | 2026-12-20 15:06 |
 | skills/ricksclips-color-and-light/color-proof-before-after.png | - | 33753 | `6bffe3ff0b9093364e927a9447f2cd5c43d68006af1915f8ac0479c5a241654e` | 2026-12-20 15:07 |
 | skills/roblox-story-system/SKILL.md | 135 | 16752 | `3ad8c47e1259c1c99b97893c59108fa354b61f19f28397fbc6d1f60bdfebf925` | 2026-12-20 10:49 |
-| skills/rules.json | 6421 | 295692 | `1325339984e7c3d4db425cf0a0b96d9bf972ac576586c3c0f8693e2167332996` | 2026-12-23 14:28 |
+| skills/rules.json | 6427 | 295877 | `faeac344a4401cdc99f118a7698ca2f149abaf8c91209fe77d7cbb2a5882383d` | 2026-12-23 14:28 |
 | skills/safety-and-ethics/SKILL.md | 82 | 7105 | `9009f2df75891c655bfb3ce8980fd19852f9cd693be32b0d13f3fb2c4895845a` | 2026-12-20 10:49 |
 | skills/scene-composition/SKILL.md | 98 | 6231 | `3d89f14ff7f180065c97f64b2f4be161721c95592489f115db5be2612ef549f8` | 2026-12-20 10:49 |
 | skills/scene-composition/references/sources.md | 16 | 1468 | `70bcdf59f00e10ccd4c6e3db60857dd55f14ceeca3502ff080070954ca4e9099` | 2026-12-19 21:15 |
@@ -599,6 +600,28 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/voice-and-captions-sync/SKILL.md | 78 | 7330 | `feecba677a2f4305442fcb15daa4870437d2fa2297e69ce2a58d7b1984360ce5` | 2026-12-20 10:49 |
 | skills/voice-casting-and-narration/SKILL.md | 104 | 9692 | `1791a079763d18b39bda6b48cf0448ec5af71fbcd297c09adc1f8a5347d15df4` | 2026-12-20 10:49 |
 | skills/youtube-agent-11/SKILL.md | 81 | 5438 | `a5542a29e0c84a4afff1fe08d892653aa12e664731b330501d2b2f4eec9c33d9` | 2026-12-23 13:31 |
+| tools/virality-analyzer/LICENSE | 24 | 1207 | `cbb7de3f5133f347169a76d0b0a0ef4497b2931129f347552b62cd22c2957c80` | 2026-12-21 14:14 |
+| tools/virality-analyzer/SKILL.md | 80 | 4316 | `9465a0bada7c51ab696a8aba1eaf95e69812bd1a5e7b23cf65320033b8241341` | 2026-12-21 14:14 |
+| tools/virality-analyzer/assets/gauge.svg | 10 | 928 | `3e9a9e0f80b27b890416c856283e908883854d98fd91a2f038989d606f16bd27` | 2026-12-21 14:14 |
+| tools/virality-analyzer/assets/pipeline.svg | 22 | 2856 | `39237897d7538ed798309272b0da6011185d173a2721660d4f3e690ea6f78fe3` | 2026-12-21 14:14 |
+| tools/virality-analyzer/docs/COVERAGE.md | 83 | 7804 | `487e17aa2dd6d36043755b0645243a005106ed7c3a085515c65061e4fdea461a` | 2026-12-21 14:14 |
+| tools/virality-analyzer/examples/before-after-youssef/after/contact_sheet.jpg | - | 65335 | `b92ce5c4c1a1ae9ec47707471a3ff9b487aadf116a86b08c9704c8bf04e88465` | 2026-12-21 14:14 |
+| tools/virality-analyzer/examples/before-after-youssef/after/dashboard.html | 10 | 2729 | `a792ea553d733edd3a7f898db7ce7f528b3debf9157ecf5ad637c85f052163f0` | 2026-12-21 14:14 |
+| tools/virality-analyzer/examples/before-after-youssef/after/report.json | 189 | 5651 | `698639173cccdd471ddda20763fcb2cbe3d3de66e5af495f48cefe8c90b71086` | 2026-12-21 14:14 |
+| tools/virality-analyzer/examples/before-after-youssef/after/report.md | 37 | 3243 | `73947ae061280ce7470117df5771c135fe7bf84d14af0d14e2d92b37221f5626` | 2026-12-21 14:14 |
+| tools/virality-analyzer/examples/before-after-youssef/before/dashboard.html | 10 | 2988 | `9573a8cab605d21251cf2515cbb46e707b667532a11590b726dc586a488252cb` | 2026-12-21 14:14 |
+| tools/virality-analyzer/examples/before-after-youssef/before/report.json | 172 | 5522 | `dd73fcf0fa4c4e44bd7212807b487dfb96491ac5824db9e521396fab5d02c537` | 2026-12-21 14:14 |
+| tools/virality-analyzer/examples/before-after-youssef/before/report.md | 35 | 3494 | `d99a648ae66c88adcd4360daa85893c58d8a08f5e359cf5fbec5c7d389f35224` | 2026-12-21 14:14 |
+| tools/virality-analyzer/examples/before-after-youssef/script.txt | 9 | 570 | `a2995ab565a94b3257d2a2a6631adb7a11794a93c6bfcd56fc99166373fbdb68` | 2026-12-21 14:14 |
+| tools/virality-analyzer/examples/youssef-healing-film/contact_sheet.jpg | - | 65335 | `b92ce5c4c1a1ae9ec47707471a3ff9b487aadf116a86b08c9704c8bf04e88465` | 2026-12-21 14:14 |
+| tools/virality-analyzer/examples/youssef-healing-film/dashboard.html | 10 | 2729 | `a792ea553d733edd3a7f898db7ce7f528b3debf9157ecf5ad637c85f052163f0` | 2026-12-21 14:14 |
+| tools/virality-analyzer/examples/youssef-healing-film/report.json | 189 | 5617 | `a8615f711b0ddaef8e2492f6434804988b4b02299fc3174f00734200ba702af6` | 2026-12-21 14:14 |
+| tools/virality-analyzer/examples/youssef-healing-film/report.md | 37 | 3229 | `347467fdfcf782ccbf8f9af7970d3f68642c97ed10933cca7d6108034eec7d81` | 2026-12-21 14:14 |
+| tools/virality-analyzer/pyproject.toml | 17 | 463 | `10975c54da2a4f022668e66a0d54c1a9b3c58a142dbc454c7abb894d5ef5ed38` | 2026-12-21 14:14 |
+| tools/virality-analyzer/tests/test_pipeline.py | 72 | 4031 | `7e723e8e6e6ce3f5f15ff4e65e5d6fd7513760bb533b237f7160787f700de353` | 2026-12-21 14:14 |
+| tools/virality-analyzer/virality/__init__.py | 4 | 232 | `dca5114ddc374fd908e49b95fa746e0869ac604337a86650f5161e8b67a918ad` | 2026-12-21 14:14 |
+| tools/virality-analyzer/virality/__main__.py | 56 | 3147 | `060786a530b2f2d8092345fe0f62f2bffafedc26b91401085627808305adfd3b` | 2026-12-21 14:14 |
+| tools/virality-analyzer/virality/pipeline.py | 463 | 27183 | `d0c37ad1b99a404e6be92e8f535ffb1462802a69901ce56398089228d7ff86dc` | 2026-12-21 14:14 |
 
 ## Verify
 
