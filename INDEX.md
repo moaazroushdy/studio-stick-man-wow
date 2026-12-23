@@ -233,3 +233,5 @@ What the map found wrong, and what happened to it. `open` means it is still wron
 ## How this file stays true
 
 `INDEX.json` is the source. `python3 docs/build_index.py` renders both maps; `--check` fails when a map on disk disagrees with the JSON. A new skill, workflow or script that is not in the JSON is invisible here, so add it in the same commit that adds it.
+
+- **youtube-agent-11** (2026-12-23): 11 YouTube skills studied full (plan/viral-outliers/script-hooks21/package/retention/shorts/edit/SEO/chapters/comments/audit), MIT source adapted own words, mapped to pipeline stages; owner laws override. `skills/youtube-agent-11/SKILL.md`
