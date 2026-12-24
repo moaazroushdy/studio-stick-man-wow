@@ -6,9 +6,9 @@ Changelog: `skills/CHANGELOG.md`
 Roots: `skills/`, `docs/`, `agents/`, `tools/`, `workflows/`. A skill is any directory holding a `SKILL.md`, at any depth; a directory without one is not a skill.
 Every lesson inside carries its source video id and view count. A rule with no source is not a rule.
 
-Manifest generated 2026-12-23 18:15 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
+Manifest generated 2026-12-24 10:21 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
 
-**Library digest: `b30e6cf5822552846cd856c965640ced227a2815228ffec1633379120bb3ff1d`**
+**Library digest: `3305f8cc79decd2e31ae11a5a8bc9e7ac36c3a87321081da975a08d477d71a6b`**
 
 Digest = sha256 over the sorted `<path> <sha256>` lines of the 422 files below. It changes whenever any file in the library changes. A gate verdict that cites a different digest was gated on a different library.
 
@@ -183,7 +183,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | voice-and-captions-sync | `skills/voice-and-captions-sync` | 1 | 78 | `feecba677a2f` | 2026-12-20 10:49 | Generate neural voiceover audio with word-boundary timestamps using edge-tts (Egyptian Arabic and English), auto-duck background music, enforce the 1. |
 | voice-casting-and-narration | `skills/voice-casting-and-narration` | 1 | 104 | `1791a079763d` | 2026-12-20 10:49 | "الصوت: إزاي نختار أصوات مختلفة فعلاً (مش راوي واحد مسطّح)، وإزاي الراوي يحكي للأطفال ٣-١٠، وإزاي نفحص ده بأرقام مش بالذوق بس. حمّله في مرحلة الصوت (G |
 | youtube-agent-11 | `skills/youtube-agent-11` | 1 | 81 | `a5542a29e0c8` | 2026-12-23 13:31 | The 11 YouTube channel skills from Jakeschincariol/youtube-agent-skill (MIT, studied in full 2026-12-23), adapted to Moaaz's channels and laws — plan, |
-| virality-analyzer | `tools/virality-analyzer` | 22 | 1748 | `9465a0bada7c` | 2026-12-23 18:12 | Score any finished video (or script, before rendering) for virality with one measured pipeline merging five sources — hook/Frame 0, retention architec |
+| virality-analyzer | `tools/virality-analyzer` | 22 | 1754 | `9465a0bada7c` | 2026-12-24 10:20 | Score any finished video (or script, before rendering) for virality with one measured pipeline merging five sources — hook/Frame 0, retention architec |
 
 ## Library-level files
 
@@ -621,7 +621,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | tools/virality-analyzer/tests/test_pipeline.py | 148 | 8867 | `152a98fbfb2058180f5b01c55a58823676d3ff98cb80d260cd4770f2fe898985` | 2026-12-22 22:08 |
 | tools/virality-analyzer/virality/__init__.py | 4 | 232 | `dca5114ddc374fd908e49b95fa746e0869ac604337a86650f5161e8b67a918ad` | 2026-12-21 14:14 |
 | tools/virality-analyzer/virality/__main__.py | 60 | 3532 | `63ebdd7e372a421680cd65d6854dbeeb6ecdd7a0d38670de051469528b6f9ce4` | 2026-12-23 18:12 |
-| tools/virality-analyzer/virality/pipeline.py | 602 | 36350 | `3932506d1de8175a300da276e10bec8131304ab5ff923f5214dcb2f037434d99` | 2026-12-23 18:12 |
+| tools/virality-analyzer/virality/pipeline.py | 608 | 36826 | `c5817c71c7b12b4349e2cabd66d46cedaa90b0d8940059062e9395eadb9869ec` | 2026-12-24 10:20 |
 
 ## Verify
 
