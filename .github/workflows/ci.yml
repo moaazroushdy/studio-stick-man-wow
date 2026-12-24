@@ -11,23 +11,26 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
-  gate:
+  regen:
+    # The only job in this workflow that may write to the repository, and only on a push to main.
+    # A pull request never reaches it, so the token a pull request run holds cannot commit.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     permissions:
       contents: write
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 20
+    outputs:
+      sha: ${{ steps.head.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-
-      - name: Install ffmpeg and fonts
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-core fonts-dejavu zip
 
       - name: Install python packages
         run: python3 -m pip install -r requirements.txt
@@ -39,9 +42,6 @@ jobs:
         # and the gate. The class heals itself here now, and the commit says what it did.
         # It may only ever touch the four generated files: anything else is a content change
         # and fails this step instead of being committed.
-        # Only on a push to main: a pull request from a fork has a read-only token, and
-        # there the honest outcome is a red manifest check naming the command.
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           set -e
           allowed=" skills/MANIFEST.md skills/rules.json site/stats.json README.md INDEX.md INDEX.ar.md "
@@ -123,8 +123,42 @@ jobs:
           echo "::error::push rejected three times, which means pushes kept landing while this run was rebuilding. The generated files stay stale in the pushed commit. Nothing was forced and nothing was committed anywhere; the next push regenerates again."
           exit 1
 
+      - name: Record the commit the checks should run against
+        # After the repair this is the repair commit; when nothing needed rebuilding it is the
+        # pushed one. Either way the checks below judge a tree whose generated files are current.
+        id: head
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  gate:
+    # Checks only. This job never writes to the repository, so a pull request run holds a
+    # read-only token: the repair that may commit lives in the job above and runs on a push
+    # to main alone.
+    needs: regen
+    if: always() && needs.regen.result != 'cancelled'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The repair job may have pushed a newer commit; the checks judge that tree.
+          ref: ${{ needs.regen.outputs.sha || github.sha }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install ffmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-core fonts-dejavu zip
+
+      - name: Install python packages
+        run: python3 -m pip install -r requirements.txt
+
       - name: The generated files are current in this pull request
-        # The repair step above runs on a push to main only, so a pull request that changes the
+        # The repair job above runs on a push to main only, so a pull request that changes the
         # library arrives with stale generated files: its own checks fail, and if it is merged
         # anyway main goes red and the next run has to rebuild them (run 51544385658 on 3c61f53).
         # This asks for the same rebuild one step earlier, while it is still a one-line fix and
