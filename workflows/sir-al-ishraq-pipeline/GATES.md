@@ -233,7 +233,9 @@ report path, so the publish report can show which instrument said what.
 
 ## IS-11 - one attempt, on the right channel
 
-**Measures:** `publish.url`, `publish.visibility`, `publish.checked_on_screen`, and
+**Measures:** `publish.url`, `publish.video_id` (read from that URL and refused when it does not match
+it - it is the one key a film's score and its 24-hour reading can be joined on, because a title is
+retyped, a file name is local and the publish order moves), `publish.visibility`, `publish.checked_on_screen`, and
 `publish.attempts == 1`.
 
 **Pass:** all four.
