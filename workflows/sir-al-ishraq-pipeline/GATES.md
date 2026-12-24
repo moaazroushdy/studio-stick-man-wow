@@ -201,8 +201,13 @@ repo, so the gate does not re-run it; it reads the record and refuses when the n
 not the number in the record, when the record is missing, or when the scorer is not named. The floor
 is `ishraq.score_floor`, 78.
 
+**The lane is named, never defaulted.** The analyzer's own default lane is `general`, and a film scored
+on a rubric nobody chose is not a record of anything: on 2026-12-24 the same input read 75.5 PASS in the
+`sales` lane and 73.3 FIX in `general`. This lane asks for `motivation` (feeling is the point, so emotion
+stays a gate), sends it on every call, and refuses a report that comes back scored under another lane.
+
 **`score.virality` is recorded, never governing.** The gate runs
-`python3 -m virality analyze <film> --title <title> --platform shorts --transcript <srt>` from
+`python3 -m virality analyze <film> --title <title> --platform shorts --lane motivation --transcript <srt>` from
 `tools/virality-analyzer` on the encoded file, and writes the score, its verdict, its interval and the
 report's path into the verdict record. The transcript is built from the film's own captions, because
 the analyzer says plainly that without one the text dimensions fall back to the title and the interval
