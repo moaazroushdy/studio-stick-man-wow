@@ -261,13 +261,22 @@ def measure_virality(spec, mp4, stage="verdict"):
         return {"measured": False, "why": "the analyzer's report carries no numeric score"}
     # A number from another lane's rubric is not this film's number, and recording it would put two
     # rubrics in one column. The report names the lane it scored under; it must be the one asked for.
+    # The rubric's own name travels with the number. Which keys happen to be present is an inference
+    # about a version; the id is a record of one. Without it the number is not recorded either: the
+    # calibration the gate waits for counts films by rubric, and a film with no rubric cannot be counted.
+    rubric = str(d.get("rubric") or "").strip()
+    if not rubric:
+        return {"measured": False, "rubric_missing": True,
+                "why": "the analyzer's report names no rubric, so its number cannot be counted "
+                       "against the calibration: the report must carry a rubric id"}
     scored_lane = d.get("lane")
     if scored_lane != ANALYZER_LANE:
         return {"measured": False, "lane_mismatch": True, "lane": scored_lane,
                 "why": f"the analyzer scored this film under lane {scored_lane!r} and the gate asked "
                        f"for {ANALYZER_LANE!r}: the two rubrics do not measure the same film, so the "
                        "number is not recorded"}
-    return {"measured": True, "lane": scored_lane, "score": float(score), "verdict": d.get("verdict") or "",
+    return {"measured": True, "lane": scored_lane, "rubric": rubric,
+            "score": float(score), "verdict": d.get("verdict") or "",
             "interval": d.get("score_interval"), "report": str(report),
             "transcript": str(srt) if srt else None, "title": title}
 
@@ -800,9 +809,9 @@ def stage_verdict(spec, R, base):
     spec["_measured"] = {"channel": ch, "virality": vir}
     if vir.get("measured"):
         ok("verdict", f"virality analyzer records {vir['score']:.1f} ({vir['verdict']}) under lane "
-                      f"'{vir.get('lane')}', interval {vir.get('interval')} - recorded, not governing, "
-                      "until it is calibrated")
-    elif vir.get("lane_mismatch"):
+                      f"'{vir.get('lane')}', rubric {vir.get('rubric')}, interval {vir.get('interval')} "
+                      "- recorded, not governing, until it is calibrated")
+    elif vir.get("lane_mismatch") or vir.get("rubric_missing"):
         # The score is part of the IS-10 record, and a number from the wrong rubric is not a record of
         # this film. This is a refusal, not a note: the silent fallback is the fault being fixed.
         fail("verdict", vir["why"])

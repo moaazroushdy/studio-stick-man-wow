@@ -201,6 +201,11 @@ def _avg(xs, default=0.0): return sum(xs) / len(xs) if xs else default
 # words of emotion in its transcript when its job is to teach a selling move, and it was
 # holding viewers and earning comments while it failed the emotion row. Each lane now says
 # what its films are for. Nothing about a threshold moves; only what counts changes.
+# The rubric's own name. A score means what the rubric that produced it means: on 2026-12-23 motion
+# stopped paying and a lane entered the weighting, which moved a static film +22.5 and a motion-heavy
+# one -6.7 on identical inputs. A number with no rubric id cannot be compared with anything, and
+# reading the id off which keys happen to be present is an inference, not a record. This is the field.
+RUBRIC_ID = "2026-12-23.motion-free"
 LANE_WEIGHTS = {
     # sales: the instructional move is the product. Hook, retention, platform fit and the
     # clarity of the taught action carry the score. Emotion and shareability are reported as
@@ -545,7 +550,8 @@ def analyze(target: str, title: str = "", description: str = "", thumbnail: str 
         thumb_sig = image_signals(thumbnail) if thumbnail else {"available": False}
         result = score_video(meta, frames, audio, cues, title_sig, thumb_sig,
                              platform, arabic_garbled, lane)
-        return {"target": target, "platform": platform, "lane": lane, "meta": meta,
+        return {"target": target, "platform": platform, "lane": lane, "rubric": RUBRIC_ID,
+                "meta": meta,
                 "title_signals": title_sig, "thumbnail_signals": thumb_sig,
                 "audio": {k: v for k, v in audio.items() if k != "silences"},
                 "silences": audio.get("silences", [])[:10],
