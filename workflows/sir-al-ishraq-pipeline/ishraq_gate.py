@@ -35,6 +35,12 @@ ROOT = Path(__file__).resolve().parents[2]
 RULES = ROOT / "skills" / "rules.json"
 SAFE_ZONES = ROOT / "skills" / "platform-text-safe-zones" / "qc_safe_zones.py"
 ANALYZER_CWD = ROOT / "tools" / "virality-analyzer"
+# The lane the analyzer is asked for, always named. سر الإشراق is a motivation lane: feeling is the
+# point, so its rubric keeps emotion as a gate. The analyzer's own default is `general`, and a default
+# that is never spoken out loud is how a film gets scored on a rubric nobody chose: on 2026-12-24 the
+# sales lane read 75.5 PASS where general read 73.3 FIX on the same input. The gate now sends the lane
+# and refuses a report that comes back scored under a different one.
+ANALYZER_LANE = "motivation"
 
 STAGES = ["brief", "source", "story", "hook", "script", "verse", "frames",
           "render", "vo", "sound", "edit", "verdict", "publish", "measure"]
@@ -237,7 +243,8 @@ def measure_virality(spec, mp4, stage="verdict"):
     if srt is None:
         srt = write_transcript(spec, out_dir)
     cmd = [sys.executable, "-m", "virality", "analyze", str(mp4),
-           "--title", title or "بدون عنوان", "--platform", "shorts", "--out", out_dir]
+           "--title", title or "بدون عنوان", "--platform", "shorts", "--out", out_dir,
+           "--lane", ANALYZER_LANE]
     if srt:
         cmd += ["--transcript", str(srt)]
     try:
@@ -252,7 +259,15 @@ def measure_virality(spec, mp4, stage="verdict"):
     score = d.get("score")
     if not isinstance(score, (int, float)):
         return {"measured": False, "why": "the analyzer's report carries no numeric score"}
-    return {"measured": True, "score": float(score), "verdict": d.get("verdict") or "",
+    # A number from another lane's rubric is not this film's number, and recording it would put two
+    # rubrics in one column. The report names the lane it scored under; it must be the one asked for.
+    scored_lane = d.get("lane")
+    if scored_lane != ANALYZER_LANE:
+        return {"measured": False, "lane_mismatch": True, "lane": scored_lane,
+                "why": f"the analyzer scored this film under lane {scored_lane!r} and the gate asked "
+                       f"for {ANALYZER_LANE!r}: the two rubrics do not measure the same film, so the "
+                       "number is not recorded"}
+    return {"measured": True, "lane": scored_lane, "score": float(score), "verdict": d.get("verdict") or "",
             "interval": d.get("score_interval"), "report": str(report),
             "transcript": str(srt) if srt else None, "title": title}
 
@@ -784,7 +799,13 @@ def stage_verdict(spec, R, base):
     vir = measure_virality(spec, p)
     spec["_measured"] = {"channel": ch, "virality": vir}
     if vir.get("measured"):
-        ok("verdict", f"virality analyzer records {vir['score']:.1f} ({vir['verdict']}), interval {vir.get('interval')} - recorded, not governing, until it is calibrated")
+        ok("verdict", f"virality analyzer records {vir['score']:.1f} ({vir['verdict']}) under lane "
+                      f"'{vir.get('lane')}', interval {vir.get('interval')} - recorded, not governing, "
+                      "until it is calibrated")
+    elif vir.get("lane_mismatch"):
+        # The score is part of the IS-10 record, and a number from the wrong rubric is not a record of
+        # this film. This is a refusal, not a note: the silent fallback is the fault being fixed.
+        fail("verdict", vir["why"])
     else:
         ok("verdict", f"virality analyzer not recorded this run: {vir.get('why')} - the channel score still governs")
 
