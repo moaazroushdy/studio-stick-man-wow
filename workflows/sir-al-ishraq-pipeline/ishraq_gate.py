@@ -819,9 +819,44 @@ def stage_verdict(spec, R, base):
         ok("verdict", f"virality analyzer not recorded this run: {vir.get('why')} - the channel score still governs")
 
 
+VIDEO_ID_PATTERNS = (
+    r"(?:youtube\.com/watch\?(?:[^#]*&)?v=)([A-Za-z0-9_-]{6,})",
+    r"(?:youtube\.com/shorts/)([A-Za-z0-9_-]{6,})",
+    r"(?:youtu\.be/)([A-Za-z0-9_-]{6,})",
+    r"(?:youtube\.com/embed/)([A-Za-z0-9_-]{6,})",
+)
+
+
+def video_id_from_url(url):
+    """The id the published URL carries, or "" when there is none to read.
+
+    The join between a film's score and its result after publishing has one key that survives editing,
+    re-encoding and a slipped slot: this id. A title is retyped and can be shared, a file name is local,
+    and the publish order moves. So the gate reads the id from the URL it already checks on screen, and
+    refuses a record whose id does not match it.
+    """
+    for pattern in VIDEO_ID_PATTERNS:
+        found = re.search(pattern, str(url or ""))
+        if found:
+            return found.group(1)
+    return ""
+
+
 def stage_publish(spec, R, base):
     p = spec.get("publish") or {}
     need("publish", p, ["url", "visibility", "checked_on_screen"], "publish")
+    # The film's key, read from the URL rather than typed: a score and a 24h reading are joined on it,
+    # and a key that is absent or does not match the page is a record that cannot be joined to anything.
+    url_id = video_id_from_url(p.get("url"))
+    recorded_id = str(p.get("video_id") or "").strip()
+    if not url_id:
+        fail("publish", f"publish.url carries no video id this gate can read ({p.get('url')!r}): the film "
+                        "has no key to join its score to its result")
+    elif not recorded_id:
+        fail("publish", "publish.video_id is empty: the URL gives the id, and the record has to carry it")
+    elif recorded_id != url_id:
+        fail("publish", f"publish.video_id is {recorded_id!r} and the published URL carries {url_id!r}: "
+                        "the record's key is not the film that went out")
     if p.get("attempts") != 1:
         fail("publish", f"publish.attempts is {p.get('attempts')}: one upload attempt per file, a second attempt is how a duplicate is born")
     if p.get("visibility") not in ("public", "unlisted", "private"):
@@ -829,7 +864,7 @@ def stage_publish(spec, R, base):
     if p.get("checked_on_screen") is not True:
         fail("publish", "publish.checked_on_screen is not true: the channel is read off the screen, not remembered")
     if not FAILS:
-        ok("publish", "one attempt, the URL read back from the page, visibility declared")
+        ok("publish", f"one attempt, the URL read back from the page, visibility declared, key {url_id}")
 
 
 def stage_measure(spec, R, base):

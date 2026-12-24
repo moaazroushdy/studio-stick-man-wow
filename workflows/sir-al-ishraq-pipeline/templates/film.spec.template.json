@@ -186,6 +186,7 @@
  },
  "publish": {
   "url": "<fill: read off the page, not remembered>",
+  "video_id": "<fill: the id inside that URL - the key the score and the 24h reading are joined on>",
   "attempts": 1,
   "visibility": "public",
   "checked_on_screen": false
