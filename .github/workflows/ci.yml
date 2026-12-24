@@ -123,6 +123,25 @@ jobs:
           echo "::error::push rejected three times, which means pushes kept landing while this run was rebuilding. The generated files stay stale in the pushed commit. Nothing was forced and nothing was committed anywhere; the next push regenerates again."
           exit 1
 
+      - name: The generated files are current in this pull request
+        # The repair step above runs on a push to main only, so a pull request that changes the
+        # library arrives with stale generated files: its own checks fail, and if it is merged
+        # anyway main goes red and the next run has to rebuild them (run 51544385658 on 3c61f53).
+        # This asks for the same rebuild one step earlier, while it is still a one-line fix and
+        # main is not the branch that goes red. MANIFEST.md is left out of the diff on purpose: it
+        # carries a "generated at" line that moves on every run, so the manifest is judged by its
+        # own digest check below rather than by whether the file changed.
+        if: github.event_name == 'pull_request'
+        run: |
+          python3 build/regen.py
+          stale="$(git status --porcelain -- skills/rules.json site/stats.json README.md INDEX.md INDEX.ar.md)"
+          if [ -n "$stale" ]; then
+            echo "::error::this pull request leaves the generated files stale. Run python3 build/regen.py and commit the output in the same push."
+            echo "$stale"
+            exit 1
+          fi
+          echo "the generated files in this pull request are current"
+
       - name: Rule library manifest
         working-directory: skills
         run: python3 build_manifest.py --check
