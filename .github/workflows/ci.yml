@@ -144,6 +144,11 @@ jobs:
         with:
           # The repair job may have pushed a newer commit; the checks judge that tree.
           ref: ${{ needs.regen.outputs.sha || github.sha }}
+          # Full history, not depth 1. When the repair pushed a commit, this checkout is that
+          # commit and the one that was pushed - the sha stats_guard diffs against - is its
+          # parent: with depth 1 it is not in the object database and the guard failed on
+          # "bad object 860c7a6" instead of judging the diff (run 51746597421).
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
