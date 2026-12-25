@@ -5,6 +5,17 @@ description: "How a 3:10 Arabic stickman film is built: the two-world system (ph
 
 # Long-form structure (the lion benchmark)
 
+> **Every number in this file is a measurement of a 3:10 reference film, not a production target.**
+> The repo's gates are what bind: `gate.max_still_s` 3.0 s, `gate.max_caption_dwell_s` 3.0 s,
+> `gate.hook_max_s` 1.5 s. A build that breaks any of them is refused. Take the visual devices from
+> this file — the two worlds, the floor pool, gold against white, the ladder — not its pace. The
+> owner's own read of the reference is that it is slow.
+>
+> **كل رقم في الملف ده قياس لفيلم مرجعي بطول ٣:١٠، ومش هدف إنتاج.** بوابات الريبو هي الملزِمة:
+> `max_still_s` ٣.٠، `max_caption_dwell_s` ٣.٠، `hook_max_s` ١.٥. أي بناء بيخالفهم بيترفض. خد من
+> الملف التقاليد البصرية — العالمين، بِلعة النور، الدهبي مقابل الأبيض، السلم — مش الإيقاع. صاحب
+> القناة نفسه وصف الفيلم المرجعي إنه بطيء.
+
 ## الخلاصة بالعربي
 
 - الفيلم بيتبني على عالمين: أسد فوتوغرافي دافي على أسود، وشخصيات خط أبيض متوهجة على أسود ببِركة نور على الأرض. الأسد بيفتح ويقفل وبيفصل، والشخصيات هي اللي بتشيل الكلام.
@@ -135,6 +146,8 @@ Our Closa films run 20-40 s. The structure compresses by keeping the devices and
 | closing line | gold, 8 s | gold, last 3-4 s |
 
 **One line:** because our format is a tenth of this length, we keep the two-world cut, the floor pool, the gold-versus-white type and the ladder, and we spend them once each instead of four times.
+
+**Our own pace, next to the reference's:** a shot averages 2-3 s and the caption changes every 1.5-2.5 s. The reference moves at roughly half that rate, which is why its hold lengths are copied nowhere.
 
 ## What this skill does not claim
 
