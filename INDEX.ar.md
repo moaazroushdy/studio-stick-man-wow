@@ -28,7 +28,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | ٦. الحكم | 16 |
 | ٧. بعد الفيلم | 7 |
 | الطاقم والخط | 47 |
-| السجلات والمكتبة | 67 |
+| السجلات والمكتبة | 68 |
 
 ## ابدأ من هنا
 
@@ -301,6 +301,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | [`skills/viral-probability-gate/SKILL.md`](skills/viral-probability-gate/SKILL.md) | Viral Probability Gate — بوابة احتمال الفيرال قبل النشر |  |  | اختياري |
 | [`skills/viral-stickman-shorts/SKILL.md`](skills/viral-stickman-shorts/SKILL.md) | Money Degree Viral Stickman Shorts. A content machine for viral "why/how" stickman Shorts (hand-drawn cartoon characters in a bright 3D video-game world). It finds fresh true stories in the proven viral shape, writes the script, locks the… |  |  | اختياري |
 | [`skills/viral-video-analyzer/SKILL.md`](skills/viral-video-analyzer/SKILL.md) |  |  |  | اختياري |
+| [`skills/wonder-question-faith-close/SKILL.md`](skills/wonder-question-faith-close/SKILL.md) | Wonder Question → Faith Close — سؤال الدهشة والختمة الإيمانية |  |  | اختياري |
 | [`skills/youtube-agent-11/SKILL.md`](skills/youtube-agent-11/SKILL.md) | YouTube Agent 11 — 11 سكيل يوتيوب، متذاكرة ومتركبة بأسلوب معاذ |  |  | اختياري |
 | [`teardowns/INDEX.md, teardowns/PROCESS.md`](teardowns/INDEX.md) | كل فيديو مرجعى اتشرّح: الـid، المشاهدات وقت القراءة، الطول، والمهارات اللى اتغيرت. |  | مصدر جديد بيدخل المكتبة | **إلزامي** |
 | [`tools/virality-analyzer/SKILL.md`](tools/virality-analyzer/SKILL.md) | Score any finished video (or script, before rendering) for virality with one measured pipeline merging five sources — hook/Frame 0, retention architecture, emotion, packaging, platform fit — outputting a 0-100 interval score,… |  |  | اختياري |

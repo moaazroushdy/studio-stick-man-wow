@@ -28,7 +28,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | 6. The verdict | 16 |
 | 7. After the film | 7 |
 | The crew and the line | 47 |
-| Records and library | 67 |
+| Records and library | 68 |
 
 ## Start here
 
@@ -301,6 +301,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | [`skills/viral-probability-gate/SKILL.md`](skills/viral-probability-gate/SKILL.md) | Pre-publish viral probability gate with precise timing/camera/edit measurement. Scores every Short/ad BEFORE upload (hook, VVSA proxy, retention design, share trigger, fingerprint, persona fit, packaging, measured pacing), outputs an… |  |  | optional |
 | [`skills/viral-stickman-shorts/SKILL.md`](skills/viral-stickman-shorts/SKILL.md) | Money Degree Viral Stickman Shorts. A content machine for viral "why/how" stickman Shorts (hand-drawn cartoon characters in a bright 3D video-game world). It finds fresh true stories in the proven viral shape, writes the script, locks the… |  |  | optional |
 | [`skills/viral-video-analyzer/SKILL.md`](skills/viral-video-analyzer/SKILL.md) |  |  |  | optional |
+| [`skills/wonder-question-faith-close/SKILL.md`](skills/wonder-question-faith-close/SKILL.md) | Fassasly mechanism (owner order 2026-12-25) — everyday wonder question, everyday analogy, visualised mechanism, proof experiment, exact attributed Quran/wonder close, comment trigger. For science/nature explainer Shorts and any video where… |  |  | optional |
 | [`skills/youtube-agent-11/SKILL.md`](skills/youtube-agent-11/SKILL.md) | The 11 YouTube channel skills from Jakeschincariol/youtube-agent-skill (MIT, studied in full 2026-12-23), adapted to Moaaz's channels and laws — plan, viral outliers, script/hooks, packaging, retention, shorts extraction, edit list, SEO,… |  |  | optional |
 | [`teardowns/INDEX.md, teardowns/PROCESS.md`](teardowns/INDEX.md) | Every source video torn down: id, views at capture, length, which skills it changed. PROCESS.md is how a capture is taken and what is never estimated. | a candidate video → a lesson per discipline, a row in the index | a new source enters the library. **Not** for: a source already in the index | **mandatory** |
 | [`tools/virality-analyzer/SKILL.md`](tools/virality-analyzer/SKILL.md) | Score any finished video (or script, before rendering) for virality with one measured pipeline merging five sources — hook/Frame 0, retention architecture, emotion, packaging, platform fit — outputting a 0-100 interval score,… |  |  | optional |
