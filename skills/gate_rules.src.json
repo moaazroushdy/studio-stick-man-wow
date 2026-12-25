@@ -62,6 +62,13 @@
    "why": "House caption limit: use at most 32 characters per caption line."
   },
   {
+   "id": "gate.text_glyphs_covered",
+   "value": true,
+   "unit": "bool",
+   "skill": "arabic-video-typography",
+   "why": "Owner order 2026-12-25: two films shipped a tofu box in the encoded frame - the long dash in one, the ellipsis in the other - and Noto Sans Arabic draws neither character. The code drew the string; the font could not draw the character, and nothing asked it. Every string in the spec is checked against the font the renderer resolves for it before the render (build/check_spec_glyphs.py) and again in the gate."
+  },
+  {
    "id": "gate.poster_ink_pct",
    "value": 10.0,
    "unit": "% of frame",

@@ -126,6 +126,17 @@ def check_spec(spec_path, profile_path=None, script_path=None, write_badge=True,
                   if not str(dl.get(k, "")).strip() or "todo" in str(dl.get(k, "")).lower()]
     chk("Details Law & Final Image Rule", not missing_dl,
         f"missing/placeholder: {missing_dl}" if missing_dl else "all 4 concrete visual anchors present")
+    # Every character the spec puts on screen has to exist in the font that draws it. Two films
+    # shipped a tofu box in the encoded frame on 25 Dec 2026 - a long dash and an ellipsis, neither
+    # of them in Noto Sans Arabic - and the code was right both times: the font could not draw the
+    # character and nothing asked it. This is the question, asked before the render.
+    try:
+        import text_glyphs as _tg
+        _bad = _tg.scan(spec)
+        chk("every character has a glyph in the font that draws it", not _bad,
+            "all characters draw" if not _bad else _tg.describe(_bad))
+    except Exception as _e:                                        # noqa: BLE001
+        chk("every character has a glyph in the font that draws it", False, f"could not check: {_e}")
 
     # 2. Resolve profile
     src_id = (spec.get("source_video") or {}).get("id")
