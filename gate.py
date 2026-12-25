@@ -414,6 +414,26 @@ def main():
 
     chk("vertical 9:16, phone-native", r["vertical_9x16"] and p["height"] >= T["gate.min_height_px"],
         f'{p["width"]}x{p["height"]}')
+
+    # The font has to draw every character the spec puts on screen. Two films shipped a tofu box in
+    # the encoded frame on 25 Dec 2026 - a long dash in one, an ellipsis in the other, neither of
+    # them in Noto Sans Arabic - and the code was right both times: nothing asked the font. The
+    # pre-render check (build/check_spec_glyphs.py) asks first; this asks again, because a film can
+    # be encoded without that step having run.
+    _spec_path = os.path.join(SPECS, base_name + ".spec.json")
+    if not os.path.exists(_spec_path) and base_name.endswith("_en"):
+        _alt = os.path.join(SPECS, base_name[:-3] + ".spec.json")
+        if os.path.exists(_alt):
+            _spec_path = _alt
+    if os.path.exists(_spec_path):
+        try:
+            import text_glyphs as _tg
+            _bad = _tg.scan(json.loads(Path(_spec_path).read_text(encoding="utf-8")))
+            chk("every character in the spec has a glyph in its font", not _bad,
+                "all characters draw" if not _bad else _tg.describe(_bad))
+        except Exception as _e:                                    # noqa: BLE001
+            chk("every character in the spec has a glyph in its font", False,
+                f"could not check {_spec_path}: {_e}")
     # A comparison film replicates a source, so its runtime is a parity question against that
     # source's measured length, not a preference. The length comes from profiles/<id>.json, the
     # same record the motion ratio is measured against; a plan's own length_s is documentation and

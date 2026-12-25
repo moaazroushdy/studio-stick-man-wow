@@ -1,24 +1,24 @@
 {
  "generated_by": "build/make_stats.py",
  "rules": {
-  "total": 477,
-  "thresholds": 138,
+  "total": 478,
+  "thresholds": 139,
   "lessons": 339,
   "skills": 168,
   "version": "2026-12-13.4",
-  "content_sha256": "083d5852895ad0dc4a69af0742554dd8efff7b8f6eb00b685987e50db4deeaf1",
-  "file_sha256": "7ee48afe9cd2d1d367fb982f11414b9c462185d5ce10cb28280ac0d64ebdaea1",
-  "inputs_sha256": "0e5bb6a97295d9653909614bb0d54c07548059c1d690c88a93e98e3cf3e452a0"
+  "content_sha256": "725bda32d1bfc3b0a0f7afd41e98293fb5c7d1abd63a3442276be2aeaff44fc5",
+  "file_sha256": "bb4df533b6818065f61d2062a3fe765666b26ca0b5ba34dcd103fc13df6f5de0",
+  "inputs_sha256": "280f97c846155879eb50c6ef6d6497cf407925b3bd82409a11849885037dc93c"
  },
- "manifest_digest": "0e9d9eff93b62883b5e2139e82c7dbc02024fc7ff37057fac9da313f50350304",
+ "manifest_digest": "eeaddb9160014f6b86409956ba4eb83d53953d966721f5b339edff1cf0cf31ff",
  "gate": {
   "film": "film7_en",
   "file": "film7_en.mp4",
   "duration_s": 25.0,
   "width": 1080,
   "height": 1920,
-  "passed": 36,
-  "total": 48,
+  "passed": 37,
+  "total": 49,
   "verdict": "REFUSED",
   "failed": [
    {
@@ -94,6 +94,11 @@
     "check": "vertical 9:16, phone-native",
     "pass": true,
     "detail": "1080x1920"
+   },
+   {
+    "check": "every character in the spec has a glyph in its font",
+    "pass": true,
+    "detail": "all characters draw"
    },
    {
     "check": "length 15-60s",

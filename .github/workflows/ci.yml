@@ -228,6 +228,12 @@ jobs:
       - name: Studio doctor
         run: python3 studio doctor
 
+      - name: Every character in the spec has a glyph in the font that draws it
+        # Two films shipped a tofu box on 25 Dec 2026: a long dash in one, an ellipsis in the other,
+        # neither character drawn by Noto Sans Arabic. This asks the font before the render, so the
+        # frame that would carry the box is never produced. The gate asks again on the encoded film.
+        run: python3 build/check_spec_glyphs.py --spec build/specs/film7.spec.json
+
       - name: Render the film that ships here and gate it
         run: python3 studio demo --lang en
 

@@ -71,13 +71,13 @@ The live page, at [moaazroushdy.github.io/shorts-studio](https://moaazroushdy.gi
 
 | | |
 |---|---|
-| rules in the library | 477 |
-| thresholds a film has to clear | 138 |
+| rules in the library | 478 |
+| thresholds a film has to clear | 139 |
 | lessons, each tied to the teardown that produced it | 339 |
 | skills | 168 |
 | library version | 2026-12-13.4 |
-| library content digest | `083d5852895a` |
-| gate on `out/film7_en.mp4` | 36 of 48 checks passed, **REFUSED** |
+| library content digest | `725bda32d1bf` |
+| gate on `out/film7_en.mp4` | 37 of 49 checks passed, **REFUSED** |
 | the check it fails | motion at parity with the source, grain-thresholded (ratio >= 1.0) |
 | the check it fails | first payoff lands early (plan-declared) |
 | the check it fails | closing comment-bait question declared (plan-declared) |
