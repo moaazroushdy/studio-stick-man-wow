@@ -21,7 +21,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | --- | --- |
 | ابدأ من هنا | 9 |
 | ١. الفكرة والنص | 18 |
-| ٢. الشكل | 21 |
+| ٢. الشكل | 22 |
 | ٣. الحركة | 6 |
 | ٤. البناء | 25 |
 | ٥. المونتاج والصوت | 9 |
@@ -92,6 +92,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | [`skills/reference-image-pull/SKILL.md`](skills/reference-image-pull/SKILL.md) | أكبر صورة حقيقية ممكن تتسحب من بوست عام: تعديل رابط الـCDN بدل تصوير الصفحة، وبعدها الميتاداتا، والاسكرين شوت آخر حل. وبيسجّل صاحب الصورة. | رابط بوست أو بين أو ثامبنيل أو صفحة قناة → أكبر ملف صورة حقيقي + مصدره وصاحبه | وقت بناء ريفرنس بورد أو ثامبنيل، أو لما الريفيرنس يبان سوفت. **مش** لـ: لصور ورا تسجيل دخول من غير متصفح صاحبها المسجّل، ومش تصريح بإعادة استخدام شغل حد | اختياري |
 | [`skills/scene-composition/SKILL.md`](skills/scene-composition/SKILL.md) | تكوين السين (2026-12-19): ثلاث طبقات عمق، قاعدة الأثلاث وخطوط قيادة، مكان البطل ومقاسه، الكراود، الاستمرارية، واختبار القراءة الصامتة. |  | مرحلة الستوري بورد وفريم الإثبات | **إلزامي** |
 | [`skills/sentence-to-image/SKILL.md`](skills/sentence-to-image/SKILL.md) | كادر واحد لكل جملة: الوضعية والوش والنظرة والحاجة اللي في الإيد والكاميرا، ويتحوّلوا لبرومبت صورة جاهز للنسخ، مع ميزانية كادر (الجملة الأطول من ٤.٥ ثانية بتتقسم من نقطة التحوّل)، وبوابة «من غير كابشن» بترفض الكادر اللي محتاج الكابشن، وقواعد كت وصل سريع، وفولدر تسليم للمونتاج. فيها قاعدة مؤذن ٢١ ديسمبر و٥٠ قاعدة مصدرها موثّق R01-R50 في SOURCES.md. | السكريبت بتوقيتاته، صورة ريفنس الشخصية واللوك، هوية القناة والمناطق الآمنة → build/frames/<film>/frames.json، صورة PNG لكل كادر باسم sNN_slug.png، ملف PROMPTS.md، وcontact sheet | بعد السكريبت وقبل توليد أي صورة أو دفع أي تكلفة، وأي فيلم بيطلع كابشن فوق صور مش ليها علاقة. **مش** لـ: مش بيكتب السكريبت ولا بيختار اللبس ولا بيرندر الفيلم ولا بيضيف الصوت؛ الرندر مسؤولية مالك الرندر | **إلزامي** |
+| [`skills/sir-al-ishraq-look/SKILL.md`](skills/sir-al-ishraq-look/SKILL.md) | الستايل البيتي لقناة سر الإشراق، مستخرج من الأفلام اللي صاحبها وافق عليها والفيلم اللي مسحه: صورة سينمائية واقعية هي الافتراضي، و3D متحرك لفيلم الحكاية، وفيكتور كرسم توضيحي بس؛ والتيلز اللي خلت الفيلم المرفوض يبان مرسوم بالكود، والباليت والنور والخط المقاسين، ومعاملة الشخصية، وإيقاع القطع، والممنوعات. | بريف الفيلم ومسار الصورة المعلن، ومعاه فريمات القناة الموافق عليها وكلام المالك نفسه → إعلان شكل لكل فيلم، وفحص L-1..L-10 على الفريمات قبل الرندر | قبل أول فريم في أي فيلم على سر الإشراق، وأي مرة الفريم يتقرا كمخطط مش كمشهد. **مش** لـ: لأفلام كلوزا، ومش لقواعد الآية والصوت والحجاب وبلوكات النص: دي ملك skills/sir-al-ishraq | **إلزامي** |
 
 ## ٣. الحركة
 
@@ -338,6 +339,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | `skills/emotion-prompt-library/SKILL.md` | skills/character-design/SKILL.md | character-design وcostume-and-wardrobe وproduction-design بيملكوا الأقفال، وقاعدة الحجاب في المسار بتكسب أى ورقة. | ورقة إحساس بتغيّر وش أو لبس بتكسر قفل معتمد قبله. |
 | `skills/frame-layout/SKILL.md` | skills/drawing-and-colour/SKILL.md | drawing-and-colour owns the faces and the mass; frame-layout owns where words sit and how big they get | type scale and body weight were being traded against each other with no rule to arbitrate |
 | `skills/natural-colour-palettes/SKILL.md` | skills/palette-and-costume-casting/SKILL.md | natural-colour-palettes owns palette families + vivid measurement; palette-and-costume-casting owns casting costume inside the palette | palette law vs costume casting are separate gates |
+| `skills/sir-al-ishraq-look/SKILL.md` | skills/sir-al-ishraq/SKILL.md | sir-al-ishraq owns the verse, sound, hijab, text boxes and the publish gates; this skill owns the image lane, the light, the palette, the type weight and the cut rhythm | the channel contract was written before the look existed, so a film could pass every gate with flat code-drawn frames - which is exactly the film the owner deleted on 25 Dec 2026 |
 | `skills/anti-robotic-natural-motion/SKILL.md` | skills/character-rigging/SKILL.md | anti-robotic-natural-motion owns motion quality law + QC; character-rigging owns rig construction/engine | motion law vs rig mechanics are separate gates |
 | `skills/hollywood-camera-movement/SKILL.md` | skills/cinematography/SKILL.md | cinematography chooses shot layers; hollywood-camera-movement quantifies move speed/scale/easing and genre recipes | choice vs numeric execution |
 | `skills/hollywood-camera-movement/SKILL.md` | skills/camera-angles/SKILL.md | camera-angles measures static angle; hollywood-camera-movement owns movement over time | still contract vs motion |

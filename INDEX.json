@@ -3011,6 +3011,34 @@
     "when": "before generation/render spend"
    },
    "overlaps": []
+  },
+  {
+   "id": "sir-al-ishraq-look",
+   "stage": "look",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/sir-al-ishraq-look/SKILL.md",
+   "en": {
+    "what": "The house look of the سر الإشراق channel, extracted from the films its owner approved and the one he deleted: cinematic photographic imagery as the default, 3D animation for story films, vector only as a labelled diagram; the tells that made the rejected film read as code-drawn, the measured palette, light and type, character treatment, cut rhythm, and the never-allowed list.",
+    "inputs": "the film brief and the declared image lane, plus the approved channel frames and the owner's own words",
+    "outputs": "a look declaration per film and the L-1..L-10 frame check before the render",
+    "when": "before the first frame of any film on سر الإشراق, and whenever a frame reads as a diagram instead of a scene",
+    "not": "for Closa films, and not for the verse, sound, hijab or text-box rules: those belong to skills/sir-al-ishraq"
+   },
+   "ar": {
+    "what": "الستايل البيتي لقناة سر الإشراق، مستخرج من الأفلام اللي صاحبها وافق عليها والفيلم اللي مسحه: صورة سينمائية واقعية هي الافتراضي، و3D متحرك لفيلم الحكاية، وفيكتور كرسم توضيحي بس؛ والتيلز اللي خلت الفيلم المرفوض يبان مرسوم بالكود، والباليت والنور والخط المقاسين، ومعاملة الشخصية، وإيقاع القطع، والممنوعات.",
+    "inputs": "بريف الفيلم ومسار الصورة المعلن، ومعاه فريمات القناة الموافق عليها وكلام المالك نفسه",
+    "outputs": "إعلان شكل لكل فيلم، وفحص L-1..L-10 على الفريمات قبل الرندر",
+    "when": "قبل أول فريم في أي فيلم على سر الإشراق، وأي مرة الفريم يتقرا كمخطط مش كمشهد",
+    "not": "لأفلام كلوزا، ومش لقواعد الآية والصوت والحجاب وبلوكات النص: دي ملك skills/sir-al-ishraq"
+   },
+   "overlaps": [
+    {
+     "with": "skills/sir-al-ishraq/SKILL.md",
+     "winner": "sir-al-ishraq owns the verse, sound, hijab, text boxes and the publish gates; this skill owns the image lane, the light, the palette, the type weight and the cut rhythm",
+     "why": "the channel contract was written before the look existed, so a film could pass every gate with flat code-drawn frames - which is exactly the film the owner deleted on 25 Dec 2026"
+    }
+   ]
   }
  ],
  "gaps": [
