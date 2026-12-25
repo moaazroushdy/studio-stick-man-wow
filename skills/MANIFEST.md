@@ -6,9 +6,9 @@ Changelog: `skills/CHANGELOG.md`
 Roots: `skills/`, `docs/`, `agents/`, `tools/`, `workflows/`. A skill is any directory holding a `SKILL.md`, at any depth; a directory without one is not a skill.
 Every lesson inside carries its source video id and view count. A rule with no source is not a rule.
 
-Manifest generated 2026-12-25 19:35 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
+Manifest generated 2026-12-25 19:40 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
 
-**Library digest: `1b1d0fe7864656b1fb86e6d8d2d900652f03302d6919abb02f985286c78ca451`**
+**Library digest: `1258a439c039e392826279e1544784a429b3dae28ba6d738bb377ae5b64e7ac2`**
 
 Digest = sha256 over the sorted `<path> <sha256>` lines of the 424 files below. It changes whenever any file in the library changes. A gate verdict that cites a different digest was gated on a different library.
 
@@ -122,7 +122,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | kids-story-structure | `skills/kids-story-structure` | 1 | 76 | `0f5fda53aa68` | 2026-12-20 10:49 | "بنية الحلقة القصيرة للأطفال ٣-١٠: الخطاف، الأمان، السؤال والسكتة، المنعطف القصير، الهبوط الهادي. حمّله مع hollywood-story-craft." |
 | legendary-viral-shorts | `skills/legendary-viral-shorts` | 2 | 434 | `f3aad47eebcd` | 2026-12-20 10:49 | The ads-legendary merger (user order 2026-12-14): all 20 legendary advertising sub-skills distilled into the stickman Shorts pipeline so every film is |
 | lighting | `skills/lighting` | 1 | 111 | `6f3ce08165f0` | 2026-12-20 15:07 | Decide what is lit, from where, and how much, in every shot of a code-rendered or drawn film. Load it when a frame looks flat, muddy, or when the subj |
-| long-form-structure | `skills/long-form-structure` | 1 | 143 | `5d018da72572` | 2026-12-25 19:35 | "How a 3:10 Arabic stickman film is built: the two-world system (photoreal lion against glowing line figures on black), the lighting that makes a figu |
+| long-form-structure | `skills/long-form-structure` | 1 | 156 | `0f24248df6df` | 2026-12-25 19:35 | "How a 3:10 Arabic stickman film is built: the two-world system (photoreal lion against glowing line figures on black), the lighting that makes a figu |
 | marketing-and-distribution | `skills/marketing-and-distribution` | 1 | 90 | `125455ec9a64` | 2026-12-20 10:49 | Title, thumbnail frame, description, hashtags, channel handle and posting packaging for a short. Load it after the film is cut and before anything is  |
 | masha-engagement-deconstruction | `skills/masha-engagement-deconstruction` | 1 | 107 | `b917b7f40e09` | 2026-12-20 10:49 | "تشريح ماشا والدب: ليه الطفل بيتعلّق بيها، وميكانيكا الانتباه اللي فيها (العلاقة، الإيقاع الكوميدي، شبه الصمت، الصوت، شكل الحلقة، التكرار، التصاعد)، و |
 | montage-editing | `skills/montage-editing` | 5 | 418 | `2c3aede3bae1` | 2026-12-20 10:49 | Montage / video editing mastery — story-first edit decision list, Murch Rule of Six, Eisenstein montage types, cut on action, J/L cuts, match/eyeline/ |
@@ -196,7 +196,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/build_manifest.py | 200 | `a34fd28d419c49f470691d4c7b5b6df273e4279bdc7f93da82e94af4db70b053` | 2026-12-23 14:29 |
 | skills/library_roots.py | 50 | `b99a16d0ffeb613a3e921a776bee255f6e77a7fbc835677e1ac77d7e88dcc1d6` | 2026-12-23 14:46 |
 | skills/gate_rules.src.json | 1149 | `83cb687f44b5d634740324409a5f7c8273ee4ea329d1dda6c69711313cc96b82` | 2026-12-22 15:38 |
-| skills/rules.json | 6439 | `c489c9ffb43b65e9edff06e173e6540df07edcb36aa05e866cfedadab5489f20` | 2026-12-25 07:21 |
+| skills/rules.json | 6439 | `9da5b7e9e19589f563048dbe75d8f629631c98d61e1f4b68c3d9af8fb9e2266b` | 2026-12-25 19:35 |
 
 ## Every file, with its hash
 
@@ -433,7 +433,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/legendary-viral-shorts/SKILL.md | 362 | 29159 | `f3aad47eebcd7ecb0eeb3c84079d6ec10747d22177ad56e2ed83cb042c046180` | 2026-12-20 10:49 |
 | skills/library_roots.py | 50 | 2232 | `b99a16d0ffeb613a3e921a776bee255f6e77a7fbc835677e1ac77d7e88dcc1d6` | 2026-12-23 14:46 |
 | skills/lighting/SKILL.md | 111 | 9798 | `6f3ce08165f01816b0f5e3b2aa886551e45fa31edbdf3f1408e4d6812b8c1566` | 2026-12-20 15:07 |
-| skills/long-form-structure/SKILL.md | 143 | 10320 | `5d018da725729ddac28cdb88f648df0d2525ee041afd5e980f1be580205a677c` | 2026-12-25 19:35 |
+| skills/long-form-structure/SKILL.md | 156 | 11523 | `0f24248df6dfcc100002df097e673eb8f067a28270deea0b389f71490916569f` | 2026-12-25 19:35 |
 | skills/marketing-and-distribution/SKILL.md | 90 | 13410 | `125455ec9a64b8a55d1f2d9784f427ed01170b6e82d7e8b0ca55ee811b2057d4` | 2026-12-20 10:49 |
 | skills/masha-engagement-deconstruction/SKILL.md | 107 | 14195 | `b917b7f40e09abff0f4a31e5eccb8498a54e41d38eb63dfdfa9c583b59ea07da` | 2026-12-20 10:49 |
 | skills/montage-editing/SKILL.md | 227 | 12547 | `2c3aede3bae1372d3bdc26f1a20dbafd1cf0327e21c9b40fdd2fb9de5f8de235` | 2026-12-20 10:49 |
@@ -513,7 +513,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/ricksclips-color-and-light/SKILL.md | 112 | 8424 | `ef45c6d0a8fdbf642149e2bae59e25c8657c4e20cf6e966b86cac51d7988a7ca` | 2026-12-20 15:06 |
 | skills/ricksclips-color-and-light/color-proof-before-after.png | - | 33753 | `6bffe3ff0b9093364e927a9447f2cd5c43d68006af1915f8ac0479c5a241654e` | 2026-12-20 15:07 |
 | skills/roblox-story-system/SKILL.md | 135 | 16752 | `3ad8c47e1259c1c99b97893c59108fa354b61f19f28397fbc6d1f60bdfebf925` | 2026-12-20 10:49 |
-| skills/rules.json | 6439 | 296274 | `c489c9ffb43b65e9edff06e173e6540df07edcb36aa05e866cfedadab5489f20` | 2026-12-25 07:21 |
+| skills/rules.json | 6439 | 296274 | `9da5b7e9e19589f563048dbe75d8f629631c98d61e1f4b68c3d9af8fb9e2266b` | 2026-12-25 19:35 |
 | skills/safety-and-ethics/SKILL.md | 82 | 7105 | `9009f2df75891c655bfb3ce8980fd19852f9cd693be32b0d13f3fb2c4895845a` | 2026-12-20 10:49 |
 | skills/scene-composition/SKILL.md | 98 | 6231 | `3d89f14ff7f180065c97f64b2f4be161721c95592489f115db5be2612ef549f8` | 2026-12-20 10:49 |
 | skills/scene-composition/references/sources.md | 16 | 1468 | `70bcdf59f00e10ccd4c6e3db60857dd55f14ceeca3502ff080070954ca4e9099` | 2026-12-19 21:15 |
