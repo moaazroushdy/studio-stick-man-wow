@@ -55,13 +55,23 @@ def desc_of(path):
     if m:
         ar = m.group(1).strip().strip('"').strip("'")
     if not ar:
+        # A heading is a label, not a description, and a sentence that merely quotes an Arabic
+        # line is still an English sentence: take the first line that is mostly Arabic letters.
         for line in text.splitlines():
             t = line.strip()
-            if not t or t.startswith(("---", "```", "|", "-", ">", "!")):
+            if not t or t.startswith(("---", "```", "|", ">", "!", "[", "#")):
                 continue
-            if ARABIC.search(t):
-                ar = t.lstrip("# ").strip()
+            t = t.lstrip("-*").strip()
+            if not t:
+                continue
+            letters = [c for c in t if c.isalpha()]
+            if not letters:
+                continue
+            arabic = sum(1 for c in letters if ARABIC.match(c))
+            if arabic and arabic * 2 >= len(letters):
+                ar = t
                 break
+
     def tidy(t):
         t = re.sub(r"^(description_ar|description):\s*", "", t).strip()
         if len(t) > 240:
