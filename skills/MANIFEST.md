@@ -159,8 +159,8 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | shared-video-craft | `skills/shared-video-craft` | 1 | 66 | `bd8269ec4b1e` | 2026-12-20 10:49 |  |
 | shorts-playbook | `skills/shorts-playbook` | 1 | 127 | `1734b1f5278c` | 2026-12-20 10:49 | The six Shorts modules as one connected assembly line — algorithm gate, hook formula, pacing, engagement, titles/thumbnails, upload strategy — and how |
 | shorts-stuck-diagnosis | `skills/shorts-stuck-diagnosis` | 1 | 183 | `9235def9b555` | 2026-12-20 10:49 | Diagnose YouTube Shorts stuck at ~1K / low views by metrics, not superstition. Seed-audience waves, VVSA (viewed vs swiped away / stayed to watch), re |
-| sir-al-ishraq | `skills/sir-al-ishraq` | 1 | 349 | `b2157bdcf055` | 2026-12-25 23:43 | "عقد تنفيذ قناة سر الإشراق (القناة الدعوية): تجميع وموازنة من تلات ريبوهات - studio-stick-man-wow وviral-video-system وai-cinema-director - في سكيل وا |
-| sir-al-ishraq-look | `skills/sir-al-ishraq-look` | 1 | 302 | `3b31565f85cc` | 2026-12-25 23:43 | "The house look of the سر الإشراق channel, taken from the films its owner approved and the one he deleted, not from taste: cinematic photographic imag |
+| sir-al-ishraq | `skills/sir-al-ishraq` | 1 | 349 | `b2157bdcf055` | 2026-12-25 23:45 | "عقد تنفيذ قناة سر الإشراق (القناة الدعوية): تجميع وموازنة من تلات ريبوهات - studio-stick-man-wow وviral-video-system وai-cinema-director - في سكيل وا |
+| sir-al-ishraq-look | `skills/sir-al-ishraq-look` | 1 | 302 | `3b31565f85cc` | 2026-12-25 23:45 | "The house look of the سر الإشراق channel, taken from the films its owner approved and the one he deleted, not from taste: cinematic photographic imag |
 | sound-and-music | `skills/sound-and-music` | 3 | 208 | `a0ebc8d78117` | 2026-12-20 10:49 | Design the sound of a film: the bed, the foley on every visible action, the silences, and the mix levels. Load it for every film with sound, and when  |
 | sound-library-sfx | `skills/sound-library-sfx` | 8 | 1898 | `811629e241d1` | 2026-12-20 10:49 | مكتبة أصوات شاملة — fetch/select/synthesise ANY sound (footsteps خطوات, clock ticks دقة ساعة, whoosh, paper, printer, conveyor, stamp, SMS, ambience,  |
 | story-and-hook | `skills/story-and-hook` | 4 | 372 | `ca66793177e6` | 2026-12-21 05:11 | Write the idea, the hook, the beat sheet and the caption script for a short film, and rewrite a film that a viewer did not understand. Load it before  |
@@ -197,7 +197,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/build_manifest.py | 200 | `a34fd28d419c49f470691d4c7b5b6df273e4279bdc7f93da82e94af4db70b053` | 2026-12-23 14:29 |
 | skills/library_roots.py | 50 | `b99a16d0ffeb613a3e921a776bee255f6e77a7fbc835677e1ac77d7e88dcc1d6` | 2026-12-23 14:46 |
 | skills/gate_rules.src.json | 1156 | `9b0621f82775b606bc566e7b573dbc56cd7055663b5251cdc02bd951b166441c` | 2026-12-25 20:19 |
-| skills/rules.json | 6454 | `a656fd997567fa9d6336b38ad9f0b2e050670262edf814019f5d17dc217a8da2` | 2026-12-25 23:43 |
+| skills/rules.json | 6454 | `a656fd997567fa9d6336b38ad9f0b2e050670262edf814019f5d17dc217a8da2` | 2026-12-25 23:45 |
 
 ## Every file, with its hash
 
@@ -514,7 +514,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/ricksclips-color-and-light/SKILL.md | 112 | 8424 | `ef45c6d0a8fdbf642149e2bae59e25c8657c4e20cf6e966b86cac51d7988a7ca` | 2026-12-20 15:06 |
 | skills/ricksclips-color-and-light/color-proof-before-after.png | - | 33753 | `6bffe3ff0b9093364e927a9447f2cd5c43d68006af1915f8ac0479c5a241654e` | 2026-12-20 15:07 |
 | skills/roblox-story-system/SKILL.md | 135 | 16752 | `3ad8c47e1259c1c99b97893c59108fa354b61f19f28397fbc6d1f60bdfebf925` | 2026-12-20 10:49 |
-| skills/rules.json | 6454 | 297103 | `a656fd997567fa9d6336b38ad9f0b2e050670262edf814019f5d17dc217a8da2` | 2026-12-25 23:43 |
+| skills/rules.json | 6454 | 297103 | `a656fd997567fa9d6336b38ad9f0b2e050670262edf814019f5d17dc217a8da2` | 2026-12-25 23:45 |
 | skills/safety-and-ethics/SKILL.md | 82 | 7105 | `9009f2df75891c655bfb3ce8980fd19852f9cd693be32b0d13f3fb2c4895845a` | 2026-12-20 10:49 |
 | skills/scene-composition/SKILL.md | 98 | 6231 | `3d89f14ff7f180065c97f64b2f4be161721c95592489f115db5be2612ef549f8` | 2026-12-20 10:49 |
 | skills/scene-composition/references/sources.md | 16 | 1468 | `70bcdf59f00e10ccd4c6e3db60857dd55f14ceeca3502ff080070954ca4e9099` | 2026-12-19 21:15 |
@@ -535,8 +535,8 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/shared-video-craft/SKILL.md | 66 | 6042 | `bd8269ec4b1eab9377b25b7f6e9a5592c5cd35f1933eca3dc3126e5f0fae7ab0` | 2026-12-20 10:49 |
 | skills/shorts-playbook/SKILL.md | 127 | 18604 | `1734b1f5278cbd36cbdd3013dbccaa64334babec59f6845b25fc51b8455411e9` | 2026-12-20 10:49 |
 | skills/shorts-stuck-diagnosis/SKILL.md | 183 | 12815 | `9235def9b555e6f30c0c7b6e7f583fc5fb4e046f68594aae00ae345680769ff9` | 2026-12-20 10:49 |
-| skills/sir-al-ishraq-look/SKILL.md | 302 | 27981 | `3b31565f85cc575199f22a7cceaf33fa36094316ba877aef010d41d3963cbf8a` | 2026-12-25 23:43 |
-| skills/sir-al-ishraq/SKILL.md | 349 | 39093 | `b2157bdcf055cc0cd8a6ad836a13bfcc89d03e1e41b5b7cdc4a58e9f4742e776` | 2026-12-25 23:43 |
+| skills/sir-al-ishraq-look/SKILL.md | 302 | 27981 | `3b31565f85cc575199f22a7cceaf33fa36094316ba877aef010d41d3963cbf8a` | 2026-12-25 23:45 |
+| skills/sir-al-ishraq/SKILL.md | 349 | 39093 | `b2157bdcf055cc0cd8a6ad836a13bfcc89d03e1e41b5b7cdc4a58e9f4742e776` | 2026-12-25 23:45 |
 | skills/sound-and-music/SKILL.md | 124 | 11362 | `a0ebc8d781179eda7a64ee4b75dbb4ccd1beced11940faaf5a5dedb00dc3575c` | 2026-12-20 10:49 |
 | skills/sound-and-music/evals/evals.json | 24 | 1002 | `79e1fb1def6d73fc49eeae0244414f7725265439329533146ec74287e53c866e` | 2026-12-12 01:51 |
 | skills/sound-and-music/references/audio-by-number.md | 60 | 2897 | `a45e32a1f0dd6fb30f673099a4c8c13ad1bfdb0959da2025dd49748f249b5d29` | 2026-12-12 01:51 |
