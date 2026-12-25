@@ -28,7 +28,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | 6. The verdict | 16 |
 | 7. After the film | 7 |
 | The crew and the line | 47 |
-| Records and library | 68 |
+| Records and library | 69 |
 
 ## Start here
 
@@ -278,6 +278,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | [`skills/hook-taxonomy-mandatory/SKILL.md`](skills/hook-taxonomy-mandatory/SKILL.md) | Mandatory hook gate for EVERY video pipeline and repo. Full hook taxonomy (visual, verbal, text, structural, audio) including anticipation, fake-out, danger, and the story law - open at the most exciting scene (cold open / in medias res),… |  |  | optional |
 | [`skills/incomplete-list-open-loop/SKILL.md`](skills/incomplete-list-open-loop/SKILL.md) | Empty-table/list retention pattern — show an incomplete titled table, checklist, scale, or evidence board in Frame 0 and fill its rows one by one so viewers stay for completion. Use in viral video, explainer, Closa, ads, presentation,… |  |  | optional |
 | [`skills/legendary-viral-shorts/SKILL.md`](skills/legendary-viral-shorts/SKILL.md) | The ads-legendary merger (user order 2026-12-14): all 20 legendary advertising sub-skills distilled into the stickman Shorts pipeline so every film is built like a legendary ad — one idea, hook in 1.5s, curiosity gap, desire ladder,… |  |  | optional |
+| [`skills/long-form-structure/SKILL.md`](skills/long-form-structure/SKILL.md) | How a 3:10 Arabic stickman film is built: the two-world system (photoreal lion against glowing line figures on black), the lighting that makes a figure read without an outline, the two-size gold-and-white type system, the… |  |  | optional |
 | [`skills/mounayri-content-engine/SKILL.md`](skills/mounayri-content-engine/SKILL.md) | Omar El Mounayri content engine — hypothesis/test/retention system, repeatable formats, brand-inside-story, agency/academy funnel. Use for content strategy, short-form formats, brand content, creator funnel. Claims labelled; measured… |  |  | optional |
 | [`skills/narration-measured-cuts/SKILL.md`](skills/narration-measured-cuts/SKILL.md) | Narration discipline for documentary, recap, explainer and story Shorts - watch timestamped frame contact-sheets before writing, narration never repeats picture or dialogue, 10-25s narration blocks against 5-15s original-audio peaks,… |  |  | optional |
 | [`skills/own-asset-clipper/SKILL.md`](skills/own-asset-clipper/SKILL.md) | Clip Moaaz's OWN long assets (Rih film, documentaries, explainers, long ads, podcasts he owns) into standalone Shorts - local transcription with word timestamps, five-dimension segment scoring, human approval table, boundary snapping to… |  |  | optional |
