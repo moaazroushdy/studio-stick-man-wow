@@ -6,15 +6,17 @@ description: "How a 3:10 Arabic stickman film is built: the two-world system (ph
 # Long-form structure (the lion benchmark)
 
 > **Every number in this file is a measurement of a 3:10 reference film, not a production target.**
-> The repo's gates are what bind: `gate.max_still_s` 3.0 s, `gate.max_caption_dwell_s` 3.0 s,
-> `gate.hook_max_s` 1.5 s. A build that breaks any of them is refused. Take the visual devices from
-> this file — the two worlds, the floor pool, gold against white, the ladder — not its pace. The
-> owner's own read of the reference is that it is slow.
+> The repo's gates are what bind: the still limit, the caption dwell and the hook window are
+> `gate.max_still_s`, `gate.max_caption_dwell_s` and `gate.hook_max_s` in
+> `skills/gate_rules.src.json`, and their values live there, not here. A build that breaks any of
+> them is refused. Take the visual devices from this file — the two worlds, the floor pool, gold
+> against white, the ladder — not its pace. The owner's own read of the reference is that it is slow.
 >
-> **كل رقم في الملف ده قياس لفيلم مرجعي بطول ٣:١٠، ومش هدف إنتاج.** بوابات الريبو هي الملزِمة:
-> `max_still_s` ٣.٠، `max_caption_dwell_s` ٣.٠، `hook_max_s` ١.٥. أي بناء بيخالفهم بيترفض. خد من
-> الملف التقاليد البصرية — العالمين، بِلعة النور، الدهبي مقابل الأبيض، السلم — مش الإيقاع. صاحب
-> القناة نفسه وصف الفيلم المرجعي إنه بطيء.
+> **كل رقم في الملف ده قياس لفيلم مرجعي بطول ٣:١٠، ومش هدف إنتاج.** بوابات الريبو هي الملزِمة: حد
+> الصورة الثابتة، ومدة الكابشن، ونافذة الهوك هي `gate.max_still_s` و`gate.max_caption_dwell_s`
+> و`gate.hook_max_s` في `skills/gate_rules.src.json`، وقيمهم هناك مش هنا. أي بناء بيخالفهم
+> بيترفض. خد من الملف التقاليد البصرية — العالمين، بِلعة النور، الدهبي مقابل الأبيض، السلم — مش
+> الإيقاع. صاحب القناة نفسه وصف الفيلم المرجعي إنه بطيء.
 
 ## الخلاصة بالعربي
 
