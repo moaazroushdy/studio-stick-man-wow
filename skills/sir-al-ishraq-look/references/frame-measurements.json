@@ -1,0 +1,115 @@
+{
+ "note": "Measured 2026-12-25 on the public cover thumbnails, on the vertical frame in the middle of the 16:9 image. luma/p10/p90/black/sat come from references/measure_frames.py; title_band_pct and title_colour were read off the frame by hand for the films where the type is a clean separate block. Re-run the script for a new film; do not copy a number forward.",
+ "films": {
+  "IQUNWqtMRWs": {
+   "role": "channel film, 25 Dec",
+   "mean_luma_pct": 6.9,
+   "p10_pct": 0.4,
+   "p90_pct": 22.1,
+   "black_pct": 75.7,
+   "sat_pct": 3.2,
+   "title_band_pct": "89.7-96.5",
+   "title_height_pct": 6.9,
+   "title_colour": "#f3c115"
+  },
+  "GSng1I45mKM": {
+   "role": "channel film, 25 Dec",
+   "mean_luma_pct": 17.2,
+   "p10_pct": 2.6,
+   "p90_pct": 39.4,
+   "black_pct": 41.9,
+   "sat_pct": 14.1,
+   "title_band_pct": "89.9-96.7",
+   "title_height_pct": 6.9,
+   "title_colour": "#dfa63f"
+  },
+  "wR_EIlClvrg": {
+   "role": "channel film, 25 Dec",
+   "mean_luma_pct": 5.8,
+   "p10_pct": 0.4,
+   "p90_pct": 16.9,
+   "black_pct": 84.8,
+   "sat_pct": 6.7,
+   "title_band_pct": "90.1-96.0",
+   "title_height_pct": 6.0,
+   "title_colour": "#e9b71d"
+  },
+  "QG1ChfUcAXE": {
+   "role": "channel film, earlier",
+   "mean_luma_pct": 9.7,
+   "p10_pct": 0.4,
+   "p90_pct": 28.1,
+   "black_pct": 79.4,
+   "sat_pct": 2.9,
+   "title_band_pct": "62.6-83.3 (3 lines)",
+   "title_height_pct": 5.7,
+   "title_colour": "#f7f7f7"
+  },
+  "X07tgIApWbc": {
+   "role": "channel film, earlier",
+   "mean_luma_pct": 18.5,
+   "p10_pct": 4.5,
+   "p90_pct": 65.9,
+   "black_pct": 43.5,
+   "sat_pct": 15.6,
+   "title_band_pct": "10.6-16.2",
+   "title_height_pct": 5.8,
+   "title_colour": "#e6a23d"
+  },
+  "IxK5k-wqTFg": {
+   "role": "channel film, 25 Dec",
+   "mean_luma_pct": 13.5,
+   "p10_pct": 0.0,
+   "p90_pct": 40.9,
+   "black_pct": 63.3,
+   "sat_pct": 13.3,
+   "title_band_pct": null,
+   "title_height_pct": null,
+   "title_colour": null
+  },
+  "sfQSJz8ehJA": {
+   "role": "the flat vector film (owner: liked it, colours need work)",
+   "mean_luma_pct": 42.8,
+   "p10_pct": 11.5,
+   "p90_pct": 74.3,
+   "black_pct": 1.1,
+   "sat_pct": 26.4,
+   "title_band_pct": "86.8-90.6",
+   "title_height_pct": 3.9,
+   "title_colour": "#f2a44b"
+  },
+  "e91SZ1f18d8": {
+   "role": "first film, owner approved",
+   "mean_luma_pct": 21.2,
+   "p10_pct": 3.3,
+   "p90_pct": 43.6,
+   "black_pct": 35.0,
+   "sat_pct": 11.6,
+   "title_band_pct": null,
+   "title_height_pct": null,
+   "title_colour": null
+  },
+  "OMYIw-oHyLo": {
+   "role": "owner's own film, 4 Mar 2025, 711 views",
+   "mean_luma_pct": 22.1,
+   "p10_pct": 1.1,
+   "p90_pct": 71.0,
+   "black_pct": 51.2,
+   "sat_pct": 9.2,
+   "title_band_pct": null,
+   "title_height_pct": null,
+   "title_colour": null
+  },
+  "FJBgz-8LR-g": {
+   "role": "owner's own 3D film, 19 Feb 2025, 548 views",
+   "mean_luma_pct": 25.1,
+   "p10_pct": 4.4,
+   "p90_pct": 69.4,
+   "black_pct": 47.5,
+   "sat_pct": 13.3,
+   "title_band_pct": null,
+   "title_height_pct": null,
+   "title_colour": null
+  }
+ }
+}
