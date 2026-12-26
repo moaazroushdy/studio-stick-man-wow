@@ -3,7 +3,7 @@
        python -m virality analyze --script script.txt --title ...  # pre-render gate
 """
 import argparse, json, os, sys
-from .pipeline import analyze, to_markdown, to_dashboard
+from .pipeline import analyze, to_markdown, to_dashboard, to_table
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog="virality", description="One-pipeline virality analyzer")
@@ -24,6 +24,9 @@ def main(argv=None):
     a.add_argument("--arabic-garbled", action="store_true",
                    help="hard veto: garbled Arabic voice/text")
     a.add_argument("--out", default="", help="output dir for report.md/json/dashboard/contact sheet")
+    a.add_argument("--table", action="store_true",
+                   help="several films: one table (score, verdict, every dimension) instead of a "
+                        "full report per film; --out still writes the full reports")
     args = p.parse_args(argv)
     targets = args.targets or [args.script]
     if not targets or not targets[0]:
@@ -36,8 +39,11 @@ def main(argv=None):
                     platform=args.platform, retention=args.retention_csv, lane=args.lane,
                     arabic_garbled=args.arabic_garbled, outdir=args.out)
         results.append(r)
-        print(to_markdown(r))
-    if len(results) > 1:
+        if not args.table:
+            print(to_markdown(r))
+    if args.table:
+        print(to_table(results))
+    if len(results) > 1 and not args.table:
         ranked = sorted(results, key=lambda r: -r["score"])
         print("## Tournament ranking (hook first on ties)")
         for i, r in enumerate(ranked, 1):

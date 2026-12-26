@@ -2,7 +2,7 @@ import os, shutil, subprocess, sys, tempfile, unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from virality.pipeline import (title_signals, text_signals, parse_transcript,
                                retention_csv, analyze, clamp, score_video, to_markdown,
-                               code_revision)
+                               code_revision, to_table)
 
 class TestSignals(unittest.TestCase):
     def test_title_curiosity_and_length(self):
@@ -208,6 +208,39 @@ class TestScriptMode(unittest.TestCase):
         self.assertNotIn("Black", reasons)
         self.assertNotIn("Dead zone", reasons)
         self.assertGreater(r["score"], 40)
+
+class TestABatchIsOneTable(unittest.TestCase):
+    """Tomorrow's batch: two or three films, one table, the score and every dimension per film.
+    A full report per film put the comparable numbers in different places in each one."""
+
+    def results(self):
+        cues = [{"start": 0, "end": 2, "text": "ليه بتخسر كل مرة؟ الخوف بيكسب لما تستنى."}]
+        out = []
+        for title in ("ليه بتخسر؟", "قفل بموعد"):
+            out.append(score_video(META, _frames([0.0] * 24), AUDIO, cues,
+                                   title_signals(title), {"available": False}, "shorts"))
+        return out
+
+    def test_one_table_holds_every_film_and_every_dimension(self):
+        rs = self.results()
+        table = to_table(rs)
+        self.assertEqual(table.count("| film | score"), 1)    # one score table, not one per film
+        self.assertEqual(table.count("| film | visual hook"), 1)
+        for name in [d["name"] for d in rs[0]["dimensions"]]:
+            self.assertIn(name, table.split("\n")[2], f"{name} is not a column")
+        self.assertIn("What each dimension reads", table)
+        self.assertIn("What the other numbers read", table)
+
+    def test_the_table_names_the_code_once(self):
+        table = to_table(self.results())
+        self.assertEqual(table.count("ran from commit"), 1)
+
+    def test_the_scores_in_the_table_are_the_scores_in_the_result(self):
+        rs = self.results()
+        table = to_table(rs)
+        for r in rs:
+            self.assertIn(str(r["score"]), table)
+
 
 class TestTheFirstRunFromAFreshClone(unittest.TestCase):
     """A day of films was scored from a checkout nobody fetched, and nothing in the report said so.

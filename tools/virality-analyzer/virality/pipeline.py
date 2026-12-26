@@ -792,6 +792,49 @@ def to_markdown(r: dict) -> str:
     lines += ["", f"_{r['disclaimer']}_"]
     return "\n".join(lines) + "\n"
 
+def _film_label(r: dict, i: int) -> str:
+    """What to call a film in the table: its file name, or its place when it has no path."""
+    target = str(r.get("target") or "").strip()
+    return os.path.basename(target) if target else f"film {i}"
+
+
+def to_table(results: list) -> str:
+    """Several films, one table: the score, the verdict, and every dimension's score per film.
+
+    A batch used to print one full report per film, ninety lines each, and the numbers a person
+    compares - the score and the dimensions - sat in different places in each. This puts them in one
+    place, with the code that produced them named once at the top and every dimension's own reads
+    line under it, so the table cannot be read as more than it is.
+    """
+    if not results:
+        return ""
+    dims = [d["name"] for d in results[0]["dimensions"]]
+    out = [_revision_line(results[0]), "",
+           "| film | score | verdict | " + " | ".join(dims) + " | penalties |",
+           "|---|--:|---|" + "|".join(["--:"] * len(dims)) + "|--:|"]
+    for i, r in enumerate(results, 1):
+        by = {d["name"]: d["score_0_10"] for d in r["dimensions"]}
+        pens = ", ".join(f"-{p['points']} {p['reason']}" for p in r["penalties"]) or "none"
+        out.append(f"| {_film_label(r, i)} | {r['score']} | {r['verdict']} | "
+                   + " | ".join(str(by.get(k, "")) for k in dims) + f" | {pens} |")
+    vh = [r.get("visual_hook") for r in results]
+    out += ["", "| film | visual hook 0-3s |", "|---|--:|"]
+    for i, (r, v) in enumerate(zip(results, vh), 1):
+        out.append(f"| {_film_label(r, i)} | "
+                   + (f"{v['cuts_0_3s']} cut(s), mean change {v['mean_change_0_3s']}"
+                      if v else "not measured (script mode)") + " |")
+    out += ["", "## What each dimension reads"]
+    for name in dims:
+        reads = DIM_READS.get(name)
+        if reads:
+            out.append(f"- **{name}** reads {reads[0]}. It does not read {reads[1]}.")
+    out += ["", "## What the other numbers read"]
+    for key, (reads, not_reads) in NUMBER_READS.items():
+        if key in results[0]:
+            out.append(f"- **{key}** is {reads}. It is not {not_reads}.")
+    return "\n".join(out)
+
+
 def to_dashboard(r: dict) -> str:
     bars = "".join(
         f"<div class='row'><span>{d['name']}</span><div class='bar'>"
