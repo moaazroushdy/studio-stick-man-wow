@@ -287,3 +287,14 @@ Mandatory at edit/QC/pre-publish: load `skills/raw-to-edited-layers/SKILL.md`.
 before/after proof strip in package; one-variable 24/48h measurement.
 Never lowers captions-artistry/trending-caption-motion/hollywood-camera/
 sound-library-sfx/professional-montage rules.
+
+<!-- visual-opening-moves:v1 -->
+## Visual Opening Moves — افتتاحيات بصرية توقف الإصبع (owner order 2026-12-26)
+Mandatory at Stage 0 / hook declaration: load `skills/visual-opening-moves/SKILL.md`.
+Every hook declaration adds `opening_move:` — Hand Reveal / Turn Around /
+Floor Shot / Prop in Motion (or `none` + declared reason). Frame 0 already
+in motion, first change ≤300ms, resolve ≤1.2s, eyes y≈640±20, hook pill
+x140–760 y300–420 never covered, red error zone hard veto. Move is a lever
+inside the hook tournament; one-variable 24/48h measurement, <500 views =
+no conclusion. Source reel weak engagement (130 likes) = hypothesis, not
+proof. Never lowers hook-taxonomy-mandatory / دخلة جامدة / safe-zones.
