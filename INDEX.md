@@ -28,7 +28,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | 6. The verdict | 16 |
 | 7. After the film | 7 |
 | The crew and the line | 47 |
-| Records and library | 69 |
+| Records and library | 70 |
 
 ## Start here
 
@@ -287,6 +287,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | [`skills/pixar-grade-motion-craft/SKILL.md`](skills/pixar-grade-motion-craft/SKILL.md) | Disney/Pixar-grade drawing + excellent motion graphics for stickman films — measured style bible (5 HEX colours, line, shadow, head ratio, set density), character lock, one-shot-one-motion storyboard, real walk physics (foot plant, ease… |  |  | optional |
 | [`skills/presentation-opening-video/SKILL.md`](skills/presentation-opening-video/SKILL.md) |  |  |  | optional |
 | [`skills/product-3d-modeling/SKILL.md`](skills/product-3d-modeling/SKILL.md) | Enterprise 3D product modeling for supplement packaging and rotationally symmetric products: measurement-first, engine selection (CAD lathe vs TRELLIS scan + decal), anisotropic ratio correction, decal surgery, PBR separation, and the… |  |  | optional |
+| [`skills/raw-to-edited-layers/SKILL.md`](skills/raw-to-edited-layers/SKILL.md) | Raw-to-Edited Layers — طبقات من الخام للممنتج. Five-layer edit gate (Raw story → Captions → Zoom/pattern interrupts → Graphics → BGM&SFX) with measurable pass/fail per layer, raw-vs-edited before/after proof strip, and one-variable 24/48h… |  |  | optional |
 | [`skills/reference-match-quality-gate/SKILL.md`](skills/reference-match-quality-gate/SKILL.md) | Reference remake quality gate — owner rejection 2026-12-23 (scoreboard V1 «وحش جدا ومش زي الحقيقة خالص»). A remake is NEVER built from metadata/summary. Frame-by-frame reference study, side-by-side proof frames, spacious staging law,… |  |  | optional |
 | [`skills/references/README.md`](skills/references/README.md) | A pointer, not a library: the table of where each shared reference file lives now, one owner per rule. It holds no rules itself. | none → the path of any shared reference | you remember a reference file by name but not which skill owns it. **Not** for: to read a rule: follow the path | optional |
 | [`skills/retention-by-action/SKILL.md`](skills/retention-by-action/SKILL.md) | Retention-by-action viral system studied from Loa Vert @artgrowthclub (2026-12-16): an unresolved visible task carries attention while the idea is delivered; identical-hook side-by-side proof, platform-change urgency, one keyword comment… |  |  | optional |

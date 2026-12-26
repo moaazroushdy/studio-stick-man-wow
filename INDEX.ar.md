@@ -28,7 +28,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | ٦. الحكم | 16 |
 | ٧. بعد الفيلم | 7 |
 | الطاقم والخط | 47 |
-| السجلات والمكتبة | 69 |
+| السجلات والمكتبة | 70 |
 
 ## ابدأ من هنا
 
@@ -287,6 +287,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | [`skills/pixar-grade-motion-craft/SKILL.md`](skills/pixar-grade-motion-craft/SKILL.md) | Disney/Pixar-grade drawing + excellent motion graphics for stickman films — measured style bible (5 HEX colours, line, shadow, head ratio, set density), character lock, one-shot-one-motion storyboard, real walk physics (foot plant, ease… |  |  | اختياري |
 | [`skills/presentation-opening-video/SKILL.md`](skills/presentation-opening-video/SKILL.md) |  |  |  | اختياري |
 | [`skills/product-3d-modeling/SKILL.md`](skills/product-3d-modeling/SKILL.md) | Enterprise 3D product modeling for supplement packaging and rotationally symmetric products: measurement-first, engine selection (CAD lathe vs TRELLIS scan + decal), anisotropic ratio correction, decal surgery, PBR separation, and the… |  |  | اختياري |
+| [`skills/raw-to-edited-layers/SKILL.md`](skills/raw-to-edited-layers/SKILL.md) | Owner order 2026-12-26: «حوّله لسكيل ووصّله بريبوّهات الفيديو» from |  |  | اختياري |
 | [`skills/reference-match-quality-gate/SKILL.md`](skills/reference-match-quality-gate/SKILL.md) | Reference remake quality gate — owner rejection 2026-12-23 (scoreboard V1 «وحش جدا ومش زي الحقيقة خالص»). A remake is NEVER built from metadata/summary. Frame-by-frame reference study, side-by-side proof frames, spacious staging law,… |  |  | اختياري |
 | [`skills/references/README.md`](skills/references/README.md) | إشارة مش مكتبة: جدول ببيّن كل ملف مرجعى مشترك مكانه فين دلوقتى، ومالك واحد لكل قاعدة. |  | فاكر اسم ملف مرجعى ومش فاكر مين مالكه | اختياري |
 | [`skills/retention-by-action/SKILL.md`](skills/retention-by-action/SKILL.md) | Retention-by-action viral system studied from Loa Vert @artgrowthclub (2026-12-16): an unresolved visible task carries attention while the idea is delivered; identical-hook side-by-side proof, platform-change urgency, one keyword comment… |  |  | اختياري |
