@@ -1,7 +1,7 @@
-import os, subprocess, sys, tempfile, unittest
+import os, shutil, subprocess, sys, tempfile, unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from virality.pipeline import (title_signals, text_signals, parse_transcript,
-                               retention_csv, analyze, clamp, score_video)
+                               retention_csv, analyze, clamp, score_video, to_markdown)
 
 class TestSignals(unittest.TestCase):
     def test_title_curiosity_and_length(self):
@@ -12,7 +12,15 @@ class TestSignals(unittest.TestCase):
         self.assertGreater(s["thumb_duplication"], 0.6)
     def test_text_emotion_arabic(self):
         s = text_signals("تعبت سنين وخوف وفشل وبعدين نجاح؟")
-        self.assertGreaterEqual(s["emotion_hits"], 3); self.assertEqual(s["questions"], 1)
+        # feelings and outcomes are counted apart: فشل and نجاح are stakes, not feelings, and
+        # counting them as feelings is what let a question word pass for one before 2026-12-26
+        self.assertEqual(sorted(s["emotion_matched"]), ["تعبت", "خوف"])
+        self.assertEqual(sorted(s["stake_matched"]), ["فشل", "نجاح"])
+        self.assertEqual(s["questions"], 1)
+
+    def test_a_question_word_is_not_a_feeling(self):
+        s = text_signals("ليه بتخسر كل مرة؟ ازاي؟")
+        self.assertEqual(s["emotion_matched"], [])
     def test_parse_srt(self):
         with tempfile.NamedTemporaryFile("w", suffix=".srt", delete=False) as f:
             f.write("1\n00:00:00,000 --> 00:00:02,000\nStop. Why do you fail?\n\n"
@@ -50,7 +58,7 @@ class TestMotionIsNotRetention(unittest.TestCase):
                         {"available": False}, "shorts")
         b = score_video(META, flashy, AUDIO, CUES, title_signals("Why You Fail?"),
                         {"available": False}, "shorts")
-        hook = lambda r: [d for d in r["dimensions"] if d["name"] == "hook_0_3s"][0]["score_0_10"]
+        hook = lambda r: [d for d in r["dimensions"] if d["name"] == "hook_text_0_3s"][0]["score_0_10"]
         self.assertEqual(hook(a), hook(b))
         self.assertLessEqual(b["score"], a["score"])
 
@@ -86,22 +94,89 @@ class TestMotionIsNotRetention(unittest.TestCase):
         self.assertEqual(a["score"], b["score"])
         self.assertEqual(len(a["penalties"]), len(b["penalties"]))
 
-    def test_clean_film_below_60_on_proxies_is_a_fix_not_a_reject(self):
-        """A film whose measured dimensions earn >= 60 must not be REJECTed on motion proxies.
+    def test_a_static_film_is_not_charged_for_being_static(self):
+        """Nothing in this rubric pays for motion, so a still film and a busy one score alike.
 
-        Real case: a static film (no motion at all) with a bland first 3 seconds and a
-        strong script. The motion proxies hold it at 55.8 while the dimensions that
-        measure the film itself earn 66.0. It gets a fix list with a note, not a REJECT.
+        The proxy floor that used to rescue a clean film from a motion proxy is gone with the
+        motion: with no dimension paying for frame change, there is nothing left to rescue.
         """
         cues = [{"start": 0, "end": 3, "text": "ده كلام عادي عن الشغل والوقت"},
                 {"start": 3, "end": 6, "text": "الخطة بتفشل لما مش بتتقاس. اسأل نفسك ليه؟"},
                 {"start": 6, "end": 11.5, "text": "الخطة بتفشل لما مش بتتقاس. اسأل نفسك ليه؟"}]
-        r = score_video(META, _frames([0.0] * 24), AUDIO, cues,
-                        title_signals("Why You Fail? 3 Reasons"), {"available": False}, "shorts")
-        self.assertLess(r["score"], 60)
-        self.assertGreaterEqual(r["score_without_motion_proxies"], 60)
-        self.assertTrue(r["verdict"].startswith("FIX"), r["verdict"])
-        self.assertNotIn("REJECT", r["verdict"])
+        still = _frames([0.0] * 24)
+        busy = _frames([0.0] + [9.0] * 23)
+        a = score_video(META, still, AUDIO, cues, title_signals("Why You Fail? 3 Reasons"),
+                        {"available": False}, "shorts")
+        b = score_video(META, busy, AUDIO, cues, title_signals("Why You Fail? 3 Reasons"),
+                        {"available": False}, "shorts")
+        self.assertEqual(a["score"], b["score"])
+        self.assertIsNone(a["score_without_motion_proxies"])
+        self.assertNotIn("motion proxies", a["verdict"])
+
+    def test_the_visual_hook_is_measured_and_the_score_says_it_does_not_read_it(self):
+        """The parent's case: a real change in the first 3s left the hook number at 4/10.
+
+        It still does, on purpose - a flash once bought 6.6 points - so the report stops
+        calling that number the hook. The visual hook is its own measured number, and it
+        moves when the frames move.
+        """
+        still = _frames([0.0] * 24)
+        cut = _frames([0.0, 0.0, 0.0, 12.0, 0.0, 0.0, 14.0] + [0.0] * 17)
+        a = score_video(META, still, AUDIO, CUES, title_signals("Why You Fail?"),
+                        {"available": False}, "shorts")
+        b = score_video(META, cut, AUDIO, CUES, title_signals("Why You Fail?"),
+                        {"available": False}, "shorts")
+        self.assertEqual(a["visual_hook"]["cuts_0_3s"], 0)
+        self.assertEqual(b["visual_hook"]["cuts_0_3s"], 2)
+        self.assertEqual(b["visual_hook"]["first_cut_s"], 1.5)
+        self.assertEqual(a["visual_hook"]["mean_change_0_3s"], 0.0)
+        self.assertGreater(b["visual_hook"]["mean_change_0_3s"], 2.0)
+        hook = lambda r: [d for d in r["dimensions"] if d["name"] == "hook_text_0_3s"][0]
+        self.assertEqual(hook(a)["score_0_10"], hook(b)["score_0_10"])
+        self.assertIn("does not score", hook(a)["evidence"])
+        self.assertIn("visual hook is measured", hook(a)["does_not_read"])
+
+class TestTheWordListIsAWordList(unittest.TestCase):
+    """A nine-line script about a deal lost, with the silence and the fear in the situation and
+    none of the thirty words in the text, was scored 4.5/10 on feeling and charged 10 points."""
+
+    def score(self, text):
+        with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as f:
+            f.write(text); name = f.name
+        return analyze(name, script=name, title="صفقة خسرتها")
+
+    def dim(self, r):
+        return [d for d in r["dimensions"] if d["name"] == "emotion_words"][0]
+
+    def test_matching_no_word_is_not_a_charge(self):
+        r = self.score("وقفت قدام الباب. الرقم على الشاشة. قلت له خلاص. "
+                       "قفلت اللابتوب. مشيت في الشارع. حد اتصل. مرديتش. "
+                       "تاني يوم رحت نفس المكتب. مفيش حد. قعدت على الرصيف.")
+        reasons = " ".join(p["reason"] for p in r["penalties"])
+        self.assertNotIn("emotion", reasons.lower())
+
+    def test_the_axis_scores_nothing_in_any_lane(self):
+        for lane in ("general", "motivation", "sales"):
+            r = self.score("وقفت قدام الباب. الرقم على الشاشة. قلت له خلاص.")
+            d = [x for x in r["dimensions"] if x["name"] == "emotion_words"][0]
+            self.assertEqual(d["weight"], 0.0, lane)
+            self.assertEqual(d["points"], 0.0, lane)
+
+    def test_it_prints_the_words_it_matched(self):
+        r = self.score("الخوف خلاني أمشي، والفشل علّمني.")
+        d = self.dim(r)
+        self.assertIn("خوف", d["evidence"])          # the word that matched, printed
+        self.assertIn("not a reading of feeling", d["evidence"])
+
+    def test_every_dimension_says_what_it_reads(self):
+        r = self.score("الخوف خلاني أمشي.")
+        for d in r["dimensions"]:
+            self.assertTrue(d["reads"], d["name"])
+            self.assertTrue(d["does_not_read"], d["name"])
+        emotion = self.dim(r)
+        self.assertIn("fixed list", emotion["reads"])
+        self.assertIn("feeling", emotion["does_not_read"])
+
 
 class TestScriptMode(unittest.TestCase):
     def test_script_scores_and_gates(self):
@@ -132,6 +207,42 @@ class TestScriptMode(unittest.TestCase):
         self.assertNotIn("Black", reasons)
         self.assertNotIn("Dead zone", reasons)
         self.assertGreater(r["score"], 40)
+
+@unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"),
+                     "ffmpeg needed to build the two films")
+class TestTwoRealFilmsDifferOnTheVisualHook(unittest.TestCase):
+    """The parent's test, on real files: one film is still, the other changes at 1.1s and back at
+    2.3s. The number for the visual hook must tell them apart."""
+
+    def film(self, td, name, change):
+        path = os.path.join(td, name)
+        vf = ("drawbox=x=0:y=0:w=iw:h=ih:color=0xFF8800:t=fill:enable='between(t,1.1,2.3)'"
+              if change else "null")
+        subprocess.run(["ffmpeg", "-y", "-v", "error",
+                        "-f", "lavfi", "-i", "color=c=0x102040:s=360x640:d=6:r=12",
+                        "-f", "lavfi", "-i", "sine=frequency=300:duration=6",
+                        "-vf", vf, "-shortest", "-pix_fmt", "yuv420p", path],
+                       check=True)
+        return path
+
+    def test_the_still_film_and_the_changed_film_get_different_numbers(self):
+        with tempfile.TemporaryDirectory() as td:
+            srt = os.path.join(td, "t.srt")
+            with open(srt, "w", encoding="utf-8") as f:
+                f.write("1\n00:00:00,000 --> 00:00:02,000\nليه بتخسر كل مرة؟\n\n"
+                        "2\n00:00:02,000 --> 00:00:05,000\nالخوف بيكسب لما تستنى.\n")
+            still = analyze(self.film(td, "still.mp4", False), transcript=srt,
+                            title="ليه بتخسر؟", platform="shorts")
+            changed = analyze(self.film(td, "changed.mp4", True), transcript=srt,
+                              title="ليه بتخسر؟", platform="shorts")
+        self.assertEqual(still["visual_hook"]["cuts_0_3s"], 0)
+        self.assertGreaterEqual(changed["visual_hook"]["cuts_0_3s"], 1)
+        self.assertLess(still["visual_hook"]["mean_change_0_3s"],
+                        changed["visual_hook"]["mean_change_0_3s"])
+        # and the written-hook score is the same on both, which is the whole point: it reads words
+        self.assertEqual(still["hook_text_0_100"], changed["hook_text_0_100"])
+        self.assertIn("measured, does not score", to_markdown(changed))
+
 
 class TestCLI(unittest.TestCase):
     def test_cli_script_exit_code(self):

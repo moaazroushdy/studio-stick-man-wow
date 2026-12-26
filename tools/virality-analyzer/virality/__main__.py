@@ -42,7 +42,7 @@ def main(argv=None):
         print("## Tournament ranking (hook first on ties)")
         for i, r in enumerate(ranked, 1):
             print(f"{i}. {r['target']} — {r['score']}/100 "
-                  f"(hook {r['hook_score_0_100']}, peak {r['peak_second']}s) {r['verdict']}")
+                  f"(hook {r['hook_text_0_100']}, peak {r['peak_second']}s) {r['verdict']}")
     if args.out:
         os.makedirs(args.out, exist_ok=True)
         with open(os.path.join(args.out, "report.json"), "w") as f:

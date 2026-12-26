@@ -51,9 +51,9 @@ Eleven dimensions, frozen weights summing to 100, minus stacked penalties:
 | dimension | weight | read from |
 |---|---:|---|
 | first_frame | 10 | Frame 0 brightness, contrast, black fraction |
-| hook_0_3s | 15 | visual change 0–3 s, hook words, question/number, contrast |
-| retention_architecture | 15 | visual resets (~2 s), longest static gap, sustain proxy, peak timing |
-| emotion_arousal | 10 | emotion lexicon density, colourfulness, motion |
+| hook_text_0_3s | 15 | the **written** hook: a feeling named in it, a question or a number, plus first-3s contrast. The film's visual hook is measured beside it and scores nothing |
+| retention_architecture | 15 | how much of the film the script covers, and the questions it asks. Resets, sustain and peak are printed for the record and score nothing |
+| emotion_words | 0 | **a word list, not a feeling.** Prints the words it matched. Weight 0 in every lane: nothing in this program reads a script's feeling |
 | story_clarity_density | 10 | words/sec band, questions, numbers, filler |
 | shareability | 10 | emotion + direct address + curiosity |
 | comment_worthiness | 5 | spoken questions, closing question |
@@ -63,8 +63,14 @@ Eleven dimensions, frozen weights summing to 100, minus stacked penalties:
 | originality_context | 5 | **proxy default 6/10, you judge it, and say so** |
 
 Penalties stack: near-black first frame, weak hook, dead zone, late peak, filler opening, long silence,
-thumbnail text duplicating the title, no detectable emotion. Output also carries a `hook_score_0_100`,
-a `sustain_0_100`, an RSC sub-score, and a viral-probability interval capped at 35%.
+thumbnail text duplicating the title. There is no penalty for a word list finding nothing: that penalty
+charged a script 10 points of 100 for not containing one of thirty words (removed 2026-12-26). Output
+also carries a `hook_text_0_100`, a `visual_hook` block (cuts in the first 3s, first cut, mean frame
+change - measured, not scored), a `sustain_0_100`, an RSC sub-score, and a viral-probability interval
+capped at 35%.
+
+Every dimension also carries `reads` and `does_not_read`, and the report prints both under the table.
+A number whose label is wider than its input is a number that gets trusted for the wrong thing.
 
 ## How to use a verdict
 

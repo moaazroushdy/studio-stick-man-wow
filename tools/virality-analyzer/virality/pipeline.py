@@ -13,10 +13,26 @@ import json, math, os, re, shutil, subprocess, tempfile
 from dataclasses import dataclass, field, asdict
 from pathlib import Path
 
-EMOTION_WORDS = set("love hate fear afraid angry joy happy sad cry tears pain hurt win lose "
- "fail success dream hope shame proud shock surprise secret never stop wait why how wow "
- "خوف حب كره غضب فرح حزن ألم نجاح فشل حلم أمل سر ليه ازاي وقف استنى تعبت كبرش".split())
+# A word list, not a reading of feeling. It is kept because a list of the words that name a feeling
+# is a true thing about a script; what it is not is evidence that the script carries one. A script
+# about a deal lost, with the silence and the fear in the situation and none of these words in the
+# text, matched zero. Until 2026-12-26 that cost it 10 points of 100 and scored the axis 4.5/10.
+# Words that name a feeling or an inner state, and nothing else. It used to hold why/how/ليه/ازاي
+# and secret/سر and never/stop as well, which meant a question word scored as a feeling: "ليه بتخسر
+# كل مرة؟" matched two "emotion" words and neither of them was one.
+EMOTION_WORDS = set("love hate fear afraid scared angry joy happy sad cry tears pain hurt ashamed "
+ "proud shame guilt lonely lost broken tired exhausted hopeless hope dream regret worry "
+ "خوف حب كره غضب فرح حزن ألم خجل فخر تعب تعبت يأس أمل حلم ندم وحدة قهر ضعف كسرة خذلان".split())
+# Outcomes a hook can name: a win, a loss, a failure. A stake is not a feeling, and the hook pays
+# for it as a stake - the emotion axis does not count it at all.
+STAKE_WORDS = set("win lose lost fail failure success mistake rich broke "
+ "نجاح فشل خسارة خسرت ربحت غلط فلوس".split())
 FILLER = {"um", "uh", "like", "so", "well", "actually", "basically", "يعني", "اه", "امم"}
+# What a written hook can carry that a reader can see on the page: a question, a number, a turn
+# (contrast or negation), and a second person. These are devices, not feelings: each one is a
+# thing the text does, and the hook score pays for the device it can name.
+HOOK_TURN = {"مش", "لكن", "بس", "ولا", "بدل", "غير", "instead", "but", "never", "stop", "without"}
+HOOK_YOU = {"انت", "إنت", "عندك", "بتاعك", "لك", "you", "your"}
 CURIOSITY = ["?", "vs", "versus", "never", "nobody", "secret", "why", "how", "stop",
              "mistake", "wrong", "لي", "ليه", "ازاي", "سر", "غلط", "وبعدين"]
 
@@ -132,15 +148,33 @@ def parse_transcript(path: str) -> list[dict]:
         cues = [{"start": 0.0, "end": 0.0, "text": text.strip()}]
     return cues
 
+def _tokens(text: str) -> list:
+    """Words, with the Arabic question mark and its neighbours kept out of them.
+
+    U+061F (؟) sits inside the Arabic block, so a plain \u0600-\u06FF class swallows it and
+    "نجاح؟" stops being the word نجاح. It cost a match on every sentence that ended in a question.
+    """
+    out = []
+    for w in re.findall(r"[\w\u0600-\u06FF']+", text.lower()):
+        w = w.strip("؟?،,؛;:»«\"'…").strip()
+        if w:
+            out.append(w)
+    return out
+
+
 def text_signals(text: str) -> dict:
-    words = re.findall(r"[\w\u0600-\u06FF']+", text.lower())
+    words = _tokens(text)
     def norm(w):  # strip Arabic conjunction/article prefixes: وخوف -> خوف
         for p in ("وال", "ال", "و"):
             if w.startswith(p) and len(w) > len(p) + 2: return w[len(p):]
         return w
+    matched = sorted({norm(w) for w in words if norm(w) in EMOTION_WORDS})
     emo = sum(1 for w in words if norm(w) in EMOTION_WORDS)
+    stakes = sorted({norm(w) for w in words if norm(w) in STAKE_WORDS})
     filler = sum(1 for w in words if w in FILLER)
     return {"words": len(words), "emotion_hits": emo,
+            "emotion_matched": matched,
+            "stake_matched": stakes,
             "emotion_density": round(emo / max(len(words), 1), 3),
             "filler_hits": filler,
             "questions": text.count("?") + text.count("؟"),
@@ -196,6 +230,42 @@ class Dim:
 
 def _avg(xs, default=0.0): return sum(xs) / len(xs) if xs else default
 
+# What each dimension reads, and what it does not. The report prints this beside the table: a
+# number whose label is wider than its input is a number that gets trusted for the wrong thing.
+# emotion_words is the one that had to be renamed to say it.
+DIM_READS = {
+    "first_frame": ("the first sampled frame's brightness, contrast and black share",
+                    "whether the first frame is interesting, or what it shows"),
+    "hook_text_0_3s": ("the written hook: a feeling or a stake it names, a question or a number, "
+                       "and the first 3s frame contrast",
+                       "the first frame's content, the cut, the face, the sound, or whether a "
+                       "thumb stops; the film's visual hook is measured beside this score and "
+                       "scores nothing (a flash once bought 6.6 points)"),
+    "retention_architecture": ("how much of the film the script covers, and the questions it asks",
+                               "where viewers actually left; resets, sustain and peak are "
+                               "printed for the record and score nothing"),
+    "emotion_words": ("a fixed list of feeling words, and which of them the transcript "
+                      "contains",
+                      "the feeling in the story. A script can carry a loss and match none of "
+                      "these words; a script can match them and carry nothing. Weight 0 in "
+                      "every lane"),
+    "story_clarity_density": ("words per second, questions and numbers in the transcript",
+                              "whether one idea survives a single pass"),
+    "shareability": ("the feeling word list, a second-person address and title curiosity",
+                     "whether anyone would send it; the word-list part is vocabulary, not motive"),
+    "comment_worthiness": ("how many questions the script asks",
+                           "whether any of them is worth answering"),
+    "packaging_title_thumbnail": ("title length, title curiosity, title/thumbnail overlap, "
+                                  "thumbnail contrast",
+                                  "whether the title is true, or the thumbnail readable at size"),
+    "pacing_sound": ("mean and peak loudness, and the longest silence",
+                     "whether the pace holds a viewer"),
+    "platform_fit": ("aspect ratio and duration against the platform's window",
+                     "anything about the film itself"),
+    "originality_context": ("nothing: a default 6/10",
+                            "novelty or standalone comprehension; that needs a person or a model"),
+}
+
 # ---- lanes, added 23 Dec 2026 on the parent's instruction.
 # One rubric for every kind of film measured the wrong thing: a sales film was refused for
 # words of emotion in its transcript when its job is to teach a selling move, and it was
@@ -205,14 +275,14 @@ def _avg(xs, default=0.0): return sum(xs) / len(xs) if xs else default
 # stopped paying and a lane entered the weighting, which moved a static film +22.5 and a motion-heavy
 # one -6.7 on identical inputs. A number with no rubric id cannot be compared with anything, and
 # reading the id off which keys happen to be present is an inference, not a record. This is the field.
-RUBRIC_ID = "2026-12-23.motion-free"
+RUBRIC_ID = "2026-12-26.no-word-list-pays"
 LANE_WEIGHTS = {
     # sales: the instructional move is the product. Hook, retention, platform fit and the
     # clarity of the taught action carry the score. Emotion and shareability are reported as
     # indicators and cannot gate the film.
     # A sales film with a bad title or a dead pace is refused like any other: packaging and
     # pacing carry weight, taken out of hook and retention rather than out of the ceiling.
-    "sales": {"hook_0_3s": 0.20, "retention_architecture": 0.20, "platform_fit": 0.15,
+    "sales": {"hook_text_0_3s": 0.20, "retention_architecture": 0.20, "platform_fit": 0.15,
               "story_clarity_density": 0.15, "comment_worthiness": 0.10,
               "packaging_title_thumbnail": 0.08, "pacing_sound": 0.05,
               "first_frame": 0.04, "originality_context": 0.03},
@@ -220,7 +290,10 @@ LANE_WEIGHTS = {
     "motivation": None,
     "general": None,
 }
-LANE_INDICATORS = {"sales": ("emotion_arousal", "shareability")}
+LANE_INDICATORS = {"sales": ("emotion_words", "shareability")}
+# Dims that report and never score, whatever the lane. The emotion word list is one: a list of
+# words is not a measurement of feeling, and a dimension that pays for it pays for vocabulary.
+REPORT_ONLY_DIMS = {"emotion_words"}
 
 
 def score_video(meta, frames, audio, cues, title_sig, thumb_sig, platform,
@@ -297,7 +370,31 @@ def score_video(meta, frames, audio, cues, title_sig, thumb_sig, platform,
     # rebuilt 22 Dec 2026: motion does not score here. A flash used to be worth up to
     # 3 points of this dimension and 6.6 points of the film (61.6 with the flash against
     # 55.0 without it), so the film with the montage fault outscored the clean one.
-    s = 3 + min(hs["emotion_hits"], 2) + \
+    # The hook's own devices, named. The emotion word list used to pay up to 2 points here, which
+    # made the hook score partly a vocabulary check; a hook can carry a turn without naming a
+    # feeling, and a hook that names a feeling without a device is not a hook.
+    hook_words = _tokens(hook_text)
+    def _bare(w):
+        for p in ("وال", "ال", "و"):
+            if w.startswith(p) and len(w) > len(p) + 2:
+                return w[len(p):]
+        return w
+    devices = []
+    if hs["emotion_matched"]:
+        devices.append(f"named feeling ({', '.join(hs['emotion_matched'])})")
+    if hs["stake_matched"]:
+        devices.append(f"named stake ({', '.join(hs['stake_matched'])})")
+    if hs["questions"] or hs["numbers"]:
+        devices.append("question/number")
+    if any(_bare(w) in HOOK_TURN for w in hook_words):
+        devices.append("turn")
+    if any(_bare(w) in HOOK_YOU for w in hook_words):
+        devices.append("direct address")
+    # The arithmetic is the one it has always been: up to 2 for a feeling named in the hook, 1 for
+    # a question or a number, 1 for a bright first frame. What changed is that each term is named in
+    # the evidence and in DIM_READS, so the reader can see that a named feeling is a stake device
+    # here and not a measurement of the film's feeling.
+    s = 3 + min(len(hs["emotion_matched"]) + len(hs["stake_matched"]), 2) + \
         (1 if hs["questions"] or hs["numbers"] else 0) + (1 if hook_frames and
          _avg([f["contrast"] for f in hook_frames]) > 35 else 0)
     if any(t <= 3.0 for t in transients):
@@ -316,9 +413,21 @@ def score_video(meta, frames, audio, cues, title_sig, thumb_sig, platform,
     else:
         note_head = ""
     if hs["filler_hits"] >= 2: penalties.append(("Filler opening words", 5))
-    dims.append(Dim("hook_0_3s", 15, clamp(s, 0, 10),
-                    f"visual change 0-3s avg {hook_change:.1f} (measured, does not score: "
-                    f"motion is not retention); hook text: '{hs['first_words'][:60]}'"
+    # The visual hook, measured and reported as its own number. It does not score - a flash once
+    # bought 6.6 points here (docs: hook-flash) - but a report that says "hook" and shows only a
+    # text score is telling the reader the first three seconds were read when they were not.
+    hook_cuts = [t for t in resets if t <= 3.0]
+    visual_hook = ({"cuts_0_3s": len(hook_cuts),
+                    "first_cut_s": hook_cuts[0] if hook_cuts else None,
+                    "mean_change_0_3s": round(hook_change, 2),
+                    "transients_0_3s": len([t for t in transients if t <= 3.0])}
+                   if frames else None)
+    dims.append(Dim("hook_text_0_3s", 15, clamp(s, 0, 10),
+                    f"reads the written hook: devices {devices or 'none'} on '{hs['first_words'][:60]}'"
+                    f"; the film's first 3s carry {len(hook_cuts)} cut(s)"
+                    + (f" at {', '.join(f'{t:.1f}' for t in hook_cuts)}s" if hook_cuts else "")
+                    + f", mean frame change {hook_change:.1f} (measured, does not score: motion "
+                      f"is not retention)"
                     + (f"; {len([t for t in transients if t <= 3.0])} transient(s) in the first 3s"
                        if any(t <= 3.0 for t in transients) else "")
                     + note_head))
@@ -348,13 +457,21 @@ def score_video(meta, frames, audio, cues, title_sig, thumb_sig, platform,
                         f"static {longest_static:.1f}s, sustain proxy {sustain:.0f}/100, "
                         f"peak at {peak['t']}s - frame differences are not a retention "
                         f"measurement"))
-    # 4 Emotion / arousal (ad-analyzer 5 dims as proxies + text lexicon)
+    # 4 Emotion - reported, never scored (rebuilt 2026-12-26)
+    # This dimension used to pay up to 3.5 points for the density of a 30-word list and charge 10
+    # points of 100 when the list matched nothing. A nine-line script about a deal lost, with the
+    # silence and the fear in the situation and none of the words in the text, matched zero: it was
+    # scored 4.5/10 on the feeling and charged the penalty. The word list was right about the words.
+    # No model in this program reads a script's feeling, so nothing here scores it, and the number
+    # that stays is the count with the words that matched printed beside it.
     color = _avg([f["colorfulness"] for f in body])
-    s = 3 + min(ts["emotion_density"] * 60, 3.5) + min(color / 25, 1.5)
-    if ts["emotion_hits"] == 0 and cues: penalties.append(("Provokes no detectable emotion in text", 10))
-    dims.append(Dim("emotion_arousal", 10, clamp(s, 0, 10),
-                    f"emotion words {ts['emotion_hits']} (density {ts['emotion_density']}), "
-                    f"colorfulness {color:.0f}, motion avg {_avg(changes):.1f}"))
+    dims.append(Dim("emotion_words", 0.0, clamp(3 + min(ts["emotion_density"] * 60, 3.5), 0, 10),
+                    f"a fixed list of {len(EMOTION_WORDS)} words matched {ts['emotion_hits']} "
+                    f"time(s): {', '.join(ts['emotion_matched']) or 'none'}. This is a word list, "
+                    f"not a reading of feeling: a script can carry a loss and match none of them, "
+                    f"and matching them is not evidence it carries one. Reported, weight 0 in "
+                    f"every lane. Colourfulness {color:.0f} is reported here for the same reason "
+                    f"and scores nothing either"))
     # 5 Story / clarity / value density
     wps = ts["words"] / dur if dur else 0
     s = 5 + (2 if 1.8 <= wps <= 3.4 else 0) + (1.5 if ts["questions"] else 0) + \
@@ -418,7 +535,7 @@ def score_video(meta, frames, audio, cues, title_sig, thumb_sig, platform,
     # lane weighting: replace the weights (not the scores) for the lane, and drop the
     # indicator dims out of the score while keeping them in the report.
     _lane = lane if lane in LANE_WEIGHTS else "general"
-    _ind = set(LANE_INDICATORS.get(_lane, ()))
+    _ind = set(LANE_INDICATORS.get(_lane, ())) | REPORT_ONLY_DIMS
     _lw = LANE_WEIGHTS.get(_lane)
     if _lw:
         _dims_scored = []
@@ -434,48 +551,44 @@ def score_video(meta, frames, audio, cues, title_sig, thumb_sig, platform,
                 # old rubric back in through the rescale.
                 _dims_scored.append(Dim(_d.name, 0.0, _d.score, _d.evidence +
                                         f" [not part of the {_lane} rubric: reported only]"))
-        _tot = sum(_d.weight for _d in _dims_scored)
-        if _tot and abs(_tot - 100.0) > 0.01:
-            _dims_scored = [Dim(_d.name, _d.weight * 100.0 / _tot, _d.score, _d.evidence)
-                            for _d in _dims_scored]
         dims = _dims_scored
+    # The scale stays 100 in every lane (2026-12-26). With the emotion word list at weight 0 the
+    # dims no longer add up to 100, and the two ways out are not equal: leaving the total at 90
+    # makes 78/100 mean 87% of what the rubric can measure, a floor that hardened without anyone
+    # deciding it should; rescaling keeps a 78 at 78% of the scale and moves every film by the
+    # same 100/90. The rubric id changed with this, so an old 78 and a new 78 are not the same
+    # number. The size of the move is measured in docs/rubric-2026-12-26.md.
+    _tot = sum(d.weight for d in dims)
+    if _tot and abs(_tot - 100.0) > 0.01:
+        dims = [Dim(d.name, d.weight * 100.0 / _tot, d.score, d.evidence) for d in dims]
     raw = sum(d.points for d in dims)
     pen = sum(p for _, p in penalties)
     score = clamp(raw - pen)
     # RSC harness sub-score: fixed 10 criteria, weights frozen (source 4)
     by = {d.name: d.score for d in dims}
-    rsc = (by["hook_0_3s"] * .20 + by["retention_architecture"] * .20 +
-           by["emotion_arousal"] * .15 + by["shareability"] * .10 +
+    # the emotion term (15% in the vendored rubric) is gone: it was the word list, and a number
+    # that mixes a word count into a grade is the fault this change exists to remove. The rest is
+    # renormalised over the 0.85 that remains so the sub-score keeps its 0-100 scale.
+    rsc = (by["hook_text_0_3s"] * .20 + by["retention_architecture"] * .20 +
+           by["shareability"] * .10 +
            by["comment_worthiness"] * .10 + by["story_clarity_density"] * .05 +
            by["story_clarity_density"] * .05 + by["originality_context"] * .05 +
-           by["originality_context"] * .05 + by["story_clarity_density"] * .05) * 10
+           by["originality_context"] * .05 + by["story_clarity_density"] * .05) * 10 / .85
     rsc = clamp(rsc - pen)
     # mergedmedia-style verdict flags
-    hook100, sustain100 = by["hook_0_3s"] * 10, sustain
-    # A clean film is not rejected on a motion proxy. The verdict is decided on the
-    # dimensions that measure the film itself; the motion proxies (hook motion, resets,
-    # sustain, emotion from frame differences) may lower the number but may not drag a
-    # film out of the band its other dimensions earn.
-    proxy_names = {"hook_0_3s", "retention_architecture", "emotion_arousal"}
-    measured = [d.score for d in dims if d.name not in proxy_names]
-    proxy_floor = None
-    if measured:
-        ref = sorted(measured)[len(measured) // 2]
-        proxy_floor = clamp(sum(d.points if d.name not in proxy_names
-                                else d.weight * ref / 10 for d in dims) - pen)
+    hook100, sustain100 = by["hook_text_0_3s"] * 10, sustain
+    # The proxy floor is gone (2026-12-26). It existed because the hook and retention dimensions
+    # paid for frame differences, and a clean film had to be rescued from a motion proxy: the
+    # verdict was re-earned on the dimensions that measured the film itself. Since 22 Dec motion
+    # stopped paying in retention, and since today it stops paying in the hook and the emotion
+    # axis scores nothing, so no dimension in this rubric pays for motion any more. A floor that
+    # rescues a film from a proxy that no longer exists rescues nothing, and leaving it in place
+    # would keep a safety net on the report that cannot fire.
     note = ""
     if arabic_garbled:
         verdict = "REJECT — Arabic garble veto (hard gate, no score overrides)"
     elif score >= 75: verdict = "PASS — publish-eligible"
     elif score >= 60: verdict = "FIX — one named lever, re-score once"
-    elif proxy_floor is not None and proxy_floor >= 75:
-        verdict = "PASS — with note: the score sits under 75 only through motion proxies"
-        note = ("motion proxies (hook motion, visual resets, sustain, emotion from frame "
-                f"differences) hold the number down; the measured dimensions earn {proxy_floor:.1f}")
-    elif proxy_floor is not None and proxy_floor >= 60:
-        verdict = "FIX — with note: the shortfall sits in motion proxies, not in the film"
-        note = ("motion proxies hold the score under 75; the measured dimensions earn "
-                f"{proxy_floor:.1f}, so this is a fix list, not a rejection")
     else:
         verdict = "REJECT — redesign before spend/render"
     # rebuilt 22 Dec 2026: the "body works" half of this flag used the sustain proxy
@@ -495,19 +608,23 @@ def score_video(meta, frames, audio, cues, title_sig, thumb_sig, platform,
     return {"score": round(score, 1), "raw_before_penalties": round(raw, 1),
             "penalties": [{"reason": r, "points": p} for r, p in penalties],
             "rsc_harness_score": round(rsc, 1),
-            "score_without_motion_proxies": (round(proxy_floor, 1)
-                                             if proxy_floor is not None else None),
-            "proxy_note": note or None,
+            # kept as a named field so a reader of an old report can see it is gone rather than
+            # absent, and so nothing silently starts reading a number that no longer exists
+            "score_without_motion_proxies": None,
+            "proxy_note": None,
             "transients_s": transients,
+            "visual_hook": visual_hook,
             "head_insert": head_insert,
             "open_equals_close": open_equals_close,
-            "hook_score_0_100": round(hook100, 1), "sustain_0_100": round(sustain100, 1),
+            "hook_text_0_100": round(hook100, 1), "sustain_0_100": round(sustain100, 1),
             "peak_second": peak["t"], "verdict": verdict,
             "score_interval": [round(clamp(score - uncertainty), 1),
                                round(clamp(score + uncertainty), 1)],
             "viral_probability_interval_pct": prob,
-            "dimensions": [{"name": d.name, "weight": d.weight, "score_0_10": round(d.score, 1),
-                            "points": round(d.points, 1), "evidence": d.evidence} for d in dims],
+            "dimensions": [{"name": d.name, "weight": round(d.weight, 2), "score_0_10": round(d.score, 1),
+                            "points": round(d.points, 1), "evidence": d.evidence,
+                            "reads": DIM_READS.get(d.name, ("", ""))[0],
+                            "does_not_read": DIM_READS.get(d.name, ("", ""))[1]} for d in dims],
             "ranked_fixes": fixes[:6],
             "hill_climb_next": ("Bounded hill-climbing: change ONLY the top lever "
                                 f"({fixes[0]['lever'] if fixes else 'none'}), re-score, keep only "
@@ -561,6 +678,20 @@ def analyze(target: str, title: str = "", description: str = "", thumbnail: str 
                 "disclaimer": "Predictive proxy metrics, not guaranteed performance "
                               "or clinical measures. Score is a calibrated interval."}
 
+def _visual_hook_line(r: dict) -> str:
+    """The first three seconds as the frame data saw them, beside the written hook's score."""
+    vh = r.get("visual_hook")
+    if not vh:
+        return ("- Visual hook: not measured - script mode, no frames exist before the render "
+                "(the AFTER gate measures it)")
+    cuts = vh["cuts_0_3s"]
+    where = f" at {vh['first_cut_s']:.1f}s" if vh["first_cut_s"] is not None else ""
+    return (f"- Visual hook 0-3s: {cuts} cut(s){where}, mean frame change "
+            f"{vh['mean_change_0_3s']}"
+            + (f", {vh['transients_0_3s']} transient(s)" if vh["transients_0_3s"] else "")
+            + " - measured, does not score: motion is not retention")
+
+
 def to_markdown(r: dict) -> str:
     m = r["meta"]
     lines = [f"# Virality Report — {r['target']}", "",
@@ -571,13 +702,19 @@ def to_markdown(r: dict) -> str:
              f"{r['viral_probability_interval_pct'][1]}% (capped 35%, never certainty)", "",
              f"- Duration {m.get('duration_s')}s, {m.get('width')}x{m.get('height')}, "
              f"fps {m.get('fps')}, audio {m.get('acodec')}, platform {r['platform']}",
-             f"- Hook {r['hook_score_0_100']}/100, sustain {r['sustain_0_100']}/100, "
-             f"peak at {r['peak_second']}s, frames sampled {r['frames_sampled']}", "",
+             f"- Hook (written) {r['hook_text_0_100']}/100, sustain {r['sustain_0_100']}/100, "
+             f"peak at {r['peak_second']}s, frames sampled {r['frames_sampled']}",
+             _visual_hook_line(r), "",
              "| Dimension | Weight | Score/10 | Points | Evidence |",
              "|---|---:|---:|---:|---|"]
     for d in r["dimensions"]:
         lines.append(f"| {d['name']} | {d['weight']} | {d['score_0_10']} | {d['points']} "
                      f"| {d['evidence']} |")
+    lines += ["", "## What each dimension reads"]
+    for d in r["dimensions"]:
+        if d.get("reads"):
+            lines.append(f"- **{d['name']}** reads {d['reads']}. It does not read "
+                         f"{d['does_not_read']}.")
     if r["penalties"]:
         lines += ["", "## Penalties (stack)"] + \
                  [f"- −{p['points']} {p['reason']}" for p in r["penalties"]]
@@ -604,5 +741,5 @@ h1{{font-size:64px}} .red{{color:#FF3B30}} .org{{color:#FFAA3C}}
 background:linear-gradient(90deg,#FF3B30,#FFAA3C);border-radius:8px}}</style></head><body>
 <h1>{r['score']}<span class=red>/100</span></h1><h2 class=org>{r['verdict']}</h2>
 <p>Interval {r['score_interval']} · viral probability {r['viral_probability_interval_pct']}% ·
-hook {r['hook_score_0_100']} · sustain {r['sustain_0_100']} · peak {r['peak_second']}s</p>
+hook (written) {r['hook_text_0_100']} · visual hook {(r.get('visual_hook') or {}).get('cuts_0_3s', 'n/a')} cuts · sustain {r['sustain_0_100']} · peak {r['peak_second']}s</p>
 {bars}<h3>Ranked fixes</h3><ol>{fixes}</ol><p><i>{r['disclaimer']}</i></p></body></html>"""

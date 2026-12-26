@@ -19,9 +19,9 @@ Nothing was silently dropped.
 ### 1. ad-virality-analyzer (TRIBE v2 brain-emotion proxy)
 | Capability | Where it lives now |
 |---|---|
-| Per-second emotion timeline (5 dims: salience, reward, attention, social, empathy) | Stage 2/6 `emotion_arousal` + sustain/peak proxies from frame motion, contrast, color, emotion lexicon — labelled proxy, not neuroscience |
+| Per-second emotion timeline (5 dims: salience, reward, attention, social, empathy) | Stage 2/6 `emotion_words` — a 30-word list, weight 0, printed with the words it matched. Nothing in this program reads a script's feeling (2026-12-26); the frame motion, contrast and colour that used to stand in for it scored nothing either |
 | Virality proxy = peak × social multiplier | Composite score; shareability dimension carries the social multiplier role |
-| Hook score 0–3s | `hook_0_3s` dimension + `hook_score_0_100` |
+| Hook score 0–3s | `hook_text_0_3s` dimension + `hook_text_0_100` (the written hook), and `visual_hook` (cuts, first cut, mean frame change — measured, not scored) |
 | Retention-weighted score (organic/ad drop-off) | `retention_architecture` + sustain proxy |
 | Peak moment timestamp | `peak_second` + late-peak penalty flag |
 | Brain surface plots (nilearn/fsaverage) | **Excluded**: needs TRIBE weights + GPU-class deps; replaced by contact sheet + dashboard bars |
@@ -32,11 +32,11 @@ Nothing was silently dropped.
 ### 2. reel-runbook (Topics + Hooks skills)
 | Capability | Where it lives now |
 |---|---|
-| Hooks review rubric: first frame 20, hook 20, story/promise 15, mechanism 10, pacing 10, language 10, ending/loop 10, sound 3, platform 2 | Composite dimensions `first_frame`, `hook_0_3s`, `story_clarity_density`, `retention_architecture`, `pacing_sound`, `platform_fit` (weights rebalanced with other sources, documented in README) |
+| Hooks review rubric: first frame 20, hook 20, story/promise 15, mechanism 10, pacing 10, language 10, ending/loop 10, sound 3, platform 2 | Composite dimensions `first_frame`, `hook_text_0_3s`, `story_clarity_density`, `retention_architecture`, `pacing_sound`, `platform_fit` (weights rebalanced with other sources, documented in README) |
 | Frame analysis script (black/flash/letterbox, contact sheets, transitions, audio, transcript alignment) | Stage 2 frame sampling (brightness/contrast/black/change), contact sheet, silence detection; full original script vendored |
 | Readability: fillers, hedges, spoken seconds, rehook gaps | Text signals (filler hits, words/sec, questions); full script vendored |
 | Hook families, rehooks at seams, hook packages scored | SKILL.md agent workflow + ranked fixes; references vendored |
-| Entertainment score: who cares 15, fresh 10, surprise 15, click 10, share motive 20, arousal 10, depth 10, series 10 | `shareability`, `emotion_arousal`, `packaging`, `originality_context` dimensions; rubric vendored for agent scoring |
+| Entertainment score: who cares 15, fresh 10, surprise 15, click 10, share motive 20, arousal 10, depth 10, series 10 | `shareability`, `emotion_words` (reported only), `packaging`, `originality_context` dimensions; rubric vendored for agent scoring |
 | Topic scout (yt-dlp metrics, views÷subs, comment mining, trends/wiki feeds) | Vendored in full; SKILL.md points agents to it for pre-production demand evidence (Stage 0) |
 | Calibration logs, evals (planted defects, graders) | Vendored; our interval + recalibration note follows the same discipline |
 | README asset generation (Chrome renders) | Excluded from pipeline (docs tooling); vendored as-is |
