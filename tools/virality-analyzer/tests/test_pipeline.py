@@ -1,7 +1,8 @@
 import os, shutil, subprocess, sys, tempfile, unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from virality.pipeline import (title_signals, text_signals, parse_transcript,
-                               retention_csv, analyze, clamp, score_video, to_markdown)
+                               retention_csv, analyze, clamp, score_video, to_markdown,
+                               code_revision)
 
 class TestSignals(unittest.TestCase):
     def test_title_curiosity_and_length(self):
@@ -207,6 +208,43 @@ class TestScriptMode(unittest.TestCase):
         self.assertNotIn("Black", reasons)
         self.assertNotIn("Dead zone", reasons)
         self.assertGreater(r["score"], 40)
+
+class TestTheFirstRunFromAFreshClone(unittest.TestCase):
+    """A day of films was scored from a checkout nobody fetched, and nothing in the report said so.
+    Two things keep that from repeating: the report names the commit, and the analyzer runs from the
+    repository root on the first try, with no install and no path step."""
+
+    ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+
+    def test_the_report_names_the_commit_it_ran_from(self):
+        with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as f:
+            f.write("Stop. Why do you fail? Fear wins."); name = f.name
+        r = analyze(name, script=name, title="Why Fear Wins?")
+        rev = r["code_revision"]
+        self.assertIn("commit", rev)
+        self.assertNotEqual(rev["commit"], "")
+        head = to_markdown(r)[:600]
+        self.assertIn("ran from commit", head)
+        self.assertIn(r["rubric"], head)
+
+    def test_the_runner_works_from_the_repository_root(self):
+        runner = os.path.join("tools", "virality-analyzer", "run.py")
+        self.assertTrue(os.path.exists(os.path.join(self.ROOT, runner)), runner)
+        with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as f:
+            f.write("Stop. Why do you fail? Fear wins."); name = f.name
+        p = subprocess.run([sys.executable, runner, "analyze", "--script", name,
+                            "--title", "Why Fear Wins?"],
+                           capture_output=True, text=True, cwd=self.ROOT)
+        # the exit code is the verdict (0 pass, 2 fix, 3 reject): what this checks is that the
+        # analyzer ran at all from the root, with no install and no path step
+        self.assertIn(p.returncode, (0, 2, 3), p.stderr[-800:])
+        self.assertIn("ran from commit", p.stdout)
+
+    def test_a_tree_that_is_not_a_checkout_says_so(self):
+        rev = code_revision("/tmp")
+        self.assertEqual(rev["commit"], "unknown")
+        self.assertTrue(rev["why"])
+
 
 @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"),
                      "ffmpeg needed to build the two films")

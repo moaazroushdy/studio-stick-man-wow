@@ -12,6 +12,10 @@ Stdlib Python + ffmpeg/ffprobe. No API keys, no uploads, runs locally.
 
 ```bash
 # finished video (full gate)
+# from the repository root, no install and no path step (this is the first-run path):
+python3 tools/virality-analyzer/run.py analyze video.mp4 --title "Your Title Here?" \
+
+# from inside tools/virality-analyzer:
 python3 -m virality analyze video.mp4 --title "Your Title Here?" \
   --thumbnail thumb.png --thumb-text "HOOK WORDS" --platform shorts \
   --transcript captions.srt --out report/
@@ -27,6 +31,10 @@ python3 -m virality analyze video.mp4 --retention-csv retention.csv
 ```
 
 Exit code is the gate: `0` pass (≥75), `2` fix (60–74), `3` reject (<60).
+
+Every report's first line names the commit and the rubric it ran from. A score that cannot name its
+own code cannot be compared with anything: on 2026-12-26 a day of films was scored from a checkout
+nobody had fetched, with a penalty deleted from main four hours earlier, and no report said so.
 
 ## Agent workflow
 

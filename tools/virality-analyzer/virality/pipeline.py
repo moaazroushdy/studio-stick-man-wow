@@ -230,6 +230,26 @@ class Dim:
 
 def _avg(xs, default=0.0): return sum(xs) / len(xs) if xs else default
 
+
+# Which code produced a number. An evaluation run from a checkout nobody fetched scored a whole
+# day's films with a penalty that had been deleted from main four hours earlier, and nothing in the
+# report said so. A score that cannot name its own code cannot be compared with anything.
+def code_revision(repo_dir=None):
+    """The commit this code is running from, and whether the tree has uncommitted edits."""
+    here = repo_dir or str(Path(__file__).resolve().parents[1])
+    try:
+        sha = subprocess.run(["git", "-C", here, "rev-parse", "--short", "HEAD"],
+                             capture_output=True, text=True, timeout=10)
+        if sha.returncode != 0:
+            return {"commit": "unknown", "dirty": None,
+                    "why": "not a git checkout: this number cannot be tied to a revision"}
+        dirty = subprocess.run(["git", "-C", here, "status", "--porcelain"],
+                               capture_output=True, text=True, timeout=10)
+        changed = bool(dirty.stdout.strip()) if dirty.returncode == 0 else None
+        return {"commit": sha.stdout.strip(), "dirty": changed}
+    except (OSError, subprocess.SubprocessError) as e:
+        return {"commit": "unknown", "dirty": None, "why": f"{type(e).__name__}: {e}"}
+
 # What each dimension reads, and what it does not. The report prints this beside the table: a
 # number whose label is wider than its input is a number that gets trusted for the wrong thing.
 # emotion_words is the one that had to be renamed to say it.
@@ -676,6 +696,7 @@ def analyze(target: str, title: str = "", description: str = "", thumbnail: str 
         result = score_video(meta, frames, audio, cues, title_sig, thumb_sig,
                              platform, arabic_garbled, lane)
         return {"target": target, "platform": platform, "lane": lane, "rubric": RUBRIC_ID,
+                "code_revision": code_revision(),
                 "meta": meta,
                 "title_signals": title_sig, "thumbnail_signals": thumb_sig,
                 "audio": {k: v for k, v in audio.items() if k != "silences"},
@@ -685,6 +706,17 @@ def analyze(target: str, title: str = "", description: str = "", thumbnail: str 
                 "warnings": warnings, **result,
                 "disclaimer": "Predictive proxy metrics, not guaranteed performance "
                               "or clinical measures. Score is a calibrated interval."}
+
+def _revision_line(r: dict) -> str:
+    """First line of the report: the code and the rubric the number came from."""
+    rev = r.get("code_revision") or {}
+    commit = rev.get("commit", "unknown")
+    dirty = rev.get("dirty")
+    tail = (" - uncommitted edits in the tree, so the number is not reproducible from the commit"
+            if dirty else "")
+    why = f" ({rev['why']})" if rev.get("why") else ""
+    return f"- **ran from commit {commit}, rubric {r.get('rubric', '?')}**{why}{tail}"
+
 
 def _visual_hook_line(r: dict) -> str:
     """The first three seconds as the frame data saw them, beside the written hook's score."""
@@ -728,6 +760,7 @@ def to_markdown(r: dict) -> str:
              f"RSC harness {r['rsc_harness_score']}/100  |  "
              f"Viral probability interval {r['viral_probability_interval_pct'][0]}–"
              f"{r['viral_probability_interval_pct'][1]}% (capped 35%, never certainty)", "",
+             _revision_line(r),
              f"- Duration {m.get('duration_s')}s, {m.get('width')}x{m.get('height')}, "
              f"fps {m.get('fps')}, audio {m.get('acodec')}, platform {r['platform']}",
              f"- Hook (written) {r['hook_text_0_100']}/100, sustain {r['sustain_0_100']}/100, "
