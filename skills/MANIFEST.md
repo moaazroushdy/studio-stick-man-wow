@@ -199,7 +199,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/build_manifest.py | 200 | `a34fd28d419c49f470691d4c7b5b6df273e4279bdc7f93da82e94af4db70b053` | 2026-12-26 16:49 |
 | skills/library_roots.py | 50 | `b99a16d0ffeb613a3e921a776bee255f6e77a7fbc835677e1ac77d7e88dcc1d6` | 2026-12-26 16:49 |
 | skills/gate_rules.src.json | 1156 | `9b0621f82775b606bc566e7b573dbc56cd7055663b5251cdc02bd951b166441c` | 2026-12-26 16:49 |
-| skills/rules.json | 6466 | `bf81a873a6c3e3178165a977230d8d48392af9fbf2e504c10d118442d29f2d2f` | 2026-12-26 16:49 |
+| skills/rules.json | 6466 | `bf81a873a6c3e3178165a977230d8d48392af9fbf2e504c10d118442d29f2d2f` | 2026-12-26 14:50 |
 
 ## Every file, with its hash
 
@@ -517,7 +517,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/ricksclips-color-and-light/SKILL.md | 112 | 8424 | `ef45c6d0a8fdbf642149e2bae59e25c8657c4e20cf6e966b86cac51d7988a7ca` | 2026-12-26 16:49 |
 | skills/ricksclips-color-and-light/color-proof-before-after.png | - | 33753 | `6bffe3ff0b9093364e927a9447f2cd5c43d68006af1915f8ac0479c5a241654e` | 2026-12-26 16:49 |
 | skills/roblox-story-system/SKILL.md | 135 | 16752 | `3ad8c47e1259c1c99b97893c59108fa354b61f19f28397fbc6d1f60bdfebf925` | 2026-12-26 16:49 |
-| skills/rules.json | 6466 | 297489 | `bf81a873a6c3e3178165a977230d8d48392af9fbf2e504c10d118442d29f2d2f` | 2026-12-26 16:49 |
+| skills/rules.json | 6466 | 297489 | `bf81a873a6c3e3178165a977230d8d48392af9fbf2e504c10d118442d29f2d2f` | 2026-12-26 14:50 |
 | skills/safety-and-ethics/SKILL.md | 82 | 7105 | `9009f2df75891c655bfb3ce8980fd19852f9cd693be32b0d13f3fb2c4895845a` | 2026-12-26 16:49 |
 | skills/scene-composition/SKILL.md | 98 | 6231 | `3d89f14ff7f180065c97f64b2f4be161721c95592489f115db5be2612ef549f8` | 2026-12-26 16:49 |
 | skills/scene-composition/references/sources.md | 16 | 1468 | `70bcdf59f00e10ccd4c6e3db60857dd55f14ceeca3502ff080070954ca4e9099` | 2026-12-26 16:49 |
