@@ -28,7 +28,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | ٦. الحكم | 16 |
 | ٧. بعد الفيلم | 7 |
 | الطاقم والخط | 47 |
-| السجلات والمكتبة | 72 |
+| السجلات والمكتبة | 73 |
 
 ## ابدأ من هنا
 
@@ -256,6 +256,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | [`skills/CHANGELOG.md`](skills/CHANGELOG.md) | اللى اتغيّر فى المكتبة نسخة بنسخة، بالأرقام. |  | بعد أى تغيير وقبل ما تثق فى رقم | **إلزامي** |
 | [`skills/MANIFEST.md + skills/build_manifest.py`](skills/MANIFEST.md) | هوية المكتبة: هاش لكل ملف وديجست واحد البوابة بتستشهد بيه. |  | بعد أى تعديل جوه skills/ | **إلزامي** |
 | [`skills/MERGE-2026-12-11.md`](skills/MERGE-2026-12-11.md) | سجل دمج باك ٤٣ تخصص فى المكتبة، وليه النتيجة صفر مهارات جديدة. |  | حد اقترح استيراد باك مهارات تانى | اختياري |
+| [`skills/abdulrhman-cinematic-system/SKILL.md`](skills/abdulrhman-cinematic-system/SKILL.md) | Owner orders 2026-12-26: «تذاكر كل قناته وتتطلع منه كل المهارات لعمل |  |  | اختياري |
 | [`skills/accessibility-provenance-incremental/SKILL.md`](skills/accessibility-provenance-incremental/SKILL.md) |  |  |  | اختياري |
 | [`skills/agent-storyboard-gate/SKILL.md`](skills/agent-storyboard-gate/SKILL.md) | Storyboard-as-contract gate before any render or Flow spend - one shot table binding VO line, visual, camera, sound, duration and acceptance state per shot; script/preview approval, contact-sheet self-check, cover workbench,… |  |  | اختياري |
 | [`skills/animated-story-studio/SKILL.md`](skills/animated-story-studio/SKILL.md) | Money Degree Animated Story Studio: makes viral flat cel caricature cartoon true-story Shorts in one Claude chat with Higgsfield only (Nano Banana 3 + HappyWan), narrator only, 4 stops from idea to finished edited Short. Any length 30-120… |  |  | اختياري |

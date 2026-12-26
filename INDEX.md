@@ -28,7 +28,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | 6. The verdict | 16 |
 | 7. After the film | 7 |
 | The crew and the line | 47 |
-| Records and library | 72 |
+| Records and library | 73 |
 
 ## Start here
 
@@ -256,6 +256,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | [`skills/CHANGELOG.md`](skills/CHANGELOG.md) | What changed in the library, version by version, with the numbers that changed. The last entry is the current guarantee. | none → the history a claim can be checked against | after any library change, before you trust a number. **Not** for: as the map: it is chronological, INDEX is by stage | **mandatory** |
 | [`skills/MANIFEST.md + skills/build_manifest.py`](skills/MANIFEST.md) | The library's identity: a hash of every file in every skill, and one digest that a gate verdict cites. build_manifest.py --check recomputes and fails on any difference. | the skills tree → MANIFEST.md | after any change inside skills/. **Not** for: by hand: it is generated | **mandatory** |
 | [`skills/MERGE-2026-12-11.md`](skills/MERGE-2026-12-11.md) | The record of folding a 43-discipline game pack into this library: what went where, and why the result was zero new skills. | none → a decision record | someone proposes importing another skill pack. **Not** for: as guidance for a film | optional |
+| [`skills/abdulrhman-cinematic-system/SKILL.md`](skills/abdulrhman-cinematic-system/SKILL.md) | AbdUlrh Man Cinematic System — نظام عبدالرحمن صلاح السينمائي. Umbrella skill from AbdUlrh Man / عبدالرحمن صلاح (@abdullrhmaaan Facebook 403K; @abdullrh_man IG 1.21M/TikTok 1.8M/138 videos; YouTube @abdullrhmansalah-5722 ~873K — identity… |  |  | optional |
 | [`skills/accessibility-provenance-incremental/SKILL.md`](skills/accessibility-provenance-incremental/SKILL.md) |  |  |  | optional |
 | [`skills/agent-storyboard-gate/SKILL.md`](skills/agent-storyboard-gate/SKILL.md) | Storyboard-as-contract gate before any render or Flow spend - one shot table binding VO line, visual, camera, sound, duration and acceptance state per shot; script/preview approval, contact-sheet self-check, cover workbench,… |  |  | optional |
 | [`skills/animated-story-studio/SKILL.md`](skills/animated-story-studio/SKILL.md) | Money Degree Animated Story Studio: makes viral flat cel caricature cartoon true-story Shorts in one Claude chat with Higgsfield only (Nano Banana 3 + HappyWan), narrator only, 4 stops from idea to finished edited Short. Any length 30-120… |  |  | optional |
