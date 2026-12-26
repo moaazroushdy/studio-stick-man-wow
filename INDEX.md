@@ -28,7 +28,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | 6. The verdict | 16 |
 | 7. After the film | 7 |
 | The crew and the line | 47 |
-| Records and library | 71 |
+| Records and library | 72 |
 
 ## Start here
 
@@ -278,6 +278,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | [`skills/highlight-mining/SKILL.md`](skills/highlight-mining/SKILL.md) | Mine a long-form video for Shorts candidates. Transcribe it, classify its content type, rank highlights through an eight-signal virality framework, dedupe overlaps, and return the top N as candidate records — each with a score, a hook… |  |  | optional |
 | [`skills/hook-taxonomy-mandatory/SKILL.md`](skills/hook-taxonomy-mandatory/SKILL.md) | Mandatory hook gate for EVERY video pipeline and repo. Full hook taxonomy (visual, verbal, text, structural, audio) including anticipation, fake-out, danger, and the story law - open at the most exciting scene (cold open / in medias res),… |  |  | optional |
 | [`skills/incomplete-list-open-loop/SKILL.md`](skills/incomplete-list-open-loop/SKILL.md) | Empty-table/list retention pattern — show an incomplete titled table, checklist, scale, or evidence board in Frame 0 and fill its rows one by one so viewers stay for completion. Use in viral video, explainer, Closa, ads, presentation,… |  |  | optional |
+| [`skills/kienobi-content-system/SKILL.md`](skills/kienobi-content-system/SKILL.md) | Kienobi Content System — نظام كينوبي كامل. Umbrella skill distilled from Kien Nguyen @kienobifilms (claimed 1,288 Instagram posts; 61 distinct items catalogued/studied 2026-12-26, see study ledger): outlier research (5x rule, small… |  |  | optional |
 | [`skills/legendary-viral-shorts/SKILL.md`](skills/legendary-viral-shorts/SKILL.md) | The ads-legendary merger (user order 2026-12-14): all 20 legendary advertising sub-skills distilled into the stickman Shorts pipeline so every film is built like a legendary ad — one idea, hook in 1.5s, curiosity gap, desire ladder,… |  |  | optional |
 | [`skills/long-form-structure/SKILL.md`](skills/long-form-structure/SKILL.md) | How a 3:10 Arabic stickman film is built: the two-world system (photoreal lion against glowing line figures on black), the lighting that makes a figure read without an outline, the two-size gold-and-white type system, the… |  |  | optional |
 | [`skills/mounayri-content-engine/SKILL.md`](skills/mounayri-content-engine/SKILL.md) | Omar El Mounayri content engine — hypothesis/test/retention system, repeatable formats, brand-inside-story, agency/academy funnel. Use for content strategy, short-form formats, brand content, creator funnel. Claims labelled; measured… |  |  | optional |

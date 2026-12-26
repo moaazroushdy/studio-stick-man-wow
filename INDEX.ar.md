@@ -28,7 +28,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | ٦. الحكم | 16 |
 | ٧. بعد الفيلم | 7 |
 | الطاقم والخط | 47 |
-| السجلات والمكتبة | 71 |
+| السجلات والمكتبة | 72 |
 
 ## ابدأ من هنا
 
@@ -278,6 +278,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | [`skills/highlight-mining/SKILL.md`](skills/highlight-mining/SKILL.md) | Mine a long-form video for Shorts candidates. Transcribe it, classify its content type, rank highlights through an eight-signal virality framework, dedupe overlaps, and return the top N as candidate records — each with a score, a hook… |  |  | اختياري |
 | [`skills/hook-taxonomy-mandatory/SKILL.md`](skills/hook-taxonomy-mandatory/SKILL.md) | Mandatory hook gate for EVERY video pipeline and repo. Full hook taxonomy (visual, verbal, text, structural, audio) including anticipation, fake-out, danger, and the story law - open at the most exciting scene (cold open / in medias res),… |  |  | اختياري |
 | [`skills/incomplete-list-open-loop/SKILL.md`](skills/incomplete-list-open-loop/SKILL.md) | Empty-table/list retention pattern — show an incomplete titled table, checklist, scale, or evidence board in Frame 0 and fill its rows one by one so viewers stay for completion. Use in viral video, explainer, Closa, ads, presentation,… |  |  | اختياري |
+| [`skills/kienobi-content-system/SKILL.md`](skills/kienobi-content-system/SKILL.md) | Owner order 2026-12-26: «هتذاكر كل فيدو فى قناته وتحولها كلها لسكيل |  |  | اختياري |
 | [`skills/legendary-viral-shorts/SKILL.md`](skills/legendary-viral-shorts/SKILL.md) | The ads-legendary merger (user order 2026-12-14): all 20 legendary advertising sub-skills distilled into the stickman Shorts pipeline so every film is built like a legendary ad — one idea, hook in 1.5s, curiosity gap, desire ladder,… |  |  | اختياري |
 | [`skills/long-form-structure/SKILL.md`](skills/long-form-structure/SKILL.md) | الفيلم بيتبني على عالمين: أسد فوتوغرافي دافي على أسود، وشخصيات خط أبيض متوهجة على أسود ببِركة نور على الأرض. الأسد بيفتح ويقفل وبيفصل، والشخصيات هي اللي بتشيل الكلام. |  |  | اختياري |
 | [`skills/mounayri-content-engine/SKILL.md`](skills/mounayri-content-engine/SKILL.md) | Omar El Mounayri content engine — hypothesis/test/retention system, repeatable formats, brand-inside-story, agency/academy funnel. Use for content strategy, short-form formats, brand content, creator funnel. Claims labelled; measured… |  |  | اختياري |
