@@ -275,6 +275,14 @@ DIM_READS = {
 # stopped paying and a lane entered the weighting, which moved a static film +22.5 and a motion-heavy
 # one -6.7 on identical inputs. A number with no rubric id cannot be compared with anything, and
 # reading the id off which keys happen to be present is an inference, not a record. This is the field.
+# Owner decisions, 2026-12-26, recorded here because they are not visible in the arithmetic:
+# 1. The gate floor stays 78. The scores moved up because the axes now measure what they measure,
+#    not because the films got better; lowering the floor in the same change would move two things
+#    at once and leave no way to tell which one did it. If a weak film passes, the floor comes down
+#    then, with the film named.
+# 2. The visual hook never pays points. A number that is printed and does not score is better than
+#    an invented one; it starts paying when two published films with different cut counts in their
+#    first three seconds have their stayed numbers recorded.
 RUBRIC_ID = "2026-12-26.no-word-list-pays"
 LANE_WEIGHTS = {
     # sales: the instructional move is the product. Hook, retention, platform fit and the
@@ -692,6 +700,26 @@ def _visual_hook_line(r: dict) -> str:
             + " - measured, does not score: motion is not retention")
 
 
+# The numbers that are not dimensions, and what each one is. The parent's instruction of
+# 2026-12-26 applies to every number in the report, not only to the scored ones.
+NUMBER_READS = {
+    "viral_probability_interval_pct": (
+        "a straight line through the score, (score - 45) * 0.55, capped at 35",
+        "any measured probability. No film's outcome was used to fit it, and no number here "
+        "counts viewers"),
+    "sustain_0_100": (
+        "the share of frame changes under 1.5, inverted",
+        "anything that scores or that says a viewer stayed"),
+    "rsc_harness_score": (
+        "the vendored ten-criterion rubric, renormalised without the word-list term",
+        "a second opinion: it is the same dimensions again, weighted differently"),
+    "score_interval": (
+        "the score plus and minus the uncertainty of the inputs (no transcript, no title, no "
+        "thumbnail)",
+        "a confidence interval in any statistical sense"),
+}
+
+
 def to_markdown(r: dict) -> str:
     m = r["meta"]
     lines = [f"# Virality Report — {r['target']}", "",
@@ -710,6 +738,10 @@ def to_markdown(r: dict) -> str:
     for d in r["dimensions"]:
         lines.append(f"| {d['name']} | {d['weight']} | {d['score_0_10']} | {d['points']} "
                      f"| {d['evidence']} |")
+    lines += ["", "## What the other numbers read"]
+    for key, (reads, not_reads) in NUMBER_READS.items():
+        if key in r:
+            lines.append(f"- **{key}** is {reads}. It is not {not_reads}.")
     lines += ["", "## What each dimension reads"]
     for d in r["dimensions"]:
         if d.get("reads"):
