@@ -16,8 +16,7 @@ cross-link it, never duplicate its measured beat map here.
 
 **Honest coverage (2026-12-26):** Facebook grid not enumerable public
 (1 anchor reel catalogued, 403,025 followers); Instagram 1 reel studied
-in detail of unknown total (1,210,382 followers); TikTok 3 of 138 videos
-(1.8M followers, 17.5M likes); YouTube 24 titles catalogued of unknown
+in detail of unknown total (1,210,382 followers); TikTok FULL grid 138/138 inventoried with captions+views via browser 2026-12-26 (essence from captions, deep only top/new); FB 45 reels + IG 24 reels view-counts only, login walls; YouTube blocked automated-queries; YouTube 24 titles catalogued of unknown
 total (~872,891 subs). No linked FB/IG account, no login bypass.
 Completing grids needs owner-approved logged-in scroll. **Every distinct
 advice item actually found is implemented below** (advice ledger counts
@@ -154,3 +153,34 @@ Arabic veto > lip-sync novelty; music only when ordered > his score;
 beauty gate > volume; verse exact/attributed; original stories,
 grammar only; paid tools (ElevenLabs/Higgsfield) only with spend order;
 score report-only until calibrated; measure 24/48h one variable.
+
+## 9. TIKTOK GRID 138 — new distinct techniques (caption essence, 2026-12-26)
+Source: full @abdullrh_man grid 138/138 captions+views inventoried in browser;
+topics below are NEW vs §1-8. Spoken steps unrecovered = hypotheses, test
+one variable 24/48h. Individual titles/views not in worker packet — not invented.
+30. **Character consistency lock:** one approved reference sheet + fixed
+    one-line description pasted unchanged every prompt; change action/place
+    only (ai-cinema/closa character stage; beauty gate still governs).
+31. **AI product photography:** real product reference → AI scenes/angles;
+    pack natural size, label exact, no invented product (closa ads/images).
+32. **Arabic text on product:** Arabic label/text rendered on pack checked
+    glyph-by-glyph; broken Arabic = veto, fix in editing layer if needed.
+33. **Halal/no-music sound design:** voice+SFX+ambience layers carry emotion
+    without music — default for سر الإشراق; owner music law unchanged.
+34. **VFX in AI film:** one declared VFX moment per film tied to story beat,
+    proof clip before full render (ai-cinema plan/QC).
+35. **Cartoon character + own voice:** recurring cartoon cast, distinct
+    voice per character, no narrator default (cartoon/closa dialogue).
+36. **Educational content format:** teach one tool/trick per video, result
+    first, steps numbered (explainer/viral packaging).
+37. **Lighting secret:** one named lighting setup per scene declared before
+    generation (direction/softness/colour), proof frame checks it.
+38. **Steal the edit from a photo:** reference photo → extract grade/crop/
+    light recipe, apply to own footage; style only, never copy content.
+39. **Pose library:** pose references fed per shot; hands/pose QC frame.
+40. **360 product/character turn:** turntable clip for product/character
+    sheet reuse across ads (closa images/ads).
+41. **Split-self scene:** same character two roles/ages in one frame via
+    locked refs + composite; continuity QC (ai-cinema/stickman reversal).
+Routing: 30/34/41 ai-cinema; 31/32/40 closa; 33 ai-cinema+viral checklist;
+35 closa/stickman; 36 explainer/viral; 37/38/39 closa+explainer visuals.
