@@ -277,3 +277,13 @@ Wired: workflows/studio-pipeline PIPELINE/GATES (G-CLARITY), INDEX.json.
 
 ## Rich Scenic Backgrounds (owner 2026-12-23)
 No black/flat backgrounds as final art — QC FAIL. Every scene: 5-layer scenic stack (sky gradient ≥3 stops, distant, mid, ground with contact shadows, foreground accents), layered night only, parallax camera speeds declared. Skill: `skills/rich-scenic-backgrounds/SKILL.md` (mirror custom-skills + viral-video-system). Proof-frame background rubric avg ≥8, no axis <7, near-black pixels ≤40%.
+
+<!-- raw-to-edited-layers:v1 -->
+## Raw-to-Edited Layers — طبقات من الخام للممنتج (owner order 2026-12-26)
+Mandatory at edit/QC/pre-publish: load `skills/raw-to-edited-layers/SKILL.md`.
+5-layer gate Raw story → Captions → Zoom/pattern interrupts (visual change
+≤2-3s, no still >3s) → Graphics (purpose test, ≤3 elements) → BGM&SFX
+(music ONLY when owner ordered; Arabic veto stands). Raw-vs-edited
+before/after proof strip in package; one-variable 24/48h measurement.
+Never lowers captions-artistry/trending-caption-motion/hollywood-camera/
+sound-library-sfx/professional-montage rules.
