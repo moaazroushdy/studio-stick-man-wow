@@ -28,7 +28,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | ٦. الحكم | 16 |
 | ٧. بعد الفيلم | 7 |
 | الطاقم والخط | 47 |
-| السجلات والمكتبة | 70 |
+| السجلات والمكتبة | 71 |
 
 ## ابدأ من هنا
 
@@ -304,6 +304,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | [`skills/viral-probability-gate/SKILL.md`](skills/viral-probability-gate/SKILL.md) | احتمال فيرال كذا، ولو ما فيرلش تعرف الغلط فين: الجملة؟ المستهدفة؟ |  |  | اختياري |
 | [`skills/viral-stickman-shorts/SKILL.md`](skills/viral-stickman-shorts/SKILL.md) | Money Degree Viral Stickman Shorts. A content machine for viral "why/how" stickman Shorts (hand-drawn cartoon characters in a bright 3D video-game world). It finds fresh true stories in the proven viral shape, writes the script, locks the… |  |  | اختياري |
 | [`skills/viral-video-analyzer/SKILL.md`](skills/viral-video-analyzer/SKILL.md) |  |  |  | اختياري |
+| [`skills/visual-opening-moves/SKILL.md`](skills/visual-opening-moves/SKILL.md) | Owner order 2026-12-26: «حوّله لسكيل ووصّله بريبوّهات الفيديو» from |  |  | اختياري |
 | [`skills/wonder-question-faith-close/SKILL.md`](skills/wonder-question-faith-close/SKILL.md) | 6. **Wonder/faith close.** «بذرة من غير عين ولا مخ… عرفت الاتجاه». Then |  |  | اختياري |
 | [`skills/youtube-agent-11/SKILL.md`](skills/youtube-agent-11/SKILL.md) | The 11 YouTube channel skills from Jakeschincariol/youtube-agent-skill (MIT, studied in full 2026-12-23), adapted to Moaaz's channels and laws — plan, viral outliers, script/hooks, packaging, retention, shorts extraction, edit list, SEO,… |  |  | اختياري |
 | [`teardowns/INDEX.md, teardowns/PROCESS.md`](teardowns/INDEX.md) | كل فيديو مرجعى اتشرّح: الـid، المشاهدات وقت القراءة، الطول، والمهارات اللى اتغيرت. |  | مصدر جديد بيدخل المكتبة | **إلزامي** |
