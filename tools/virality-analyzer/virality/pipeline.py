@@ -134,8 +134,71 @@ def audio_stats(path: str) -> dict:
             "longest_silence_s": round(max((b - a for a, b in sil), default=0), 2)}
 
 # ---------- Stage 4: transcript / script text ----------
+def json_cues(text: str) -> list:
+    """Cues out of a film spec or any JSON that carries a cue list, and [] when it carries none.
+
+    A spec is the natural thing to hand a film analyzer: the lane renders from one, and it holds
+    every line with its times. It used to fall through to the plain-text path, so the whole JSON -
+    keys, paths, frame counts, every digit in it - became one "cue", and the text dimensions scored
+    the file rather than the film: word count, words per second, questions, numbers, all of it.
+    """
+    try:
+        obj = json.loads(text)
+    except (ValueError, TypeError):
+        return []
+    if isinstance(obj, dict):
+        for key in ("cues_exact", "cues", "captions", "timeline", "lines", "beats"):
+            raw = obj.get(key)
+            if isinstance(raw, list) and raw:
+                out = []
+                for item in raw:
+                    if isinstance(item, (list, tuple)) and len(item) >= 3:
+                        try:
+                            out.append({"start": float(item[0]), "end": float(item[1]),
+                                        "text": str(item[2])})
+                        except (TypeError, ValueError):
+                            continue
+                    elif isinstance(item, dict):
+                        t = item.get("text") or item.get("line") or ""
+                        if not str(t).strip():
+                            continue
+                        start = item.get("start", item.get("start_s", 0.0))
+                        end = item.get("end", item.get("end_s", 0.0))
+                        try:
+                            out.append({"start": float(start or 0), "end": float(end or 0),
+                                        "text": str(t)})
+                        except (TypeError, ValueError):
+                            continue
+                if out:
+                    return out
+    elif isinstance(obj, list):
+        return json_cues(json.dumps({"cues": obj}, ensure_ascii=False))
+    return []
+
+
+def spoken_text_of_json(text: str) -> str:
+    """The spoken fields of a script JSON, in the order the film says them. "" when it has none."""
+    try:
+        obj = json.loads(text)
+    except (ValueError, TypeError):
+        return ""
+    if not isinstance(obj, dict):
+        return ""
+    parts = [obj.get(k) for k in ("hook", "body", "tip", "cta")]
+    parts = [str(p).strip() for p in parts if isinstance(p, str) and p.strip()]
+    return " ".join(parts)
+
+
 def parse_transcript(path: str) -> list[dict]:
     text = Path(path).read_text(encoding="utf-8", errors="ignore")
+    if text.lstrip()[:1] in ("{", "["):
+        cues = json_cues(text)
+        if cues:
+            return cues
+        # JSON that carries no cue list is not a transcript. Counting it as one scored a file's
+        # keys and digits as if they were spoken words, so it is refused by name instead.
+        raise ValueError(f"{path} is JSON with no cue list in it (looked for cues_exact, cues, "
+                         f"captions, timeline, lines, beats). Pass the film's cues, or its .srt.")
     cues = []
     for m in re.finditer(r"(\d{2}):(\d{2}):(\d{2})[.,](\d{3})\s*-->\s*"
                          r"(\d{2}):(\d{2}):(\d{2})[.,](\d{3})\s*\n(.+?)(?=\n\n|\Z)", text, re.S):
@@ -667,7 +730,15 @@ def analyze(target: str, title: str = "", description: str = "", thumbnail: str 
     warnings = []
     with tempfile.TemporaryDirectory() as td:
         if script:
-            cues = parse_transcript(script)
+            # A script JSON has no cue list: its spoken fields are the text. Reading it as a
+            # transcript counted the file's keys and digits as words, and the same mistake on a
+            # film's spec is what json_cues exists for.
+            raw = Path(script).read_text(encoding="utf-8", errors="ignore")
+            cues = json_cues(raw) if raw.lstrip()[:1] in ("{", "[") else []
+            if not cues:
+                spoken = spoken_text_of_json(raw) if raw.lstrip()[:1] in ("{", "[") else ""
+                cues = [{"start": 0.0, "end": 0.0, "text": spoken}] if spoken \
+                    else parse_transcript(script)
             meta = {"path": script, "duration_s": round(
                 len(" ".join(c["text"] for c in cues).split()) / 2.6, 1),
                 "aspect": 0.5625, "has_audio": None, "mode": "script-pre-render"}
@@ -680,6 +751,9 @@ def analyze(target: str, title: str = "", description: str = "", thumbnail: str 
             frames = sample_frames(path, meta["duration_s"])
             audio = audio_stats(path) if meta["has_audio"] else {"available": False}
             cues = parse_transcript(transcript) if transcript else []
+            if not cues and transcript:
+                warnings.append("The transcript file yielded no cues: text dimensions use "
+                                "title/description only, interval widened.")
             if not cues:
                 warnings.append("No transcript supplied and no local Whisper assumed: "
                                 "text dimensions use title/description only, interval widened. "

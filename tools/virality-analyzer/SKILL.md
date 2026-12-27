@@ -28,6 +28,9 @@ python3 -m virality analyze a.mp4 b.mp4 c.mp4 --title "..."
 
 # real retention data from YouTube Studio export
 python3 -m virality analyze video.mp4 --retention-csv retention.csv
+
+# the film's own spec works as the transcript: it carries every line with its times
+python3 tools/virality-analyzer/run.py analyze film.mp4 --transcript film.spec.json --title "..."
 ```
 
 Exit code is the gate: `0` pass (≥75), `2` fix (60–74), `3` reject (<60).

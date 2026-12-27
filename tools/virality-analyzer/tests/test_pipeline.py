@@ -2,7 +2,7 @@ import os, shutil, subprocess, sys, tempfile, unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from virality.pipeline import (title_signals, text_signals, parse_transcript,
                                retention_csv, analyze, clamp, score_video, to_markdown,
-                               code_revision, to_table)
+                               code_revision, to_table, json_cues, spoken_text_of_json)
 
 class TestSignals(unittest.TestCase):
     def test_title_curiosity_and_length(self):
@@ -208,6 +208,50 @@ class TestScriptMode(unittest.TestCase):
         self.assertNotIn("Black", reasons)
         self.assertNotIn("Dead zone", reasons)
         self.assertGreater(r["score"], 40)
+
+class TestATranscriptThatIsASpec(unittest.TestCase):
+    """The lane renders from a spec, so a spec is the natural thing to hand the analyzer. It used to
+    fall through to the plain-text path: the whole JSON became one cue, and the text dimensions
+    scored the file - its keys, its paths, every digit in it - instead of the film."""
+
+    SPEC = ("/downloads/shortform-review-loop/examples/specs/"
+            "q11-basair-machine.spec.json")
+
+    def test_a_spec_gives_its_cues(self):
+        if not os.path.exists(self.SPEC):
+            self.skipTest("the review-loop specs are not on this box")
+        cues = parse_transcript(self.SPEC)
+        self.assertEqual(len(cues), 6)
+        self.assertEqual(cues[0]["start"], 0.0)
+        self.assertEqual(cues[0]["end"], 5.96)
+        self.assertTrue(cues[0]["text"].startswith("التقوى"))
+
+    def test_the_json_never_lands_in_the_text(self):
+        if not os.path.exists(self.SPEC):
+            self.skipTest("the review-loop specs are not on this box")
+        text = " ".join(c["text"] for c in parse_transcript(self.SPEC))
+        self.assertNotIn("cues_exact", text)
+        self.assertNotIn("wav", text)
+
+    def test_json_with_no_cue_list_is_refused_by_name(self):
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            f.write('{"title": "t", "budget": 3}'); name = f.name
+        with self.assertRaises(ValueError) as e:
+            parse_transcript(name)
+        self.assertIn("no cue list", str(e.exception))
+
+    def test_a_script_json_is_read_as_its_spoken_fields(self):
+        raw = '{"hook": "ليه بتخسر؟", "body": "الخوف بيكسب.", "tip": "اسأل", "cta": "اكتب"}'
+        self.assertEqual(spoken_text_of_json(raw), "ليه بتخسر؟ الخوف بيكسب. اسأل اكتب")
+        self.assertEqual(json_cues(raw), [])
+
+    def test_the_cue_shapes_that_exist_are_all_read(self):
+        for raw in ('{"cues_exact": [[0, 1.5, "أ"], [2, 3, "ب"]]}',
+                    '{"captions": [{"start": 0, "end": 1.5, "text": "أ"}]}',
+                    '{"timeline": [{"start_s": 0, "end_s": 1.5, "text": "أ"}]}',
+                    '[{"start": 0, "end": 1.5, "text": "أ"}]'):
+            self.assertTrue(json_cues(raw), raw)
+
 
 class TestABatchIsOneTable(unittest.TestCase):
     """Tomorrow's batch: two or three films, one table, the score and every dimension per film.
