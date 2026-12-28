@@ -62,6 +62,23 @@ def probe(path: str) -> dict:
             "has_audio": bool(a),
             "aspect": round(v["width"] / v["height"], 3) if v.get("width") and v.get("height") else None}
 
+def read_state_text(text: str) -> str:
+    """Which of the four a failed download was. Named, not retried.
+
+    A sign-in wall, a rate limit, an unavailable video and a timeout are four different things, and
+    the fix for each is different. Retrying a sign-in wall with another client, or another account,
+    is how a blocked read becomes a ban: the state is reported and the run stops.
+    """
+    low = (text or "").lower()
+    if "sign in" in low or "login" in low or "bot" in low:
+        return "sign-in"
+    if "429" in low or "too many requests" in low or "rate limit" in low:
+        return "rate-limited"
+    if "unavailable" in low or "private" in low or "removed" in low or "404" in low:
+        return "unavailable"
+    return "no answer"
+
+
 def fetch_url(url: str, workdir: str) -> str:
     if not shutil.which("yt-dlp"):
         raise RuntimeError("URL input needs yt-dlp on PATH (not installed here). "
@@ -69,7 +86,10 @@ def fetch_url(url: str, workdir: str) -> str:
     out = os.path.join(workdir, "input.%(ext)s")
     r = run(["yt-dlp", "-f", "mp4/best", "-o", out, url], timeout=600)
     if r.returncode != 0:
-        raise RuntimeError(f"yt-dlp failed: {r.stderr.strip()[:300]}")
+        # one attempt, and the state named: a sign-in wall is not a timeout, and retrying either
+        # with another client or another account is what turns a blocked read into a ban
+        state = read_state_text(r.stderr)
+        raise RuntimeError(f"yt-dlp: {state} ({r.stderr.strip().splitlines()[-1][:200] if r.stderr.strip() else 'no output'})")
     files = [os.path.join(workdir, f) for f in os.listdir(workdir)]
     if not files: raise RuntimeError("yt-dlp produced no file")
     return files[0]
@@ -508,7 +528,12 @@ def score_video(meta, frames, audio, cues, title_sig, thumb_sig, platform,
     # bought 6.6 points here (docs: hook-flash) - but a report that says "hook" and shows only a
     # text score is telling the reader the first three seconds were read when they were not.
     hook_cuts = [t for t in resets if t <= 3.0]
+    # A count is not the thing it counts. This is a count of frame changes at or above 6.0 between
+    # samples taken twice a second - not a shot count: a cut inside one 0.5s interval is one change,
+    # and a slow pan is none. The number travels with that sentence.
     visual_hook = ({"cuts_0_3s": len(hook_cuts),
+                    "cuts_0_3s_means": ("frame changes >= 6.0 between samples taken 2 per second; "
+                                        "not a shot count"),
                     "first_cut_s": hook_cuts[0] if hook_cuts else None,
                     "mean_change_0_3s": round(hook_change, 2),
                     "transients_0_3s": len([t for t in transients if t <= 3.0])}
@@ -800,8 +825,9 @@ def _visual_hook_line(r: dict) -> str:
                 "(the AFTER gate measures it)")
     cuts = vh["cuts_0_3s"]
     where = f" at {vh['first_cut_s']:.1f}s" if vh["first_cut_s"] is not None else ""
-    return (f"- Visual hook 0-3s: {cuts} cut(s){where}, mean frame change "
-            f"{vh['mean_change_0_3s']}"
+    return (f"- Visual hook 0-3s: {cuts} frame change(s){where}, mean frame change "
+            f"{vh['mean_change_0_3s']} - counted as changes >= 6.0 between samples 2 per second, "
+            f"not shots"
             + (f", {vh['transients_0_3s']} transient(s)" if vh["transients_0_3s"] else "")
             + " - measured, does not score: motion is not retention")
 
@@ -895,7 +921,7 @@ def to_table(results: list) -> str:
     out += ["", "| film | visual hook 0-3s |", "|---|--:|"]
     for i, (r, v) in enumerate(zip(results, vh), 1):
         out.append(f"| {_film_label(r, i)} | "
-                   + (f"{v['cuts_0_3s']} cut(s), mean change {v['mean_change_0_3s']}"
+                   + (f"{v['cuts_0_3s']} frame change(s), mean change {v['mean_change_0_3s']}"
                       if v else "not measured (script mode)") + " |")
     out += ["", "## What each dimension reads"]
     for name in dims:

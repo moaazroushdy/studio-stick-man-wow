@@ -2,7 +2,8 @@ import os, shutil, subprocess, sys, tempfile, unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from virality.pipeline import (title_signals, text_signals, parse_transcript,
                                retention_csv, analyze, clamp, score_video, to_markdown,
-                               code_revision, to_table, json_cues, spoken_text_of_json)
+                               code_revision, to_table, json_cues, spoken_text_of_json,
+                               read_state_text, _visual_hook_line)
 
 class TestSignals(unittest.TestCase):
     def test_title_curiosity_and_length(self):
@@ -208,6 +209,29 @@ class TestScriptMode(unittest.TestCase):
         self.assertNotIn("Black", reasons)
         self.assertNotIn("Dead zone", reasons)
         self.assertGreater(r["score"], 40)
+
+class TestACountSaysWhatItCounts(unittest.TestCase):
+    """Two rules the owner relayed on 2026-12-28 from a harvested skill (Agent-Reach, MIT): a count
+    is not the content, and a blocked read is named instead of retried."""
+
+    def test_the_visual_hook_count_says_what_it_counts(self):
+        r = score_video(META, _frames([0.0] * 24), AUDIO, CUES, title_signals("Why You Fail?"),
+                        {"available": False}, "shorts")
+        vh = r["visual_hook"]
+        self.assertIn("not a shot count", vh["cuts_0_3s_means"])
+        self.assertIn("2 per second", vh["cuts_0_3s_means"])
+        # the sentence travels with the number in the report, not only in the JSON
+        self.assertIn("not shots", _visual_hook_line({"visual_hook": vh}))
+
+    def test_a_failed_fetch_names_the_state_it_was_in(self):
+        # four states, not one: each is reported as itself and none of them is retried
+        for text, expected in (("ERROR: Sign in to confirm you're not a bot", "sign-in"),
+                               ("HTTP Error 429: Too Many Requests", "rate-limited"),
+                               ("ERROR: Video unavailable", "unavailable"),
+                               ("timed out", "no answer")):
+            state = read_state_text(text)
+            self.assertEqual(state, expected, text)
+
 
 class TestATranscriptThatIsASpec(unittest.TestCase):
     """The lane renders from a spec, so a spec is the natural thing to hand the analyzer. It used to
