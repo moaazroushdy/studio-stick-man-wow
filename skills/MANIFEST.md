@@ -6,9 +6,9 @@ Changelog: `skills/CHANGELOG.md`
 Roots: `skills/`, `docs/`, `agents/`, `tools/`, `workflows/`. A skill is any directory holding a `SKILL.md`, at any depth; a directory without one is not a skill.
 Every lesson inside carries its source video id and view count. A rule with no source is not a rule.
 
-Manifest generated 2026-12-29 17:12 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
+Manifest generated 2026-12-29 17:17 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
 
-**Library digest: `bf9ddbe0de681d2b5ecca621bfcad9980a01b94f2c628346f5a3b7931eb6e694`**
+**Library digest: `341ca9e4dd64f9655c7fddb5bf7557fae996dd6a16d74d9f08f7ca8fadf8068a`**
 
 Digest = sha256 over the sorted `<path> <sha256>` lines of the 433 files below. It changes whenever any file in the library changes. A gate verdict that cites a different digest was gated on a different library.
 
@@ -91,7 +91,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | character-rigging | `skills/character-rigging` | 7 | 1436 | `99248b7840a9` | 2026-12-23 12:58 | Comprehensive 2D character rigging (owner order 2026-12-19 "جمع منهم كلهم سكيل ريج شاملة") — stickman skeleton underneath + illustrated character skin |
 | cinematography | `skills/cinematography` | 3 | 199 | `a8a9481de2c3` | 2026-12-21 05:11 | Decide where the camera stands, what it sees and how it moves, for every shot of a 2D or code-rendered film. Load it when writing a shot list or when  |
 | claude-content-team-14 | `skills/claude-content-team-14` | 1 | 106 | `44e997524ccc` | 2026-12-23 13:03 | The 14 free Claude content-team tools verified on GitHub 2026-12-23 — what each really does, licence/maintenance truth, and how to use the useful mech |
-| closa-animation-only | `skills/closa-animation-only` | 1 | 89 | `750f7ac28a08` | 2026-12-20 10:49 |  |
+| closa-animation-only | `skills/closa-animation-only` | 1 | 107 | `838cd9369f05` | 2026-12-20 10:49 |  |
 | closa-layers-character-motion | `skills/closa-layers-character-motion` | 1 | 125 | `1d9370b7ef5b` | 2026-12-20 10:49 |  |
 | colour-and-grade | `skills/colour-and-grade` | 1 | 135 | `0b366fa3ed80` | 2026-12-21 05:47 | Choose the palette, assign meaning to each colour, and grade the film so it reads on a phone. Load it at the start of any film, when a frame looks mud |
 | competitor-stack | `skills/competitor-stack` | 1 | 116 | `6b3c3f809dbe` | 2026-12-20 10:49 | The best-of stack from the heavily starred GitHub repos (verified 2026-12-11) — what to adopt, adapt, and reject — and how each piece plugs into this  |
@@ -163,7 +163,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | shorts-playbook | `skills/shorts-playbook` | 1 | 127 | `1734b1f5278c` | 2026-12-20 10:49 | The six Shorts modules as one connected assembly line — algorithm gate, hook formula, pacing, engagement, titles/thumbnails, upload strategy — and how |
 | shorts-stuck-diagnosis | `skills/shorts-stuck-diagnosis` | 1 | 183 | `9235def9b555` | 2026-12-20 10:49 | Diagnose YouTube Shorts stuck at ~1K / low views by metrics, not superstition. Seed-audience waves, VVSA (viewed vs swiped away / stayed to watch), re |
 | sir-al-ishraq | `skills/sir-al-ishraq` | 1 | 349 | `b2157bdcf055` | 2026-12-25 23:45 | "عقد تنفيذ قناة سر الإشراق (القناة الدعوية): تجميع وموازنة من تلات ريبوهات - studio-stick-man-wow وviral-video-system وai-cinema-director - في سكيل وا |
-| sir-al-ishraq-look | `skills/sir-al-ishraq-look` | 3 | 533 | `11c39a0dc406` | 2026-12-29 12:00 | "The house look of the سر الإشراق channel, taken from the films its owner approved and the one he deleted, not from taste: cinematic photographic imag |
+| sir-al-ishraq-look | `skills/sir-al-ishraq-look` | 3 | 533 | `11c39a0dc406` | 2026-12-29 17:13 | "The house look of the سر الإشراق channel, taken from the films its owner approved and the one he deleted, not from taste: cinematic photographic imag |
 | sound-and-music | `skills/sound-and-music` | 3 | 208 | `a0ebc8d78117` | 2026-12-20 10:49 | Design the sound of a film: the bed, the foley on every visible action, the silences, and the mix levels. Load it for every film with sound, and when  |
 | sound-library-sfx | `skills/sound-library-sfx` | 8 | 1898 | `811629e241d1` | 2026-12-20 10:49 | مكتبة أصوات شاملة — fetch/select/synthesise ANY sound (footsteps خطوات, clock ticks دقة ساعة, whoosh, paper, printer, conveyor, stamp, SMS, ambience,  |
 | story-and-hook | `skills/story-and-hook` | 4 | 372 | `ca66793177e6` | 2026-12-21 05:11 | Write the idea, the hook, the beat sheet and the caption script for a short film, and rewrite a film that a viewer did not understand. Load it before  |
@@ -201,7 +201,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/build_manifest.py | 200 | `a34fd28d419c49f470691d4c7b5b6df273e4279bdc7f93da82e94af4db70b053` | 2026-12-23 14:29 |
 | skills/library_roots.py | 50 | `b99a16d0ffeb613a3e921a776bee255f6e77a7fbc835677e1ac77d7e88dcc1d6` | 2026-12-23 14:46 |
 | skills/gate_rules.src.json | 1156 | `9b0621f82775b606bc566e7b573dbc56cd7055663b5251cdc02bd951b166441c` | 2026-12-25 20:19 |
-| skills/rules.json | 6478 | `426e35c0dbcfede670e1864c7b42e73c3db7263aa25385bb7c1cd1a9e53347ab` | 2026-12-29 12:00 |
+| skills/rules.json | 6478 | `f68d1bdbbcbaf2a6fab2bdaddedae2dc6b0c2da3e570f31842241e6249a014e2` | 2026-12-29 17:13 |
 
 ## Every file, with its hash
 
@@ -363,7 +363,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/cinematography/evals/evals.json | 24 | 1073 | `f74fa3213e1f18459f54a8d1a47534f5c7ba9d2d9a9008c8fac68c5bab254521` | 2026-12-12 01:51 |
 | skills/cinematography/references/details-law.md | 43 | 2234 | `8e9acbcfe4585c3813d2c869314eb8a03731add9f68c0bc5ce1e79db60c5980a` | 2026-12-12 01:51 |
 | skills/claude-content-team-14/SKILL.md | 106 | 8370 | `44e997524ccca1a6ea023eaa02045b3f88527dbe69596c4b04634fc313010031` | 2026-12-23 13:03 |
-| skills/closa-animation-only/SKILL.md | 89 | 6554 | `750f7ac28a08269ffa165abbc40947810c9637c21df94f4788b48df3bb958665` | 2026-12-20 10:49 |
+| skills/closa-animation-only/SKILL.md | 107 | 9356 | `838cd9369f0570cd29c49f3ba911864c754cb1658dc4dc290ba2ebc865a3a482` | 2026-12-20 10:49 |
 | skills/closa-layers-character-motion/SKILL.md | 125 | 9006 | `1d9370b7ef5b202b558a84a2287fa058a7b1ed93192f371f5bd4945bbbb76257` | 2026-12-20 10:49 |
 | skills/colour-and-grade/SKILL.md | 135 | 9789 | `0b366fa3ed8006b617023eaea8f93c2f7eabe82d9b5c913320d4a5756496e1d9` | 2026-12-21 05:47 |
 | skills/competitor-stack/SKILL.md | 116 | 15733 | `6b3c3f809dbe7457ffd7b825e86f5f8c12672eb459c8c2dd9c09d0628601306e` | 2026-12-20 10:49 |
@@ -521,7 +521,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/ricksclips-color-and-light/SKILL.md | 112 | 8424 | `ef45c6d0a8fdbf642149e2bae59e25c8657c4e20cf6e966b86cac51d7988a7ca` | 2026-12-20 15:06 |
 | skills/ricksclips-color-and-light/color-proof-before-after.png | - | 33753 | `6bffe3ff0b9093364e927a9447f2cd5c43d68006af1915f8ac0479c5a241654e` | 2026-12-20 15:07 |
 | skills/roblox-story-system/SKILL.md | 135 | 16752 | `3ad8c47e1259c1c99b97893c59108fa354b61f19f28397fbc6d1f60bdfebf925` | 2026-12-20 10:49 |
-| skills/rules.json | 6478 | 297893 | `426e35c0dbcfede670e1864c7b42e73c3db7263aa25385bb7c1cd1a9e53347ab` | 2026-12-29 12:00 |
+| skills/rules.json | 6478 | 297894 | `f68d1bdbbcbaf2a6fab2bdaddedae2dc6b0c2da3e570f31842241e6249a014e2` | 2026-12-29 17:13 |
 | skills/safety-and-ethics/SKILL.md | 82 | 7105 | `9009f2df75891c655bfb3ce8980fd19852f9cd693be32b0d13f3fb2c4895845a` | 2026-12-20 10:49 |
 | skills/scene-composition/SKILL.md | 98 | 6231 | `3d89f14ff7f180065c97f64b2f4be161721c95592489f115db5be2612ef549f8` | 2026-12-20 10:49 |
 | skills/scene-composition/references/sources.md | 16 | 1468 | `70bcdf59f00e10ccd4c6e3db60857dd55f14ceeca3502ff080070954ca4e9099` | 2026-12-19 21:15 |
@@ -542,7 +542,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/shared-video-craft/SKILL.md | 66 | 6042 | `bd8269ec4b1eab9377b25b7f6e9a5592c5cd35f1933eca3dc3126e5f0fae7ab0` | 2026-12-20 10:49 |
 | skills/shorts-playbook/SKILL.md | 127 | 18604 | `1734b1f5278cbd36cbdd3013dbccaa64334babec59f6845b25fc51b8455411e9` | 2026-12-20 10:49 |
 | skills/shorts-stuck-diagnosis/SKILL.md | 183 | 12815 | `9235def9b555e6f30c0c7b6e7f583fc5fb4e046f68594aae00ae345680769ff9` | 2026-12-20 10:49 |
-| skills/sir-al-ishraq-look/SKILL.md | 339 | 34457 | `11c39a0dc4067558e39d439d7d923ec4859aae08dfd7584b1043b0ffd6774e58` | 2026-12-29 12:00 |
+| skills/sir-al-ishraq-look/SKILL.md | 339 | 34457 | `11c39a0dc4067558e39d439d7d923ec4859aae08dfd7584b1043b0ffd6774e58` | 2026-12-29 17:13 |
 | skills/sir-al-ishraq-look/references/frame-measurements.json | 115 | 2999 | `a322b404c7fd7edec02caa327e7e8daed2ccd8faf33e8ba7235dfd2053ce3dbb` | 2026-12-25 23:46 |
 | skills/sir-al-ishraq-look/references/measure_frames.py | 79 | 3152 | `a2035eb08eb566ee044be95ed7c74c23576aa62223b10d924e79be05af5d5148` | 2026-12-25 23:46 |
 | skills/sir-al-ishraq/SKILL.md | 349 | 39093 | `b2157bdcf055cc0cd8a6ad836a13bfcc89d03e1e41b5b7cdc4a58e9f4742e776` | 2026-12-25 23:45 |

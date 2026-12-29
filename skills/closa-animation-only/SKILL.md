@@ -18,6 +18,24 @@ every future Closa queue item, in both studio trees.
 5. Existing non-animated Closa assets are not re-published as new Closa
    videos; remake them animated first.
 
+## قواعد إنتاج كلوزا — أمر المالك، تليجرام ١٣ ديسمبر ٢٠٢٦ ١٤:٢٤
+
+قواعد المالك الخمسة لكل فيديو كلوزا: ممنوع الستيك مان، والاتجاه الرسمي البنت وبنت الأنمي، ومفيش ترقيم حلقات، ومفيش تكرار فورمت من غير أرقام، وكل فيديو بجملة أخيرة هي نفس جملة العنوان.
+
+These override everything else in this file and in the Closa pipeline. The owner's words, verbatim:
+
+1. ممنوع تنزيل فيديوهات الاستيك مان على قناة كلوزا. مش بتجيب مشاهدات ومش ناجحة.
+2. الاتجاه الرسمي هو فيديوهات البنت (مريم) وبنت الأنمي — اشتغل عليهم باستمرار كخط أساسي، بزوايا كاميرا مختلفة وانتقالات حقيقية وهدوم مختلفة كل حلقة وخلفيات وأفعال أثناء الشرح، مش صورة ثابتة.
+3. أي فيديو قايم لوحده مايتحطش عليه لفظ استكمال ولا جزء ولا تكملة ولا رقم حلقة يوحي إنه متسلسل. العنوان والوصف لازم يوصفوا الفيديو نفسه بس.
+4. قبل ما تكرر أي فورمت تاني، اتأكد إن المحاولة اللي اتنشرت منه جابت أرقام فعلًا. لو مفيش رقم، استنى. لو الرقم وحش، الفيديو اللي بعده فورمت مختلف مش نسخة أحسن من نفسه.
+5. كل فيديو: شخص حقيقي في موقف حقيقي، كان بيعمل إيه غلط، إيه اللي اتغير، وجملة واحدة تطلع بيها في آخر 3 ثواني — وهي نفس الجملة اللي العنوان وعد بيها. مفيش رقم على الشاشة من غير مصدر.
+
+Restated by the owner on 20 December 2026 15:18 (app chat): «كلوزا عايزك تبطل تنزل فيديوهات استيك مان تانى وعايز فيديوهات بالشخصيات بتاعة القناة الاصلية».
+
+Where each one bites: rule 1 at queue intake, before a slot is assigned · rule 2 at plan and look (cast, camera angle, wardrobe, background and on-screen action chosen per episode, not one still image) · rule 3 at packaging, so the title and the description describe this film only · rule 4 before any format repeats · rule 5 at script and at the last three seconds of the render.
+
+**What this does not change:** the thresholds in `skills/gate_rules.src.json` stay as they are (`closa.animation_required`, `closa.motion_reset_s`, `closa.max_still_s`). Rule 2's "not a static image" is enforced by the gates that already exist, not by a new number.
+
 ## Pipeline wiring
 - Idea/script: beats must be seeable animated actions (who moves, what
   changes on screen every ~2s), declared in the plan.
