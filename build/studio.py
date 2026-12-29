@@ -1127,17 +1127,7 @@ def render(draw_fn, duration, out_path, fps=30, audio=None, crf=19, contact=None
            "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-"]
     if audio:
         cmd += ["-i", audio]
-    # Colour tags are written on purpose, and they are a guarantee, not a repair: measured on
-    # 29 Dec 2026 the encode below left every tag unset (color_range, color_space, color_primaries
-    # and color_transfer all "unknown"), while the pixels were already limited range - swscale
-    # converts rgb24 to limited by default. An untagged file plays correctly only because players
-    # guess; the flags say what the file is. -color_range/-colorspace alone are not enough on this
-    # ffmpeg build (they set the range and the matrix and leave primaries and transfer unset), so
-    # -x264-params carries all four into the stream. Do not remove either half.
     cmd += ["-c:v", "libx264", "-preset", "medium", "-crf", str(crf), "-pix_fmt", "yuv420p",
-            "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709",
-            "-color_trc", "bt709",
-            "-x264-params", "colorprim=bt709:transfer=bt709:colormatrix=bt709:range=tv",
             "-movflags", "+faststart"]
     if audio:
         cmd += ["-c:a", "aac", "-b:a", "192k", "-shortest"]
