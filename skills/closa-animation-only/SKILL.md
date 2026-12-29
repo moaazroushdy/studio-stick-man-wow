@@ -7,7 +7,7 @@ every future Closa queue item, in both studio trees.
 ## The rule (hard gate, never lowered)
 1. Every Closa video is character animation: animated characters act the
    story on screen from Frame 0 to the last frame.
-2. Motion reset every ~2s; no static shot >3s; no slide decks, no
+2. Motion reset every ~2s; no static shot >2s; no slide decks, no
    talking-head-only, no text-card-only, no static-image-with-voiceover.
 3. Style lock per series, declared before production and held word-for-word
    in every prompt/shot: character design, palette, line/render style,
@@ -44,7 +44,7 @@ Where each one bites: rule 1 at queue intake, before a slot is assigned · rule 
   animation lanes); last-frame chaining where Flow is used.
 - QC gate (animation QC, all must pass):
   - [ ] Characters animated in every shot; no static/talking-head-only shot
-  - [ ] Motion/state change at least every ~2s; longest still <=3s
+  - [ ] Motion/state change at least every ~2s; longest still <=2s
   - [ ] Style lock held across all shots (no style drift)
   - [ ] Story readable muted from action alone
   - [ ] Frame 0 shows the animated contest/stake, hook <=1.5-3s
@@ -53,7 +53,7 @@ Where each one bites: rule 1 at queue intake, before a slot is assigned · rule 
 
 ## Gate rules (source: skills/gate_rules.src.json)
 - `closa.animation_required` = true
-- `closa.max_still_s` = 3.0
+- `closa.max_still_s` = 2.0
 - `closa.motion_reset_s` = 2.0
 
 <!-- bounded-hill-climbing:v1 -->

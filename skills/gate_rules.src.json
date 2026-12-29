@@ -565,7 +565,7 @@
   },
   {
    "id": "closa.max_still_s",
-   "value": 3.0,
+   "value": 2.0,
    "unit": "s",
    "skill": "closa-animation-only",
    "why": "Longest still shot allowed in a Closa animated video.",

@@ -32,7 +32,7 @@ single-plane image with zoom is NOT layered animation.
 - Every beat = one seeable action: anticipation (wind-up) → action →
   follow-through/settle; squash/stretch and easing (no linear robot
   motion), arcs not straight lines, secondary motion (cloth, hair, prop).
-- Motion reset every ~2s; longest still <=3s; image motion must land ON
+- Motion reset every ~2s; longest still <=2s; image motion must land ON
   the narration beat (beat-sync-editing + narration-measured-cuts):
   the visual payoff frame hits with the spoken emphasis word.
 - Emotion in body before face: posture, weight shift, hands tell the
