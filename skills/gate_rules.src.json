@@ -411,7 +411,7 @@
   {
    "id": "closa.law_no_stick_man",
    "value": "No stick-man film on Closa.",
-   "skill": "story-and-hook",
+   "skill": "closa-animation-only",
    "kind": "law",
    "why": "Ruled by Moaz in Telegram message_id 116657747, received 14:24:09 EET on 13 Dec 2026, five numbered rules, reported through the director. Rule 1 in his own words: «ممنوع تنزيل فيديوهات الاستيك مان على قناة كلوزا. مش بتجيب مشاهدات ومش ناجحة.» The stick-man format is dead on Closa: no views, not successful. It stops as a Closa format on that date. Films 07 and 08 stay published because their numbers judge what comes next. The character is declared here as a field, not in a format id, because a format id describes structure and the character can be settled without renaming anything.",
    "characters": [
@@ -421,7 +421,7 @@
   {
    "id": "closa.law_baseline_lane",
    "value": "The baseline Closa lane is the girl (Maryam) and the anime girl, worked continuously.",
-   "skill": "story-and-hook",
+   "skill": "closa-animation-only",
    "kind": "law",
    "why": "Ruled by Moaz in Telegram message_id 116657747, received 14:24:09 EET on 13 Dec 2026, five numbered rules, reported through the director. Rule 2: the girl and the anime girl are the lane the pipeline is built around. The baseline is a declared format plus declared characters, not a format named after a person: who the girl is remains an open question, and a format id that baked her name in would be wrong the moment that question is answered. The format id 'story' is the structure; the cast is the declared characters field. 'story-maryam', which this lane's first draft of closa_law.py required, was a lane name mistaken for a format name.",
    "format": "story",
@@ -433,21 +433,21 @@
   {
    "id": "closa.law_title_standalone",
    "value": "No standalone video carries استكمال, جزء, تكملة or an episode number in its title or description.",
-   "skill": "story-and-hook",
+   "skill": "closa-animation-only",
    "kind": "law",
    "why": "Ruled by Moaz in Telegram message_id 116657747, received 14:24:09 EET on 13 Dec 2026, five numbered rules, reported through the director. Rule 3. Ruled 13 Dec 2026. Title and description describe only that video. A series word makes a new viewer believe he has missed something, and he leaves rather than catch up."
   },
   {
    "id": "closa.law_no_format_repeat",
    "value": "No format repeat until the published attempt in that format has real numbers.",
-   "skill": "story-and-hook",
+   "skill": "closa-animation-only",
    "kind": "law",
    "why": "Ruled by Moaz in Telegram message_id 116657747, received 14:24:09 EET on 13 Dec 2026, five numbered rules, reported through the director. Rule 4. Ruled 13 Dec 2026. No numbers, wait. Bad numbers, the next video is a different format, not a better copy of itself. The check names the format and the numbers it is repeating, and refuses when it cannot find them."
   },
   {
    "id": "closa.law_five_part_shape",
    "value": "Every video: a real person in a real situation, what they were doing wrong, what changed, and one line in the last three seconds.",
-   "skill": "story-and-hook",
+   "skill": "closa-animation-only",
    "kind": "law",
    "why": "Ruled by Moaz in Telegram message_id 116657747, received 14:24:09 EET on 13 Dec 2026, five numbered rules, reported through the director. Rule 5. Ruled 13 Dec 2026. The closing line must be the same promise the title made. No number on screen without a source."
   },

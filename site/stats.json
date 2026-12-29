@@ -6,11 +6,11 @@
   "lessons": 339,
   "skills": 173,
   "version": "2026-12-13.4",
-  "content_sha256": "e0671afe44902f151d99fa7021cdbae6ffaf0a01505e02e4b2920c11b3d3acb8",
-  "file_sha256": "ce1bda793ac1911e4ecfc93d8becd90fa8e325c21eeeeda2ee993457ddabb261",
-  "inputs_sha256": "fc4931f8fdb40137ddd2ad8eccbc6e26f6e621aeedcc4e29f7a6f6ab5ee5d3cc"
+  "content_sha256": "93fdc76ddafc5b30f7adb7cf80b8d8fad0daceedf098656f3e45ed656b7eca73",
+  "file_sha256": "b685290f9dc7dfdb8e80ab00ef1a3df727d6f25ce84ed99ff4fa670a9569a7b2",
+  "inputs_sha256": "b4031e56d090a4c92fa4cfdf9c2746d270039a9c0bf2775c3bb54ed6b7f10578"
  },
- "manifest_digest": "efc98067cd3113be6b67288b190a65030244dc110e474865e5a5ec9aa486bea0",
+ "manifest_digest": "1b891dcb169798313b23ad84c9e1316c7437746cd37456b5e2537ba89d6722f5",
  "gate": {
   "film": "film7_en",
   "file": "film7_en.mp4",
