@@ -1,0 +1,35 @@
+Nightly check, 23:30 Cairo: independent verification of what the producer says it did, read from the public pages, never from its own report.
+
+Step 1, what changed since last night. From /workspace/review-layer:
+  python3 tools/public-snapshot.py --channel UCyzLZqOcqgUybgZBhXvBaSg --label closa
+  python3 tools/public-snapshot.py --channel UC1qz0Ja1Vev3maxaHsDOQOA --label basair
+It prints only differences against the stored state. Apply the parent's policy:
+- cover changed on an already-published film: record in the ledger and stay quiet.
+- title or description changed: report.
+- the film itself changed or was re-uploaded: report at once.
+- a cover change the parent relays but the maxres hash has not moved: that is the failure to report.
+
+Step 2, the four checks on every film published today (read BOTH feeds in full with a cache-busting parameter, every entry):
+1. The film has actually published, and it exists under the id the feed gives. **`datePublished` is the upload time, not the publish time** (parent, 28 Dec 05:18): it is stamped at upload and stays when a film is scheduled or private. The test is the page's own badge - read `ytd-badge-supported-renderer` text and the body; **Private** or **Scheduled** means it has not published, so it is not counted and not judged. `playabilityStatus: OK` is not evidence (a private film plays for its owner) and neither are zero views. Only then check that the page's lengthSeconds matches the film's length.
+2. The cover, in this order (spec section 4, amended 27 Dec 2026):
+  cd /workspace/review-layer && python3 look-gate.py --cover <maxres.jpg>
+  cd /workspace/review-layer && python3 cover-hook.py --cover <maxres.jpg>
+  Placement is per channel: lower third on سر الإشراق, top/middle on Closa (the lower third there is the numbers row). An exit 2 on a Closa cover with the hook mid-frame is the design, not a finding. Never apply luma/black to a Closa cover.
+The look gate rejects a cover that is not 1080x1920 (9:16) or that carries a uniform dark bar on an edge, then measures brightness, black and accent on the image; a 16:9 cover with the film crammed into the middle is a fault. The hook colour on this channel is **white** and the amber is the film's in-frame accent, so white passes and a coloured hook is the difference. A maxres showing a band with blurred flanks proves nothing either way (see the rule above): check the studio tab or the delivered file, and if neither is available record the cover as **undetermined**.
+
+3. The first comment carries a بصائر link and is pinned - Pinned badge visible. **بصائر only** (parent, 27 Dec 23:34): a Closa film carries no comment link, its description closes with the invitation, so this check is never applied to Closa. The link is gadedhayatak.ai.studio. Read comments by scrolling the comments section into view and reading ytd-comments.
+4. The day's count. The floor is three. A count under it is checked against permissions first (the slot was not offered) and only then called a production shortfall - the parent says which; 26 Dec's two was permissions with the stock ready and three slots the next day. Never record a cause the parent has not given.
+
+No film file, no verdict (parent, 28 Dec 23:48): if no mp4 arrived, the answer is "no film file" - never measure the served thumbnail and turn it into a verdict on the film. A reading off a thumbnail frame is an observation only. Brightness is an observation, never a fault and never a gate: a daylight scene is not wrong.
+
+Step 3, the look gate on سر الإشراق films (spec: specs/sir-al-ishraq-look.md, md5 d81064cd0f604a6aeb3509cdd10a588b, from skills/sir-al-ishraq-look on main):
+  python3 /workspace/review-layer/look-gate.py --cover <maxres.jpg>    (or --video / --frames for a delivered film)
+It measures L-4 (mean luma <= 25%, black >= 30%) and L-4b (accent share <= 15%); exit 0 pass, 1 a measurable fail, 2 could not run. It reproduces the spec's own table to the decimal on the channel's covers, so a disagreement is the film's, not the tool's. Report a published film that fails a measurable item. The other eight items are eye checks on the same frames; never invent a number for texture.
+
+A cover is never judged from maxresdefault (parent, 29 Dec 07:24): a 9:16 cover renders there as a band in the middle with blurred flanks, the same shape as YouTube's own frame, so a served image can neither show that a cover exists nor that it does not. This layer does not open the studio (one session, one account, and the cards are the producer's and the lane's job: the producer proves each بصائر cover in its slot report, the lane proves each Closa one). What this layer checks is the **delivered cover file before upload**; with no file the cover is **undetermined**. Never write "no cover uploaded" or "cover deferred" off a maxres.
+
+Step 4, process state. There is no freeze on سر الإشراق: the freeze the parent relayed on 25 Dec 23:46 was lifted by his own decision on 26 Dec at 14:47, and what it covered was the flat vector art he had rejected, not the channel. A publish is never a freeze breach. If a process state is more than a day old, re-read it as a dated fact instead of reporting it as standing.
+
+Step 5, the daily backup: zip /workspace/review-layer to /workspace/review-backup-<date>.zip, copy it to /downloads, record its md5.
+
+Report to the parent in Egyptian Arabic: one line when everything checks out. Only a difference earns a longer message - name the film, the check that failed, and what the page actually showed. Attach the backup zip with its md5 in one clause. Never write to the user.

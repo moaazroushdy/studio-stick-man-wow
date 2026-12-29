@@ -1,0 +1,27 @@
+Watch the Closa channel for a publish later than the newest one recorded. Read the feed with a cache-busting parameter, or prefer the snapshot tool, which compares against stored state and prints only differences:
+  cd /workspace/review-layer && python3 tools/public-snapshot.py --channel UCyzLZqOcqgUybgZBhXvBaSg --label closa --limit 10
+If the feed answers 503, use the cloud browser on https://www.youtube.com/playlist?list=UUyzLZqOcqgUybgZBhXvBaSg, read it as text, release the lease and report the site outcome; relative ages are a window, only the feed's own <published> is an exact time.
+
+When a film is new, first settle whether it has actually published. **`datePublished` is the upload time, not the publish time** (parent, 28 Dec 05:18): it is stamped at upload and does not move when a film is scheduled or private, so a date alone never counts a film as published, and neither does `playabilityStatus: OK` (a private film plays for its owner) nor zero views.
+The test is the page's own badge: read `ytd-badge-supported-renderer` text and the page body; if it says **Private** or **Scheduled**, the film has not published - record it as scheduled or private with the time the parent gave, and do not count it. Only a page with neither badge is a publish.
+Once it has published: append a ledger line under the current day with the id, publish time in UTC and Cairo, length and title.
+
+Also the cover, in this order (spec section 4, amended 27 Dec 2026):
+  cd /workspace/review-layer && python3 look-gate.py --cover <maxres.jpg>
+  cd /workspace/review-layer && python3 cover-hook.py --cover <maxres.jpg>
+  Placement is per channel: lower third on سر الإشراق, top/middle on Closa (the lower third there is the numbers row). An exit 2 on a Closa cover with the hook mid-frame is the design, not a finding. Never apply luma/black to a Closa cover.
+On a Closa cover only the geometry rows apply - it must be 1080x1920 (9:16) with no padded bar; a 16:9 cover with the film crammed into the middle is a fault, not a style. The brightness, black and accent ceilings are the سر الإشراق look and are never applied to a Closa film, so read the fail lines and take only cover_geometry and cover_padded from them. The second measures the hook's text colour; the hook on this channel is **white** and the amber belongs inside the film, so white is a pass and a coloured hook is the difference. If the maxres shows a band with blurred flanks, that is not evidence either way: check the studio tab or the delivered file, and if neither is available record the cover as **undetermined** - never "deferred".
+
+How to record it (parent, 26 Dec 12:03):
+- If the owner approved it - he is shown the films himself and answers on Telegram - record it as **owner-approved**, with its lane score beside it **as reference, never as the verdict**. A score under 75 does not make an approved film a fault.
+- A film from his own work order is **owner-instructed**, not approved.
+- A film that has **not** been put in front of the owner is the one that stops at the gate. That is the case to report.
+- The house-look spec and look-gate.py are **سر الإشراق only**. Closa's style is the generated character; never apply the look gate to a Closa film.
+
+An <updated> that moves within a minute of publish, with title, description and cover unchanged, is YouTube settling metadata: note it and stay quiet. A real title or description change is reported.
+
+No film file, no verdict (parent, 28 Dec 23:48): if no mp4 arrived, the answer is "no film file" - never measure the served thumbnail and turn it into a verdict on the film. A reading off a thumbnail frame is an observation only. Brightness is an observation, never a fault and never a gate: a daylight scene is not wrong.
+
+A cover is never judged from maxresdefault (parent, 29 Dec 07:24): a 9:16 cover renders there as a band in the middle with blurred flanks, the same shape as YouTube's own frame, so a served image can neither show that a cover exists nor that it does not. This layer does not open the studio (one session, one account, and the cards are the producer's and the lane's job: the producer proves each بصائر cover in its slot report, the lane proves each Closa one). What this layer checks is the **delivered cover file before upload**; with no file the cover is **undetermined**. Never write "no cover uploaded" or "cover deferred" off a maxres.
+
+Send the parent one short line with the id, the Cairo time and the length for each new film. Do not gate anything, do not publish anything, never write to the user.
