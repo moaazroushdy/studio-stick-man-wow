@@ -306,5 +306,31 @@ Stage 0/idea: `outlier_source:` + multiple (5x rule, small creators <200K) or de
 
 
 <!-- abdulrhman-cinematic-system -->
+<!-- colour-and-loudness:v1 -->
+## Colour and loudness: measure the output, do not trust the filter (2026-12-29)
+
+**Colour. The default conversion is 601, and an untagged HD file is read as 709.** Measured on
+29 Dec 2026: the same frame converted to yuv420p with no colour flag produced the raw hash
+`0fc6dcfe6b690bc3e7c244f1112a461a`, and `-colorspace smpte170m` (601) produced the same hash byte for
+byte, while `-colorspace bt709` produced `9915ffa9f985cf12f995324793fc0577`. So the encoder was
+converting 601 and writing no tag, and a player that assumes 709 for HD then shows the 601 pixels as
+709: a small, constant colour error nobody notices. Every render must tag its output:
+`-color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709` **plus**
+`-x264-params colorprim=bt709:transfer=bt709:colormatrix=bt709:range=tv`. The four plain flags alone
+leave the transfer and the primaries `unknown` on this ffmpeg build - checked on a test encode - so
+both halves are required. In the tree: `build/studio.py`, `render()`.
+
+**Loudness. A filter that says it ran is not a filter that hit the number.** loudnorm asked for -14
+returned -16 on two lanes: it was not reaching the target it printed. The rule is measure, close the
+gap, measure again, and stop only when the delivered file is inside the band: `build/audio.py` runs a
+measure pass (`print_format=json`), applies the measured values through loudnorm with `linear=true`,
+and the delivered film is measured again. Measured on film7, 29 Dec 2026: **-14.18 LUFS integrated,
+-1.24 dBTP** on the mp4, inside -15..-13.
+
+**Both rules are one rule.** An unmeasured output is not correct because the tool reported success.
+**And the picture does not move by accident:** a change that shifts the image is measured before and
+after (same frame, same timestamp, hash), reported before it stays, and reverted if it was not the
+point of the change.
+
 ## AbdUlrh Man Cinematic System (2026-12-26)
 Skill: `skills/abdulrhman-cinematic-system/SKILL.md`. Routed here: Silent §1.7 motif era-colour. Owner laws win; measure 24/48h.
