@@ -7,6 +7,13 @@ in specs/sir-al-ishraq-look.md section 4 (owner's decision, 26 Dec 2026):
   3. one accent per film, and the cover follows the film's accent
   4. the accent stays at or under 15% of the frame (measured by look-gate.py L-4b)
 
+29 Dec 2026: the hook's place, size and colour come from the FRAME, not from the channel
+(parent). So this tool no longer looks only in the top and bottom bands and no longer expects
+white: it finds the densest line of painted text anywhere in the frame - white, or saturated
+amber that sits on an edge - reports where it is and what colour it is, and gates only what the
+spec still fixes: padding, 9:16 geometry, the hook's tail at or above 79.2% of the height (the
+Shorts UI), and 4.5:1 contrast against the background under it.
+
 What this measures: the share of bright pixels in the cover's densest text band
 that sit within 80 of #e8b02c (amber) and the share with every channel above
 200 (white). It reports which one dominates and whether that matches --expect.
@@ -179,7 +186,7 @@ def _box_blur(m, r):
     return S / np.maximum(area, 1)
 
 
-def contrast(img):
+def contrast(img, block=None, mask=None, arr=None):
     """Contrast ratio between the hook's ink and the background right under it.
 
     The background is the ring of pixels immediately around the letters - the robe, the
@@ -193,7 +200,10 @@ def contrast(img):
     letters: below 4.5:1 the hook is hard to read on a phone. The brightest tenth is
     reported beside it - it shows which part of the hook is weakest - but it does not
     gate, because a hook that crosses one bright edge is not a hook nobody can read."""
-    block, mask, a = hook_block(img)
+    if block is None:
+        block, mask, a = hook_block(img)
+    else:
+        a = arr
     if block is None:
         return None
     top, bot = block
@@ -212,6 +222,13 @@ def contrast(img):
     bg = a[rows, cols][ring[rows, cols]]
     if len(ink) < 50 or len(bg) < 50:
         return None
+    # the ring is meant to be background, so drop the pixels that are the ink's own colour:
+    # an anti-aliased glyph edge sits in the ring and reads as a background as bright as the
+    # text, which is how an amber hook came back at 1.00:1 against itself
+    ink_med = np.median(ink, axis=0)
+    not_ink = np.linalg.norm(bg - ink_med, axis=1) >= 60
+    if int(not_ink.sum()) >= 50:
+        bg = bg[not_ink]
 
     def lum(px):
         lin = _srgb_lin(px)
@@ -231,6 +248,77 @@ def contrast(img):
                 ink_rgb=np.median(ink, axis=0).round(0).tolist(),
                 bg_rgb=np.median(bg, axis=0).round(0).tolist(),
                 bg_px=int(len(bg)), cols=[int(x0), int(x1)])
+
+
+def amber_block(img):
+    """The hook when it is painted amber rather than white.
+
+    Parent, 29 Dec 2026: the hook's place, size and colour come from the frame, not from the
+    channel, so a hook that is amber on a dark field is a hook. The mask is saturated amber
+    pixels that sit on an edge - text strokes have edges, a sunset or a lit wall is smooth -
+    and the row logic is the white detector's, so a block from here means the same thing.
+    """
+    a = np.asarray(img.convert('RGB')).astype(float)
+    H, W = a.shape[0], a.shape[1]
+    r, g, b = a[:, :, 0], a[:, :, 1], a[:, :, 2]
+    amber = (r > 140) & (g > 80) & (g < 220) & (b < 130) & ((r - b) > 60)
+    lum = 0.2126 * r + 0.7152 * g + 0.0722 * b
+    gy = np.abs(np.diff(lum, axis=0, prepend=lum[:1]))
+    gx = np.abs(np.diff(lum, axis=1, prepend=lum[:, :1]))
+    mask = amber & (np.hypot(gx, gy) > 15)
+    counts = mask.sum(axis=1).astype(float)
+    k = max(3, int(0.005 * H))
+    if k % 2 == 0:
+        k += 1
+    pad = k // 2
+    padded = np.concatenate([np.zeros(pad), counts, np.zeros(pad)])
+    smooth = np.convolve(padded, np.ones(k) / k, mode='valid')
+    thr = max(3.0, 0.002 * W)
+    rows = smooth >= thr
+    gap = max(2, int(0.01 * H))
+    min_h = max(4, int(0.01 * H))
+
+    def runs(flags, min_gap, min_len):
+        out = []
+        start = None
+        last = None
+        for y in range(len(flags)):
+            if flags[y]:
+                if start is None:
+                    start = y
+                last = y
+            elif start is not None and y - last > min_gap:
+                if last - start + 1 >= min_len:
+                    out.append((start, last))
+                start = None
+        if start is not None and last is not None and last - start + 1 >= min_len:
+            out.append((start, last))
+        return out
+
+    blocks = runs(rows, gap, min_h)
+    if not blocks:
+        return None, None, None
+    lines = []
+    for top, bot in blocks:
+        inside = counts[top:bot + 1]
+        peak = inside.max() if len(inside) else 0
+        if peak <= 0:
+            continue
+        low = inside < max(2.0, peak * 0.20)
+        line_gap = max(2, int(0.004 * H))
+        for a0, a1 in runs(~low, line_gap, min_h):
+            lines.append((top + a0, top + a1))
+    if not lines:
+        lines = blocks
+    top, bot = max(lines, key=lambda c: counts[c[0]:c[1] + 1].sum())
+    # the ink for measurement is the solid amber inside the line's own box, not only the
+    # edge pixels that found it: the ring the contrast row samples must be background,
+    # and an edge-only mask leaves the glyph interiors looking like background
+    xs = np.where(mask[top:bot + 1].any(axis=0))[0]
+    fill = np.zeros_like(amber)
+    if len(xs):
+        fill[top:bot + 1, xs.min():xs.max() + 1] = amber[top:bot + 1, xs.min():xs.max() + 1]
+    return (top, bot), fill, a
 
 
 def bands(img):
@@ -282,7 +370,11 @@ def main():
 
     fails = padding(img)
     block, mask, arr = hook_block(img)
-    con = contrast(img) if block is not None else None
+    painted = 'white'
+    if block is None:
+        block, mask, arr = amber_block(img)
+        painted = 'amber'
+    con = contrast(img, block, mask, arr) if block is not None else None
     tail_pct = None
     if block is not None:
         H = arr.shape[0]
@@ -316,28 +408,15 @@ def main():
                   'carries no text-coloured pixels to classify')
             return 2
         amber, white, other, n_amber, n_white = c
-        where = f'hook block {top / H * 100:.1f}%-{tail_pct:.1f}%'
+        third = 'top' if top / H < 0.333 else ('middle' if top / H < 0.667 else 'bottom')
+        where = f'hook block {top / H * 100:.1f}%-{tail_pct:.1f}% ({third} third), painted {painted}'
         score = n_amber + n_white
     else:
-        try:
-            windows = bands(img)
-        except Exception as exc:
-            print(f'COULD NOT RUN: {a.cover}: {exc}')
-            return 2
-        scored = []
-        for name, patch in windows.items():
-            c = classify(patch)
-            if c is None:
-                continue
-            amber, white, other, n_amber, n_white = c
-            scored.append((n_amber + n_white, name, amber, white, other))
-        if not scored:
-            print('COULD NOT RUN: no white hook block and no text-coloured pixels in either '
-                  'cover band (top 8-25% or bottom 85-99%); the text may be in-frame, which is '
-                  'an eye check')
-            return 2
-        score, name, amber, white, other = max(scored, key=lambda t: t[0])
-        where = f'the {name} band'
+        print(f'COULD NOT RUN: no line of painted text - white or amber - was found anywhere in '
+              f'{a.cover}. The spec no longer fixes the hook place or colour (parent, 29 Dec), so '
+              'a hook in the middle or in amber is a hook; a cover with no text line at all is '
+              'the case this cannot judge, and it is never a pass')
+        return 2
 
     if score < 50:
         print(f'COULD NOT RUN: only {score} text-coloured pixels in {where} - too few to classify')
@@ -348,10 +427,11 @@ def main():
               'in-frame or the band holds scene light, which is an eye check, not a pass')
         return 2
     dominant = 'amber' if amber >= white else 'white'
-    ok = dominant == a.expect
+    ok = True  # the colour decides nothing now: contrast, tail and padding do (parent, 29 Dec)
     out = dict(cover=a.cover, where=where, amber_pct=round(amber, 1), white_pct=round(white, 1),
                other_pct=round(other, 1), dominant=dominant, expect=a.expect,
                hook_tail_pct=None if tail_pct is None else round(tail_pct, 1),
+               painted=painted, colour='reported, not gated',
                contrast=None if con is None else round(con['ratio'], 2),
                contrast_worst=None if con is None else round(con['worst'], 2),
                verdict='PASS' if ok else 'DIFFERS')
@@ -367,8 +447,9 @@ def main():
             print(f"  contrast {con['ratio']:.2f}:1 against the median background, "
                   f"{con['worst']:.2f}:1 against its brightest tenth "
                   f"(ink {con['ink_rgb']} on {con['bg_rgb']}); floor {CONTRAST_MIN}:1")
-        print(f"  expected {a.expect}: {'PASS' if ok else 'DIFFERS'}")
-        print('  colour only; whether the text is Quranic or a hook is an eye check.')
+        print(f'  colour {dominant} - reported, not gated: the hook place, size and colour come '
+              f'from the frame (spec, 29 Dec), so contrast, tail and padding are the verdict')
+        print('  whether the text is Quranic or a hook is an eye check, never a pass.')
     return 0 if ok else 1
 
 

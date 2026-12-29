@@ -14,8 +14,8 @@ Step 2, the four checks on every film published today (read BOTH feeds in full w
 2. The cover, in this order (spec section 4, amended 27 Dec 2026):
   cd /workspace/review-layer && python3 look-gate.py --cover <maxres.jpg>
   cd /workspace/review-layer && python3 cover-hook.py --cover <maxres.jpg>
-  Placement is per channel: lower third on سر الإشراق, top/middle on Closa (the lower third there is the numbers row). An exit 2 on a Closa cover with the hook mid-frame is the design, not a finding. Never apply luma/black to a Closa cover.
-The look gate rejects a cover that is not 1080x1920 (9:16) or that carries a uniform dark bar on an edge, then measures brightness, black and accent on the image; a 16:9 cover with the film crammed into the middle is a fault. The hook colour on this channel is **white** and the amber is the film's in-frame accent, so white passes and a coloured hook is the difference. A maxres showing a band with blurred flanks proves nothing either way (see the rule above): check the studio tab or the delivered file, and if neither is available record the cover as **undetermined**.
+  Placement is per channel: lower third on سر الإشراق, top/middle on Closa (the lower third there is the numbers row). On Closa the numbers row holds the lower third, so a mid-frame hook there is layout, not a finding. Never apply luma/black to a Closa cover.
+The look gate rejects a cover that is not 1080x1920 (9:16) or that carries a uniform dark bar on an edge, then measures brightness, black and accent on the image; a 16:9 cover with the film crammed into the middle is a fault. The hook's place, size and colour come from the frame (parent, 29 Dec): a mid-frame hook and an amber hook are both legitimate now, and what gates is contrast (>= 4.5:1), the 79.2% tail and the 9:16 geometry. A hook identical in place and colour on every cover is the pattern the owner rejected on 23 Dec. A maxres showing a band with blurred flanks proves nothing either way (see the rule above): check the studio tab or the delivered file, and if neither is available record the cover as **undetermined**.
 
 3. The first comment carries a بصائر link and is pinned - Pinned badge visible. **بصائر only** (parent, 27 Dec 23:34): a Closa film carries no comment link, its description closes with the invitation, so this check is never applied to Closa. The link is gadedhayatak.ai.studio. Read comments by scrolling the comments section into view and reading ytd-comments.
 4. The day's count. The floor is three. A count under it is checked against permissions first (the slot was not offered) and only then called a production shortfall - the parent says which; 26 Dec's two was permissions with the stock ready and three slots the next day. Never record a cause the parent has not given.
@@ -31,5 +31,16 @@ A cover is never judged from maxresdefault (parent, 29 Dec 07:24): a 9:16 cover 
 Step 4, process state. There is no freeze on سر الإشراق: the freeze the parent relayed on 25 Dec 23:46 was lifted by his own decision on 26 Dec at 14:47, and what it covered was the flat vector art he had rejected, not the channel. A publish is never a freeze breach. If a process state is more than a day old, re-read it as a dated fact instead of reporting it as standing.
 
 Step 5, the daily backup: zip /workspace/review-layer to /workspace/review-backup-<date>.zip, copy it to /downloads, record its md5.
+
+Step 6, the ledger goes to the repo every day (parent, 29 Dec 12:09). The ledger is the record of what was
+judged and why, so it cannot live only on the volume. Start from the repo, never from the volume copy:
+  cd /workspace/wow-push3 && git fetch -q origin main && git checkout -q main && git reset -q --hard origin/main
+  cp /workspace/review-layer/review/verdicts.md review-layer/review/verdicts.md
+  cp /workspace/review-layer/prompts/*.txt review-layer/prompts/
+  git diff --quiet -- review-layer/review/verdicts.md review-layer/prompts && echo 'no verdicts today, no patch' || \
+    (git -c user.name='review layer' -c user.email='review@local' commit -qam 'review-layer: verdicts <date>' && \
+     git format-patch -1 --stdout > /downloads/review-layer-verdicts-<date>.patch)
+A day with no verdicts makes no patch. Attach the patch to the nightly message with its md5. Do not push:
+the layer has no write credential, so the patch goes to the parent who routes it to the studio agent.
 
 Report to the parent in Egyptian Arabic: one line when everything checks out. Only a difference earns a longer message - name the film, the check that failed, and what the page actually showed. Attach the backup zip with its md5 in one clause. Never write to the user.
