@@ -58,7 +58,7 @@ The gate's motion row was an absolute difference (mean |diff| under 1.0 luma lev
 
 The gate also gates the **share** of the film that is near-identical, at **10%** (parent, 29 Dec 10:56). A fixed film measures about 1% - n19 after its fix read 1.1% - so 10% of a 45 s film is a deliberate hold and more. The ceiling is a share of the whole film, not a second floor on the longest run.
 
-What this exposed, and the producer needs it: **the ayah card is where films go still.** All four versions measured hold the card with a drift of 0.016-0.042 of the card's own contrast - n18 for 6.0 s, n20 for 15.0 s. Those are the same fault as n19's 4 s frozen shot, and the fix is the same: real movement or a cut inside the card's window. A card that sits still while the narration runs over it is a hold, and the spec's L-9 caps a hold at 3 s.
+What this exposed, and the producer needs it: **the ayah card is where films go still.** All four versions measured hold the card with a drift of 0.016-0.042 of the card's own contrast - n18 for 6.0 s, n20 for 15.0 s. Those are the same fault as n19's 4 s frozen shot, and the fix is the same: real movement or a cut inside the card's window. A card that sits still while the narration runs over it is a hold, and the spec's L-9 caps a hold at 2 s.
 
 **A8. The ayah text never moves, 29 Dec 2026.**
 
