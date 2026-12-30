@@ -13,12 +13,6 @@
    "substitute": "plan names the written spec it derives from",
    "why": "AGENTS.md step 2 requires a measured source; the owner's order replaces it with a written spec, and the plan names that spec by path and sha256",
    "would_need": "a torn-down source video with a view count, which this film does not reuse"
-  },
-  {
-   "check": "on-screen Arabic passes the AI-tell list",
-   "substitute": "on-screen Arabic passes the AI-tell list, read from the spec by build/mg/lint.py",
-   "why": "gate.py reads the tell list against a studio build source, and this lane has none: its strings live in the spec. build/mg/lint.py asks the same list of every string the spec puts on screen, before the render, and refuses the spec on a hit",
-   "would_need": "a studio build source file with the on-screen strings in it, which an HTML lane does not have"
   }
  ],
  "owner_evidence": "the owner's message of 30 December 2026, 09:55: more motion graphics with images like the explainer repo, an opening that asks a question or names something strange about something famous, and the repo/pipeline/skills fixed to do it. The spec transcribed to build/specs/mg1.spec.json is the authority this exemption derives from."
