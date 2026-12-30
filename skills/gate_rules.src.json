@@ -1237,6 +1237,20 @@
    "unit": "LUFS",
    "skill": "sound-and-music",
    "why": "The channel band for the delivered file: -14.5..-13.5 LUFS around the -14.0 target, stated by the owner's channel standard on 30 Dec 2026 because two films on the same channel two decibels apart make a viewer reach for the volume and never learn why. It is measured on the encoded file after the aac encode, not on the mix."
+  },
+  {
+   "id": "mg.min_content_share",
+   "value": 0.01,
+   "unit": "share of stage blocks",
+   "skill": "layered-motion-design",
+   "why": "A frame whose stage band carries under 1% of blocks away from its own background is a frame with nothing on it. The stage band is averaged into 10x10 blocks first, so the dot grid reads as a faint uniform tint and does not count as content. Added 30 Dec 2026 after the owner looked at the film and found an empty frame at every cut: the still counter passed them because an empty frame is a change, not a stillness."
+  },
+  {
+   "id": "mg.max_empty_s",
+   "value": 0.1,
+   "unit": "s",
+   "skill": "layered-motion-design",
+   "why": "Owner order 30 Dec 2026: no frame may hold with zero content for more than a tenth of a second. A cut has to land on a composed frame, and the scene that follows enters before the one before it leaves."
   }
  ],
  "closa_layers": {

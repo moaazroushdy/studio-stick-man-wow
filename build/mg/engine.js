@@ -148,7 +148,7 @@
       const d = document.createElement("div");
       d.className = "el";
       d.dataset.id = e.id;
-      if (e.prop) d.dataset.prop = e.id;
+      if (e.prop || e.subject) d.dataset.prop = e.id;
       d.style.left = e.rect[0] + "px";
       d.style.top = e.rect[1] + "px";
       d.style.width = e.rect[2] + "px";
@@ -335,7 +335,7 @@
         });
       });
       sc.els.forEach(E => {
-        if (!E.spec.prop) return;
+        if (!(E.spec.prop || E.spec.subject)) return;
         if (E.el.style.opacity === "0") return;
         const r = E.el.getBoundingClientRect();
         items.push({ z: z++, kind: "prop", text: "", tag: E.spec.id,

@@ -8,4 +8,8 @@ __pycache__/
 build/specs/*
 !build/specs/film7.spec.json
 !build/specs/film7.spec.json.checked.json
+# The motion-graphics lane's proof film is reproducible only with its spec: the lint, the motion
+# gate and the hook gate all read it, and a lane whose film cannot be rebuilt is a claim, not a
+# lane. It carries no owner channel text, so it belongs in the repo the way film7's does.
+!build/specs/mg1.spec.json
 build/ishraq/

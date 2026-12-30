@@ -1,0 +1,4271 @@
+{
+ "film": "mg1",
+ "title_ar": "ليه أشهر مشروب في العالم شال اسمه من علبته؟",
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "duration_s": 24.0,
+ "palette": {
+  "bg": "#FFF8EC",
+  "bg2": "#FDEBD3",
+  "paper": "#FFFFFF",
+  "ink": "#14213D",
+  "hero": "#E6392B",
+  "support": "#0E7C86",
+  "accent": "#F2A93B",
+  "ok": "#2F8F5B",
+  "dot": "#14213D",
+  "shadow": "#1B2333"
+ },
+ "safe": {
+  "side": 96,
+  "top": 56,
+  "bottom_line": 1632,
+  "caption_top": 1430
+ },
+ "hook": {
+  "device": "strange-fact-about-the-famous",
+  "famous_subject": "أشهر مشروب في العالم",
+  "strange_claim": "شال اسمه من العلبة",
+  "open_question": "ليه؟",
+  "first_line": "أشهر مشروب في العالم شال اسمه من العلبة",
+  "frame0_text": "أشهر مشروب في العالم",
+  "question_on_screen_s": 2.7,
+  "payoff_s": 21.4,
+  "callback_s": 23.4,
+  "question_on_s": 2.15
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "start_s": 0.0,
+   "end_s": 4.0,
+   "camera": {
+    "move": "push-in",
+    "keys": [
+     {
+      "t": 0.0,
+      "scale": 1.0,
+      "cx": 540,
+      "cy": 1000
+     },
+     {
+      "t": 4.0,
+      "scale": 1.18,
+      "cx": 540,
+      "cy": 930,
+      "ease": "inout"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "id": "l0",
+     "role": "background",
+     "rect": [
+      0,
+      0,
+      1080,
+      1920
+     ],
+     "speed": 0.25,
+     "amp": 34,
+     "drift": "up"
+    },
+    {
+     "id": "l1",
+     "role": "stage",
+     "rect": [
+      90,
+      1260,
+      900,
+      120
+     ],
+     "speed": 0.6,
+     "amp": 24,
+     "drift": "up"
+    },
+    {
+     "id": "l2",
+     "role": "subject",
+     "rect": [
+      360,
+      660,
+      360,
+      700
+     ],
+     "speed": 1.0,
+     "amp": 16,
+     "drift": "up"
+    },
+    {
+     "id": "l3",
+     "role": "foreground",
+     "rect": [
+      0,
+      1180,
+      1080,
+      740
+     ],
+     "speed": 1.5,
+     "amp": 10,
+     "drift": "up"
+    },
+    {
+     "id": "l4",
+     "role": "ui",
+     "rect": [
+      80,
+      140,
+      920,
+      420
+     ],
+     "speed": 1.8,
+     "amp": 6,
+     "drift": "up"
+    }
+   ],
+   "elements": [
+    {
+     "id": "bg",
+     "layer": "l0",
+     "shape": "bg:cream",
+     "rect": [
+      0,
+      0,
+      1080,
+      1920
+     ],
+     "fill": "bg",
+     "keys": [
+      {
+       "t": 0,
+       "scale": 1.0
+      },
+      {
+       "t": 4.0,
+       "scale": 1.06,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "dots",
+     "layer": "l0",
+     "shape": "bg:dots",
+     "rect": [
+      0,
+      0,
+      1080,
+      1920
+     ],
+     "fill": "dot",
+     "keys": [
+      {
+       "t": 0.0,
+       "dy": 0
+      },
+      {
+       "t": 4.0,
+       "dy": -150,
+       "ease": "linear"
+      }
+     ]
+    },
+    {
+     "id": "glow-hero",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      520,
+      -180,
+      760,
+      760
+     ],
+     "fill": "hero",
+     "keys": [
+      {
+       "t": 0.0,
+       "alpha": 0.5,
+       "scale": 1.0
+      },
+      {
+       "t": 2.0,
+       "alpha": 0.9,
+       "scale": 1.25,
+       "ease": "inout"
+      },
+      {
+       "t": 4.0,
+       "alpha": 0.5,
+       "scale": 1.0,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "glow-support",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      -160,
+      1180,
+      700,
+      700
+     ],
+     "fill": "support",
+     "keys": [
+      {
+       "t": 0.0,
+       "alpha": 0.5,
+       "scale": 1.0
+      },
+      {
+       "t": 2.0,
+       "alpha": 0.9,
+       "scale": 1.25,
+       "ease": "inout"
+      },
+      {
+       "t": 4.0,
+       "alpha": 0.5,
+       "scale": 1.0,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "shelf-shadow",
+     "layer": "l1",
+     "shape": "pill",
+     "rect": [
+      110,
+      1330,
+      860,
+      30
+     ],
+     "fill": "shadow",
+     "keys": [
+      {
+       "t": 0.0,
+       "dy": 0
+      },
+      {
+       "t": 4.0,
+       "dy": -8,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "shelf",
+     "layer": "l1",
+     "shape": "pill",
+     "rect": [
+      90,
+      1300,
+      900,
+      34
+     ],
+     "fill": "support",
+     "keys": [
+      {
+       "t": 0.0,
+       "dy": 0
+      },
+      {
+       "t": 4.0,
+       "dy": -8,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "can",
+     "layer": "l2",
+     "shape": "can",
+     "rect": [
+      390,
+      700,
+      300,
+      620
+     ],
+     "fill": "hero",
+     "keys": [
+      {
+       "t": 0.0,
+       "dy": 200,
+       "scale": 1.0,
+       "rot": -2,
+       "dx": 0
+      },
+      {
+       "t": 0.62,
+       "dy": 0,
+       "scale": 1.0,
+       "rot": 0,
+       "ease": "back"
+      },
+      {
+       "t": 2.1,
+       "dy": 0,
+       "rot": 0
+      },
+      {
+       "t": 2.32,
+       "dy": -14,
+       "rot": -3,
+       "ease": "out"
+      },
+      {
+       "t": 2.62,
+       "dy": 0,
+       "rot": 0,
+       "ease": "inout"
+      },
+      {
+       "t": 4.0,
+       "dy": -6,
+       "rot": 0,
+       "ease": "inout"
+      }
+     ],
+     "subject": true
+    },
+    {
+     "id": "logo-block",
+     "layer": "l2",
+     "shape": "card",
+     "rect": [
+      470,
+      880,
+      140,
+      74
+     ],
+     "fill": "ink",
+     "keys": [
+      {
+       "t": 0,
+       "scale": 1.0,
+       "alpha": 1
+      },
+      {
+       "t": 2.05,
+       "scale": 1.0,
+       "alpha": 1
+      },
+      {
+       "t": 2.45,
+       "scale": 0.02,
+       "alpha": 1,
+       "ease": "in"
+      },
+      {
+       "t": 2.8,
+       "scale": 0.02,
+       "alpha": 0,
+       "ease": "out"
+      }
+     ]
+    },
+    {
+     "id": "spark-a",
+     "layer": "l3",
+     "shape": "spark",
+     "rect": [
+      196,
+      612,
+      46,
+      46
+     ],
+     "fill": "accent",
+     "keys": [
+      {
+       "t": 0,
+       "scale": 0.5,
+       "alpha": 0
+      },
+      {
+       "t": 1.2,
+       "scale": 1.0,
+       "alpha": 1,
+       "ease": "back"
+      },
+      {
+       "t": 2.4,
+       "scale": 0.7,
+       "alpha": 0.8,
+       "ease": "inout"
+      },
+      {
+       "t": 3.6,
+       "scale": 1.05,
+       "alpha": 1,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "spark-b",
+     "layer": "l3",
+     "shape": "spark",
+     "rect": [
+      842,
+      1010,
+      34,
+      34
+     ],
+     "fill": "support",
+     "keys": [
+      {
+       "t": 0,
+       "scale": 0.4,
+       "alpha": 0
+      },
+      {
+       "t": 1.8,
+       "scale": 1.0,
+       "alpha": 1,
+       "ease": "back"
+      },
+      {
+       "t": 3.2,
+       "scale": 0.75,
+       "alpha": 0.85,
+       "ease": "inout"
+      },
+      {
+       "t": 4.0,
+       "scale": 1.0,
+       "alpha": 1,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "spark-c",
+     "layer": "l3",
+     "shape": "spark",
+     "rect": [
+      160,
+      1210,
+      26,
+      26
+     ],
+     "fill": "hero",
+     "keys": [
+      {
+       "t": 0,
+       "scale": 0.4,
+       "alpha": 0
+      },
+      {
+       "t": 2.2,
+       "scale": 1.0,
+       "alpha": 1,
+       "ease": "back"
+      },
+      {
+       "t": 3.4,
+       "scale": 0.8,
+       "alpha": 0.9,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "sweep",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      -260,
+      380,
+      760,
+      760
+     ],
+     "fill": "accent",
+     "keys": [
+      {
+       "t": 0.0,
+       "dx": -120,
+       "alpha": 0.18,
+       "scale": 0.9
+      },
+      {
+       "t": 2.0,
+       "dx": 420,
+       "alpha": 0.34,
+       "scale": 1.15,
+       "ease": "linear"
+      },
+      {
+       "t": 4.0,
+       "dx": 980,
+       "alpha": 0.18,
+       "scale": 0.9,
+       "ease": "linear"
+      }
+     ]
+    },
+    {
+     "id": "pulse-0",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      140,
+      520,
+      800,
+      800
+     ],
+     "fill": "hero",
+     "keys": [
+      {
+       "t": -0.04,
+       "alpha": 0.0,
+       "scale": 0.65
+      },
+      {
+       "t": 0.06,
+       "alpha": 0.62,
+       "scale": 1.22,
+       "ease": "out"
+      },
+      {
+       "t": 0.36,
+       "alpha": 0.0,
+       "scale": 1.5,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "pulse-1",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      140,
+      520,
+      800,
+      800
+     ],
+     "fill": "accent",
+     "keys": [
+      {
+       "t": 0.58,
+       "alpha": 0.0,
+       "scale": 0.65
+      },
+      {
+       "t": 0.68,
+       "alpha": 0.62,
+       "scale": 1.22,
+       "ease": "out"
+      },
+      {
+       "t": 0.98,
+       "alpha": 0.0,
+       "scale": 1.5,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "pulse-2",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      140,
+      520,
+      800,
+      800
+     ],
+     "fill": "hero",
+     "keys": [
+      {
+       "t": 2.06,
+       "alpha": 0.0,
+       "scale": 0.65
+      },
+      {
+       "t": 2.16,
+       "alpha": 0.62,
+       "scale": 1.22,
+       "ease": "out"
+      },
+      {
+       "t": 2.46,
+       "alpha": 0.0,
+       "scale": 1.5,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "pulse-3",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      140,
+      520,
+      800,
+      800
+     ],
+     "fill": "accent",
+     "keys": [
+      {
+       "t": 2.66,
+       "alpha": 0.0,
+       "scale": 0.65
+      },
+      {
+       "t": 2.76,
+       "alpha": 0.62,
+       "scale": 1.22,
+       "ease": "out"
+      },
+      {
+       "t": 3.06,
+       "alpha": 0.0,
+       "scale": 1.5,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "pulse-4",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      140,
+      520,
+      800,
+      800
+     ],
+     "fill": "hero",
+     "keys": [
+      {
+       "t": 3.56,
+       "alpha": 0.0,
+       "scale": 0.65
+      },
+      {
+       "t": 3.66,
+       "alpha": 0.62,
+       "scale": 1.22,
+       "ease": "out"
+      },
+      {
+       "t": 3.96,
+       "alpha": 0.0,
+       "scale": 1.5,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "price-badge",
+     "layer": "l3",
+     "shape": "coin",
+     "rect": [
+      812,
+      900,
+      112,
+      112
+     ],
+     "fill": "accent",
+     "keys": [
+      {
+       "t": 1.55,
+       "scale": 0,
+       "rot": -30,
+       "alpha": 0
+      },
+      {
+       "t": 1.95,
+       "scale": 1.08,
+       "rot": 12,
+       "alpha": 1,
+       "ease": "back"
+      },
+      {
+       "t": 2.3,
+       "scale": 1.0,
+       "rot": 0,
+       "ease": "inout"
+      },
+      {
+       "t": 4.0,
+       "scale": 1.02,
+       "rot": 24,
+       "dy": -18,
+       "ease": "linear"
+      }
+     ]
+    }
+   ],
+   "texts": [
+    {
+     "id": "s1-hook",
+     "layer": "l4",
+     "text": "أشهر مشروب في العالم",
+     "zone": [
+      100,
+      170,
+      880,
+      320
+     ],
+     "size": 84,
+     "from_s": 0.0,
+     "to_s": 1.25,
+     "caption": true,
+     "em": "مشروب",
+     "pre": 0.6,
+     "stagger": 0.05,
+     "word_dur": 0.26
+    },
+    {
+     "id": "s1-claim",
+     "layer": "l4",
+     "text": "شال اسمه من العلبة",
+     "zone": [
+      100,
+      170,
+      880,
+      320
+     ],
+     "size": 84,
+     "from_s": 1.3,
+     "to_s": 2.1,
+     "caption": true,
+     "em": "شال",
+     "stagger": 0.06,
+     "word_dur": 0.26
+    },
+    {
+     "id": "s1-question",
+     "layer": "l4",
+     "text": "ليه؟",
+     "zone": [
+      100,
+      470,
+      880,
+      240
+     ],
+     "size": 150,
+     "from_s": 2.15,
+     "to_s": 4.0,
+     "caption": true,
+     "em": "ليه؟",
+     "stagger": 0.0,
+     "word_dur": 0.24,
+     "pop_in": true
+    }
+   ],
+   "events": [
+    {
+     "t": 0.0,
+     "what": "the can rises into frame from below",
+     "sfx": "step-a.ogg",
+     "gain": -3
+    },
+    {
+     "t": 0.62,
+     "what": "the can settles on the shelf",
+     "sfx": "thud-soft.ogg",
+     "gain": -2
+    },
+    {
+     "t": 2.1,
+     "what": "the label block shrinks away",
+     "sfx": "click-b.ogg",
+     "gain": -3
+    },
+    {
+     "t": 2.7,
+     "what": "the question mark pops in",
+     "sfx": "confirm.ogg",
+     "gain": -2
+    },
+    {
+     "t": 3.6,
+     "what": "sparkle pulses",
+     "sfx": "click-a.ogg",
+     "gain": -6
+    },
+    {
+     "t": 1.55,
+     "what": "a coin badge spins in beside the can",
+     "sfx": "click-a.ogg",
+     "gain": -3
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "start_s": 4.0,
+   "end_s": 8.0,
+   "camera": {
+    "move": "pan-left",
+    "keys": [
+     {
+      "t": 4.0,
+      "scale": 1.16,
+      "cx": 650,
+      "cy": 1010
+     },
+     {
+      "t": 8.0,
+      "scale": 1.05,
+      "cx": 420,
+      "cy": 960,
+      "ease": "inout"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "id": "l0",
+     "role": "background",
+     "rect": [
+      0,
+      0,
+      1080,
+      1920
+     ],
+     "speed": 0.25,
+     "amp": 34,
+     "drift": "up"
+    },
+    {
+     "id": "l1",
+     "role": "stage",
+     "rect": [
+      90,
+      1260,
+      900,
+      120
+     ],
+     "speed": 0.6,
+     "amp": 24,
+     "drift": "up"
+    },
+    {
+     "id": "l2",
+     "role": "subject",
+     "rect": [
+      100,
+      700,
+      900,
+      700
+     ],
+     "speed": 1.0,
+     "amp": 16,
+     "drift": "up"
+    },
+    {
+     "id": "l3",
+     "role": "foreground",
+     "rect": [
+      0,
+      520,
+      1080,
+      1400
+     ],
+     "speed": 1.5,
+     "amp": 10,
+     "drift": "up"
+    },
+    {
+     "id": "l4",
+     "role": "ui",
+     "rect": [
+      80,
+      1400,
+      920,
+      220
+     ],
+     "speed": 1.8,
+     "amp": 6,
+     "drift": "up"
+    }
+   ],
+   "elements": [
+    {
+     "id": "bg",
+     "layer": "l0",
+     "shape": "bg:cream",
+     "rect": [
+      0,
+      0,
+      1080,
+      1920
+     ],
+     "fill": "bg",
+     "keys": [
+      {
+       "t": 0,
+       "scale": 1.0
+      },
+      {
+       "t": 4.0,
+       "scale": 1.06,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "dots",
+     "layer": "l0",
+     "shape": "bg:dots",
+     "rect": [
+      0,
+      0,
+      1080,
+      1920
+     ],
+     "fill": "dot",
+     "keys": [
+      {
+       "t": 4.0,
+       "dy": 0
+      },
+      {
+       "t": 8.0,
+       "dy": -150,
+       "ease": "linear"
+      }
+     ]
+    },
+    {
+     "id": "glow-hero",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      520,
+      -180,
+      760,
+      760
+     ],
+     "fill": "hero",
+     "keys": [
+      {
+       "t": 4.0,
+       "alpha": 0.5,
+       "scale": 1.0
+      },
+      {
+       "t": 6.0,
+       "alpha": 0.9,
+       "scale": 1.25,
+       "ease": "inout"
+      },
+      {
+       "t": 8.0,
+       "alpha": 0.5,
+       "scale": 1.0,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "glow-support",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      -160,
+      1180,
+      700,
+      700
+     ],
+     "fill": "support",
+     "keys": [
+      {
+       "t": 4.0,
+       "alpha": 0.5,
+       "scale": 1.0
+      },
+      {
+       "t": 6.0,
+       "alpha": 0.9,
+       "scale": 1.25,
+       "ease": "inout"
+      },
+      {
+       "t": 8.0,
+       "alpha": 0.5,
+       "scale": 1.0,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "shelf-shadow",
+     "layer": "l1",
+     "shape": "pill",
+     "rect": [
+      110,
+      1330,
+      860,
+      30
+     ],
+     "fill": "shadow",
+     "keys": [
+      {
+       "t": 4.0,
+       "dy": 0
+      },
+      {
+       "t": 8.0,
+       "dy": -8,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "shelf",
+     "layer": "l1",
+     "shape": "pill",
+     "rect": [
+      90,
+      1300,
+      900,
+      34
+     ],
+     "fill": "support",
+     "keys": [
+      {
+       "t": 4.0,
+       "dy": 0
+      },
+      {
+       "t": 8.0,
+       "dy": -8,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "can",
+     "layer": "l2",
+     "shape": "can",
+     "rect": [
+      130,
+      780,
+      230,
+      470
+     ],
+     "fill": "hero",
+     "keys": [
+      {
+       "t": 4.0,
+       "scale": 1.0,
+       "alpha": 1.0,
+       "dx": 0
+      },
+      {
+       "t": 4.55,
+       "dx": 0,
+       "scale": 0.74,
+       "ease": "out"
+      },
+      {
+       "t": 8.0,
+       "dx": 0,
+       "scale": 0.74,
+       "dy": -8,
+       "ease": "inout"
+      }
+     ],
+     "subject": true
+    },
+    {
+     "id": "name-card-shadow",
+     "layer": "l2",
+     "shape": "card",
+     "rect": [
+      566,
+      846,
+      340,
+      150
+     ],
+     "fill": "shadow",
+     "keys": [
+      {
+       "t": 4.3,
+       "dx": 440,
+       "alpha": 0.0
+      },
+      {
+       "t": 4.45,
+       "dx": 440,
+       "alpha": 0.16
+      },
+      {
+       "t": 5.05,
+       "dx": 0,
+       "alpha": 0.16,
+       "ease": "back"
+      },
+      {
+       "t": 8.0,
+       "dx": 0,
+       "alpha": 0.16,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "name-card",
+     "layer": "l2",
+     "shape": "card",
+     "rect": [
+      560,
+      840,
+      340,
+      150
+     ],
+     "fill": "paper",
+     "keys": [
+      {
+       "t": 4.0,
+       "rot": 8,
+       "scale": 1.0,
+       "dx": 0
+      },
+      {
+       "t": 5.05,
+       "dx": 0,
+       "rot": -3,
+       "scale": 1.0,
+       "ease": "back"
+      },
+      {
+       "t": 5.3,
+       "rot": -6,
+       "ease": "inout"
+      },
+      {
+       "t": 8.0,
+       "rot": -6,
+       "dy": -8,
+       "ease": "inout"
+      }
+     ],
+     "subject": true
+    },
+    {
+     "id": "phone",
+     "layer": "l3",
+     "shape": "phone",
+     "rect": [
+      760,
+      520,
+      200,
+      360
+     ],
+     "fill": "support",
+     "keys": [
+      {
+       "t": 5.6,
+       "scale": 0,
+       "alpha": 0
+      },
+      {
+       "t": 5.9,
+       "scale": 1.05,
+       "alpha": 1,
+       "ease": "back"
+      },
+      {
+       "t": 6.1,
+       "scale": 1.0,
+       "alpha": 1,
+       "ease": "inout"
+      },
+      {
+       "t": 8.0,
+       "scale": 1.0,
+       "dy": -10,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "flash",
+     "layer": "l3",
+     "shape": "ring",
+     "rect": [
+      782,
+      556,
+      160,
+      160
+     ],
+     "fill": "accent",
+     "keys": [
+      {
+       "t": 6.4,
+       "scale": 0.3,
+       "alpha": 0
+      },
+      {
+       "t": 6.62,
+       "scale": 1.0,
+       "alpha": 0.95,
+       "ease": "out"
+      },
+      {
+       "t": 7.05,
+       "scale": 1.25,
+       "alpha": 0,
+       "ease": "out"
+      }
+     ]
+    },
+    {
+     "id": "sweep",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      -260,
+      380,
+      760,
+      760
+     ],
+     "fill": "accent",
+     "keys": [
+      {
+       "t": 4.0,
+       "dx": -120,
+       "alpha": 0.18,
+       "scale": 0.9
+      },
+      {
+       "t": 6.0,
+       "dx": 420,
+       "alpha": 0.34,
+       "scale": 1.15,
+       "ease": "linear"
+      },
+      {
+       "t": 8.0,
+       "dx": 980,
+       "alpha": 0.18,
+       "scale": 0.9,
+       "ease": "linear"
+      }
+     ]
+    },
+    {
+     "id": "pulse-0",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      140,
+      520,
+      800,
+      800
+     ],
+     "fill": "hero",
+     "keys": [
+      {
+       "t": 3.96,
+       "alpha": 0.0,
+       "scale": 0.65
+      },
+      {
+       "t": 4.06,
+       "alpha": 0.62,
+       "scale": 1.22,
+       "ease": "out"
+      },
+      {
+       "t": 4.36,
+       "alpha": 0.0,
+       "scale": 1.5,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "pulse-1",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      140,
+      520,
+      800,
+      800
+     ],
+     "fill": "accent",
+     "keys": [
+      {
+       "t": 4.26,
+       "alpha": 0.0,
+       "scale": 0.65
+      },
+      {
+       "t": 4.36,
+       "alpha": 0.62,
+       "scale": 1.22,
+       "ease": "out"
+      },
+      {
+       "t": 4.66,
+       "alpha": 0.0,
+       "scale": 1.5,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "pulse-2",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      140,
+      520,
+      800,
+      800
+     ],
+     "fill": "hero",
+     "keys": [
+      {
+       "t": 5.56,
+       "alpha": 0.0,
+       "scale": 0.65
+      },
+      {
+       "t": 5.66,
+       "alpha": 0.62,
+       "scale": 1.22,
+       "ease": "out"
+      },
+      {
+       "t": 5.96,
+       "alpha": 0.0,
+       "scale": 1.5,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "pulse-3",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      140,
+      520,
+      800,
+      800
+     ],
+     "fill": "accent",
+     "keys": [
+      {
+       "t": 6.36,
+       "alpha": 0.0,
+       "scale": 0.65
+      },
+      {
+       "t": 6.46,
+       "alpha": 0.62,
+       "scale": 1.22,
+       "ease": "out"
+      },
+      {
+       "t": 6.76,
+       "alpha": 0.0,
+       "scale": 1.5,
+       "ease": "inout"
+      }
+     ]
+    }
+   ],
+   "texts": [
+    {
+     "id": "s2-plate",
+     "layer": "l2",
+     "text": "اسمك",
+     "zone": [
+      560,
+      845,
+      340,
+      150
+     ],
+     "size": 84,
+     "from_s": 5.1,
+     "to_s": 8.0,
+     "em": "اسمك",
+     "stagger": 0.0,
+     "word_dur": 0.22,
+     "pop_in": true,
+     "pre": 0.2,
+     "weight": 900,
+     "color": "hero"
+    },
+    {
+     "id": "s2-a",
+     "layer": "l4",
+     "text": "كتب اسمك مكانه",
+     "zone": [
+      100,
+      1430,
+      880,
+      180
+     ],
+     "size": 58,
+     "from_s": 4.0,
+     "to_s": 6.05,
+     "caption": true,
+     "em": "اسمك",
+     "stagger": 0.05,
+     "word_dur": 0.22,
+     "pre": 0.6
+    },
+    {
+     "id": "s2-b",
+     "layer": "l4",
+     "text": "والناس بدأت تصوّر العلبة",
+     "zone": [
+      100,
+      1430,
+      880,
+      180
+     ],
+     "size": 58,
+     "from_s": 6.15,
+     "to_s": 8.0,
+     "caption": true,
+     "em": "تصوّر",
+     "stagger": 0.05,
+     "word_dur": 0.22
+    }
+   ],
+   "events": [
+    {
+     "t": 4.0,
+     "what": "the can slides left out of the way",
+     "sfx": "step-b.ogg",
+     "gain": -3
+    },
+    {
+     "t": 4.3,
+     "what": "the name card flies in from the right",
+     "sfx": "click-b.ogg",
+     "gain": -3
+    },
+    {
+     "t": 5.6,
+     "what": "the phone pops in",
+     "sfx": "step-a.ogg",
+     "gain": -4
+    },
+    {
+     "t": 6.4,
+     "what": "the flash ring fires",
+     "sfx": "confirm.ogg",
+     "gain": -3
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "start_s": 8.0,
+   "end_s": 12.0,
+   "camera": {
+    "move": "zoom-out",
+    "keys": [
+     {
+      "t": 8.0,
+      "scale": 1.2,
+      "cx": 540,
+      "cy": 930
+     },
+     {
+      "t": 12.0,
+      "scale": 1.02,
+      "cx": 540,
+      "cy": 1010,
+      "ease": "inout"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "id": "l0",
+     "role": "background",
+     "rect": [
+      0,
+      0,
+      1080,
+      1920
+     ],
+     "speed": 0.25,
+     "amp": 34,
+     "drift": "up"
+    },
+    {
+     "id": "l1",
+     "role": "stage",
+     "rect": [
+      100,
+      1120,
+      880,
+      80
+     ],
+     "speed": 0.6,
+     "amp": 24,
+     "drift": "up"
+    },
+    {
+     "id": "l2",
+     "role": "subject",
+     "rect": [
+      140,
+      760,
+      800,
+      420
+     ],
+     "speed": 1.0,
+     "amp": 16,
+     "drift": "up"
+    },
+    {
+     "id": "l3",
+     "role": "foreground",
+     "rect": [
+      0,
+      600,
+      1080,
+      1300
+     ],
+     "speed": 1.5,
+     "amp": 10,
+     "drift": "up"
+    },
+    {
+     "id": "l4",
+     "role": "ui",
+     "rect": [
+      80,
+      1400,
+      920,
+      220
+     ],
+     "speed": 1.8,
+     "amp": 6,
+     "drift": "up"
+    }
+   ],
+   "elements": [
+    {
+     "id": "bg",
+     "layer": "l0",
+     "shape": "bg:cream",
+     "rect": [
+      0,
+      0,
+      1080,
+      1920
+     ],
+     "fill": "bg",
+     "keys": [
+      {
+       "t": 0,
+       "scale": 1.0
+      },
+      {
+       "t": 4.0,
+       "scale": 1.06,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "dots",
+     "layer": "l0",
+     "shape": "bg:dots",
+     "rect": [
+      0,
+      0,
+      1080,
+      1920
+     ],
+     "fill": "dot",
+     "keys": [
+      {
+       "t": 8.0,
+       "dy": 0
+      },
+      {
+       "t": 12.0,
+       "dy": -150,
+       "ease": "linear"
+      }
+     ]
+    },
+    {
+     "id": "glow-hero",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      520,
+      -180,
+      760,
+      760
+     ],
+     "fill": "hero",
+     "keys": [
+      {
+       "t": 8.0,
+       "alpha": 0.5,
+       "scale": 1.0
+      },
+      {
+       "t": 10.0,
+       "alpha": 0.9,
+       "scale": 1.25,
+       "ease": "inout"
+      },
+      {
+       "t": 12.0,
+       "alpha": 0.5,
+       "scale": 1.0,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "glow-support",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      -160,
+      1180,
+      700,
+      700
+     ],
+     "fill": "support",
+     "keys": [
+      {
+       "t": 8.0,
+       "alpha": 0.5,
+       "scale": 1.0
+      },
+      {
+       "t": 10.0,
+       "alpha": 0.9,
+       "scale": 1.25,
+       "ease": "inout"
+      },
+      {
+       "t": 12.0,
+       "alpha": 0.5,
+       "scale": 1.0,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "baseline",
+     "layer": "l1",
+     "shape": "line",
+     "rect": [
+      120,
+      1150,
+      840,
+      10
+     ],
+     "fill": "support",
+     "keys": [
+      {
+       "t": 8.05,
+       "draw": 0
+      },
+      {
+       "t": 9.15,
+       "draw": 1,
+       "ease": "out"
+      },
+      {
+       "t": 12.0,
+       "draw": 1,
+       "ease": "inout"
+      }
+     ],
+     "drawable": true
+    },
+    {
+     "id": "icon-photo",
+     "layer": "l2",
+     "shape": "phone",
+     "rect": [
+      180,
+      830,
+      190,
+      340
+     ],
+     "fill": "support",
+     "keys": [
+      {
+       "t": 8.0,
+       "scale": 1.0,
+       "alpha": 1.0,
+       "dx": 0
+      },
+      {
+       "t": 8.7,
+       "scale": 1.06,
+       "alpha": 1,
+       "ease": "back"
+      },
+      {
+       "t": 8.9,
+       "scale": 1.0,
+       "alpha": 1,
+       "ease": "inout"
+      },
+      {
+       "t": 12.0,
+       "scale": 1.0,
+       "dy": -12,
+       "ease": "inout"
+      }
+     ],
+     "subject": true
+    },
+    {
+     "id": "icon-heart",
+     "layer": "l2",
+     "shape": "heart",
+     "rect": [
+      450,
+      880,
+      200,
+      200
+     ],
+     "fill": "hero",
+     "keys": [
+      {
+       "t": 9.0,
+       "scale": 0,
+       "alpha": 0
+      },
+      {
+       "t": 9.32,
+       "scale": 1.12,
+       "alpha": 1,
+       "ease": "back"
+      },
+      {
+       "t": 9.55,
+       "scale": 1.0,
+       "alpha": 1,
+       "ease": "inout"
+      },
+      {
+       "t": 12.0,
+       "scale": 1.0,
+       "dy": -12,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "icon-coin",
+     "layer": "l2",
+     "shape": "coin",
+     "rect": [
+      720,
+      870,
+      200,
+      200
+     ],
+     "fill": "accent",
+     "keys": [
+      {
+       "t": 9.7,
+       "scale": 0,
+       "alpha": 0,
+       "rot": 0
+      },
+      {
+       "t": 10.02,
+       "scale": 1.08,
+       "alpha": 1,
+       "rot": 18,
+       "ease": "back"
+      },
+      {
+       "t": 10.25,
+       "scale": 1.0,
+       "rot": 0,
+       "ease": "inout"
+      },
+      {
+       "t": 12.0,
+       "scale": 1.0,
+       "dy": -12,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "link-a",
+     "layer": "l3",
+     "shape": "arrow",
+     "rect": [
+      372,
+      960,
+      80,
+      80
+     ],
+     "fill": "ink",
+     "keys": [
+      {
+       "t": 9.45,
+       "draw": 0,
+       "alpha": 0
+      },
+      {
+       "t": 9.5,
+       "draw": 0,
+       "alpha": 1
+      },
+      {
+       "t": 9.85,
+       "draw": 1,
+       "alpha": 1,
+       "ease": "out"
+      }
+     ],
+     "drawable": true
+    },
+    {
+     "id": "link-b",
+     "layer": "l3",
+     "shape": "arrow",
+     "rect": [
+      648,
+      960,
+      80,
+      80
+     ],
+     "fill": "ink",
+     "keys": [
+      {
+       "t": 10.15,
+       "draw": 0,
+       "alpha": 0
+      },
+      {
+       "t": 10.2,
+       "draw": 0,
+       "alpha": 1
+      },
+      {
+       "t": 10.55,
+       "draw": 1,
+       "alpha": 1,
+       "ease": "out"
+      }
+     ],
+     "drawable": true
+    },
+    {
+     "id": "glow-pulse",
+     "layer": "l3",
+     "shape": "glow",
+     "rect": [
+      300,
+      700,
+      520,
+      520
+     ],
+     "fill": "accent",
+     "keys": [
+      {
+       "t": 10.6,
+       "alpha": 0,
+       "scale": 0.8
+      },
+      {
+       "t": 11.05,
+       "alpha": 0.55,
+       "scale": 1.15,
+       "ease": "out"
+      },
+      {
+       "t": 11.6,
+       "alpha": 0.15,
+       "scale": 1.25,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "sweep",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      -260,
+      380,
+      760,
+      760
+     ],
+     "fill": "accent",
+     "keys": [
+      {
+       "t": 8.0,
+       "dx": -120,
+       "alpha": 0.18,
+       "scale": 0.9
+      },
+      {
+       "t": 10.0,
+       "dx": 420,
+       "alpha": 0.34,
+       "scale": 1.15,
+       "ease": "linear"
+      },
+      {
+       "t": 12.0,
+       "dx": 980,
+       "alpha": 0.18,
+       "scale": 0.9,
+       "ease": "linear"
+      }
+     ]
+    },
+    {
+     "id": "pulse-0",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      140,
+      520,
+      800,
+      800
+     ],
+     "fill": "hero",
+     "keys": [
+      {
+       "t": 8.01,
+       "alpha": 0.0,
+       "scale": 0.65
+      },
+      {
+       "t": 8.11,
+       "alpha": 0.62,
+       "scale": 1.22,
+       "ease": "out"
+      },
+      {
+       "t": 8.41,
+       "alpha": 0.0,
+       "scale": 1.5,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "pulse-1",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      140,
+      520,
+      800,
+      800
+     ],
+     "fill": "accent",
+     "keys": [
+      {
+       "t": 8.31,
+       "alpha": 0.0,
+       "scale": 0.65
+      },
+      {
+       "t": 8.41,
+       "alpha": 0.62,
+       "scale": 1.22,
+       "ease": "out"
+      },
+      {
+       "t": 8.71,
+       "alpha": 0.0,
+       "scale": 1.5,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "pulse-2",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      140,
+      520,
+      800,
+      800
+     ],
+     "fill": "hero",
+     "keys": [
+      {
+       "t": 8.96,
+       "alpha": 0.0,
+       "scale": 0.65
+      },
+      {
+       "t": 9.06,
+       "alpha": 0.62,
+       "scale": 1.22,
+       "ease": "out"
+      },
+      {
+       "t": 9.36,
+       "alpha": 0.0,
+       "scale": 1.5,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "pulse-3",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      140,
+      520,
+      800,
+      800
+     ],
+     "fill": "accent",
+     "keys": [
+      {
+       "t": 9.66,
+       "alpha": 0.0,
+       "scale": 0.65
+      },
+      {
+       "t": 9.76,
+       "alpha": 0.62,
+       "scale": 1.22,
+       "ease": "out"
+      },
+      {
+       "t": 10.06,
+       "alpha": 0.0,
+       "scale": 1.5,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "pulse-4",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      140,
+      520,
+      800,
+      800
+     ],
+     "fill": "hero",
+     "keys": [
+      {
+       "t": 10.56,
+       "alpha": 0.0,
+       "scale": 0.65
+      },
+      {
+       "t": 10.66,
+       "alpha": 0.62,
+       "scale": 1.22,
+       "ease": "out"
+      },
+      {
+       "t": 10.96,
+       "alpha": 0.0,
+       "scale": 1.5,
+       "ease": "inout"
+      }
+     ]
+    }
+   ],
+   "texts": [
+    {
+     "id": "s3-a",
+     "layer": "l4",
+     "text": "مش بيشتروا مشروب",
+     "zone": [
+      100,
+      1430,
+      880,
+      180
+     ],
+     "size": 58,
+     "from_s": 8.0,
+     "to_s": 9.9,
+     "caption": true,
+     "em": "مشروب",
+     "stagger": 0.05,
+     "word_dur": 0.22,
+     "pre": 0.6
+    },
+    {
+     "id": "s3-b",
+     "layer": "l4",
+     "text": "بيشتروا حاجة مكتوب عليها اسمهم",
+     "zone": [
+      100,
+      1430,
+      880,
+      180
+     ],
+     "size": 56,
+     "from_s": 10.0,
+     "to_s": 12.0,
+     "caption": true,
+     "em": "اسمهم",
+     "stagger": 0.04,
+     "word_dur": 0.22
+    }
+   ],
+   "events": [
+    {
+     "t": 8.05,
+     "what": "the baseline draws itself",
+     "sfx": "click-a.ogg",
+     "gain": -4
+    },
+    {
+     "t": 8.35,
+     "what": "the photo icon pops",
+     "sfx": "click-b.ogg",
+     "gain": -3
+    },
+    {
+     "t": 9.0,
+     "what": "the heart pops",
+     "sfx": "click-b.ogg",
+     "gain": -3
+    },
+    {
+     "t": 9.7,
+     "what": "the coin pops and spins",
+     "sfx": "click-a.ogg",
+     "gain": -3
+    },
+    {
+     "t": 10.6,
+     "what": "a warm glow pulses behind the row",
+     "sfx": "thud-soft.ogg",
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "start_s": 12.0,
+   "end_s": 16.0,
+   "camera": {
+    "move": "pan-right",
+    "keys": [
+     {
+      "t": 12.0,
+      "scale": 1.04,
+      "cx": 430,
+      "cy": 1010
+     },
+     {
+      "t": 16.0,
+      "scale": 1.16,
+      "cx": 650,
+      "cy": 950,
+      "ease": "inout"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "id": "l0",
+     "role": "background",
+     "rect": [
+      0,
+      0,
+      1080,
+      1920
+     ],
+     "speed": 0.25,
+     "amp": 34,
+     "drift": "up"
+    },
+    {
+     "id": "l1",
+     "role": "stage",
+     "rect": [
+      80,
+      860,
+      920,
+      400
+     ],
+     "speed": 0.6,
+     "amp": 24,
+     "drift": "up"
+    },
+    {
+     "id": "l2",
+     "role": "subject",
+     "rect": [
+      80,
+      840,
+      920,
+      420
+     ],
+     "speed": 1.0,
+     "amp": 16,
+     "drift": "up"
+    },
+    {
+     "id": "l3",
+     "role": "foreground",
+     "rect": [
+      0,
+      700,
+      1080,
+      1200
+     ],
+     "speed": 1.5,
+     "amp": 10,
+     "drift": "up"
+    },
+    {
+     "id": "l4",
+     "role": "ui",
+     "rect": [
+      80,
+      1400,
+      920,
+      220
+     ],
+     "speed": 1.8,
+     "amp": 6,
+     "drift": "up"
+    }
+   ],
+   "elements": [
+    {
+     "id": "bg",
+     "layer": "l0",
+     "shape": "bg:cream",
+     "rect": [
+      0,
+      0,
+      1080,
+      1920
+     ],
+     "fill": "bg",
+     "keys": [
+      {
+       "t": 0,
+       "scale": 1.0
+      },
+      {
+       "t": 4.0,
+       "scale": 1.06,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "dots",
+     "layer": "l0",
+     "shape": "bg:dots",
+     "rect": [
+      0,
+      0,
+      1080,
+      1920
+     ],
+     "fill": "dot",
+     "keys": [
+      {
+       "t": 12.0,
+       "dy": 0
+      },
+      {
+       "t": 16.0,
+       "dy": -150,
+       "ease": "linear"
+      }
+     ]
+    },
+    {
+     "id": "glow-hero",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      520,
+      -180,
+      760,
+      760
+     ],
+     "fill": "hero",
+     "keys": [
+      {
+       "t": 12.0,
+       "alpha": 0.5,
+       "scale": 1.0
+      },
+      {
+       "t": 14.0,
+       "alpha": 0.9,
+       "scale": 1.25,
+       "ease": "inout"
+      },
+      {
+       "t": 16.0,
+       "alpha": 0.5,
+       "scale": 1.0,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "glow-support",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      -160,
+      1180,
+      700,
+      700
+     ],
+     "fill": "support",
+     "keys": [
+      {
+       "t": 12.0,
+       "alpha": 0.5,
+       "scale": 1.0
+      },
+      {
+       "t": 14.0,
+       "alpha": 0.9,
+       "scale": 1.25,
+       "ease": "inout"
+      },
+      {
+       "t": 16.0,
+       "alpha": 0.5,
+       "scale": 1.0,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "pod-a",
+     "layer": "l2",
+     "shape": "hex",
+     "rect": [
+      700,
+      900,
+      240,
+      240
+     ],
+     "fill": "support",
+     "keys": [
+      {
+       "t": 12.0,
+       "scale": 1.0,
+       "alpha": 1.0,
+       "dx": 0
+      },
+      {
+       "t": 12.35,
+       "scale": 1.0,
+       "alpha": 1,
+       "ease": "back"
+      },
+      {
+       "t": 13.3,
+       "scale": 1.0,
+       "alpha": 1
+      },
+      {
+       "t": 13.45,
+       "scale": 1.08,
+       "ease": "back"
+      },
+      {
+       "t": 13.62,
+       "scale": 1.0,
+       "ease": "inout"
+      }
+     ],
+     "fillKey": [
+      "support",
+      "hero"
+     ],
+     "subject": true
+    },
+    {
+     "id": "pod-b",
+     "layer": "l2",
+     "shape": "hex",
+     "rect": [
+      420,
+      900,
+      240,
+      240
+     ],
+     "fill": "support",
+     "keys": [
+      {
+       "t": 12.0,
+       "scale": 1.0,
+       "alpha": 1.0,
+       "dx": 0
+      },
+      {
+       "t": 12.55,
+       "scale": 1.0,
+       "alpha": 1,
+       "ease": "back"
+      },
+      {
+       "t": 14.1,
+       "scale": 1.0
+      },
+      {
+       "t": 14.25,
+       "scale": 1.08,
+       "ease": "back"
+      },
+      {
+       "t": 14.42,
+       "scale": 1.0,
+       "ease": "inout"
+      }
+     ],
+     "fillKey": [
+      "support",
+      "hero"
+     ],
+     "subject": true
+    },
+    {
+     "id": "pod-c",
+     "layer": "l2",
+     "shape": "hex",
+     "rect": [
+      140,
+      900,
+      240,
+      240
+     ],
+     "fill": "support",
+     "keys": [
+      {
+       "t": 12.0,
+       "scale": 1.0,
+       "alpha": 1.0,
+       "dx": 0
+      },
+      {
+       "t": 12.75,
+       "scale": 1.0,
+       "alpha": 1,
+       "ease": "back"
+      },
+      {
+       "t": 14.9,
+       "scale": 1.0
+      },
+      {
+       "t": 15.05,
+       "scale": 1.08,
+       "ease": "back"
+      },
+      {
+       "t": 15.22,
+       "scale": 1.0,
+       "ease": "inout"
+      }
+     ],
+     "fillKey": [
+      "support",
+      "hero"
+     ],
+     "subject": true
+    },
+    {
+     "id": "token",
+     "layer": "l3",
+     "shape": "coin",
+     "rect": [
+      790,
+      780,
+      96,
+      96
+     ],
+     "fill": "accent",
+     "keys": [
+      {
+       "t": 12.8,
+       "dx": 0,
+       "scale": 0,
+       "alpha": 0
+      },
+      {
+       "t": 13.05,
+       "dx": 0,
+       "scale": 1.0,
+       "alpha": 1,
+       "ease": "back"
+      },
+      {
+       "t": 13.45,
+       "dx": -280,
+       "scale": 1.0,
+       "alpha": 1,
+       "ease": "inout"
+      },
+      {
+       "t": 14.25,
+       "dx": -560,
+       "scale": 1.0,
+       "alpha": 1,
+       "ease": "inout"
+      },
+      {
+       "t": 15.3,
+       "dx": -560,
+       "scale": 0.9,
+       "alpha": 0.9,
+       "ease": "inout"
+      },
+      {
+       "t": 16.0,
+       "dx": -560,
+       "scale": 0.85,
+       "alpha": 0.85,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "spark-d",
+     "layer": "l3",
+     "shape": "spark",
+     "rect": [
+      300,
+      760,
+      30,
+      30
+     ],
+     "fill": "hero",
+     "keys": [
+      {
+       "t": 13.6,
+       "scale": 0.4,
+       "alpha": 0
+      },
+      {
+       "t": 13.9,
+       "scale": 1.0,
+       "alpha": 1,
+       "ease": "back"
+      },
+      {
+       "t": 15.0,
+       "scale": 0.7,
+       "alpha": 0.8,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "sweep",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      -260,
+      380,
+      760,
+      760
+     ],
+     "fill": "accent",
+     "keys": [
+      {
+       "t": 12.0,
+       "dx": -120,
+       "alpha": 0.18,
+       "scale": 0.9
+      },
+      {
+       "t": 14.0,
+       "dx": 420,
+       "alpha": 0.34,
+       "scale": 1.15,
+       "ease": "linear"
+      },
+      {
+       "t": 16.0,
+       "dx": 980,
+       "alpha": 0.18,
+       "scale": 0.9,
+       "ease": "linear"
+      }
+     ]
+    },
+    {
+     "id": "pulse-0",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      140,
+      520,
+      800,
+      800
+     ],
+     "fill": "hero",
+     "keys": [
+      {
+       "t": 12.01,
+       "alpha": 0.0,
+       "scale": 0.65
+      },
+      {
+       "t": 12.11,
+       "alpha": 0.62,
+       "scale": 1.22,
+       "ease": "out"
+      },
+      {
+       "t": 12.41,
+       "alpha": 0.0,
+       "scale": 1.5,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "pulse-1",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      140,
+      520,
+      800,
+      800
+     ],
+     "fill": "accent",
+     "keys": [
+      {
+       "t": 12.76,
+       "alpha": 0.0,
+       "scale": 0.65
+      },
+      {
+       "t": 12.86,
+       "alpha": 0.62,
+       "scale": 1.22,
+       "ease": "out"
+      },
+      {
+       "t": 13.16,
+       "alpha": 0.0,
+       "scale": 1.5,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "pulse-2",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      140,
+      520,
+      800,
+      800
+     ],
+     "fill": "hero",
+     "keys": [
+      {
+       "t": 13.41,
+       "alpha": 0.0,
+       "scale": 0.65
+      },
+      {
+       "t": 13.51,
+       "alpha": 0.62,
+       "scale": 1.22,
+       "ease": "out"
+      },
+      {
+       "t": 13.81,
+       "alpha": 0.0,
+       "scale": 1.5,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "pulse-3",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      140,
+      520,
+      800,
+      800
+     ],
+     "fill": "accent",
+     "keys": [
+      {
+       "t": 14.21,
+       "alpha": 0.0,
+       "scale": 0.65
+      },
+      {
+       "t": 14.31,
+       "alpha": 0.62,
+       "scale": 1.22,
+       "ease": "out"
+      },
+      {
+       "t": 14.61,
+       "alpha": 0.0,
+       "scale": 1.5,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "pulse-4",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      140,
+      520,
+      800,
+      800
+     ],
+     "fill": "hero",
+     "keys": [
+      {
+       "t": 15.01,
+       "alpha": 0.0,
+       "scale": 0.65
+      },
+      {
+       "t": 15.11,
+       "alpha": 0.62,
+       "scale": 1.22,
+       "ease": "out"
+      },
+      {
+       "t": 15.41,
+       "alpha": 0.0,
+       "scale": 1.5,
+       "ease": "inout"
+      }
+     ]
+    }
+   ],
+   "texts": [
+    {
+     "id": "pod-a-label",
+     "layer": "l2",
+     "text": "اسمه",
+     "zone": [
+      700,
+      1160,
+      240,
+      90
+     ],
+     "size": 58,
+     "from_s": 12.4,
+     "to_s": 16.0,
+     "em": "اسمه",
+     "stagger": 0.0,
+     "word_dur": 0.2,
+     "pre": 0.2
+    },
+    {
+     "id": "pod-b-label",
+     "layer": "l2",
+     "text": "ملكه",
+     "zone": [
+      420,
+      1160,
+      240,
+      90
+     ],
+     "size": 58,
+     "from_s": 12.6,
+     "to_s": 16.0,
+     "em": "ملكه",
+     "stagger": 0.0,
+     "word_dur": 0.2,
+     "pre": 0.2
+    },
+    {
+     "id": "pod-c-label",
+     "layer": "l2",
+     "text": "بيشاركه",
+     "zone": [
+      140,
+      1160,
+      240,
+      90
+     ],
+     "size": 58,
+     "from_s": 12.8,
+     "to_s": 16.0,
+     "em": "بيشاركه",
+     "stagger": 0.0,
+     "word_dur": 0.2,
+     "pre": 0.2
+    },
+    {
+     "id": "s4-a",
+     "layer": "l4",
+     "text": "الاسم بيعمل حاجة",
+     "zone": [
+      100,
+      1430,
+      880,
+      180
+     ],
+     "size": 58,
+     "from_s": 12.0,
+     "to_s": 13.9,
+     "caption": true,
+     "em": "الاسم",
+     "stagger": 0.05,
+     "word_dur": 0.22,
+     "pre": 0.6
+    },
+    {
+     "id": "s4-b",
+     "layer": "l4",
+     "text": "اللي شايفه حاسس إنه بتاعه",
+     "zone": [
+      100,
+      1430,
+      880,
+      180
+     ],
+     "size": 56,
+     "from_s": 14.0,
+     "to_s": 16.0,
+     "caption": true,
+     "em": "بتاعه",
+     "stagger": 0.04,
+     "word_dur": 0.22
+    }
+   ],
+   "events": [
+    {
+     "t": 12.05,
+     "what": "the first pod pops in",
+     "sfx": "click-b.ogg",
+     "gain": -3
+    },
+    {
+     "t": 12.8,
+     "what": "the token appears above the row",
+     "sfx": "click-a.ogg",
+     "gain": -3
+    },
+    {
+     "t": 13.45,
+     "what": "the token reaches the first pod and it lights",
+     "sfx": "confirm.ogg",
+     "gain": -3
+    },
+    {
+     "t": 14.25,
+     "what": "the token reaches the second pod and it lights",
+     "sfx": "confirm.ogg",
+     "gain": -3
+    },
+    {
+     "t": 15.05,
+     "what": "the token reaches the third pod and it lights",
+     "sfx": "confirm.ogg",
+     "gain": -3
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "start_s": 16.0,
+   "end_s": 20.0,
+   "camera": {
+    "move": "push-in",
+    "keys": [
+     {
+      "t": 16.0,
+      "scale": 1.0,
+      "cx": 540,
+      "cy": 1030
+     },
+     {
+      "t": 20.0,
+      "scale": 1.18,
+      "cx": 540,
+      "cy": 950,
+      "ease": "inout"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "id": "l0",
+     "role": "background",
+     "rect": [
+      0,
+      0,
+      1080,
+      1920
+     ],
+     "speed": 0.25,
+     "amp": 34,
+     "drift": "up"
+    },
+    {
+     "id": "l1",
+     "role": "stage",
+     "rect": [
+      120,
+      1060,
+      840,
+      220
+     ],
+     "speed": 0.6,
+     "amp": 24,
+     "drift": "up"
+    },
+    {
+     "id": "l2",
+     "role": "subject",
+     "rect": [
+      280,
+      780,
+      520,
+      420
+     ],
+     "speed": 1.0,
+     "amp": 16,
+     "drift": "up"
+    },
+    {
+     "id": "l3",
+     "role": "foreground",
+     "rect": [
+      0,
+      560,
+      1080,
+      1360
+     ],
+     "speed": 1.5,
+     "amp": 10,
+     "drift": "up"
+    },
+    {
+     "id": "l4",
+     "role": "ui",
+     "rect": [
+      80,
+      1400,
+      920,
+      220
+     ],
+     "speed": 1.8,
+     "amp": 6,
+     "drift": "up"
+    }
+   ],
+   "elements": [
+    {
+     "id": "bg",
+     "layer": "l0",
+     "shape": "bg:cream",
+     "rect": [
+      0,
+      0,
+      1080,
+      1920
+     ],
+     "fill": "bg",
+     "keys": [
+      {
+       "t": 0,
+       "scale": 1.0
+      },
+      {
+       "t": 4.0,
+       "scale": 1.06,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "dots",
+     "layer": "l0",
+     "shape": "bg:dots",
+     "rect": [
+      0,
+      0,
+      1080,
+      1920
+     ],
+     "fill": "dot",
+     "keys": [
+      {
+       "t": 16.0,
+       "dy": 0
+      },
+      {
+       "t": 20.0,
+       "dy": -150,
+       "ease": "linear"
+      }
+     ]
+    },
+    {
+     "id": "glow-hero",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      520,
+      -180,
+      760,
+      760
+     ],
+     "fill": "hero",
+     "keys": [
+      {
+       "t": 16.0,
+       "alpha": 0.5,
+       "scale": 1.0
+      },
+      {
+       "t": 18.0,
+       "alpha": 0.9,
+       "scale": 1.25,
+       "ease": "inout"
+      },
+      {
+       "t": 20.0,
+       "alpha": 0.5,
+       "scale": 1.0,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "glow-support",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      -160,
+      1180,
+      700,
+      700
+     ],
+     "fill": "support",
+     "keys": [
+      {
+       "t": 16.0,
+       "alpha": 0.5,
+       "scale": 1.0
+      },
+      {
+       "t": 18.0,
+       "alpha": 0.9,
+       "scale": 1.25,
+       "ease": "inout"
+      },
+      {
+       "t": 20.0,
+       "alpha": 0.5,
+       "scale": 1.0,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "card-shadow",
+     "layer": "l1",
+     "shape": "card",
+     "rect": [
+      316,
+      880,
+      480,
+      330
+     ],
+     "fill": "shadow",
+     "keys": [
+      {
+       "t": 16.0,
+       "dy": 0,
+       "alpha": 0.14
+      },
+      {
+       "t": 17.0,
+       "dy": -18,
+       "alpha": 0.1,
+       "ease": "out"
+      },
+      {
+       "t": 20.0,
+       "dy": -26,
+       "alpha": 0.08,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "product-card",
+     "layer": "l2",
+     "shape": "doc",
+     "rect": [
+      300,
+      860,
+      480,
+      320
+     ],
+     "fill": "paper",
+     "keys": [
+      {
+       "t": 16.0,
+       "dy": 40,
+       "scale": 1.0,
+       "alpha": 1.0,
+       "dx": 0
+      },
+      {
+       "t": 16.45,
+       "dy": 0,
+       "scale": 1.0,
+       "alpha": 1,
+       "ease": "back"
+      },
+      {
+       "t": 17.0,
+       "dy": -18,
+       "ease": "out"
+      },
+      {
+       "t": 20.0,
+       "dy": -26,
+       "ease": "inout"
+      }
+     ],
+     "subject": true
+    },
+    {
+     "id": "price-tag",
+     "layer": "l2",
+     "shape": "tag",
+     "rect": [
+      720,
+      790,
+      170,
+      170
+     ],
+     "fill": "accent",
+     "keys": [
+      {
+       "t": 16.8,
+       "rot": -26,
+       "dx": 60,
+       "alpha": 0
+      },
+      {
+       "t": 17.15,
+       "rot": -12,
+       "dx": 0,
+       "alpha": 1,
+       "ease": "back"
+      },
+      {
+       "t": 18.2,
+       "rot": -4,
+       "ease": "inout"
+      },
+      {
+       "t": 20.0,
+       "rot": -8,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "name-plate",
+     "layer": "l2",
+     "shape": "pill",
+     "rect": [
+      340,
+      1010,
+      400,
+      104
+     ],
+     "fill": "hero",
+     "keys": [
+      {
+       "t": 18.1,
+       "dx": 300,
+       "alpha": 0,
+       "scale": 0.9
+      },
+      {
+       "t": 18.55,
+       "dx": 0,
+       "alpha": 1,
+       "scale": 1.0,
+       "ease": "back"
+      },
+      {
+       "t": 20.0,
+       "dx": 0,
+       "alpha": 1,
+       "dy": -26,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "lift-arrow",
+     "layer": "l3",
+     "shape": "arrow",
+     "rect": [
+      860,
+      700,
+      140,
+      140
+     ],
+     "fill": "ok",
+     "keys": [
+      {
+       "t": 19.0,
+       "rot": -90,
+       "draw": 0,
+       "alpha": 0
+      },
+      {
+       "t": 19.05,
+       "rot": -90,
+       "draw": 0,
+       "alpha": 1
+      },
+      {
+       "t": 19.45,
+       "rot": -90,
+       "draw": 1,
+       "alpha": 1,
+       "ease": "out"
+      },
+      {
+       "t": 20.0,
+       "rot": -90,
+       "draw": 1,
+       "alpha": 0.85,
+       "ease": "inout"
+      }
+     ],
+     "drawable": true
+    },
+    {
+     "id": "product-box",
+     "layer": "l2",
+     "shape": "cylinder",
+     "rect": [
+      620,
+      900,
+      120,
+      120
+     ],
+     "fill": "support",
+     "keys": [
+      {
+       "t": 16.3,
+       "scale": 0,
+       "alpha": 0
+      },
+      {
+       "t": 16.7,
+       "scale": 1.0,
+       "alpha": 1,
+       "ease": "back"
+      },
+      {
+       "t": 20.0,
+       "scale": 1.0,
+       "alpha": 1,
+       "dy": -26,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "sweep",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      -260,
+      380,
+      760,
+      760
+     ],
+     "fill": "accent",
+     "keys": [
+      {
+       "t": 16.0,
+       "dx": -120,
+       "alpha": 0.18,
+       "scale": 0.9
+      },
+      {
+       "t": 18.0,
+       "dx": 420,
+       "alpha": 0.34,
+       "scale": 1.15,
+       "ease": "linear"
+      },
+      {
+       "t": 20.0,
+       "dx": 980,
+       "alpha": 0.18,
+       "scale": 0.9,
+       "ease": "linear"
+      }
+     ]
+    },
+    {
+     "id": "pulse-0",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      140,
+      520,
+      800,
+      800
+     ],
+     "fill": "hero",
+     "keys": [
+      {
+       "t": 16.01,
+       "alpha": 0.0,
+       "scale": 0.65
+      },
+      {
+       "t": 16.11,
+       "alpha": 0.62,
+       "scale": 1.22,
+       "ease": "out"
+      },
+      {
+       "t": 16.41,
+       "alpha": 0.0,
+       "scale": 1.5,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "pulse-1",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      140,
+      520,
+      800,
+      800
+     ],
+     "fill": "accent",
+     "keys": [
+      {
+       "t": 16.76,
+       "alpha": 0.0,
+       "scale": 0.65
+      },
+      {
+       "t": 16.86,
+       "alpha": 0.62,
+       "scale": 1.22,
+       "ease": "out"
+      },
+      {
+       "t": 17.16,
+       "alpha": 0.0,
+       "scale": 1.5,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "pulse-2",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      140,
+      520,
+      800,
+      800
+     ],
+     "fill": "hero",
+     "keys": [
+      {
+       "t": 18.06,
+       "alpha": 0.0,
+       "scale": 0.65
+      },
+      {
+       "t": 18.16,
+       "alpha": 0.62,
+       "scale": 1.22,
+       "ease": "out"
+      },
+      {
+       "t": 18.46,
+       "alpha": 0.0,
+       "scale": 1.5,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "pulse-3",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      140,
+      520,
+      800,
+      800
+     ],
+     "fill": "accent",
+     "keys": [
+      {
+       "t": 18.96,
+       "alpha": 0.0,
+       "scale": 0.65
+      },
+      {
+       "t": 19.06,
+       "alpha": 0.62,
+       "scale": 1.22,
+       "ease": "out"
+      },
+      {
+       "t": 19.36,
+       "alpha": 0.0,
+       "scale": 1.5,
+       "ease": "inout"
+      }
+     ]
+    }
+   ],
+   "texts": [
+    {
+     "id": "product-label",
+     "layer": "l2",
+     "text": "منتج",
+     "zone": [
+      300,
+      900,
+      480,
+      110
+     ],
+     "size": 64,
+     "from_s": 16.5,
+     "to_s": 18.05,
+     "em": "منتج",
+     "stagger": 0.0,
+     "word_dur": 0.2,
+     "pre": 0.2,
+     "color": "ink"
+    },
+    {
+     "id": "plate-label",
+     "layer": "l2",
+     "text": "اسم عميلك",
+     "zone": [
+      340,
+      1018,
+      400,
+      90
+     ],
+     "size": 54,
+     "from_s": 18.6,
+     "to_s": 20.0,
+     "em": "عميلك",
+     "stagger": 0.04,
+     "word_dur": 0.2,
+     "pre": 0.2,
+     "color": "paper"
+    },
+    {
+     "id": "s5-a",
+     "layer": "l4",
+     "text": "متبيعش المنتج",
+     "zone": [
+      100,
+      1430,
+      880,
+      180
+     ],
+     "size": 58,
+     "from_s": 16.0,
+     "to_s": 17.95,
+     "caption": true,
+     "em": "المنتج",
+     "stagger": 0.05,
+     "word_dur": 0.22,
+     "pre": 0.6
+    },
+    {
+     "id": "s5-b",
+     "layer": "l4",
+     "text": "بيع المكان اللي فيه اسمه",
+     "zone": [
+      100,
+      1430,
+      880,
+      180
+     ],
+     "size": 56,
+     "from_s": 18.05,
+     "to_s": 20.0,
+     "caption": true,
+     "em": "اسمه",
+     "stagger": 0.04,
+     "word_dur": 0.22
+    }
+   ],
+   "events": [
+    {
+     "t": 16.05,
+     "what": "the product card lifts into frame",
+     "sfx": "step-a.ogg",
+     "gain": -3
+    },
+    {
+     "t": 16.8,
+     "what": "the price tag swings in",
+     "sfx": "click-b.ogg",
+     "gain": -3
+    },
+    {
+     "t": 18.1,
+     "what": "the name plate slides onto the card",
+     "sfx": "click-a.ogg",
+     "gain": -3
+    },
+    {
+     "t": 19.0,
+     "what": "an upward arrow draws beside the card",
+     "sfx": "click-a.ogg",
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "start_s": 20.0,
+   "end_s": 24.0,
+   "camera": {
+    "move": "push-in",
+    "keys": [
+     {
+      "t": 20.0,
+      "scale": 1.08,
+      "cx": 540,
+      "cy": 1000
+     },
+     {
+      "t": 23.2,
+      "scale": 1.16,
+      "cx": 540,
+      "cy": 950,
+      "ease": "inout"
+     },
+     {
+      "t": 24.0,
+      "scale": 1.0,
+      "cx": 540,
+      "cy": 1000,
+      "ease": "inout"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "id": "l0",
+     "role": "background",
+     "rect": [
+      0,
+      0,
+      1080,
+      1920
+     ],
+     "speed": 0.25,
+     "amp": 34,
+     "drift": "up"
+    },
+    {
+     "id": "l1",
+     "role": "stage",
+     "rect": [
+      90,
+      1260,
+      900,
+      120
+     ],
+     "speed": 0.6,
+     "amp": 24,
+     "drift": "up"
+    },
+    {
+     "id": "l2",
+     "role": "subject",
+     "rect": [
+      360,
+      660,
+      360,
+      700
+     ],
+     "speed": 1.0,
+     "amp": 16,
+     "drift": "up"
+    },
+    {
+     "id": "l3",
+     "role": "foreground",
+     "rect": [
+      0,
+      1180,
+      1080,
+      740
+     ],
+     "speed": 1.5,
+     "amp": 10,
+     "drift": "up"
+    },
+    {
+     "id": "l4",
+     "role": "ui",
+     "rect": [
+      80,
+      140,
+      920,
+      420
+     ],
+     "speed": 1.8,
+     "amp": 6,
+     "drift": "up"
+    }
+   ],
+   "elements": [
+    {
+     "id": "bg",
+     "layer": "l0",
+     "shape": "bg:cream",
+     "rect": [
+      0,
+      0,
+      1080,
+      1920
+     ],
+     "fill": "bg",
+     "keys": [
+      {
+       "t": 0,
+       "scale": 1.0
+      },
+      {
+       "t": 4.0,
+       "scale": 1.06,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "dots",
+     "layer": "l0",
+     "shape": "bg:dots",
+     "rect": [
+      0,
+      0,
+      1080,
+      1920
+     ],
+     "fill": "dot",
+     "keys": [
+      {
+       "t": 20.0,
+       "dy": 0
+      },
+      {
+       "t": 24.0,
+       "dy": -150,
+       "ease": "linear"
+      }
+     ]
+    },
+    {
+     "id": "glow-hero",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      520,
+      -180,
+      760,
+      760
+     ],
+     "fill": "hero",
+     "keys": [
+      {
+       "t": 20.0,
+       "alpha": 0.5,
+       "scale": 1.0
+      },
+      {
+       "t": 22.0,
+       "alpha": 0.9,
+       "scale": 1.25,
+       "ease": "inout"
+      },
+      {
+       "t": 24.0,
+       "alpha": 0.5,
+       "scale": 1.0,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "glow-support",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      -160,
+      1180,
+      700,
+      700
+     ],
+     "fill": "support",
+     "keys": [
+      {
+       "t": 20.0,
+       "alpha": 0.5,
+       "scale": 1.0
+      },
+      {
+       "t": 22.0,
+       "alpha": 0.9,
+       "scale": 1.25,
+       "ease": "inout"
+      },
+      {
+       "t": 24.0,
+       "alpha": 0.5,
+       "scale": 1.0,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "shelf-shadow",
+     "layer": "l1",
+     "shape": "pill",
+     "rect": [
+      110,
+      1330,
+      860,
+      30
+     ],
+     "fill": "shadow",
+     "keys": [
+      {
+       "t": 20.0,
+       "dy": 0
+      },
+      {
+       "t": 24.0,
+       "dy": -8,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "shelf",
+     "layer": "l1",
+     "shape": "pill",
+     "rect": [
+      90,
+      1300,
+      900,
+      34
+     ],
+     "fill": "support",
+     "keys": [
+      {
+       "t": 20.0,
+       "dy": 0
+      },
+      {
+       "t": 24.0,
+       "dy": -8,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "can",
+     "layer": "l2",
+     "shape": "can",
+     "rect": [
+      390,
+      700,
+      300,
+      620
+     ],
+     "fill": "hero",
+     "keys": [
+      {
+       "t": 20.0,
+       "dy": 120,
+       "scale": 1.0,
+       "alpha": 1.0,
+       "dx": 0
+      },
+      {
+       "t": 20.6,
+       "dy": 0,
+       "scale": 1.0,
+       "ease": "back"
+      },
+      {
+       "t": 23.2,
+       "dy": 0,
+       "scale": 1.0
+      },
+      {
+       "t": 23.9,
+       "dy": 200,
+       "scale": 0.96,
+       "rot": -2,
+       "ease": "inout"
+      },
+      {
+       "t": 24.0,
+       "dy": 200,
+       "scale": 0.96,
+       "rot": -2
+      }
+     ],
+     "subject": true
+    },
+    {
+     "id": "stamp",
+     "layer": "l2",
+     "shape": "stamp",
+     "rect": [
+      690,
+      760,
+      210,
+      210
+     ],
+     "fill": "ok",
+     "keys": [
+      {
+       "t": 21.3,
+       "scale": 0,
+       "alpha": 0
+      },
+      {
+       "t": 21.62,
+       "scale": 1.1,
+       "alpha": 1,
+       "ease": "back"
+      },
+      {
+       "t": 21.85,
+       "scale": 1.0,
+       "alpha": 1,
+       "ease": "inout"
+      },
+      {
+       "t": 23.15,
+       "scale": 1.0,
+       "alpha": 1
+      },
+      {
+       "t": 23.25,
+       "scale": 1.0,
+       "alpha": 0,
+       "ease": "out"
+      }
+     ]
+    },
+    {
+     "id": "plate",
+     "layer": "l2",
+     "shape": "card",
+     "rect": [
+      440,
+      880,
+      200,
+      110
+     ],
+     "fill": "paper",
+     "keys": [
+      {
+       "t": 20.9,
+       "scale": 0.6,
+       "alpha": 0
+      },
+      {
+       "t": 21.2,
+       "scale": 1.0,
+       "alpha": 1,
+       "ease": "back"
+      },
+      {
+       "t": 23.15,
+       "scale": 1.0,
+       "alpha": 1
+      },
+      {
+       "t": 23.25,
+       "scale": 1.0,
+       "alpha": 0,
+       "ease": "out"
+      }
+     ]
+    },
+    {
+     "id": "spark-e",
+     "layer": "l3",
+     "shape": "spark",
+     "rect": [
+      880,
+      900,
+      40,
+      40
+     ],
+     "fill": "accent",
+     "keys": [
+      {
+       "t": 20.4,
+       "scale": 0.4,
+       "alpha": 0
+      },
+      {
+       "t": 20.7,
+       "scale": 1.0,
+       "alpha": 1,
+       "ease": "back"
+      },
+      {
+       "t": 22.0,
+       "scale": 0.7,
+       "alpha": 0.85,
+       "ease": "inout"
+      },
+      {
+       "t": 23.2,
+       "scale": 1.0,
+       "alpha": 1,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "sweep",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      -260,
+      380,
+      760,
+      760
+     ],
+     "fill": "accent",
+     "keys": [
+      {
+       "t": 20.0,
+       "dx": -120,
+       "alpha": 0.18,
+       "scale": 0.9
+      },
+      {
+       "t": 22.0,
+       "dx": 420,
+       "alpha": 0.34,
+       "scale": 1.15,
+       "ease": "linear"
+      },
+      {
+       "t": 24.0,
+       "dx": 980,
+       "alpha": 0.18,
+       "scale": 0.9,
+       "ease": "linear"
+      }
+     ]
+    },
+    {
+     "id": "pulse-0",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      140,
+      520,
+      800,
+      800
+     ],
+     "fill": "hero",
+     "keys": [
+      {
+       "t": 20.01,
+       "alpha": 0.0,
+       "scale": 0.65
+      },
+      {
+       "t": 20.11,
+       "alpha": 0.62,
+       "scale": 1.22,
+       "ease": "out"
+      },
+      {
+       "t": 20.41,
+       "alpha": 0.0,
+       "scale": 1.5,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "pulse-1",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      140,
+      520,
+      800,
+      800
+     ],
+     "fill": "accent",
+     "keys": [
+      {
+       "t": 20.86,
+       "alpha": 0.0,
+       "scale": 0.65
+      },
+      {
+       "t": 20.96,
+       "alpha": 0.62,
+       "scale": 1.22,
+       "ease": "out"
+      },
+      {
+       "t": 21.26,
+       "alpha": 0.0,
+       "scale": 1.5,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "pulse-2",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      140,
+      520,
+      800,
+      800
+     ],
+     "fill": "hero",
+     "keys": [
+      {
+       "t": 21.26,
+       "alpha": 0.0,
+       "scale": 0.65
+      },
+      {
+       "t": 21.36,
+       "alpha": 0.62,
+       "scale": 1.22,
+       "ease": "out"
+      },
+      {
+       "t": 21.66,
+       "alpha": 0.0,
+       "scale": 1.5,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "pulse-3",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      140,
+      520,
+      800,
+      800
+     ],
+     "fill": "accent",
+     "keys": [
+      {
+       "t": 21.61,
+       "alpha": 0.0,
+       "scale": 0.65
+      },
+      {
+       "t": 21.71,
+       "alpha": 0.62,
+       "scale": 1.22,
+       "ease": "out"
+      },
+      {
+       "t": 22.01,
+       "alpha": 0.0,
+       "scale": 1.5,
+       "ease": "inout"
+      }
+     ]
+    },
+    {
+     "id": "pulse-4",
+     "layer": "l0",
+     "shape": "glow",
+     "rect": [
+      140,
+      520,
+      800,
+      800
+     ],
+     "fill": "hero",
+     "keys": [
+      {
+       "t": 23.16,
+       "alpha": 0.0,
+       "scale": 0.65
+      },
+      {
+       "t": 23.26,
+       "alpha": 0.62,
+       "scale": 1.22,
+       "ease": "out"
+      },
+      {
+       "t": 23.56,
+       "alpha": 0.0,
+       "scale": 1.5,
+       "ease": "inout"
+      }
+     ]
+    }
+   ],
+   "texts": [
+    {
+     "id": "plate-name",
+     "layer": "l2",
+     "text": "اسمك",
+     "zone": [
+      440,
+      885,
+      200,
+      100
+     ],
+     "size": 62,
+     "from_s": 21.25,
+     "to_s": 23.2,
+     "em": "اسمك",
+     "stagger": 0.0,
+     "word_dur": 0.2,
+     "pre": 0.2,
+     "color": "hero"
+    },
+    {
+     "id": "s6-close",
+     "layer": "l4",
+     "text": "اللي شايف اسمه، بيشتريه.",
+     "zone": [
+      100,
+      170,
+      880,
+      320
+     ],
+     "size": 76,
+     "from_s": 20.0,
+     "to_s": 22.9,
+     "caption": true,
+     "em": "بيشتريه",
+     "stagger": 0.05,
+     "word_dur": 0.24,
+     "pre": 0.6
+    },
+    {
+     "id": "s6-loop",
+     "layer": "l4",
+     "text": "أشهر مشروب في العالم",
+     "zone": [
+      100,
+      170,
+      880,
+      320
+     ],
+     "size": 84,
+     "from_s": 23.0,
+     "to_s": 24.0,
+     "em": "مشروب",
+     "stagger": 0.05,
+     "word_dur": 0.26
+    }
+   ],
+   "events": [
+    {
+     "t": 20.05,
+     "what": "the can comes back to centre",
+     "sfx": "step-b.ogg",
+     "gain": -3
+    },
+    {
+     "t": 20.9,
+     "what": "the name plate sticks on the can",
+     "sfx": "click-b.ogg",
+     "gain": -3
+    },
+    {
+     "t": 21.3,
+     "what": "the approval stamp lands",
+     "sfx": "thud-wood.ogg",
+     "gain": -2
+    },
+    {
+     "t": 21.65,
+     "what": "the closing line enters",
+     "sfx": "confirm.ogg",
+     "gain": -2
+    },
+    {
+     "t": 23.2,
+     "what": "the frame resets to the opening composition",
+     "sfx": "thud-soft.ogg",
+     "gain": -4
+    }
+   ]
+  }
+ ]
+}
