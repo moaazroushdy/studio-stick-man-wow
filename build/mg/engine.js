@@ -148,7 +148,7 @@
       const d = document.createElement("div");
       d.className = "el";
       d.dataset.id = e.id;
-      if (e.prop || e.subject) d.dataset.prop = e.id;
+      if (e.prop || e.plate || e.subject) d.dataset.prop = e.id;
       d.style.left = e.rect[0] + "px";
       d.style.top = e.rect[1] + "px";
       d.style.width = e.rect[2] + "px";
@@ -340,6 +340,15 @@
       const items = [];
       let z = 0;
       const sc = scenes[active];
+      /* props first, then plates, then type: the log's z order is the paint order, and a label that
+       * sits ON a card is a label on a plate (allowed), not a label covered by a prop (a defect). */
+      sc.els.forEach(E => {
+        if (!(E.spec.prop || E.spec.plate)) return;
+        if (E.el.style.opacity === "0") return;
+        const r = E.el.getBoundingClientRect();
+        items.push({ z: z++, kind: E.spec.plate ? "plate" : "prop", text: "", tag: E.spec.id,
+                     box: [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)] });
+      });
       sc.texts.forEach(T => {
         if (T.el.style.opacity === "0") return;
         T.words.forEach(wd => {
@@ -348,13 +357,6 @@
           items.push({ z: z++, kind: "text", text: wd.textContent, tag: T.spec.id,
                        box: [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)] });
         });
-      });
-      sc.els.forEach(E => {
-        if (!(E.spec.prop || E.spec.subject)) return;
-        if (E.el.style.opacity === "0") return;
-        const r = E.el.getBoundingClientRect();
-        items.push({ z: z++, kind: "prop", text: "", tag: E.spec.id,
-                     box: [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)] });
       });
       return items;
     }

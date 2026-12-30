@@ -1,0 +1,19 @@
+{
+ "name": "written-spec-2026-12-30-mg1",
+ "film": "mg1",
+ "reason": "This film's reference is the owner's order of 30 December 2026 and the spec written from it, not a measured video. There is no source film to measure parity against, and inventing a profile would put a number nobody measured next to a film nobody shot. The exemption replaces the missing source profile with that spec, pinned by sha256, and only covers the checks that are asked of a source profile; every one of them is re-asked of the spec and measured on the encoded file, and the verdict reads EXEMPTED rather than PASS.",
+ "owner_evidence": "the owner's message of 30 December 2026, 09:55: more motion graphics with images like the explainer repo, an opening that asks a question or names something strange about something famous, and the repo/pipeline/skills fixed to do it. The spec transcribed to build/specs/mg1.spec.json is the authority this exemption derives from.",
+ "derived_from": {
+  "kind": "written_spec",
+  "path": "build/specs/mg1.spec.json",
+  "sha256": "44be5ad8c7f00b38614a3a561da6072e6317172975ed29c768d3faf86fec4f6e"
+ },
+ "exempts": [
+  {
+   "check": "plan names a proven source video",
+   "substitute": "plan names the written spec it derives from",
+   "why": "AGENTS.md step 2 requires a measured source; the owner's order replaces it with a written spec, and the plan names that spec by path and sha256",
+   "would_need": "a torn-down source video with a view count, which this film does not reuse"
+  }
+ ]
+}

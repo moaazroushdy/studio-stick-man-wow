@@ -157,7 +157,7 @@
       0,
       0,
       1080,
-      1920
+      1560
      ],
      "fill": "dot",
      "keys": [
@@ -294,10 +294,10 @@
      "keys": [
       {
        "t": 0.0,
-       "dy": 200,
+       "dy": 0,
        "scale": 1.0,
-       "rot": -2,
-       "dx": 0
+       "dx": 0,
+       "alpha": 1.0
       },
       {
        "t": 0.62,
@@ -921,7 +921,7 @@
       0,
       0,
       1080,
-      1920
+      1560
      ],
      "fill": "dot",
      "keys": [
@@ -1060,7 +1060,8 @@
        "t": 4.0,
        "scale": 1.0,
        "alpha": 1.0,
-       "dx": 0
+       "dx": 0,
+       "dy": 0
       },
       {
        "t": 4.55,
@@ -1128,9 +1129,10 @@
      "keys": [
       {
        "t": 4.0,
-       "rot": 8,
        "scale": 1.0,
-       "dx": 0
+       "dx": 0,
+       "dy": 0,
+       "alpha": 1.0
       },
       {
        "t": 5.05,
@@ -1151,7 +1153,8 @@
        "ease": "inout"
       }
      ],
-     "subject": true
+     "subject": true,
+     "plate": true
     },
     {
      "id": "phone",
@@ -1588,7 +1591,7 @@
       0,
       0,
       1080,
-      1920
+      1560
      ],
      "fill": "dot",
      "keys": [
@@ -1710,7 +1713,8 @@
        "t": 8.0,
        "scale": 1.0,
        "alpha": 1.0,
-       "dx": 0
+       "dx": 0,
+       "dy": 0
       },
       {
        "t": 8.7,
@@ -2285,7 +2289,7 @@
       0,
       0,
       1080,
-      1920
+      1560
      ],
      "fill": "dot",
      "keys": [
@@ -2378,7 +2382,8 @@
        "t": 12.0,
        "scale": 1.0,
        "alpha": 1.0,
-       "dx": 0
+       "dx": 0,
+       "dy": 0
       },
       {
        "t": 12.35,
@@ -2406,7 +2411,8 @@
       "support",
       "hero"
      ],
-     "subject": true
+     "subject": true,
+     "plate": true
     },
     {
      "id": "pod-b",
@@ -2424,7 +2430,8 @@
        "t": 12.0,
        "scale": 1.0,
        "alpha": 1.0,
-       "dx": 0
+       "dx": 0,
+       "dy": 0
       },
       {
        "t": 12.55,
@@ -2451,7 +2458,8 @@
       "support",
       "hero"
      ],
-     "subject": true
+     "subject": true,
+     "plate": true
     },
     {
      "id": "pod-c",
@@ -2469,7 +2477,8 @@
        "t": 12.0,
        "scale": 1.0,
        "alpha": 1.0,
-       "dx": 0
+       "dx": 0,
+       "dy": 0
       },
       {
        "t": 12.75,
@@ -2496,7 +2505,8 @@
       "support",
       "hero"
      ],
-     "subject": true
+     "subject": true,
+     "plate": true
     },
     {
      "id": "token",
@@ -3021,7 +3031,7 @@
       0,
       0,
       1080,
-      1920
+      1560
      ],
      "fill": "dot",
      "keys": [
@@ -3143,7 +3153,7 @@
      "keys": [
       {
        "t": 16.0,
-       "dy": 40,
+       "dy": 0,
        "scale": 1.0,
        "alpha": 1.0,
        "dx": 0
@@ -3166,7 +3176,8 @@
        "ease": "inout"
       }
      ],
-     "subject": true
+     "subject": true,
+     "plate": true
     },
     {
      "id": "price-tag",
@@ -3237,7 +3248,8 @@
        "dy": -26,
        "ease": "inout"
       }
-     ]
+     ],
+     "plate": true
     },
     {
      "id": "lift-arrow",
@@ -3703,7 +3715,7 @@
       0,
       0,
       1080,
-      1920
+      1560
      ],
      "fill": "dot",
      "keys": [
@@ -3840,7 +3852,7 @@
      "keys": [
       {
        "t": 20.0,
-       "dy": 120,
+       "dy": 0,
        "scale": 1.0,
        "alpha": 1.0,
        "dx": 0
@@ -3948,7 +3960,8 @@
        "alpha": 0,
        "ease": "out"
       }
-     ]
+     ],
+     "plate": true
     },
     {
      "id": "spark-e",

@@ -1,0 +1,105 @@
+{
+ "film": "mg1",
+ "lane": "mg",
+ "reference": {
+  "kind": "written_spec",
+  "path": "build/specs/mg1.spec.json",
+  "sha256": "44be5ad8c7f00b38614a3a561da6072e6317172975ed29c768d3faf86fec4f6e",
+  "owner_words_at": "2026-12-30T09:55"
+ },
+ "source_video": {},
+ "what_is_ours": "Our own subject (a can that drops its own name), our own Egyptian script, our own drawing in the HTML lane, our own sound effects: the shape of the opening is the owner's order of 30 Dec 2026, and nothing is copied from a measured video because this lane has none.",
+ "idea": "The most famous drink in the world took its own name off the can and printed yours: the sale is not the product, it is the place where the buyer's name goes.",
+ "hook": "Frame 0: a red can standing on a shelf with its label blank, and the line 'the most famous drink in the world' on screen; the strange fact and the question land inside 2.2 s.",
+ "cited": [
+  "mg.min_layers",
+  "mg.max_static_s",
+  "mg.max_event_gap_s",
+  "mg.min_shape_families",
+  "mg.hook_question_within_s",
+  "mg.max_empty_s",
+  "mg.min_content_share",
+  "story-and-hook/L17",
+  "edit-and-rhythm/L15",
+  "legendary-viral-shorts/L1",
+  "emotional-voice-storytelling/L1"
+ ],
+ "first_payoff": {
+  "t_s": 2.1,
+  "what": "the label block shrinks away: the strange fact is shown, not told"
+ },
+ "closing_question": {
+  "where": "pinned_comment",
+  "text": "إيه أشهر حاجة شفتها مكتوب عليها اسم حد؟"
+ },
+ "frame1": {
+  "counters_from_frame1": true,
+  "labels": [
+   "the hook line"
+  ]
+ },
+ "legendary": {
+  "hook": {
+   "t_s": 0.0,
+   "text": "أشهر مشروب في العالم",
+   "mechanism": "curiosity"
+  },
+  "curiosity_gap": {
+   "question": "ليه شال اسمه من العلبة؟",
+   "withheld": "the answer (the buyer's name sells it)"
+  },
+  "packaging": {
+   "title": "ليه أشهر مشروب في العالم شال اسمه من علبته؟",
+   "thumbnail_hook": "اسمك على العلبة",
+   "frame0": "a red can with a blank label on a shelf"
+  },
+  "cta_offer": {
+   "cta": "اكتب اسم عميلك في التعليق",
+   "offer": "نراجع معاك أول فكرة تخصيص لمنتجك"
+  },
+  "competitor": {
+   "reference": "Share a Coke (Coca-Cola, 2011)",
+   "mechanism": "personalisation as the message",
+   "gap": "his channel needs the sales rule, not the campaign story"
+  }
+ },
+ "voice": {
+  "lane": "silent",
+  "emotion_arc": [
+   {
+    "emotion": "curiosity",
+    "intensity": 6,
+    "t_s": 0.0
+   },
+   {
+    "emotion": "surprise",
+    "intensity": 8,
+    "t_s": 2.1
+   },
+   {
+    "emotion": "recognition",
+    "intensity": 7,
+    "t_s": 14.0
+   },
+   {
+    "emotion": "resolve",
+    "intensity": 9,
+    "t_s": 21.6
+   }
+  ],
+  "peak": {
+   "emotion": "resolve",
+   "t_s": 21.6
+  },
+  "sheet": "docs/mg1-sound-direction.md"
+ },
+ "details": {
+  "environmental_pressure": "a shelf in a bright kitchen: one product, one label, nothing else to look at",
+  "micro_action": "the label block shrinking away, the name card sticking on at an angle, the stamp landing",
+  "motif": "the same can through all six scenes: it loses its name and gets the buyer's",
+  "final_image": "the can with the buyer's name on it and the closing line over it"
+ },
+ "hard_cuts": 5,
+ "state_changes": 6,
+ "created_at": "2026-12-30 10:36"
+}

@@ -43,6 +43,32 @@ EXEMPTIBLE = [
 ]
 
 
+def spec_cand_path(base_name):
+    """The spec beside the film, following the _en suffix the studio uses."""
+    p = os.path.join(SPECS, base_name + ".spec.json")
+    if not os.path.exists(p) and base_name.endswith("_en"):
+        alt = os.path.join(SPECS, base_name[:-3] + ".spec.json")
+        if os.path.exists(alt):
+            return alt
+    return p
+
+
+def _run_mg_gate(mp4, spec_path, base_name):
+    """Run the layered-motion lane's gate of record and fold its verdict in as one check."""
+    script = os.path.join(STUDIO_DIR, "build", "mg", "gate_mg.py")
+    if not os.path.exists(script):
+        return 1, "build/mg/gate_mg.py is missing: the lane's motion questions were not asked"
+    if not os.path.exists(spec_path):
+        return 1, f"no spec at {spec_path}: the lane's motion questions were not asked"
+    r = subprocess.run([sys.executable, script, "--spec", spec_path, "--out", mp4],
+                       capture_output=True, text=True, cwd=str(STUDIO_DIR))
+    lines = [ln.strip() for ln in r.stdout.splitlines() if ln.strip().startswith(("PASS", "FAIL"))]
+    fails = [ln for ln in lines if ln.startswith("FAIL")]
+    if r.returncode == 0:
+        return 0, f"{len(lines)} lane checks passed (see {os.path.splitext(os.path.basename(mp4))[0]}.mg.gate.json)"
+    return 1, "; ".join(fails)[:400] or (r.stderr or r.stdout)[-400:]
+
+
 def load_exemption(path, film):
     """Read and validate a written-spec exemption. Returns (doc, spec, sha, errors)."""
     errs = []
@@ -394,7 +420,9 @@ def main():
     # gate refuses a two-panel comparison film with no stone however close the picture is to its
     # source, and bolting a decorative stone onto it would be gaming the gate rather than describing
     # the film. No threshold moves: a lane gets the checks that describe what it claims to do.
-    LANES = {"push": "a figure pushing a prop that must roll without slipping",
+    LANES = {"mg": "layered HTML motion graphics: no rig, no prop physics; the picture is asked "
+                   "for motion, emptiness, events, layers and the hook instead",
+             "push": "a figure pushing a prop that must roll without slipping",
              "comparison": "two stacked panels arguing against each other, no prop physics"}
     lane = str((plan or {}).get("lane") or "push").strip().lower()
     chk_lane = lambda: None
@@ -575,28 +603,47 @@ def main():
             f"label_overlaps={lbl_ov[:3]}, prop_overlaps={prp_ov[:3]}" if (lbl_ov or prp_ov)
             else f"0 overlaps across {len(lframes)} sampled frames")
 
-    kin_path = os.path.splitext(a.mp4)[0] + ".kinematics.json"
-    if not os.path.exists(kin_path):
-        chk("kinematic + 3s roll window + encoded-MP4 asymmetry", False,
-            f"no {os.path.basename(kin_path)} beside the film: rig geometry unmeasured, which is not a pass")
-    if os.path.exists(kin_path):
-        with open(kin_path, "r", encoding="utf-8") as fh:
-            kframes = json.load(fh)
-        try:
-            kin_fails = motion_qa.audit(kframes, mp4_path=a.mp4, dur=dur,
-                                        min_roll_deg_per_3s=T["gate.min_roll_deg_per_3s"])
-        except TypeError:
-            kin_fails = motion_qa.audit(kframes)
-        chk("kinematic + 3s roll window + encoded-MP4 asymmetry", not kin_fails,
-            f"motion_qa failed: {kin_fails[:3]}" if kin_fails
-            else f"0 kinematic defects across {len(kframes)} sampled frames")
+    # The rig questions are asked of a lane that has a rig. The mg lane has no figure, no prop and
+    # no kinematics log: asking it for knee clearance would fail a film for not being a different
+    # film. It is asked the lane's own questions instead - motion, emptiness, events, layers - by
+    # build/mg/gate_mg.py, which runs here so a script that gates an mg film gates all of it.
+    if lane == "mg":
+        _mg_rc, _mg_out = _run_mg_gate(a.mp4, spec_cand_path(base_name), base_name)
+        chk("layered-motion gate: motion, emptiness, events, layers, hook (build/mg/gate_mg.py)",
+            _mg_rc == 0, _mg_out)
+    else:
+        kin_path = os.path.splitext(a.mp4)[0] + ".kinematics.json"
+        if not os.path.exists(kin_path):
+            chk("kinematic + 3s roll window + encoded-MP4 asymmetry", False,
+                f"no {os.path.basename(kin_path)} beside the film: rig geometry unmeasured, which is not a pass")
+        if os.path.exists(kin_path):
+            with open(kin_path, "r", encoding="utf-8") as fh:
+                kframes = json.load(fh)
+            try:
+                kin_fails = motion_qa.audit(kframes, mp4_path=a.mp4, dur=dur,
+                                            min_roll_deg_per_3s=T["gate.min_roll_deg_per_3s"])
+            except TypeError:
+                kin_fails = motion_qa.audit(kframes)
+            chk("kinematic + 3s roll window + encoded-MP4 asymmetry", not kin_fails,
+                f"motion_qa failed: {kin_fails[:3]}" if kin_fails
+                else f"0 kinematic defects across {len(kframes)} sampled frames")
 
     spec_cand = os.path.join(SPECS, base_name + ".spec.json")
     if not os.path.exists(spec_cand) and base_name.endswith("_en"):
         alt_sp = os.path.join(SPECS, base_name[:-3] + ".spec.json")
         if os.path.exists(alt_sp):
             spec_cand = alt_sp
-    if os.path.exists(spec_cand):
+    if lane == "mg":
+        # the studio's spec contract asks for S.caption/S.draw call signatures, which an HTML lane
+        # does not have. The mg lane's contract is build/mg/lint.py, and it is run here on the same
+        # spec: layers, camera, event gaps, shape families, palette, safe zones, glyph coverage.
+        _lint = subprocess.run([sys.executable, os.path.join("build", "mg", "lint.py"),
+                                "--spec", spec_cand], capture_output=True, text=True)
+        chk("pre-render spec contract (build/mg/lint.py): layers, camera, events, shapes, safe zones",
+            _lint.returncode == 0,
+            (_lint.stdout.strip().splitlines() or ["no output"])[-1] if _lint.returncode == 0
+            else " | ".join(ln for ln in _lint.stdout.splitlines() if "FAIL" in ln)[:300])
+    elif os.path.exists(spec_cand):
         try:
             import spec_check as _spec_check
             _prof = str(STUDIO_DIR / "profiles" / f"{_src0['id']}.json") if _src0.get("id") else None
