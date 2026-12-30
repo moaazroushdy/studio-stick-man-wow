@@ -232,7 +232,7 @@ def demo(lang, strict, no_render):
     return res.returncode
 
 
-def mg(spec, out, gate=True, second_frames=None):
+def mg(spec, out, gate=True, second_frames=None, strict=False):
     """Render a film in the motion-graphics lane and gate it, in the order the lane defines.
 
     Lint refuses before a browser opens; the render writes the film and every record the gate
@@ -274,8 +274,14 @@ def mg(spec, out, gate=True, second_frames=None):
     if os.path.exists(ex):
         cmd += ["--exemption", ex]
     r = subprocess.run(cmd, cwd=ROOT)
-    # 0 measured pass, 3 spec-derived exemption: both are a finished film, 1 is a refusal
-    return lane_code or r.returncode
+    # 0 measured pass, 3 spec-derived exemption: both are a finished film, 1 is a refusal. Return the
+    # studio's own convention, the one `studio demo` uses: a finished film is success unless --strict
+    # asks for the raw code. Letting exit 3 reach a CI step reads as a red job on a finished film
+    # (run 52719001129, 30 Dec 2026: mg1 cleared 11 lane checks and 43/43 EXEMPTED, and the step failed).
+    rc = lane_code or r.returncode
+    if strict:
+        return rc
+    return 0 if rc in (0, 3) else rc
 
 
 def main():
@@ -292,6 +298,8 @@ def main():
     m.add_argument("--no-gate", action="store_true", help="render only")
     m.add_argument("--second-frames", default=None,
                    help="a second render's frames.json, to prove the render repeats")
+    m.add_argument("--strict", action="store_true",
+                   help="exit with the gate's own code: 0 pass, 3 spec-derived exemption, 1 refused")
     a = ap.parse_args()
     if a.cmd == "doctor":
         return 1 if doctor().failed else 0
@@ -300,7 +308,7 @@ def main():
         if not out:
             film = os.path.splitext(os.path.basename(a.spec))[0].replace(".spec", "")
             out = os.path.join("out", film + ".mp4")
-        return mg(a.spec, out, gate=not a.no_gate, second_frames=a.second_frames)
+        return mg(a.spec, out, gate=not a.no_gate, second_frames=a.second_frames, strict=a.strict)
     return demo(a.lang, a.strict, a.no_render)
 
 
