@@ -216,12 +216,18 @@ def render(spec_path, out_path, audio_dir, second_pass=None, keep_html=None, sta
     html = Path(keep_html) if keep_html else out_path.with_suffix(".html")
     timeline.write(spec_path, html)
 
-    rep = {"film": spec["film"], "spec": str(spec_path), "html": str(html), "mp4": str(out_path),
+    # the two stages write one record: a capture run and an encode run are halves of the same film,
+    # and overwriting the file left the encode half without the frame hashes it was measured against.
+    rpath = out_path.with_suffix(".render.json")
+    rep = {}
+    if rpath.exists():
+        try:
+            rep = json.loads(rpath.read_text(encoding="utf-8"))
+        except Exception:
+            rep = {}
+    rep.update({"film": spec["film"], "spec": str(spec_path), "html": str(html), "mp4": str(out_path),
            "fps": int(spec["fps"]), "duration_s": float(spec["duration_s"]),
-           "size": [int(spec["width"]), int(spec["height"])],
-           "colour_tags": {"pix_fmt": "yuv420p", "color_range": "tv", "colorspace": "bt709",
-                           "color_primaries": "bt709", "color_trc": "bt709",
-                           "x264_params": "colorprim=bt709:transfer=bt709:colormatrix=bt709:range=limited"}}
+           "size": [int(spec["width"]), int(spec["height"])]})
     if stage in ("all", "capture"):
         rep.update(capture(spec, spec_path, out_path, html))
     if stage in ("all", "encode"):

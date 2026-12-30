@@ -285,13 +285,28 @@
       const outAt = tx.to_s === undefined ? null : tx.to_s - st;
       T.el.style.opacity = (local >= from && (outAt === null || local <= outAt)) ? "1" : "0";
       if (!(local >= from && (outAt === null || local <= outAt))) return;
+      /* Arabic reveals as words that slide in from the right, never as a mask that sweeps the line.
+       * A mask cutting a connected Arabic word shows a half letter, which reads as broken text, not
+       * as animation; and a mask sweeping left-to-right shows the first fragment at the LEFT of the
+       * line, which is the wrong end for Arabic (owner, 30 Dec 2026). So each word travels a short
+       * distance in from the right of its own box and fades up: the reading order is the reveal
+       * order, and no glyph is ever shown cut. `reveal: "mask"` keeps the old behaviour for Latin. */
+      const rtl = (tx.dir || "rtl") !== "ltr";
       T.words.forEach((wd, i) => {
         const start = from + i * stagger - (tx.pre || 0);
         const dur = tx.word_dur === undefined ? 0.34 : tx.word_dur;
         const p = Math.max(0, Math.min(1, (local - start) / dur));
         const e = EASE[tx.reveal_ease || "out"](p);
-        wd.style.clipPath = `inset(0 0 0 ${((1 - e) * 100).toFixed(2)}%)`;
-        wd.style.opacity = p <= 0 ? "0" : "1";
+        if (tx.reveal === "mask") {
+          wd.style.clipPath = `inset(0 0 0 ${((1 - e) * 100).toFixed(2)}%)`;
+          wd.style.transform = "";
+        } else {
+          wd.style.clipPath = "none";
+          const travel = (tx.slide === undefined ? 0.34 : tx.slide);
+          const dx = (1 - e) * travel * (rtl ? 1 : -1) * (tx.size || 64);
+          wd.style.transform = `translateX(${dx.toFixed(2)}px)`;
+        }
+        wd.style.opacity = p <= 0 ? "0" : String(Math.min(1, e * 1.15).toFixed(3));
       });
       if (tx.pop_in !== undefined) {
         const p = Math.max(0, Math.min(1, (local - from) / (tx.pop_dur === undefined ? 0.3 : tx.pop_dur)));
