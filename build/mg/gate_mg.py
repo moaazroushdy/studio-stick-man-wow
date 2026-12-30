@@ -102,7 +102,7 @@ def main(argv=None):
     if a.second_frames:
         other = json.loads(Path(a.second_frames).read_text(encoding="utf-8"))
         same = other == frames
-        chk("two renders of the same spec are frame-identical", same,
+        chk(f"two renders of the same spec are frame-identical (mg.determinism_frame_diff_px = {R['mg.determinism_frame_diff_px']}px)", same,
             "identical frame hashes" if same else
             f"{sum(1 for x, y in zip(frames, other) if x != y)} of {len(frames)} frames differ")
 

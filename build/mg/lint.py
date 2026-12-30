@@ -9,6 +9,7 @@ lint, and build/mg/render.py refuses to open a browser when it fails.
 
 What it refuses, and which skill each refusal comes from:
   * a page that can draw a different frame twice   html-render-core  (no random, no clock, no CSS animation)
+  * a palette over mg.max_palette_colors roles     modern-illustration-characters
   * a scene with fewer than mg.min_layers layers   layered-motion-design
   * a scene with no camera move                    layered-motion-design
   * a declared event gap over mg.max_event_gap_s   layered-motion-design
@@ -99,6 +100,7 @@ def lint(spec, R, engine_text):
     min_size = float(R["mg.min_text_px"])
     max_gap = float(R["mg.max_event_gap_s"])
     max_cards = int(R["mg.max_cards_per_scene"])
+    max_palette = int(R["mg.max_palette_colors"])
     min_families = int(R["mg.min_shape_families"])
 
     scenes = spec["scenes"]
@@ -156,8 +158,11 @@ def lint(spec, R, engine_text):
         if cards > max_cards:
             bad(f"shapes-icons-visual-language: {sid} draws {cards} card shapes, the ceiling is {max_cards}")
 
-        # fills
+        # fills, and the palette they have to come from
         pal = spec["palette"]
+        if len(pal) > max_palette:
+            bad(f"modern-illustration-characters: the palette declares {len(pal)} colours, the ceiling is "
+                f"{max_palette} - an eleventh colour is a new role invented mid-film, not a colour drawn")
         for e in els:
             if e.get("fill") not in pal:
                 bad(f"modern-illustration-characters: {sid}/{e.get('id')} fills with {e.get('fill')!r}, not a palette colour")

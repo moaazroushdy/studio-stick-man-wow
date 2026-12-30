@@ -1,5 +1,5 @@
 {
- "version": "2026-12-30.1",
+ "version": "2026-12-30.2",
  "note": "Authored threshold rules for gate.py. Edit here, then run skills/build_rules.py to regenerate skills/rules.json. gate.py refuses to run if a rule it needs is missing from rules.json.",
  "rules": [
   {
@@ -1251,6 +1251,20 @@
    "unit": "s",
    "skill": "layered-motion-design",
    "why": "Owner order 30 Dec 2026: no frame may hold with zero content for more than a tenth of a second. A cut has to land on a composed frame, and the scene that follows enters before the one before it leaves."
+  },
+  {
+   "id": "mg.determinism_frame_diff_px",
+   "value": 0,
+   "unit": "px",
+   "skill": "html-render-core",
+   "why": "The lane's engine has one clock and no timer, so a frame is a pure function of t and two renders of the same spec must be the same picture. Measured on mg1, 30 Dec 2026: two renders gave identical frame hashes and an identical mp4, and the flake this closes was measured the same day - frames 127 and 133 differed by 203 pixels of 2,073,600 because the capture read the compositor mid-update. Zero is the only number that makes the determinism check mean anything: any other value says a different picture is acceptable."
+  },
+  {
+   "id": "mg.max_palette_colors",
+   "value": 10,
+   "unit": "colours",
+   "skill": "modern-illustration-characters",
+   "why": "The illustration skill asks for one drawing language - one silhouette, one line weight, one shadow, one corner radius, and a limited palette. The palette is the only one of those the spec declares, so it is the one that gets a number: read from build/specs/mg1.spec.json, ten roles (bg, bg2, paper, ink, hero, support, accent, ok, dot, shadow), and lint refuses any fill or text colour outside them. Ten is the ceiling: an eleventh colour is a new role invented in the middle of a film rather than a colour drawn."
   }
  ],
  "closa_layers": {

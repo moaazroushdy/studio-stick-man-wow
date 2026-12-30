@@ -336,3 +336,24 @@ point of the change.
 
 ## AbdUlrh Man Cinematic System (2026-12-26)
 Skill: `skills/abdulrhman-cinematic-system/SKILL.md`. Routed here: Silent §1.7 motif era-colour. Owner laws win; measure 24/48h.
+
+## A new skill needs a number (owner order 2026-12-30)
+
+A skill with no threshold in `skills/gate_rules.src.json`, and no parent skill that has one, is a
+document, not a law: nothing counts it, nothing refuses when it is broken, and a change inside it
+moves no number and no digest. The two skills ported on 30 Dec 2026 that arrived with no rule
+(`html-render-core`, `modern-illustration-characters`) were exactly that - enforced inside
+`build/mg/lint.py`, invisible to the ledger - and they now carry `mg.determinism_frame_diff_px = 0`
+and `mg.max_palette_colors = 10`, each enforced by the lint and asked again by the lane gate.
+So: **every new skill either carries a rule with a number in `gate_rules.src.json`, or is attached
+to a skill that already has one.** The same applies to every skill already in the library that has
+none: find it a number or attach it, do not leave it a document.
+
+## The pipeline binds skills in code, not in a list (2026-12-30)
+
+`workflows/studio-pipeline/pipeline.json` has no `skills` key on any stage, and it is not missing
+one. A stage names its owner, its artifacts, its gate and its next stage; what the stage does is in
+the code it calls, and the skills are bound where they are enforced - `build/mg/lint.py` names the
+skill behind every refusal, and `skills/rules.json` names the owner of every threshold. A list in
+the json would be a second copy of that binding, and the copy is the one that gets forgotten while
+the code keeps running. Do not add the key, and do not read its absence as a gap.
