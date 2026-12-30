@@ -1,0 +1,86 @@
+{
+ "file": "out/mg1.mp4",
+ "spec": "/tmp/mg3/repo/build/specs/mg1.spec.json",
+ "checks": [
+  {
+   "check": "no frame holds empty over 0.1s",
+   "pass": true,
+   "detail": "longest empty stretch 0.0s at 0.0s; least content in any frame 0.1393 of the stage band (floor 0.01)"
+  },
+  {
+   "check": "no still picture over 1.5s",
+   "pass": true,
+   "detail": "longest still 0.83s at 7.17s"
+  },
+  {
+   "check": "a visual event at least every 2.0s in every scene",
+   "pass": true,
+   "detail": "largest gap 1.6s in s1:0.9, s2:1.6, s3:1.17, s4:0.76, s5:1.3, s6:1.26"
+  },
+  {
+   "check": "every scene carries at least 2 measured events",
+   "pass": true,
+   "detail": "events per scene s1:8, s2:6, s3:9, s4:8, s5:6, s6:9"
+  },
+  {
+   "check": "every scene moves at least 3 layers independently",
+   "pass": true,
+   "detail": "layers moving s1:5/5, s2:5/5, s3:5/5, s4:5/5, s5:5/5, s6:5/5"
+  },
+  {
+   "check": "every scene declares one camera move",
+   "pass": true,
+   "detail": "s1:push-in, s2:pan-left, s3:zoom-out, s4:pan-right, s5:push-in, s6:push-in"
+  },
+  {
+   "check": "the opening poses the question the owner asked for",
+   "pass": true,
+   "detail": "famous subject on screen at 0.0s: ['أشهر', 'العالم', 'مشروب']; question on screen at 2.2s: 'ليه؟'; the opening states no moral and no lesson; payoff at 21.4s, callback at 23.4s; closing line answers the title: ['اسمه']"
+  },
+  {
+   "check": "the encode carries all four colour tags",
+   "pass": true,
+   "detail": "{'color_range': 'tv', 'colorspace': 'bt709', 'color_primaries': 'bt709', 'color_trc': 'bt709'}; x264 token tv"
+  },
+  {
+   "check": "delivered loudness inside -14.5..-13.5 LUFS and peak under -0.5 dBTP",
+   "pass": true,
+   "detail": "-14.3 LUFS, -0.7 dBTP, measured on the encoded file"
+  },
+  {
+   "check": "the render wrote one hash per frame",
+   "pass": true,
+   "detail": "720 hashes for 720 frames"
+  },
+  {
+   "check": "two renders of the same spec are frame-identical (mg.determinism_frame_diff_px = 0px)",
+   "pass": true,
+   "detail": "identical frame hashes"
+  }
+ ],
+ "verdict": "pass",
+ "passed": 11,
+ "total": 11,
+ "thresholds": {
+  "mg.min_layers": 3,
+  "mg.min_shape_families": 3,
+  "mg.max_cards_per_scene": 2,
+  "mg.min_text_px": 40,
+  "mg.max_event_gap_s": 2.0,
+  "mg.max_static_s": 1.5,
+  "mg.static_diff_max": 0.004,
+  "mg.event_diff_min": 0.01,
+  "mg.min_events_per_scene": 2,
+  "mg.layer_motion_min": 0.0015,
+  "mg.hook_question_within_s": 2.5,
+  "mg.loudness_target_lufs": -14.4,
+  "mg.loudness_band": [
+   -14.5,
+   -13.5
+  ],
+  "mg.min_content_share": 0.01,
+  "mg.max_empty_s": 0.1,
+  "mg.determinism_frame_diff_px": 0,
+  "mg.max_palette_colors": 10
+ }
+}

@@ -60,8 +60,13 @@ def _run_mg_gate(mp4, spec_path, base_name):
         return 1, "build/mg/gate_mg.py is missing: the lane's motion questions were not asked"
     if not os.path.exists(spec_path):
         return 1, f"no spec at {spec_path}: the lane's motion questions were not asked"
-    r = subprocess.run([sys.executable, script, "--spec", spec_path, "--out", mp4],
-                       capture_output=True, text=True, cwd=str(STUDIO_DIR))
+    cmd = [sys.executable, script, "--spec", spec_path, "--out", mp4]
+    witness = os.path.splitext(mp4)[0] + ".second.frames.json"
+    if os.path.exists(witness):
+        # the determinism check needs a second render to compare against; without it the lane gate
+        # skips that check, and a skipped check reads the same as a passing one in the count.
+        cmd += ["--second-frames", witness]
+    r = subprocess.run(cmd, capture_output=True, text=True, cwd=str(STUDIO_DIR))
     lines = [ln.strip() for ln in r.stdout.splitlines() if ln.strip().startswith(("PASS", "FAIL"))]
     fails = [ln for ln in lines if ln.startswith("FAIL")]
     if r.returncode == 0:

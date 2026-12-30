@@ -263,6 +263,11 @@ def mg(spec, out, gate=True, second_frames=None):
     if not os.path.exists(plan):
         print(f"\nmg: the lane gate ran; gate.py was not asked because {plan} does not exist")
         return lane_code
+    if second_frames:
+        # gate.py folds the lane gate in, and it can only carry the determinism witness if the
+        # witness sits where the lane looks for it: beside the film, named after it.
+        witness = os.path.splitext(out)[0] + ".second.frames.json"
+        shutil.copyfile(second_frames, witness)
     cmd = [sys.executable, "gate.py", out, "--plan", plan]
     if os.path.exists(src):
         cmd += ["--source", src]

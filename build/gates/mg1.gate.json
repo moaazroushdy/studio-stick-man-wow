@@ -1,0 +1,268 @@
+{
+ "file": "out/mg1.mp4",
+ "duration_s": 24.0,
+ "reported": {
+  "bytes": 11627427,
+  "mib": 11.09,
+  "duration_s": 24.0,
+  "note": "size is reported, not gated: the library declares no size cap"
+ },
+ "checks": [
+  {
+   "check": "vertical 9:16, phone-native",
+   "pass": true,
+   "detail": "1080x1920"
+  },
+  {
+   "check": "every character in the spec has a glyph in its font",
+   "pass": true,
+   "detail": "all characters draw"
+  },
+  {
+   "check": "length 15-60s",
+   "pass": true,
+   "detail": "24.0s"
+  },
+  {
+   "check": "picture moving within 0.5s",
+   "pass": true,
+   "detail": "first motion 0.0s"
+  },
+  {
+   "check": "no still picture over 3.0s",
+   "pass": true,
+   "detail": "longest still 1.93s at 16.0s; moving area inside that window 0.0003 (still = under 0.005)"
+  },
+  {
+   "check": "no 7.0s window without a state change",
+   "pass": true,
+   "detail": "largest gap 2.4s between 5.57s and 7.97s"
+  },
+  {
+   "check": "frame 0 is not an empty stage",
+   "pass": true,
+   "detail": "44.5% of the frame carries content at t=0"
+  },
+  {
+   "check": "captions clear of the platform UI band",
+   "pass": true,
+   "detail": "caption pill bottom 19.0% up from the frame bottom"
+  },
+  {
+   "check": "subject separates from the stage",
+   "pass": true,
+   "detail": "best non-background contrast against the stage 5.12:1"
+  },
+  {
+   "check": "loudness in band",
+   "pass": true,
+   "detail": "-14.3 LUFS, peak -0.7 dBFS"
+  },
+  {
+   "check": "no clipping",
+   "pass": true,
+   "detail": "clipped share 0.0, peak -0.7 dBFS"
+  },
+  {
+   "check": "every picture change is heard",
+   "pass": true,
+   "detail": "18/18 changes carry an accent (median ratio 0.0)"
+  },
+  {
+   "check": "not letterboxed: black bars under 35.0% of the frame height",
+   "pass": true,
+   "detail": "median top+bottom black bars 0.0% of height, near-black pixels 0.0%"
+  },
+  {
+   "check": "freezedetect: no whole-frame freeze over 2.5s",
+   "pass": true,
+   "detail": "none"
+  },
+  {
+   "check": "picture-only (caption band excluded) no freeze over 2.5s",
+   "pass": true,
+   "detail": "none"
+  },
+  {
+   "check": "no label/text overlap or prop collision",
+   "pass": true,
+   "detail": "0 overlaps across 120 sampled frames"
+  },
+  {
+   "check": "layered-motion gate: motion, emptiness, events, layers, hook (build/mg/gate_mg.py)",
+   "pass": true,
+   "detail": "11 lane checks passed (see mg1.mg.gate.json)"
+  },
+  {
+   "check": "pre-render spec contract (build/mg/lint.py): layers, camera, events, shapes, safe zones",
+   "pass": true,
+   "detail": "LINT: PASS"
+  },
+  {
+   "check": "first caption within 0.8s",
+   "pass": true,
+   "detail": "first caption at 0.0s"
+  },
+  {
+   "check": "no caption held over 3.0s",
+   "pass": true,
+   "detail": "longest caption 2.9s: \"اللي شايف اسمه، بيشتريه.\""
+  },
+  {
+   "check": "every caption carries one emphasised word",
+   "pass": true,
+   "detail": "all 12 captions emphasised"
+  },
+  {
+   "check": "no caption line absurdly long for one line",
+   "pass": true,
+   "detail": "longest line 30 chars"
+  },
+  {
+   "check": "first payoff lands early (<= 5.0s: max of 5.0s, 15.0% of runtime)",
+   "pass": true,
+   "detail": "plan-declared first payoff at 2.1s: the label block shrinks away: the strange fact is shown, not told"
+  },
+  {
+   "check": "captions are thoughts, not sentences (<= 6 words)",
+   "pass": true,
+   "detail": "longest parsed caption 5 words across 12 captions parsed from the build source"
+  },
+  {
+   "check": "closing comment-bait question declared (plan-declared)",
+   "pass": true,
+   "detail": "pinned_comment: إيه أشهر حاجة شفتها مكتوب عليها اسم حد؟"
+  },
+  {
+   "check": "counters/labels live from frame 1 (first text <= 0.5s, measured)",
+   "pass": true,
+   "detail": "first text in the draw log at 0.0s"
+  },
+  {
+   "check": "legendary hook declared and lands by 1.5s (plan-declared)",
+   "pass": true,
+   "detail": "hook at 0s [curiosity]: Frame 0: a red can on a shelf with a blank label; the strange fact and"
+  },
+  {
+   "check": "curiosity gap declared: question visible, answer withheld (plan-declared)",
+   "pass": true,
+   "detail": "ليه شال اسمه من العلبة؟ -> withheld: the buyer's name sells it"
+  },
+  {
+   "check": "packaging trio declared: title/thumbnail/Frame 0, zero duplication (plan-declared)",
+   "pass": true,
+   "detail": "title 43 chars, thumbnail hook 3 words, duplicated words: none"
+  },
+  {
+   "check": "CTA and entry offer declared: one verb, one next tap (plan-declared)",
+   "pass": true,
+   "detail": "اكتب اسم عميلك في التعليق -> نراجع معاك أول فكرة تخصيص لمنتجك"
+  },
+  {
+   "check": "competitor reference logged: mechanism reused, gap taken, never clone (plan-declared)",
+   "pass": true,
+   "detail": "Share a Coke (Coca-Cola, 2011): personalisation as the message"
+  },
+  {
+   "check": "emotion arc declared: lane, >=3 beats, one peak, real contrast (plan-declared)",
+   "pass": true,
+   "detail": "lane silent, arc curiosity:6->surprise:8->recognition:7->resolve:9"
+  },
+  {
+   "check": "voice-direction sheet exists: inner state/body/pace/pitch/volume/pause/emphasis per beat",
+   "pass": true,
+   "detail": "docs/mg1-sound-direction.md 1309 bytes (want >=400)"
+  },
+  {
+   "check": "peak emotion declared and matches the arc maximum (plan-declared)",
+   "pass": true,
+   "detail": "peak resolve at 21.6s"
+  },
+  {
+   "check": "plan cites the library rules it used",
+   "pass": true,
+   "detail": "4 rule ids, e.g. story-and-hook/L17, edit-and-rhythm/L15, legendary-viral-shorts/L1"
+  },
+  {
+   "check": "plan names the written spec it derives from",
+   "pass": true,
+   "detail": "build/specs/mg1.spec.json sha256 44be5ad8c7f0; this film has no source video",
+   "exempt": true
+  },
+  {
+   "check": "plan names what is ours that the source does not have",
+   "pass": true,
+   "detail": "Our own subject, script, drawing and sound effects; the shape of the opening is the owner's order of 30 Dec 2026."
+  },
+  {
+   "check": "plan carries the details law",
+   "pass": true,
+   "detail": "a shelf in a bright kitche + the label block shrinking  + the same can through all s"
+  },
+  {
+   "check": "on-screen Arabic passes the AI-tell list",
+   "pass": true,
+   "detail": "44 Arabic line(s) clean"
+  },
+  {
+   "check": "LISTEN.md carries three timestamps",
+   "pass": true,
+   "detail": "3 timestamps with what was heard"
+  },
+  {
+   "check": "rolling object turns about its own axis",
+   "pass": true,
+   "detail": "no rolling object declared in the plan"
+  },
+  {
+   "check": "principal pose matches the source",
+   "pass": true,
+   "detail": "no source pose declared in the plan"
+  },
+  {
+   "check": "figure pushes: both hands on the prop, head leading",
+   "pass": true,
+   "detail": "no push_pose declared in the plan"
+  }
+ ],
+ "verdict": "exempted",
+ "passed": 43,
+ "total": 43,
+ "library": {
+  "path": "/tmp/mg3/repo/skills/rules.json",
+  "sha256": "dd2f24c351013d5585fb39b25741b3e83577fb72665a38ef3644524e344ef66c",
+  "content_sha256": "656896f15594bba8f20069e3845684b0a4d9b1ebe3bc26b6eab6614bec7689e9",
+  "version": "2026-12-30.2",
+  "inputs_sha256": "61ecda9bda295bbbdf046966b035ad1ef8ab0b9dce044dcb90a1c0cdef2c5be2",
+  "rule_count": 495
+ },
+ "plan": {
+  "path": "build/plans/mg1.plan.json",
+  "cited": [
+   "story-and-hook/L17",
+   "edit-and-rhythm/L15",
+   "legendary-viral-shorts/L1",
+   "emotional-voice-storytelling/L1"
+  ],
+  "error": null,
+  "source_video": {}
+ },
+ "exemption": {
+  "path": "build/exemptions/mg1.exemption.json",
+  "name": "written-spec-2026-12-30-mg1",
+  "reason": "This film's reference is the written spec at build/specs/mg1.spec.json, not a measured video. There is no source film to measure parity against, and inventing a profile would put a number nobody measured next to a film nobody shot. The exemption replaces the missing source profile with that spec, pinned by sha256, and only covers the checks that are asked of a source profile; each of them is re-asked of the spec and measured on the encoded file, and the verdict reads EXEMPTED rather than PASS.",
+  "derived_from": {
+   "kind": "written_spec",
+   "path": "build/specs/mg1.spec.json",
+   "sha256": "44be5ad8c7f00b38614a3a561da6072e6317172975ed29c768d3faf86fec4f6e"
+  },
+  "spec_sha256": "44be5ad8c7f00b38614a3a561da6072e6317172975ed29c768d3faf86fec4f6e",
+  "replaces": [
+   "plan names a proven source video"
+  ],
+  "substituted": [
+   "plan names the written spec it derives from"
+  ],
+  "error": null
+ }
+}

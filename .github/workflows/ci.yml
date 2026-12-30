@@ -244,6 +244,34 @@ jobs:
         # itself.
         run: python3 build/make_stats.py --gate-json out/film7_en.gate.json --check
 
+      - name: The motion-graphics lane has a browser to draw with
+        # studio doctor does not ask for a browser: the studio's own films are drawn without one.
+        # This lane does draw in Chrome, over CDP. Naming the binary before the render makes a
+        # missing browser read as "no browser" instead of as a capture that produced nothing.
+        run: python3 -c "import sys; sys.path.insert(0, 'build/mg'); import cdp; print('mg lane browser:', cdp.find_chrome())"
+
+      - name: Render the motion-graphics lane, prove it repeats, and gate it
+        # S7-MG / G3-MG is declared in workflows/studio-pipeline/pipeline.json and implemented by
+        # `studio mg`, but until 30 Dec 2026 no CI step called it: the definition was checked and
+        # the lane itself never ran, so a break inside it could only be found by hand. Not wrapped
+        # in `|| true` on purpose: if mg1 goes red this job goes red, and the repair job above must
+        # not paper over it. The capture runs a second time because the lane's determinism check
+        # needs another render to compare against; without it that check is skipped and the rule it
+        # guards (mg.determinism_frame_diff_px) is unguarded.
+        run: |
+          python3 build/mg/render.py --spec build/specs/mg1.spec.json --out out/mg1_second.mp4 \
+            --stage capture --frames-out out/mg1_second.frames.json
+          python3 studio mg --spec build/specs/mg1.spec.json \
+            --second-frames out/mg1_second.frames.json
+
+      - name: The motion-graphics verdict matches the record
+        # The exemption pins the spec by sha256 and pins no row. This pins the rows, so a gate that
+        # moved is committed on purpose instead of drifting in silence.
+        run: |
+          python3 build/check_gate_baseline.py \
+            --baseline build/gates/mg1.gate.json --fresh out/mg1.mp4.gate.json \
+            --baseline build/gates/mg1.mg.gate.json --fresh out/mg1.mg.gate.json
+
       - name: Upload the gate's output
         if: always()
         uses: actions/upload-artifact@v4
@@ -255,4 +283,8 @@ jobs:
             out/film7_en.mp4
             out/film7_en_contact.jpg
             out/film7_en_motion_strip.jpg
+            out/mg1.mp4
+            out/mg1.mp4.gate.json
+            out/mg1.mg.gate.json
+            out/mg1_LISTEN.md
             site/stats.json
