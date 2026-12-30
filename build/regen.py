@@ -32,7 +32,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STEPS = [
     ("rules.json", [sys.executable, os.path.join("skills", "build_rules.py")], ROOT),
     ("MANIFEST.md", [sys.executable, "build_manifest.py"], os.path.join(ROOT, "skills")),
-    ("site/stats.json", [sys.executable, os.path.join("build", "make_stats.py")], ROOT),
+    # Named, not discovered: until 30 Dec 2026 the only verdict in build/gates was the shipped
+    # film's, so make_stats could take "the one file there". The motion-graphics lane keeps its
+    # own records beside it (mg1.gate.json, mg1.mg.gate.json), and the numbers in site/stats.json
+    # are the shipped film's: studio demo --lang en. Naming it here keeps the stats block about
+    # that film instead of about whichever file sorts first.
+    ("site/stats.json", [sys.executable, os.path.join("build", "make_stats.py"),
+                         "--gate-json", os.path.join("build", "gates", "film7_en.gate.json")], ROOT),
     ("INDEX.md", [sys.executable, os.path.join("docs", "build_index.py")], ROOT),
 ]
 
