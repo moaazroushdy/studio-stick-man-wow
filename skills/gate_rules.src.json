@@ -1,5 +1,5 @@
 {
- "version": "2026-12-13.4",
+ "version": "2026-12-30.1",
  "note": "Authored threshold rules for gate.py. Edit here, then run skills/build_rules.py to regenerate skills/rules.json. gate.py refuses to run if a rule it needs is missing from rules.json.",
  "rules": [
   {
@@ -1143,6 +1143,100 @@
    "skill": "sir-al-ishraq",
    "kind": "veto",
    "why": "A verse or a hadith line is compared letter for letter, and any difference stops the film and goes to the owner. Owner order 2026-12-22: on a dawah channel a flipped word in an ayah is not a quality defect, it is a published religious error."
+  },
+  {
+   "id": "mg.min_layers",
+   "value": 3,
+   "unit": "layers",
+   "skill": "layered-motion-design",
+   "why": "Ported from skills/09-layered-motion-design (five-layer stage) at the owner's order of 30 Dec 2026. Three independently moving layers is the floor that makes a scene a stage rather than a picture; the ported skill asks for five and this is the line below which the scene is refused."
+  },
+  {
+   "id": "mg.min_shape_families",
+   "value": 3,
+   "unit": "families",
+   "skill": "shapes-icons-visual-language",
+   "why": "Ported from skills/11-shapes-icons-visual-language: a scene with four or more elements must use at least three shape families, and no more than two rounded cards. The number is the ported skill's own, not set here."
+  },
+  {
+   "id": "mg.max_cards_per_scene",
+   "value": 2,
+   "unit": "cards",
+   "skill": "shapes-icons-visual-language",
+   "why": "Ported from skills/11-shapes-icons-visual-language: at most two rounded card shapes in one scene, because a frame of coloured rounded rectangles is a table wearing a costume."
+  },
+  {
+   "id": "mg.min_text_px",
+   "value": 40,
+   "unit": "px",
+   "skill": "arabic-motion-graphics-merge",
+   "why": "Ported from skills/arabic-motion-graphics-merge typography gate: a caption has to read at phone width. 40 px on a 1080-wide frame is the floor this lane will encode; the film's own captions are 56-84 px."
+  },
+  {
+   "id": "mg.max_event_gap_s",
+   "value": 2.0,
+   "unit": "s",
+   "skill": "layered-motion-design",
+   "why": "Ported from skills/09-layered-motion-design: a visual event at least every 1-2 s. The ceiling is the upper end of the ported range, and it is a declaration check on the spec plus a measurement on the encoded file."
+  },
+  {
+   "id": "mg.max_static_s",
+   "value": 1.5,
+   "unit": "s",
+   "skill": "layered-motion-design",
+   "why": "Ported from skills/09-layered-motion-design, which allows two seconds only at a deliberate pause. This lane takes 1.5 s and is therefore stricter than gate.max_still_s (3.0 s) and closa.max_still_s (2.0 s): the new lane adds a gate and lowers none."
+  },
+  {
+   "id": "mg.static_diff_max",
+   "value": 0.004,
+   "unit": "mean abs diff",
+   "skill": "layered-motion-design",
+   "why": "The grain floor the gate already uses for 'still' (measure.py: still = under 0.005). A frame-to-frame mean absolute difference below 0.004 is a frame that did not change."
+  },
+  {
+   "id": "mg.event_diff_min",
+   "value": 0.01,
+   "unit": "mean abs diff",
+   "skill": "layered-motion-design",
+   "why": "Two and a half 8-bit levels of mean change across the frame: the floor at which a change is a visible event rather than drift or grain. Above the still floor by 2.5x so the two measurements cannot disagree about the same frame."
+  },
+  {
+   "id": "mg.min_events_per_scene",
+   "value": 2,
+   "unit": "events",
+   "skill": "layered-motion-design",
+   "why": "Ported from skills/09-layered-motion-design: a scene is a stage with events on it. Two is the floor; the film declares four or five per scene."
+  },
+  {
+   "id": "mg.layer_motion_min",
+   "value": 0.0015,
+   "unit": "mean abs diff",
+   "skill": "layered-motion-design",
+   "why": "A declared layer that does not move is a declared layer that is not there. This is the energy inside the layer's own rectangle below which the layer counts as still, set just above the grain floor so slow parallax still registers."
+  },
+  {
+   "id": "mg.hook_question_within_s",
+   "value": 2.5,
+   "unit": "s",
+   "skill": "hook-taxonomy-mandatory",
+   "why": "Owner order of 30 Dec 2026: the opening must pose a question, or name something strange about something famous. The question has to be on screen inside the hook beat, and this is the beat."
+  },
+  {
+   "id": "mg.loudness_target_lufs",
+   "value": -14.4,
+   "unit": "LUFS",
+   "skill": "sound-and-music",
+   "why": "The target the measure-close-measure loop aims at. The channel band is -14.5..-13.5 around -14.0, and a sparse sound-effects-only mix sits about 13.3 dB below its own peak, so aiming at the bottom half of the band is what lets the delivered file keep a true peak under -0.5 dBTP without a limiter that eats the gain it was given (measured 30 Dec 2026: limiter at -3.1 dBFS held the file at -14.8 LUFS while the gain kept climbing)."
+  },
+  {
+   "id": "mg.loudness_band",
+   "value": [
+    -14.5,
+    -13.5
+   ],
+   "unit": "LUFS",
+   "skill": "sound-and-music",
+   "why": "The channel band for the delivered file: -14.5..-13.5 LUFS around the -14.0 target, stated by the owner's channel standard on 30 Dec 2026 because two films on the same channel two decibels apart make a viewer reach for the volume and never learn why. It is measured on the encoded file after the aac encode, not on the mix."
   }
  ],
  "closa_layers": {

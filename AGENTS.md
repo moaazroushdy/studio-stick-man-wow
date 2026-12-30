@@ -327,6 +327,8 @@ measure pass (`print_format=json`), applies the measured values through loudnorm
 and the delivered film is measured again. Measured on film7, 29 Dec 2026: **-14.18 LUFS integrated,
 -1.24 dBTP** on the mp4, inside -15..-13.
 
+**The band is -14.5..-13.5 LUFS, target -14.0.** The wide -16..-12 window is the refusal line, not the aim: two films on one channel two decibels apart make a viewer reach for the volume and never learn why. `gate.lufs` still refuses outside -16..-12; `mg.loudness_band` in `skills/gate_rules.src.json` is what the measure-close-measure loop closes on, and the delivered file is what is measured (30 Dec 2026).
+
 **Both rules are one rule.** An unmeasured output is not correct because the tool reported success.
 **And the picture does not move by accident:** a change that shifts the image is measured before and
 after (same frame, same timestamp, hash), reported before it stays, and reverted if it was not the
