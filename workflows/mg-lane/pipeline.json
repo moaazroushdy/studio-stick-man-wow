@@ -1,0 +1,115 @@
+{
+ "name": "The motion-graphics lane",
+ "version": "1.0.0",
+ "written_at": "2026-12-30",
+ "channel": "the lane the owner ordered on 30 Dec 2026: motion graphics with images, opening on a question or a strange fact about something famous",
+ "shared_layer": "the repository: a stage that writes no artifact into it did not happen",
+ "stages": [
+  {
+   "id": "M0",
+   "name_en": "Idea and hook",
+   "name_ar": "الفكرة والهوك",
+   "owner": "development-producer",
+   "artifacts": [
+    "build/specs/<film>.spec.json"
+   ],
+   "gate": "MG-0",
+   "next": [
+    "M1"
+   ]
+  },
+  {
+   "id": "M1",
+   "name_en": "Spec and look",
+   "name_ar": "السبيك والشكل",
+   "owner": "production-designer",
+   "artifacts": [
+    "build/specs/<film>.spec.json"
+   ],
+   "gate": "MG-1",
+   "next": [
+    "M2"
+   ]
+  },
+  {
+   "id": "M2",
+   "name_en": "Render",
+   "name_ar": "الرندر",
+   "owner": "lighting-render",
+   "artifacts": [
+    "out/<film>.mp4"
+   ],
+   "gate": "MG-2",
+   "next": [
+    "M3"
+   ]
+  },
+  {
+   "id": "M3",
+   "name_en": "Motion measurement",
+   "name_ar": "قياس الحركة",
+   "owner": "storyboard-previz",
+   "artifacts": [
+    "out/<film>.mg.json"
+   ],
+   "gate": "MG-3",
+   "next": [
+    "M4"
+   ]
+  },
+  {
+   "id": "M4",
+   "name_en": "The gate of record",
+   "name_ar": "بوابة الحكم",
+   "owner": "editor",
+   "artifacts": [
+    "out/<film>.mg.gate.json"
+   ],
+   "gate": "MG-4",
+   "next": []
+  }
+ ],
+ "gates": [
+  {
+   "id": "MG-0",
+   "name_en": "the hook the owner asked for",
+   "measure": "the opening names something famous, says something strange about it, and asks the question on screen inside 2.5 s, measured from the draw log",
+   "command": "python3 build/mg/hook.py --spec build/specs/<film>.spec.json --labels out/<film>.labels.json",
+   "pass": "exit 0: the famous subject is on screen, a question mark is on screen inside the hook beat, the opening states no moral, payoff and callback are declared in order, and the closing line shares a word with the title",
+   "catches": "a hook that exists in the spec and never reaches the screen, and a film that opens on its conclusion"
+  },
+  {
+   "id": "MG-1",
+   "name_en": "the spec contract, before a browser opens",
+   "measure": "layers, camera, event gaps, shape families, cards, palette, safe zones, caption ceilings and glyph coverage",
+   "command": "python3 build/mg/lint.py --spec build/specs/<film>.spec.json",
+   "pass": "exit 0; every refusal names the skill and the number",
+   "catches": "a still scene, a scene with no camera, a frame of coloured rectangles, text outside the safe area, a character the font cannot draw"
+  },
+  {
+   "id": "MG-2",
+   "name_en": "the render exists, is deterministic and is tagged",
+   "measure": "one sha256 per frame, two renders compared, and the four colour tags read back from the encoded file",
+   "command": "python3 build/mg/render.py --spec build/specs/<film>.spec.json --out out/<film>.mp4",
+   "pass": "out/<film>.mp4 exists, .frames.json holds one hash per frame, and ffprobe reports tv/bt709 on all four tags",
+   "catches": "an untagged encode, a frame that depends on the clock or on a random number, and a render that cannot be repeated"
+  },
+  {
+   "id": "MG-3",
+   "name_en": "the motion numbers",
+   "measure": "longest static stretch, longest empty stretch, events per scene, energy per declared layer, and a motion strip",
+   "command": "python3 build/mg/motion_qc.py --film out/<film>.mp4 --spec build/specs/<film>.spec.json --strip",
+   "pass": "the numbers are written to out/<film>.mg.json; the gate reads them, this stage only measures",
+   "catches": "a film that moves in the spec and not in the pixels, and an empty frame at a cut"
+  },
+  {
+   "id": "MG-4",
+   "name_en": "the gate of record",
+   "measure": "every mg.* threshold against the measured film, plus the hook, the colour tags and the delivered loudness",
+   "command": "python3 build/mg/gate_mg.py --spec build/specs/<film>.spec.json --out out/<film>.mp4",
+   "pass": "exit 0, every check printed with the number that decided it",
+   "catches": "a film that clears one number and fails another; the verdict is per check, never an average"
+  }
+ ],
+ "bounded_hill_climbing": "Stage 0 and every hook/packaging choice runs the tournament in skills/bounded-hill-climbing: 3 candidates, beam 2, one refinement round, keep only a measured improvement."
+}

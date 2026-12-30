@@ -202,6 +202,38 @@ def encode(spec, out_path, audio_dir):
                             "x264_params": used}}
 
 
+def measure_motion(mp4, spec_path):
+    """Run the lane's motion measurement on the film that was just encoded."""
+    r = run([sys.executable, str(Path(__file__).resolve().parent / "motion_qc.py"),
+             "--film", str(mp4), "--spec", str(spec_path), "--strip"])
+    if r.returncode != 0:
+        raise RuntimeError("motion_qc failed: " + (r.stderr or r.stdout)[-600:])
+    return {"ok": True, "mg_json": str(mp4.with_suffix(".mg.json")),
+            "summary": (r.stdout or "").strip().splitlines()[0] if r.stdout.strip() else ""}
+
+
+def write_listen(spec, mp4, rep):
+    """The sound ledger the gate asks for, written from the cues the render actually placed."""
+    cues = []
+    for sc in spec["scenes"]:
+        for e in sc.get("events") or []:
+            if e.get("sfx"):
+                cues.append((float(e["t"]), str(e["sfx"]), str(e.get("what", ""))))
+    cues.sort()
+    rows = ["# LISTEN — " + spec["film"] + f" ({spec['duration_s']:g} s)", "",
+            "| Time | Cue | What is heard |", "|---|---|---|"]
+    for t, f, what in cues:
+        rows.append(f"| {t:.2f} s | {f} | {what} |")
+    rows += ["", "The bed is silence by design: this lane carries sound effects only, so every picture "
+                 "change has a sound and nothing covers the words.",
+             f"Levels were closed by measuring the delivered file, not the mix: "
+             f"{rep.get('delivered_lufs')} LUFS integrated, {rep.get('delivered_true_peak_dbtp')} dBTP "
+             f"true peak."]
+    path = mp4.with_name(mp4.stem + "_LISTEN.md")
+    path.write_text("\n".join(rows) + "\n", encoding="utf-8")
+    return {"path": str(path), "cues": len(cues)}
+
+
 def render(spec_path, out_path, audio_dir, second_pass=None, keep_html=None, stage="all"):
     spec_path, out_path = Path(spec_path), Path(out_path)
     spec = json.loads(spec_path.read_text(encoding="utf-8"))
@@ -232,6 +264,12 @@ def render(spec_path, out_path, audio_dir, second_pass=None, keep_html=None, sta
         rep.update(capture(spec, spec_path, out_path, html))
     if stage in ("all", "encode"):
         rep.update(encode(spec, out_path, audio_dir))
+        # The gate reads the motion measurement and the sound ledger, so the render writes them:
+        # a lane that only produces them when somebody remembers to run a second command is a lane
+        # whose gate fails on a fresh clone (found in review, 30 Dec 2026: gate_mg.py raised
+        # FileNotFoundError for out/mg1.mg.json on a tree rendered from the patch).
+        rep["measurement"] = measure_motion(out_path, spec_path)
+        rep["listen"] = write_listen(spec, out_path, rep)
     (out_path.with_suffix(".render.json")).write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
     if second_pass:
         Path(second_pass).write_text(json.dumps(json.loads((out_path.with_suffix(".frames.json")).read_text()), ensure_ascii=False), encoding="utf-8")

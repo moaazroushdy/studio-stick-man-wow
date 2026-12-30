@@ -202,6 +202,27 @@ def lint(spec, R, engine_text):
     if missing:
         bad("arabic-motion-graphics-merge: the font cannot draw " + tg.describe(missing))
 
+    # -- Egyptian Arabic tells ------------------------------------------------------------------
+    # gate.py scans the build source for AI tells. This lane has no studio source: its on-screen
+    # strings are in the spec, so the same list is asked of every string the spec puts on screen,
+    # here, before the render. The gate's source-based check is then exempted with this as the
+    # substitute (build/exemptions/<film>.exemption.json), so nothing is left failing silently.
+    tells_path = ROOT / str(R.get("gate.ar_ai_tells_file") or "")
+    if tells_path.exists():
+        banned = (json.loads(tells_path.read_text(encoding="utf-8")).get("banned") or [])
+        onscreen = []
+        for sc in scenes:
+            for t in sc.get("texts") or []:
+                onscreen.append(str(t.get("text", "")))
+            for e in sc.get("elements") or []:
+                if e.get("text"):
+                    onscreen.append(str(e["text"]))
+        hits = sorted({w for w in banned for q in onscreen if w in q})
+        if hits:
+            bad("arabic-motion-graphics-merge: on-screen Arabic carries " + str(len(hits)) + " AI tell(s): " + ", ".join(hits[:6]))
+        else:
+            ok(f"{len(onscreen)} on-screen Arabic line(s) clean against the tell list")
+
     # -- the hook -----------------------------------------------------------------------------
     hook = spec.get("hook") or {}
     for k in ("device", "famous_subject", "strange_claim", "open_question", "frame0_text"):

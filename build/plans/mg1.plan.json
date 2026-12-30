@@ -1,29 +1,58 @@
 {
  "film": "mg1",
- "lane": "mg",
- "reference": {
-  "kind": "written_spec",
-  "path": "build/specs/mg1.spec.json",
-  "sha256": "44be5ad8c7f00b38614a3a561da6072e6317172975ed29c768d3faf86fec4f6e",
-  "owner_words_at": "2026-12-30T09:55"
- },
  "source_video": {},
- "what_is_ours": "Our own subject (a can that drops its own name), our own Egyptian script, our own drawing in the HTML lane, our own sound effects: the shape of the opening is the owner's order of 30 Dec 2026, and nothing is copied from a measured video because this lane has none.",
- "idea": "The most famous drink in the world took its own name off the can and printed yours: the sale is not the product, it is the place where the buyer's name goes.",
- "hook": "Frame 0: a red can standing on a shelf with its label blank, and the line 'the most famous drink in the world' on screen; the strange fact and the question land inside 2.2 s.",
+ "what_is_ours": "Our own subject, script, drawing and sound effects; the shape of the opening is the owner's order of 30 Dec 2026.",
+ "idea": "The most famous drink took its name off the can and printed yours.",
+ "hook": "Frame 0: a red can on a shelf with a blank label; the strange fact and the question land inside 2.2 s.",
  "cited": [
-  "mg.min_layers",
-  "mg.max_static_s",
-  "mg.max_event_gap_s",
-  "mg.min_shape_families",
-  "mg.hook_question_within_s",
-  "mg.max_empty_s",
-  "mg.min_content_share",
   "story-and-hook/L17",
   "edit-and-rhythm/L15",
   "legendary-viral-shorts/L1",
   "emotional-voice-storytelling/L1"
  ],
+ "cited_rules": [
+  {
+   "id": "story-and-hook/L17",
+   "skill": "story-and-hook",
+   "discipline": "script",
+   "text": "Comparison film: put both answers in one frame with a label and a counter per panel so the comparison needs no cut; 2 cuts in 14.0 s, verdicts at 75% and 93%, the question to the viewer at 97%.",
+   "source": "EmFCKBm33CU",
+   "views": "32910 views"
+  },
+  {
+   "id": "edit-and-rhythm/L15",
+   "skill": "edit-and-rhythm",
+   "discipline": "edit",
+   "text": "A hold longer than 3 s needs a text change to carry it: 20.9 s with no hard cut (22.2 to 43.1 s) is carried by three beat words on screen, SUCCESS?, OVERTHINKING, STILL STANDING.",
+   "source": "FGbp4MGzWuE",
+   "views": "328746 views"
+  },
+  {
+   "id": "legendary-viral-shorts/L1",
+   "skill": "legendary-viral-shorts",
+   "discipline": "hook",
+   "text": "Hook is audience moment plus tension readable in under a second, and specific beats clever: a number, a name, a place or a time outperforms a polished slogan",
+   "source": "ads-legendary",
+   "views": "practitioner consensus b"
+  },
+  {
+   "id": "emotional-voice-storytelling/L1",
+   "skill": "emotional-voice-storytelling",
+   "discipline": "voice",
+   "text": "Cold-open emotion already moving beats neutral setup: first line carries fear/hope at intensity 6+ with the question audible, never a greeting",
+   "source": "emotional-voice-storytelling",
+   "views": "practitioner consensus b"
+  }
+ ],
+ "library": {
+  "path": "skills/rules.json",
+  "rules_sha256": "83fc101a74be30fb05a97b22db03c96c7539d3eba05880190c77695f8cdc060d",
+  "rules_file_sha256": "fd8bac7ce4d7189bf76be939a66f3a3ee03fc4388216ad3621566b8a44c5f2d8",
+  "version": "2026-12-30.1",
+  "inputs_sha256": "340b674045efc95e75c1045c499d1df2ffa2787750c210d3dd3b80dec3e8585a",
+  "rule_count": 493
+ },
+ "created_at": "2026-12-30 10:36",
  "first_payoff": {
   "t_s": 2.1,
   "what": "the label block shrinks away: the strange fact is shown, not told"
@@ -33,20 +62,17 @@
   "text": "إيه أشهر حاجة شفتها مكتوب عليها اسم حد؟"
  },
  "frame1": {
-  "counters_from_frame1": true,
-  "labels": [
-   "the hook line"
-  ]
+  "counters_from_frame1": true
  },
  "legendary": {
   "hook": {
    "t_s": 0.0,
-   "text": "أشهر مشروب في العالم",
+   "text": "Frame 0: a red can on a shelf with a blank label; the strange fact and the question land inside 2.2 s.",
    "mechanism": "curiosity"
   },
   "curiosity_gap": {
    "question": "ليه شال اسمه من العلبة؟",
-   "withheld": "the answer (the buyer's name sells it)"
+   "withheld": "the buyer's name sells it"
   },
   "packaging": {
    "title": "ليه أشهر مشروب في العالم شال اسمه من علبته؟",
@@ -60,7 +86,7 @@
   "competitor": {
    "reference": "Share a Coke (Coca-Cola, 2011)",
    "mechanism": "personalisation as the message",
-   "gap": "his channel needs the sales rule, not the campaign story"
+   "gap": "his channel needs the sales rule"
   }
  },
  "voice": {
@@ -68,30 +94,32 @@
   "emotion_arc": [
    {
     "emotion": "curiosity",
-    "intensity": 6,
-    "t_s": 0.0
+    "intensity": 6.0
    },
    {
     "emotion": "surprise",
-    "intensity": 8,
-    "t_s": 2.1
+    "intensity": 8.0
    },
    {
     "emotion": "recognition",
-    "intensity": 7,
-    "t_s": 14.0
+    "intensity": 7.0
    },
    {
     "emotion": "resolve",
-    "intensity": 9,
-    "t_s": 21.6
+    "intensity": 9.0
    }
   ],
+  "sheet": "docs/mg1-sound-direction.md",
   "peak": {
    "emotion": "resolve",
    "t_s": 21.6
-  },
-  "sheet": "docs/mg1-sound-direction.md"
+  }
+ },
+ "lane": "mg",
+ "reference": {
+  "kind": "written_spec",
+  "path": "build/specs/mg1.spec.json",
+  "sha256": "44be5ad8c7f00b38614a3a561da6072e6317172975ed29c768d3faf86fec4f6e"
  },
  "details": {
   "environmental_pressure": "a shelf in a bright kitchen: one product, one label, nothing else to look at",
@@ -100,6 +128,5 @@
   "final_image": "the can with the buyer's name on it and the closing line over it"
  },
  "hard_cuts": 5,
- "state_changes": 6,
- "created_at": "2026-12-30 10:36"
+ "state_changes": 6
 }

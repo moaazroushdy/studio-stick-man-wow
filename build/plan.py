@@ -37,9 +37,13 @@ def main():
     ap.add_argument("--idea", required=True, help="the one idea, one line")
     ap.add_argument("--hook", required=True, help="the hook line: what the first 3 seconds say")
     ap.add_argument("--cite", required=True, help="comma-separated rule ids this film obeys")
-    ap.add_argument("--source-video", required=True,
+    ap.add_argument("--written-spec", default=None,
+                    help="mg lane only: the spec this film is built to, when there is no source video. "
+                         "Writes the plan's reference block and the written-spec exemption beside it, "
+                         "both pinned to the spec's sha256.")
+    ap.add_argument("--source-video", required=False, default=None,
                     help="id of the proven video whose idea structure this film reuses (never invented)")
-    ap.add_argument("--source-views", required=True, help="that video's view count, as measured")
+    ap.add_argument("--source-views", default=None, help="that video's view count, as measured")
     ap.add_argument("--source-structure", default="",
                     help="the idea structure being reused: the turn, the payoff shape")
     # MindFrame playbook declarations (2026-12-12): gate.py checks these.
@@ -128,16 +132,30 @@ def main():
     if lack:
         sys.exit(f"plan: cite at least one rule from {', '.join(lack)}")
 
-    sv = a.source_video.strip()
-    if not re.fullmatch(r"[A-Za-z0-9_-]{11}", sv):
+    sv = (a.source_video or "").strip()
+    written = (a.written_spec or "").strip()
+    written_sha = None
+    if written:
+        # A lane with no source video still gets a plan: the owner's written spec takes the place a
+        # measured profile would hold, pinned by sha256, and the exemption that lets the gate ask
+        # the spec instead is written here, beside the plan, from the same file. The alternative -
+        # a plan with an empty source block - is what the gate refuses as an invented premise.
+        if not os.path.exists(written):
+            sys.exit(f"plan: --written-spec {written!r} does not exist")
+        written_sha = hashlib.sha256(open(written, "rb").read()).hexdigest()
+    elif not re.fullmatch(r"[A-Za-z0-9_-]{11}", sv):
         sys.exit(
             f"plan: --source-video must be an 11-character video id, got {sv!r}. "
             f"An invented premise is not a source."
         )
-    if not re.search(r"\d", a.source_views):
+    if written:
+        known = set()
+    elif not re.search(r"\d", (a.source_views or "")):
         sys.exit(f"plan: --source-views needs a measured number, got {a.source_views!r}")
     known = {r.get("source") for r in lib["rules"] if r.get("kind") == "lesson"}
-    if sv not in known:
+    if written:
+        pass
+    elif sv not in known:
         sys.exit(
             f"plan: {sv} is not in the measured lessons. A source we have not measured is refused, "
             f"same as no source at all. Tear it down first (teardowns/PROCESS.md, addlesson.py, then "
@@ -154,7 +172,7 @@ def main():
 
     plan = {
         "film": a.film,
-        "source_video": {
+        "source_video": {} if written else {
             "id": sv,
             "views": a.source_views.strip(),
             "structure": a.source_structure.strip(),
@@ -232,6 +250,9 @@ def main():
         _voice["peak"] = {"emotion": a.peak_emotion.strip().lower(), "t_s": a.peak_at_s}
     if _voice:
         plan["voice"] = _voice
+    if written:
+        plan["lane"] = "mg"
+        plan["reference"] = {"kind": "written_spec", "path": written, "sha256": written_sha}
     os.makedirs(a.out, exist_ok=True)
     dest = os.path.join(a.out, a.film + ".plan.json")
     # Re-running the plan for a film that already has one must not destroy what the plan does not
@@ -254,6 +275,33 @@ def main():
         json.dump(plan, fh, ensure_ascii=False, indent=1)
     print(f"plan written {dest}")
     print(f"  idea  {a.idea}")
+    if written:
+        ex_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "build", "exemptions")
+        os.makedirs(ex_dir, exist_ok=True)
+        ex_path = os.path.join(ex_dir, a.film + ".exemption.json")
+        doc = {
+            "name": f"written-spec-{datetime.datetime.now().strftime('%Y-%m-%d')}-{a.film}",
+            "film": a.film,
+            "reason": (f"This film's reference is the written spec at {written}, not a measured video. "
+                       f"There is no source film to measure parity against, and inventing a profile would "
+                       f"put a number nobody measured next to a film nobody shot. The exemption replaces "
+                       f"the missing source profile with that spec, pinned by sha256, and only covers the "
+                       f"checks that are asked of a source profile; each of them is re-asked of the spec "
+                       f"and measured on the encoded file, and the verdict reads EXEMPTED rather than PASS."),
+            "derived_from": {"kind": "written_spec", "path": written, "sha256": written_sha},
+            "exempts": [],
+        }
+        if os.path.exists(ex_path):
+            try:
+                prev_ex = json.load(open(ex_path, encoding="utf-8"))
+                doc["exempts"] = prev_ex.get("exempts") or []
+                doc["owner_evidence"] = prev_ex.get("owner_evidence")
+            except Exception:
+                pass
+        doc = {k: v for k, v in doc.items() if v is not None}
+        with open(ex_path, "w", encoding="utf-8") as fh:
+            json.dump(doc, fh, ensure_ascii=False, indent=1)
+        print(f"  exemption {ex_path} (re-pinned to spec sha256 {written_sha[:12]})")
     print(f"  hook  {a.hook}")
     print(f"  cites {len(cited)} rules from {', '.join(sorted(skills))}")
     print(f"  library rules.json sha256 {rules_sha[:12]} v{lib.get('version')}")

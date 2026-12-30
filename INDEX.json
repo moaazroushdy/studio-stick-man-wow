@@ -3039,6 +3039,174 @@
      "why": "the channel contract was written before the look existed, so a film could pass every gate with flat code-drawn frames - which is exactly the film the owner deleted on 25 Dec 2026"
     }
    ]
+  },
+  {
+   "id": "layered-motion-design",
+   "stage": "motion",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/layered-motion-design/SKILL.md",
+   "en": {
+    "what": "A scene is a stage of five layers, not a picture with captions: one camera move, staggered entry, draw-on paths, a state change the eye can see, and a numeric motion QC.",
+    "inputs": "the film spec's scenes, layers, camera and events",
+    "outputs": "a linted spec, a rendered film whose motion is measured, a motion strip",
+    "when": "every film in the motion-graphics lane, before the render",
+    "not": "for a still-image lane or a talking head"
+   },
+   "ar": {
+    "what": "المشهد مسرح خمس طبقات مش صورة وكابشن: كاميرا واحدة، دخول متدرج، رسم تدريجي، وتغيّر حالة العين تشوفه، وقياس حركة بالأرقام.",
+    "inputs": "مشاهد السبيك والطبقات والكاميرا والأحداث",
+    "outputs": "سبيك عدّى اللينت وفيلم مقاس وشريط حركة",
+    "when": "كل فيلم في مسار الموشن جرافكس قبل الرندر",
+    "not": "لمسار صور ثابتة أو كلام على وش"
+   }
+  },
+  {
+   "id": "shapes-icons-visual-language",
+   "stage": "look",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/shapes-icons-visual-language/SKILL.md",
+   "en": {
+    "what": "Every concept gets a shape that looks like its meaning; at most two cards per scene and at least three shape families.",
+    "inputs": "the scene's elements and what each one means",
+    "outputs": "a shape per element, counted by the lint",
+    "when": "while authoring a scene",
+    "not": "as decoration, and never as a frame of coloured rectangles"
+   },
+   "ar": {
+    "what": "كل مفهوم له شكل يشبه معناه؛ كارتين على الأكثر في المشهد وتلات عائلات أشكال على الأقل.",
+    "inputs": "عناصر المشهد ومعنى كل عنصر",
+    "outputs": "شكل لكل عنصر واللينت بيعدّه",
+    "when": "وقت كتابة المشهد",
+    "not": "كزينة، وممنوع مشهد كله مستطيلات ملوّنة"
+   }
+  },
+  {
+   "id": "modern-illustration-characters",
+   "stage": "look",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/modern-illustration-characters/SKILL.md",
+   "en": {
+    "what": "Flat 2.0 illustration: silhouette first, one stroke, one shadow, one radius, a declared palette with one hero colour.",
+    "inputs": "the film palette and the shapes the scene needs",
+    "outputs": "a consistent visual family",
+    "when": "before any shape is drawn",
+    "not": "for photoreal or 3D lanes"
+   },
+   "ar": {
+    "what": "رسم مسطح حديث: سيلويت الأول، خط واحد وظل واحد وزاوية واحدة، وبالِت معلن بلون بطل واحد.",
+    "inputs": "بالِت الفيلم والأشكال المطلوبة",
+    "outputs": "عائلة بصرية متسقة",
+    "when": "قبل رسم أي شكل",
+    "not": "لمسار واقعي أو ثري دي"
+   }
+  },
+  {
+   "id": "html-render-core",
+   "stage": "build",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/html-render-core/SKILL.md",
+   "en": {
+    "what": "One clock, frame-addressable HTML, lint before render, replay-identical frames, and an export contract with the four colour tags.",
+    "inputs": "the spec and the engine",
+    "outputs": "out/<film>.mp4 plus one sha256 per frame",
+    "when": "every render in this lane",
+    "not": "for a renderer that animates itself"
+   },
+   "ar": {
+    "what": "ساعة واحدة وصفحة HTML تتطلب فريم بعينه، لينت قبل الرندر، فريمات متطابقة في الإعادة، وعقد تصدير بوسوم اللون الأربعة.",
+    "inputs": "السبيك والمحرك",
+    "outputs": "الفيلم وهاش لكل فريم",
+    "when": "كل رندر في المسار",
+    "not": "لمحرك بيحرّك نفسه"
+   }
+  },
+  {
+   "id": "arabic-motion-graphics-merge",
+   "stage": "motion",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/arabic-motion-graphics-merge/SKILL.md",
+   "en": {
+    "what": "RTL-native motion: everything enters from the right, words enter as words and never as a mask that cuts a letter, shaping tested before a scene is built.",
+    "inputs": "the Arabic strings and their zones",
+    "outputs": "a shaping-tested, right-entering text pass",
+    "when": "whenever Arabic text moves",
+    "not": "as a mirror of an LTR layout"
+   },
+   "ar": {
+    "what": "حركة عربية أصلية: كل حاجة بتدخل من اليمين، والكلمة بتدخل كلمة مش mask بيقص حرف، والتشكيل بيتجرب قبل بناء المشهد.",
+    "inputs": "النصوص العربية ومناطقها",
+    "outputs": "نص متجرب التشكيل وبدخول من اليمين",
+    "when": "أي وقت النص العربي بيتحرك",
+    "not": "كمرايا لتخطيط لاتيني"
+   }
+  },
+  {
+   "id": "mg-lane-render",
+   "stage": "build",
+   "kind": "script",
+   "status": "mandatory",
+   "file": "build/mg/render.py",
+   "en": {
+    "what": "The lane's render command: lint, capture through Chrome's protocol, encode with the four colour tags, close the loudness gap by measuring the delivered file.",
+    "inputs": "build/specs/<film>.spec.json",
+    "outputs": "out/<film>.mp4, .labels.json, .frames.json, .render.json",
+    "when": "every film in the lane",
+    "not": "before the lint passes"
+   },
+   "ar": {
+    "what": "أمر الرندر: لينت، تصوير عبر بروتوكول كروم، إنكود بوسوم اللون الأربعة، وقفل فرق الصوت بقياس الملف المسلَّم.",
+    "inputs": "سبيك الفيلم",
+    "outputs": "الفيلم وملفات الريكورد",
+    "when": "كل فيلم في المسار",
+    "not": "قبل ما اللينت يعدّي"
+   }
+  },
+  {
+   "id": "mg-lane-gate",
+   "stage": "verdict",
+   "kind": "script",
+   "status": "mandatory",
+   "file": "build/mg/gate_mg.py",
+   "en": {
+    "what": "The lane's gate of record: motion, emptiness, events, layers, camera, hook, colour tags and delivered loudness, each with the number that decided it.",
+    "inputs": "the film and its records",
+    "outputs": "out/<film>.mg.gate.json",
+    "when": "before delivery, and from gate.py for lane mg",
+    "not": "as a replacement for gate.py"
+   },
+   "ar": {
+    "what": "بوابة المسار: حركة وفراغ وأحداث وطبقات وكاميرا وهوك ووسوم لون وصوت مسلَّم، وكل فحص بالرقم اللي حسمه.",
+    "inputs": "الفيلم وريكورداته",
+    "outputs": "ملف حكم البوابة",
+    "when": "قبل التسليم، ومن gate.py لمسار mg",
+    "not": "بديل عن gate.py"
+   }
+  },
+  {
+   "id": "mg-lane-pipeline",
+   "stage": "crew",
+   "kind": "workflow",
+   "status": "mandatory",
+   "file": "workflows/mg-lane/PIPELINE.md",
+   "en": {
+    "what": "The motion-graphics lane's stages and gates, from idea to a gated film, with the owner's hook order at the front.",
+    "inputs": "an idea and a reference or a written spec",
+    "outputs": "a gated film package",
+    "when": "for any film built in this lane",
+    "not": "for the stickman or comparison lanes"
+   },
+   "ar": {
+    "what": "مراحل وبوابات مسار الموشن جرافكس من الفكرة لفيلم معدّي، وأمر الهوك بتاع المالك في الأول.",
+    "inputs": "فكرة ومرجع أو سبيك مكتوب",
+    "outputs": "باكدج فيلم معدّي",
+    "when": "أي فيلم في المسار",
+    "not": "لمسار الستيكمان أو المقارنة"
+   }
   }
  ],
  "gaps": [

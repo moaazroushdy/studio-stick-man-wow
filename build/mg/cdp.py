@@ -213,8 +213,20 @@ class Chrome:
         raise RuntimeError("the page never set MG_READY")
 
     def seek(self, t):
+        """Move the page to t and wait for the paint that follows it.
+
+        The wait is the renderer's, not the page's: MG.seek is still a pure function of t, and the
+        engine still has no timer. Without it the screenshot occasionally caught the compositor
+        mid-update and two frames of the same render differed by a few hundred pixels (measured
+        30 Dec 2026: frames 127 and 133 of mg1, 203 and 853 pixels of 2,073,600). Waiting one
+        animation frame after the seek makes the capture read a finished frame.
+        """
         self.call("Runtime.evaluate", {
             "expression": f"window.MG.seek({t!r})", "returnByValue": True,
+        })
+        self.call("Runtime.evaluate", {
+            "expression": "new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(1))))",
+            "awaitPromise": True, "returnByValue": True,
         })
 
     def shot(self, fmt="jpeg", quality=94):

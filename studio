@@ -3,6 +3,7 @@
 
     python3 studio doctor            # can this machine render and gate a film?
     python3 studio demo              # render the film that ships here and gate it
+    python3 studio mg --spec build/specs/mg1.spec.json   # the motion-graphics lane, end to end
 
 `doctor` checks the machine, not the repository: python, ffmpeg with the three
 filters the gate uses, Pillow with raqm for Arabic shaping, the bundled fonts,
@@ -231,6 +232,47 @@ def demo(lang, strict, no_render):
     return res.returncode
 
 
+def mg(spec, out, gate=True, second_frames=None):
+    """Render a film in the motion-graphics lane and gate it, in the order the lane defines.
+
+    Lint refuses before a browser opens; the render writes the film and every record the gate
+    reads; the lane's gate asks its own questions; gate.py asks the studio's questions and is told
+    to use the film's written-spec exemption. This is the command the pipeline runs - the lane is
+    not something a person has to remember to call.
+    """
+    import subprocess
+    steps = [
+        ("lint", [sys.executable, "build/mg/lint.py", "--spec", spec]),
+        ("render", [sys.executable, "build/mg/render.py", "--spec", spec, "--out", out]),
+    ]
+    for name, cmd in steps:
+        r = subprocess.run(cmd, cwd=ROOT)
+        if r.returncode != 0:
+            print(f"\nmg: {name} refused. Nothing was rendered.")
+            return r.returncode
+    if not gate:
+        return 0
+    g = [sys.executable, "build/mg/gate_mg.py", "--spec", spec, "--out", out]
+    if second_frames:
+        g += ["--second-frames", second_frames]
+    r = subprocess.run(g, cwd=ROOT)
+    lane_code = r.returncode
+    plan = os.path.join(ROOT, "build", "plans", os.path.splitext(os.path.basename(out))[0] + ".plan.json")
+    ex = os.path.join(ROOT, "build", "exemptions", os.path.splitext(os.path.basename(out))[0] + ".exemption.json")
+    src = os.path.join(ROOT, "build", os.path.splitext(os.path.basename(out))[0] + "_gate_source.py")
+    if not os.path.exists(plan):
+        print(f"\nmg: the lane gate ran; gate.py was not asked because {plan} does not exist")
+        return lane_code
+    cmd = [sys.executable, "gate.py", out, "--plan", plan]
+    if os.path.exists(src):
+        cmd += ["--source", src]
+    if os.path.exists(ex):
+        cmd += ["--exemption", ex]
+    r = subprocess.run(cmd, cwd=ROOT)
+    # 0 measured pass, 3 spec-derived exemption: both are a finished film, 1 is a refusal
+    return lane_code or r.returncode
+
+
 def main():
     ap = argparse.ArgumentParser(prog="studio", description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -239,9 +281,21 @@ def main():
     d.add_argument("--lang", choices=("en", "ar"), default="en")
     d.add_argument("--strict", action="store_true", help="exit with the gate's own code")
     d.add_argument("--no-render", action="store_true", help="gate the film already in out/")
+    m = sub.add_parser("mg", help="render and gate a film in the motion-graphics lane")
+    m.add_argument("--spec", required=True, help="build/specs/<film>.spec.json")
+    m.add_argument("--out", default=None, help="out/<film>.mp4 (default: from the spec's film name)")
+    m.add_argument("--no-gate", action="store_true", help="render only")
+    m.add_argument("--second-frames", default=None,
+                   help="a second render's frames.json, to prove the render repeats")
     a = ap.parse_args()
     if a.cmd == "doctor":
         return 1 if doctor().failed else 0
+    if a.cmd == "mg":
+        out = a.out
+        if not out:
+            film = os.path.splitext(os.path.basename(a.spec))[0].replace(".spec", "")
+            out = os.path.join("out", film + ".mp4")
+        return mg(a.spec, out, gate=not a.no_gate, second_frames=a.second_frames)
     return demo(a.lang, a.strict, a.no_render)
 
 

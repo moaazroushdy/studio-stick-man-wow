@@ -147,6 +147,22 @@
    ]
   },
   {
+   "id": "S7-MG",
+   "name_en": "Render, motion-graphics lane (route)",
+   "name_ar": "الرندر، مسار الموشن جرافكس (تفريع)",
+   "owner": "lighting-render",
+   "artifacts": [
+    "out/<film>.mp4",
+    "out/<film>.mg.json",
+    "out/<film>_LISTEN.md"
+   ],
+   "gate": "G3-MG",
+   "next": [
+    "S8"
+   ],
+   "note": "Taken instead of S7 when the plan's lane is mg. The lane is a route inside this pipeline, not a side door: studio mg runs the lint, the render, the lane gate and gate.py in one command, so the daily line produces an mg film without anyone calling build/mg by hand."
+  },
+  {
    "id": "S8",
    "name_en": "Motion and strip QA",
    "name_ar": "مراجعة الحركة والشريط",
@@ -347,6 +363,14 @@
    "command": "python3 skills/sentence-to-image/scripts/check_frames.py build/frames/<film>/frames.json --render",
    "pass": "exit 0: complete, budgeted, timed, continuous, and every mute read recorded by an independent reader",
    "catches": "a caption sitting over a picture that says something else, and a sentence that got one slow frame"
+  },
+  {
+   "id": "G3-MG",
+   "name_en": "the lane's own gate, then the studio's",
+   "measure": "motion, emptiness, events, layers, camera, the hook, the four colour tags and the delivered loudness (build/mg/gate_mg.py), then every studio check gate.py asks, with the rig audit replaced by the lane's motion measurement",
+   "command": "python3 studio mg --spec build/specs/<film>.spec.json --out out/<film>.mp4",
+   "pass": "exit 0 (measured) or exit 3 (spec-derived exemption); exit 1 is a refusal and names the number that failed",
+   "catches": "a film rendered by the lane and never measured, and a lane that only produces a finished film when a person remembers the next command"
   }
  ],
  "bounded_hill_climbing": {
