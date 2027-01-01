@@ -41,7 +41,7 @@
   {
    "check": "no still picture over 2.0s (the owner's Closa ceiling)",
    "pass": true,
-   "detail": "longest still 1.93s at 16.0s; the house ceiling is 3.0s, the Closa ceiling 2.0s"
+   "detail": "longest still 0.83s from the mg lane's own still measure; the film-level moving-area measure reads 1.93s at 16.0s; house ceiling 3.0s, Closa ceiling 2.0s"
   },
   {
    "check": "a visual event at least every 2.0s (the owner's Closa reset)",
@@ -240,10 +240,10 @@
  "total": 45,
  "library": {
   "path": "/tmp/fresh/repo/skills/rules.json",
-  "sha256": "111174be89ab1a6578dd35c27361c5d3d5e419bcf9fc8eaa72326241a0cf1a27",
-  "content_sha256": "60798341af15165d47461f2ff82ce8eb755d062015f8893ee4c478b52fdc74f3",
-  "version": "2027-01-01.4",
-  "inputs_sha256": "25241da5f4e5651b68992964a71abf1c145884c7095065021ca36d82a74ac087",
+  "sha256": "77cd96a117ee8798e7403393777ee3796eb2f6ef1205b41424f9797ff078a9b2",
+  "content_sha256": "bcbc755f48a81b09e9e616d7c134e77bf6c3d467795a7993b43cdc26ecfe8125",
+  "version": "2027-01-01.5",
+  "inputs_sha256": "c7f763fa079f06249075cc2ac5ee9b810942c2ea39f04497295daf27f4b9bc93",
   "rule_count": 494
  },
  "plan": {

@@ -6,9 +6,9 @@ Changelog: `skills/CHANGELOG.md`
 Roots: `skills/`, `docs/`, `agents/`, `tools/`, `workflows/`. A skill is any directory holding a `SKILL.md`, at any depth; a directory without one is not a skill.
 Every lesson inside carries its source video id and view count. A rule with no source is not a rule.
 
-Manifest generated 2027-01-01 11:18 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
+Manifest generated 2027-01-01 11:26 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
 
-**Library digest: `fbf6c3a0e4ef3c155e61aeda6981886796dfd7989bca762a7c9dc6b594d88306`**
+**Library digest: `6ea2b1a562062928139e866481dcfbe53be16f0176724622c45d35f7097726ec`**
 
 Digest = sha256 over the sorted `<path> <sha256>` lines of the 438 files below. It changes whenever any file in the library changes. A gate verdict that cites a different digest was gated on a different library.
 
@@ -93,7 +93,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | cinematography | `skills/cinematography` | 3 | 199 | `a8a9481de2c3` | 2026-12-21 05:11 | Decide where the camera stands, what it sees and how it moves, for every shot of a 2D or code-rendered film. Load it when writing a shot list or when  |
 | claude-content-team-14 | `skills/claude-content-team-14` | 1 | 106 | `44e997524ccc` | 2026-12-23 13:03 | The 14 free Claude content-team tools verified on GitHub 2026-12-23 — what each really does, licence/maintenance truth, and how to use the useful mech |
 | closa-animation-only | `skills/closa-animation-only` | 1 | 107 | `488114d8bd36` | 2026-12-29 17:27 |  |
-| closa-layers-character-motion | `skills/closa-layers-character-motion` | 1 | 125 | `07c1268100bc` | 2026-12-29 17:27 |  |
+| closa-layers-character-motion | `skills/closa-layers-character-motion` | 1 | 125 | `07c1268100bc` | 2027-01-01 11:19 |  |
 | colour-and-grade | `skills/colour-and-grade` | 1 | 135 | `0b366fa3ed80` | 2026-12-21 05:47 | Choose the palette, assign meaning to each colour, and grade the film so it reads on a phone. Load it at the start of any film, when a frame looks mud |
 | competitor-stack | `skills/competitor-stack` | 1 | 116 | `6b3c3f809dbe` | 2026-12-20 10:49 | The best-of stack from the heavily starred GitHub repos (verified 2026-12-11) — what to adopt, adapt, and reject — and how each piece plugs into this  |
 | costume-and-wardrobe | `skills/costume-and-wardrobe` | 1 | 104 | `e424bfe7bb96` | 2026-12-20 10:49 | Decide what each character wears and what it says before they speak, for stickman, icon or drawn casts. Load it when a film has recurring characters,  |
@@ -205,8 +205,8 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/build_rules.py | 160 | `4d3ace67916c49ef30678ca424e2bd47abc2ea7ab448edd21b6c4f8f7f8132c6` | 2026-12-23 14:28 |
 | skills/build_manifest.py | 200 | `a34fd28d419c49f470691d4c7b5b6df273e4279bdc7f93da82e94af4db70b053` | 2026-12-23 14:29 |
 | skills/library_roots.py | 50 | `b99a16d0ffeb613a3e921a776bee255f6e77a7fbc835677e1ac77d7e88dcc1d6` | 2026-12-23 14:46 |
-| skills/gate_rules.src.json | 1271 | `9dd6c2eb28bb34f95efe56f6f4dae979a549d7ef0f6cf89bf9176742f3df7293` | 2027-01-01 09:04 |
-| skills/rules.json | 6655 | `111174be89ab1a6578dd35c27361c5d3d5e419bcf9fc8eaa72326241a0cf1a27` | 2027-01-01 09:04 |
+| skills/gate_rules.src.json | 1271 | `4e493ab085e351c34f57301c08118c3d297e16939765e0ead4866dab401621b2` | 2027-01-01 11:19 |
+| skills/rules.json | 6655 | `77cd96a117ee8798e7403393777ee3796eb2f6ef1205b41424f9797ff078a9b2` | 2027-01-01 11:19 |
 
 ## Every file, with its hash
 
@@ -370,7 +370,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/cinematography/references/details-law.md | 43 | 2234 | `8e9acbcfe4585c3813d2c869314eb8a03731add9f68c0bc5ce1e79db60c5980a` | 2026-12-12 01:51 |
 | skills/claude-content-team-14/SKILL.md | 106 | 8370 | `44e997524ccca1a6ea023eaa02045b3f88527dbe69596c4b04634fc313010031` | 2026-12-23 13:03 |
 | skills/closa-animation-only/SKILL.md | 107 | 9356 | `488114d8bd368937baac256a887ed0ad0f0a250abc9385972b220d1699f8fcb5` | 2026-12-29 17:27 |
-| skills/closa-layers-character-motion/SKILL.md | 125 | 9006 | `07c1268100bc7108e0209f5b3bc328cd6fc15d4243b2f0160814d0a8857bb27a` | 2026-12-29 17:27 |
+| skills/closa-layers-character-motion/SKILL.md | 125 | 9006 | `07c1268100bc7108e0209f5b3bc328cd6fc15d4243b2f0160814d0a8857bb27a` | 2027-01-01 11:19 |
 | skills/colour-and-grade/SKILL.md | 135 | 9789 | `0b366fa3ed8006b617023eaea8f93c2f7eabe82d9b5c913320d4a5756496e1d9` | 2026-12-21 05:47 |
 | skills/competitor-stack/SKILL.md | 116 | 15733 | `6b3c3f809dbe7457ffd7b825e86f5f8c12672eb459c8c2dd9c09d0628601306e` | 2026-12-20 10:49 |
 | skills/costume-and-wardrobe/SKILL.md | 104 | 7683 | `e424bfe7bb9604842e6791f6621bef5d9d813753cd4de6c985c3e872fd528472` | 2026-12-20 10:49 |
@@ -424,7 +424,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/full-cartoon-film-rehook-system/references/rehook-taxonomy.md | 91 | 9481 | `883e733172cef7a0c885c1c6015d274ae3183b106c10be4fa0d472da99ee1b34` | 2026-12-21 05:47 |
 | skills/full-cartoon-film-rehook-system/references/templates-and-qc.md | 140 | 7845 | `0b1e6f209bf9c040199f99c58c1c769b6d2b0feeb7d1db22ad60c3086c01fadc` | 2026-12-21 05:47 |
 | skills/full-cartoon-film-rehook-system/references/worked-example-thoughts-city.md | 69 | 9177 | `399542be3d7353c2b247819fec9a0d8abe82f1f9f0211ca5d6010ec725ecc8f0` | 2026-12-21 05:47 |
-| skills/gate_rules.src.json | 1271 | 67964 | `9dd6c2eb28bb34f95efe56f6f4dae979a549d7ef0f6cf89bf9176742f3df7293` | 2027-01-01 09:04 |
+| skills/gate_rules.src.json | 1271 | 68295 | `4e493ab085e351c34f57301c08118c3d297e16939765e0ead4866dab401621b2` | 2027-01-01 11:19 |
 | skills/highlight-mining/SKILL.md | 144 | 13423 | `45dc0cfc3b92e95ec35f98a2c089d56d17c7bbe4b89065209e7326c109ccbc66` | 2026-12-20 10:49 |
 | skills/hollywood-camera-movement/SKILL.md | 207 | 12309 | `6bf3a3168f92ca44caed1c86659ca2a9ad8ce931379564f65cc2ad8799ce5333` | 2026-12-21 16:33 |
 | skills/hollywood-camera-movement/references/fake-3d-parallax.md | 59 | 3077 | `80c4e113e8db86fe34b8aae096d9ee2422f9c9059bf686e2a29e76e4d85e21dd` | 2026-12-21 12:28 |
@@ -530,7 +530,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/ricksclips-color-and-light/SKILL.md | 112 | 8424 | `ef45c6d0a8fdbf642149e2bae59e25c8657c4e20cf6e966b86cac51d7988a7ca` | 2026-12-20 15:06 |
 | skills/ricksclips-color-and-light/color-proof-before-after.png | - | 33753 | `6bffe3ff0b9093364e927a9447f2cd5c43d68006af1915f8ac0479c5a241654e` | 2026-12-20 15:07 |
 | skills/roblox-story-system/SKILL.md | 135 | 16752 | `3ad8c47e1259c1c99b97893c59108fa354b61f19f28397fbc6d1f60bdfebf925` | 2026-12-20 10:49 |
-| skills/rules.json | 6655 | 310164 | `111174be89ab1a6578dd35c27361c5d3d5e419bcf9fc8eaa72326241a0cf1a27` | 2027-01-01 09:04 |
+| skills/rules.json | 6655 | 310495 | `77cd96a117ee8798e7403393777ee3796eb2f6ef1205b41424f9797ff078a9b2` | 2027-01-01 11:19 |
 | skills/safety-and-ethics/SKILL.md | 82 | 7105 | `9009f2df75891c655bfb3ce8980fd19852f9cd693be32b0d13f3fb2c4895845a` | 2026-12-20 10:49 |
 | skills/scene-composition/SKILL.md | 98 | 6231 | `3d89f14ff7f180065c97f64b2f4be161721c95592489f115db5be2612ef549f8` | 2026-12-20 10:49 |
 | skills/scene-composition/references/sources.md | 16 | 1468 | `70bcdf59f00e10ccd4c6e3db60857dd55f14ceeca3502ff080070954ca4e9099` | 2026-12-19 21:15 |

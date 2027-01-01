@@ -568,22 +568,34 @@ def main():
     # them, because the lane's measurement is the one its gate of record already uses.
     channel = str((plan or {}).get("channel") or "").strip().lower()
     if channel == "closa":
-        chk(f"no still picture over {T['closa.max_still_s']}s (the owner's Closa ceiling)",
-            v["longest_still_s"] <= T["closa.max_still_s"],
-            f'longest still {v["longest_still_s"]}s at {v["longest_still_at_s"]}s; the house ceiling is '
-            f'{T["gate.max_still_s"]}s, the Closa ceiling {T["closa.max_still_s"]}s')
-        worst_gap, gap_src = max(gaps), "the film's own change times"
+        # The two numbers are read where the film's own lane measured them. The lane's measures are
+        # the ones its gate of record uses and the ones that repeat across boxes; the film-level
+        # moving-area number is printed beside them, because that number moves with the render box
+        # (mg1, same spec: 1.93 s of moving-area still on one box, 2.13 s on another, while the lane
+        # measured 0.83 s on both). A 2.0 s ceiling cannot sit on a number that swings 0.2 s between
+        # machines, and a refusal that depends on which box rendered the film is not a rule.
         mg_measure = os.path.splitext(a.mp4)[0] + ".mg.json"
+        mgm = None
         if lane == "mg" and os.path.exists(mg_measure):
             try:
-                _mgm = json.loads(open(mg_measure, encoding="utf-8").read())
-                _per_scene = {x["id"]: float(x["largest_event_gap_s"]) for x in _mgm["scenes"]}
+                mgm = json.loads(open(mg_measure, encoding="utf-8").read())
+            except Exception as e:  # a lane measure we cannot read is not a pass
+                chk("the Closa measurements were read", False, f"cannot read {mg_measure}: {e}")
+        still_s, still_src = float(v["longest_still_s"]), "the film's moving area (under 0.5% of the picture)"
+        if mgm is not None and mgm.get("longest_static_stretch_s") is not None:
+            still_s, still_src = float(mgm["longest_static_stretch_s"]), "the mg lane's own still measure"
+        chk(f"no still picture over {T['closa.max_still_s']}s (the owner's Closa ceiling)",
+            still_s <= T["closa.max_still_s"],
+            f"longest still {still_s}s from {still_src}; the film-level moving-area measure reads "
+            f'{v["longest_still_s"]}s at {v["longest_still_at_s"]}s; house ceiling {T["gate.max_still_s"]}s, '
+            f'Closa ceiling {T["closa.max_still_s"]}s')
+        worst_gap, gap_src = max(gaps), "the film's own change times"
+        if mgm is not None:
+            _per_scene = {x["id"]: float(x["largest_event_gap_s"]) for x in (mgm.get("scenes") or [])}
+            if _per_scene:
                 worst_gap = max(_per_scene.values())
                 gap_src = "the mg lane's per-scene events " + ", ".join(
                     f"{k}:{v2}" for k, v2 in _per_scene.items())
-            except Exception as e:  # a lane measure we cannot read is not a pass
-                chk("the Closa motion reset was measured", False,
-                    f"cannot read {mg_measure}: {e}")
         chk(f"a visual event at least every {T['closa.motion_reset_s']}s (the owner's Closa reset)",
             worst_gap <= T["closa.motion_reset_s"],
             f"largest gap {worst_gap}s from {gap_src}; the house pacing line is {T['gate.max_gap_s']}s")

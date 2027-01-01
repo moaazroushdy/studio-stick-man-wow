@@ -75,8 +75,8 @@ The live page, at [moaazroushdy.github.io/shorts-studio](https://moaazroushdy.gi
 | thresholds a film has to clear | 155 |
 | lessons, each tied to the teardown that produced it | 339 |
 | skills | 178 |
-| library version | 2027-01-01.4 |
-| library content digest | `60798341af15` |
+| library version | 2027-01-01.5 |
+| library content digest | `bcbc755f48a8` |
 | gate on `out/film7_en.mp4` | 37 of 49 checks passed, **REFUSED** |
 | the check it fails | motion at parity with the source, grain-thresholded (ratio >= 1.0) |
 | the check it fails | first payoff lands early (plan-declared) |
