@@ -111,7 +111,9 @@ move + last-frame chaining + anti-morph guards in same reference.
 
 - Beat → move mapping declared in shot list: every shot carries
   `camera: {size, angle, lens_mm, move, duration_s, scale_from, scale_to,
-  arc_deg, easing, hold_s}`. Missing camera block = plan FAIL.
+  arc_deg, easing, hold_s}`. Missing camera block = the reviewer refuses the plan.
+  `camera_move.declared_per_shot` is `[declared, QC-enforced]`: no code reads it, the reviewer
+  does. (The mg lane's lint asks the same question of mg scenes only.)
 - Rehook camera moves: a new move family at each rehook (colour/word/
   event) — camera change itself is a pattern interrupt.
 - Continuity: 180° rule, screen direction locked per journey, cut on

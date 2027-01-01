@@ -1,5 +1,5 @@
 {
- "version": "2027-01-01.5",
+ "version": "2027-01-01.6",
  "note": "Authored threshold rules for gate.py. Edit here, then run skills/build_rules.py to regenerate skills/rules.json. gate.py refuses to run if a rule it needs is missing from rules.json.",
  "rules": [
   {
@@ -588,7 +588,7 @@
    "value": 7,
    "unit": "rubric axis 0-10",
    "skill": "fine-arts-character-drawing",
-   "why": "[owner order 2026-12-17] No beauty-rubric axis (appeal/anatomy/silhouette/expression/color/consistency) below 7; one weak axis fails the character-art QC gate. No check in either repo reads it yet: the honest gap is a rubric score written per character, which the character-art QC has never recorded. Restored to the threshold file on 1 Jan 2027 - the owner ordered it, so it is a rule before it is a measurement.",
+   "why": "[declared, QC-enforced] No beauty-rubric axis (appeal/anatomy/silhouette/expression/color/consistency) below 7; one weak axis fails the character-art QC gate. No code reads this rule id: the reviewer scores the rubric from rendered art and records the score, which is the human QC step skills/fine-arts-character-drawing/SKILL.md section 9 describes. This is the owner's taste rule, so the recorded score is the enforcement and an unscored character is not approved. Owner order 2026-12-17.",
    "evidence": "[أمر مستخدم]",
    "evidence_note": "standing user order, condition met 2026-12-17"
   },
@@ -688,7 +688,7 @@
    "value": true,
    "unit": "bool",
    "skill": "character-design",
-   "why": "[owner order 2026-12-21] Per-character trait+hair+silhouette+suit sheet complete; no two share hair+suit or hair+silhouette. No check reads it yet: the character-design lane writes the sheet, and nothing refuses a film made without one. Restored to the threshold file on 1 Jan 2027 as an owner rule, not a measurement.",
+   "why": "[declared, QC-enforced] Per-character trait+hair+silhouette+suit sheet complete; no two share hair+suit or hair+silhouette. No code reads this rule id: the reviewer confirms the sheets and the lineup against the cast gate before start-frame approval, as skills/character-design/SKILL.md section 8.7 states. Owner order 2026-12-21.",
    "evidence": "[owner order 2026-12-21]"
   },
   {
@@ -712,7 +712,7 @@
    "value": 80,
    "unit": "ms",
    "skill": "professional-montage-editing",
-   "why": "[owner order 2026-12-21] Dialogue/SFX/caption sync within +/-80ms; cut on action/dialogue beat; EDL declares sound layers per cut. No film we hold ships an edit decision list, so no check can read it yet; the number stays the owner's line for the day one does. Restored to the threshold file on 1 Jan 2027.",
+   "why": "[declared, QC-enforced] Dialogue/SFX/caption sync within +/-80ms; cut on action/dialogue beat; EDL declares sound layers per cut. No code reads this rule id: no film we hold ships an edit decision list, so the editor checks the sync against the EDL and the reviewer confirms it by hand, as skills/professional-montage-editing/SKILL.md states. Owner order 2026-12-21.",
    "evidence": "[owner order 2026-12-21]"
   },
   {
@@ -720,7 +720,7 @@
    "value": 100,
    "unit": "% shots",
    "skill": "hollywood-camera-movement",
-   "why": "[owner order 2026-12-21] Every shot declares camera block size/angle/lens/move/duration/easing/hold; missing = plan FAIL. The mg lane enforces the same requirement with its own check (\"every scene declares one camera move\", 6 of 6 scenes on mg1); the lanes that lint does not cover have no reader yet. Restored to the threshold file on 1 Jan 2027.",
+   "why": "[declared, QC-enforced] Every shot declares camera block size/angle/lens/move/duration/easing/hold; a missing camera block is refused at review. No code reads this rule id: the reviewer confirms it against the shot list, and skills/hollywood-camera-movement/SKILL.md says so where it states the rule. The mg lane's lint asks the same question of mg scenes only ('every scene declares one camera move', 6 of 6 on mg1), which is a different check on a different lane, not a reader of this rule. Owner order 2026-12-21.",
    "evidence": "[owner order 2026-12-21]"
   },
   {

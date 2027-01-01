@@ -634,7 +634,11 @@ commit, do not claim wired.
 
 ---
 
-## 9. Beauty rubric — روبريك الجمال (pipeline gate)
+## 9. Beauty rubric — روبريك الجمال (human QC step, `[declared, QC-enforced]`)
+
+No code reads `character.beauty_rubric_min_axis`. The reviewer scores the rubric from rendered art
+and records the score; that recorded score is the enforcement, and an unscored character is not
+approved. This is the owner's taste rule, so the score is written down, not inferred.
 
 Score **per character** (sheet + representative frames), each axis /10,
 evidence noted (which frame, which test). No axis scored from intention —

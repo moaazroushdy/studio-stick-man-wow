@@ -6,9 +6,9 @@ Changelog: `skills/CHANGELOG.md`
 Roots: `skills/`, `docs/`, `agents/`, `tools/`, `workflows/`. A skill is any directory holding a `SKILL.md`, at any depth; a directory without one is not a skill.
 Every lesson inside carries its source video id and view count. A rule with no source is not a rule.
 
-Manifest generated 2027-01-01 11:26 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
+Manifest generated 2027-01-01 11:45 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
 
-**Library digest: `6ea2b1a562062928139e866481dcfbe53be16f0176724622c45d35f7097726ec`**
+**Library digest: `3fed1f364caffdef700c845f0c5bfc3cc0647c921973bb12d77037e1d5359422`**
 
 Digest = sha256 over the sorted `<path> <sha256>` lines of the 438 files below. It changes whenever any file in the library changes. A gate verdict that cites a different digest was gated on a different library.
 
@@ -88,7 +88,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | camera-framing-distribution | `skills/camera-framing-distribution` | 1 | 91 | `ba4d38217476` | 2026-12-21 20:00 | Camera framing distribution gate — a film may never live in tight close-up. Wide/full >=25% of runtime, medium family the workhorse, close limited, he |
 | cartoon-sound-layers | `skills/cartoon-sound-layers` | 3 | 437 | `d73cb278b91b` | 2026-12-21 20:17 | طبقات صوت الكارتون — 5-stem cartoon sound architecture for dialogue films (NO narrator): L1 dialogue, L2 foley, L3 cartoon SFX, L4 ambience, L5 Qur'an |
 | character-beauty-law | `skills/character-beauty-law` | 1 | 98 | `204702c97e43` | 2026-12-21 18:02 | "قانون جمال الشخصية — كل شخصية جميلة أولًا (وجه/تناسب/سيلويت/شعر/لبس/لون، متوسط ≥8 ولا محور <7 على بروف فريم قبل الرندر المحلي)، نسخة standalone صريحة |
-| character-design | `skills/character-design` | 2 | 405 | `5936d6bb99e6` | 2026-12-21 16:33 | Draw a cast that reads at phone size and acts with its whole body: proportions, silhouette, faces, expression range, one drawing family. Load it befor |
+| character-design | `skills/character-design` | 2 | 409 | `77a0c1651897` | 2026-12-21 16:33 | Draw a cast that reads at phone size and acts with its whole body: proportions, silhouette, faces, expression range, one drawing family. Load it befor |
 | character-rigging | `skills/character-rigging` | 7 | 1436 | `99248b7840a9` | 2026-12-23 12:58 | Comprehensive 2D character rigging (owner order 2026-12-19 "جمع منهم كلهم سكيل ريج شاملة") — stickman skeleton underneath + illustrated character skin |
 | cinematography | `skills/cinematography` | 3 | 199 | `a8a9481de2c3` | 2026-12-21 05:11 | Decide where the camera stands, what it sees and how it moves, for every shot of a 2D or code-rendered film. Load it when writing a shot list or when  |
 | claude-content-team-14 | `skills/claude-content-team-14` | 1 | 106 | `44e997524ccc` | 2026-12-23 13:03 | The 14 free Claude content-team tools verified on GitHub 2026-12-23 — what each really does, licence/maintenance truth, and how to use the useful mech |
@@ -110,12 +110,12 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | explainer-motion-graphics | `skills/explainer-motion-graphics` | 5 | 507 | `3021603ea6df` | 2026-12-20 10:49 | Explainer + motion-graphics adapter (owner order 2026-12-19) — merges the storytelling-explainer-video pipeline (problem story, bright colour, layered |
 | faces-expressions | `skills/faces-expressions` | 2 | 131 | `ab8a35b88ff1` | 2026-12-20 10:49 | Faces & Expressions — الوشوش (owner order 2026-12-19, classroom reference + Kafka proof critique). Two systems: black round-head stickman face (white  |
 | film-style-library-99 | `skills/film-style-library-99` | 2 | 228 | `2f7fe5e40d53` | 2026-12-20 10:49 | Pick one of 99 code-made film styles (15 categories, indexed from Lemo-Opuscar) at film-plan / ad-directing stage, then direct it with our hook, finge |
-| fine-arts-character-drawing | `skills/fine-arts-character-drawing` | 1 | 711 | `b1587c0d8d85` | 2026-12-20 10:49 | رسم شخصيات بمستوى فنون جميلة — Fine Arts Character Drawing. Construction/anatomy, appeal, light/color, character sheets, AI-art production route, beau |
+| fine-arts-character-drawing | `skills/fine-arts-character-drawing` | 1 | 715 | `cf6ed80cb423` | 2026-12-20 10:49 | رسم شخصيات بمستوى فنون جميلة — Fine Arts Character Drawing. Construction/anatomy, appeal, light/color, character sheets, AI-art production route, beau |
 | flow-automation-guardrails | `skills/flow-automation-guardrails` | 1 | 150 | `1958f28d29b6` | 2026-12-20 10:49 | Guardrails for automating Google Flow (Veo/Omni/Nano Banana) generation from an agent - ToS and credit audit before any automation, account/credit led |
 | frame-layout | `skills/frame-layout` | 1 | 85 | `6fc5e70dc690` | 2026-12-20 10:49 | Place everything that is not the scene - counters, labels, verdict, call to action - on measured rules instead of on whoever draws it. Load it when a  |
 | full-cartoon-film-rehook-system | `skills/full-cartoon-film-rehook-system` | 4 | 665 | `0ae80ce2d8de` | 2026-12-21 05:47 | "فيلم كرتون كامل بكذا هوك وقصة شيقة وكل شوية REHOOK — ألوان وكلام وأحداث (owner Moaaz 2026-12-21: «عايزك تعمل مهارة ان دا فيلم كرتون كامل بكذا هوك وقص |
 | highlight-mining | `skills/highlight-mining` | 1 | 144 | `45dc0cfc3b92` | 2026-12-20 10:49 | Mine a long-form video for Shorts candidates. Transcribe it, classify its content type, rank highlights through an eight-signal virality framework, de |
-| hollywood-camera-movement | `skills/hollywood-camera-movement` | 8 | 924 | `6bf3a3168f92` | 2026-12-21 16:33 | Hollywood Camera Movement — تحريك الكاميرا زي أفلام 3D هوليوود. Framing/composition law, numeric movement catalogue (dolly, crane, orbit, tracking, wh |
+| hollywood-camera-movement | `skills/hollywood-camera-movement` | 8 | 926 | `c22631536c4c` | 2026-12-21 16:33 | Hollywood Camera Movement — تحريك الكاميرا زي أفلام 3D هوليوود. Framing/composition law, numeric movement catalogue (dolly, crane, orbit, tracking, wh |
 | hollywood-story-craft | `skills/hollywood-story-craft` | 1 | 109 | `605897bc91a0` | 2026-12-20 10:49 | "إزاي استوديوهات هوليوود (بيكسار/ديزني) بتبني فيلم أنيميشن: القصة الأول، البساطة، الجاذبية (appeal)، رغبة الشخصية وعيبها، الـ story reel والـ Braintru |
 | hook-taxonomy-mandatory | `skills/hook-taxonomy-mandatory` | 1 | 312 | `15c77bd942fd` | 2026-12-20 10:49 | Mandatory hook gate for EVERY video pipeline and repo. Full hook taxonomy (visual, verbal, text, structural, audio) including anticipation, fake-out,  |
 | html-render-core | `skills/html-render-core` | 1 | 42 | `ca93b637d444` | 2026-12-30 10:54 | The deterministic HTML render core — one clock, frame-addressable, lint before render, replay-identical frames, and an export contract with the four c |
@@ -146,7 +146,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | presentation-opening-video | `skills/presentation-opening-video` | 1 | 88 | `cc7cbc8319ae` | 2026-12-20 10:49 |  |
 | product-3d-modeling | `skills/product-3d-modeling` | 1 | 192 | `21c53e615b10` | 2026-12-20 10:49 | Enterprise 3D product modeling for supplement packaging and rotationally symmetric products: measurement-first, engine selection (CAD lathe vs TRELLIS |
 | production-design | `skills/production-design` | 2 | 147 | `932a0fbc8e06` | 2026-12-20 10:49 | Build the world of the film: the set, the props, the scale, the layout and where the eye lands. Load it after the script and before the shot list, and |
-| professional-montage-editing | `skills/professional-montage-editing` | 2 | 181 | `9ec167bd9ae9` | 2026-12-21 05:47 | مونتاج احترافي — professional editing for dialogue cartoon films (NO narrator): audio-led assembly, cut on action/dialogue beat, J/L and match cuts, w |
+| professional-montage-editing | `skills/professional-montage-editing` | 2 | 183 | `6455d9a333e5` | 2026-12-21 05:47 | مونتاج احترافي — professional editing for dialogue cartoon films (NO narrator): audio-led assembly, cut on action/dialogue beat, J/L and match cuts, w |
 | professional-rig-anatomy | `skills/professional-rig-anatomy` | 1 | 187 | `22b89f1ce11a` | 2026-12-23 12:58 | Professional character rig anatomy and natural movement — declared head-unit proportions, true joint pivots, palm/thumb orientation, feet grounding wi |
 | qa-gate | `skills/qa-gate` | 4 | 179 | `03cc46539568` | 2026-12-20 15:07 | The last gate before a film goes to the client. Load it before every delivery and after any change to a film. It runs the measured checks on the encod |
 | quran-and-hadith | `skills/quran-and-hadith` | 1 | 119 | `5a41d01dac13` | 2026-12-20 10:49 | "خطوة إلزامية في أي إنتاج فيه آية أو حديث: الآية بتتسمع بصوت الشيخ مشاري راشد العفاسي (مش بصوت الراوي)، والملف بيتحقق منه، والنص بيتعرض على الشاشة، وا |
@@ -205,8 +205,8 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/build_rules.py | 160 | `4d3ace67916c49ef30678ca424e2bd47abc2ea7ab448edd21b6c4f8f7f8132c6` | 2026-12-23 14:28 |
 | skills/build_manifest.py | 200 | `a34fd28d419c49f470691d4c7b5b6df273e4279bdc7f93da82e94af4db70b053` | 2026-12-23 14:29 |
 | skills/library_roots.py | 50 | `b99a16d0ffeb613a3e921a776bee255f6e77a7fbc835677e1ac77d7e88dcc1d6` | 2026-12-23 14:46 |
-| skills/gate_rules.src.json | 1271 | `4e493ab085e351c34f57301c08118c3d297e16939765e0ead4866dab401621b2` | 2027-01-01 11:19 |
-| skills/rules.json | 6655 | `77cd96a117ee8798e7403393777ee3796eb2f6ef1205b41424f9797ff078a9b2` | 2027-01-01 11:19 |
+| skills/gate_rules.src.json | 1271 | `8c16ed13f2a939e9168738b49f014e77ac5ad1fcb96d3ae80d45ca2bfd967812` | 2027-01-01 11:27 |
+| skills/rules.json | 6655 | `051e7ab00d539e9b0eea3b67f23597469dbe689f6b7d665a346e5542dc339eac` | 2027-01-01 11:27 |
 
 ## Every file, with its hash
 
@@ -356,7 +356,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/cartoon-sound-layers/references/montage-mounting-ffmpeg.md | 108 | 6042 | `8541a01beca9f61b0aba82a68110646e4419151fa5320bb08ce6af1a01878c4b` | 2026-12-21 20:17 |
 | skills/cartoon-sound-layers/references/sources-and-ledger.md | 51 | 4206 | `1db81c21ee8c2e19a1ed68e3d7e0279bcfb90e4736e377effee6ad3bd9ac65cc` | 2026-12-21 20:17 |
 | skills/character-beauty-law/SKILL.md | 98 | 6187 | `204702c97e43f22c22c154883114d911825d8f282d83952be1f634db5920bcb8` | 2026-12-21 18:02 |
-| skills/character-design/SKILL.md | 351 | 27255 | `5936d6bb99e6240ddb563a7d2592cd6df51a06ba4c13fa42a63c15e436ecce91` | 2026-12-21 16:33 |
+| skills/character-design/SKILL.md | 355 | 27506 | `77a0c1651897a0b0f69c4b2509990edb7b8f7862d522a1db2a12d045cc20f1ba` | 2026-12-21 16:33 |
 | skills/character-design/references/trait-readability.md | 54 | 3321 | `0970575542f3344c04353cd4a309e07977ec7fcbbe1f7a3920e088edb4f11967` | 2026-12-12 01:51 |
 | skills/character-rigging/SKILL.md | 288 | 19205 | `99248b7840a97adb0aa3d433298846c025e9cf74315ce71970337174c36264e0` | 2026-12-23 12:58 |
 | skills/character-rigging/proof/rig_sheet.jpg | - | 197135 | `20091aef70e6d48f258e7dc1faa4ad65771884f9343ab8d842a9f5b64963de2e` | 2026-12-21 15:07 |
@@ -417,16 +417,16 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/faces-expressions/references/sources.md | 16 | 1468 | `70bcdf59f00e10ccd4c6e3db60857dd55f14ceeca3502ff080070954ca4e9099` | 2026-12-19 21:15 |
 | skills/film-style-library-99/CATALOG.md | 149 | 6192 | `1cd384ffaef4c27d771f35ed38e3dd0ba634c1222d772adcc435cca14b543950` | 2026-12-14 18:22 |
 | skills/film-style-library-99/SKILL.md | 79 | 8496 | `2f7fe5e40d53a97af07ef344ec8ff6ad8e3b8edc30faabaff095a4d23a8485f1` | 2026-12-20 10:49 |
-| skills/fine-arts-character-drawing/SKILL.md | 711 | 45303 | `b1587c0d8d85afb5719a35e414f91daeffe212ed4608dbb4578c0116ef750a88` | 2026-12-20 10:49 |
+| skills/fine-arts-character-drawing/SKILL.md | 715 | 45612 | `cf6ed80cb423c21effb938a3ccbf437ffa08ff20c2aed4976cf91adb467fa79d` | 2026-12-20 10:49 |
 | skills/flow-automation-guardrails/SKILL.md | 150 | 10138 | `1958f28d29b628c94a5e99b3b56d4d4a2c82d9ee1ff0cea575e547883b1ba41c` | 2026-12-20 10:49 |
 | skills/frame-layout/SKILL.md | 85 | 9851 | `6fc5e70dc6900a7a939a69751e404f0bf455a27d7e9e9fdc7b728b0d742f7034` | 2026-12-20 10:49 |
 | skills/full-cartoon-film-rehook-system/SKILL.md | 365 | 23711 | `0ae80ce2d8de7deb54b32bd19332e7c5ff1c559d32e2fb9d46ba940b9f64e18e` | 2026-12-21 05:47 |
 | skills/full-cartoon-film-rehook-system/references/rehook-taxonomy.md | 91 | 9481 | `883e733172cef7a0c885c1c6015d274ae3183b106c10be4fa0d472da99ee1b34` | 2026-12-21 05:47 |
 | skills/full-cartoon-film-rehook-system/references/templates-and-qc.md | 140 | 7845 | `0b1e6f209bf9c040199f99c58c1c769b6d2b0feeb7d1db22ad60c3086c01fadc` | 2026-12-21 05:47 |
 | skills/full-cartoon-film-rehook-system/references/worked-example-thoughts-city.md | 69 | 9177 | `399542be3d7353c2b247819fec9a0d8abe82f1f9f0211ca5d6010ec725ecc8f0` | 2026-12-21 05:47 |
-| skills/gate_rules.src.json | 1271 | 68295 | `4e493ab085e351c34f57301c08118c3d297e16939765e0ead4866dab401621b2` | 2027-01-01 11:19 |
+| skills/gate_rules.src.json | 1271 | 68611 | `8c16ed13f2a939e9168738b49f014e77ac5ad1fcb96d3ae80d45ca2bfd967812` | 2027-01-01 11:27 |
 | skills/highlight-mining/SKILL.md | 144 | 13423 | `45dc0cfc3b92e95ec35f98a2c089d56d17c7bbe4b89065209e7326c109ccbc66` | 2026-12-20 10:49 |
-| skills/hollywood-camera-movement/SKILL.md | 207 | 12309 | `6bf3a3168f92ca44caed1c86659ca2a9ad8ce931379564f65cc2ad8799ce5333` | 2026-12-21 16:33 |
+| skills/hollywood-camera-movement/SKILL.md | 209 | 12495 | `c22631536c4cc8987740c9c1e9081ece822acbd273d11adcca01a3a890ed6a08` | 2026-12-21 16:33 |
 | skills/hollywood-camera-movement/references/fake-3d-parallax.md | 59 | 3077 | `80c4e113e8db86fe34b8aae096d9ee2422f9c9059bf686e2a29e76e4d85e21dd` | 2026-12-21 12:28 |
 | skills/hollywood-camera-movement/references/genre-recipes.md | 77 | 3497 | `dbde4045d9205a5de6ea719f2e50dd3fe17c40d6d7195cd7c909daee9d6aa529` | 2026-12-21 12:28 |
 | skills/hollywood-camera-movement/references/movement-catalogue.md | 73 | 3878 | `555589db1942c9e4209ad4af4b2ebe770b9fc7c9cc8a8a988e7516b41d1ac37a` | 2026-12-21 12:28 |
@@ -505,7 +505,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/product-3d-modeling/SKILL.md | 192 | 12661 | `21c53e615b103fbea51443bb63a3e15d64bb636c5014b91a76d0d02c732dfc8f` | 2026-12-20 10:49 |
 | skills/production-design/SKILL.md | 102 | 9699 | `932a0fbc8e066f1a3af469efff73dfebb5be42e4b0c53ffe3a6268c31dd69fa5` | 2026-12-20 10:49 |
 | skills/production-design/references/depth-layers.md | 45 | 2653 | `7fdc817fb883f907500613b5a916924e97f0aafed404cfd465b940b87d779c64` | 2026-12-12 01:51 |
-| skills/professional-montage-editing/SKILL.md | 136 | 8321 | `9ec167bd9ae9fc52b19342d9f21b27065ea2b6629d413b92153d48ca27d2775f` | 2026-12-21 05:47 |
+| skills/professional-montage-editing/SKILL.md | 138 | 8513 | `6455d9a333e5bf789f61aed420f9b2304ffd5b1a7ef5ba75d8cd6e2f9afa5978` | 2026-12-21 05:47 |
 | skills/professional-montage-editing/references/edl-and-qc.md | 45 | 2013 | `0e51697f036d1473bef15e35b43be2138911bf864f56b14cf4776bf324907ed6` | 2026-12-21 05:47 |
 | skills/professional-rig-anatomy/SKILL.md | 187 | 12137 | `22b89f1ce11aba5352ee8090d053e97ef8d1c55a716553e8da074d1b089e00ef` | 2026-12-23 12:58 |
 | skills/qa-gate/SKILL.md | 64 | 5638 | `03cc46539568d9bcda2501fc7cb658d18b5bf3cb2dc7f21c6456cf17e109c0f1` | 2026-12-20 15:07 |
@@ -530,7 +530,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/ricksclips-color-and-light/SKILL.md | 112 | 8424 | `ef45c6d0a8fdbf642149e2bae59e25c8657c4e20cf6e966b86cac51d7988a7ca` | 2026-12-20 15:06 |
 | skills/ricksclips-color-and-light/color-proof-before-after.png | - | 33753 | `6bffe3ff0b9093364e927a9447f2cd5c43d68006af1915f8ac0479c5a241654e` | 2026-12-20 15:07 |
 | skills/roblox-story-system/SKILL.md | 135 | 16752 | `3ad8c47e1259c1c99b97893c59108fa354b61f19f28397fbc6d1f60bdfebf925` | 2026-12-20 10:49 |
-| skills/rules.json | 6655 | 310495 | `77cd96a117ee8798e7403393777ee3796eb2f6ef1205b41424f9797ff078a9b2` | 2027-01-01 11:19 |
+| skills/rules.json | 6655 | 310811 | `051e7ab00d539e9b0eea3b67f23597469dbe689f6b7d665a346e5542dc339eac` | 2027-01-01 11:27 |
 | skills/safety-and-ethics/SKILL.md | 82 | 7105 | `9009f2df75891c655bfb3ce8980fd19852f9cd693be32b0d13f3fb2c4895845a` | 2026-12-20 10:49 |
 | skills/scene-composition/SKILL.md | 98 | 6231 | `3d89f14ff7f180065c97f64b2f4be161721c95592489f115db5be2612ef549f8` | 2026-12-20 10:49 |
 | skills/scene-composition/references/sources.md | 16 | 1468 | `70bcdf59f00e10ccd4c6e3db60857dd55f14ceeca3502ff080070954ca4e9099` | 2026-12-19 21:15 |

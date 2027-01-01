@@ -100,6 +100,8 @@ Place change may shift palette only as declared tonal montage. Check
 
 ## Captions sync [rule]
 Word-level sync **±80ms**, 1–3 word groups, one emphasis mechanism,
+( `montage.sync_max_ms` is `[declared, QC-enforced]`: no code reads it — no film we hold ships an
+EDL — so the editor checks the sync against the EDL and the reviewer confirms it by hand.
 RTL Arabic words-only shaping, safe zones (`captions-artistry`).
 Caption change is not a state change and never substitutes for a cut.
 Dialogue captions name the speaker where voices could confuse [hypothesis].

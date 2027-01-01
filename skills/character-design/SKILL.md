@@ -212,6 +212,10 @@ law). A lock that fits two characters is rewritten until it fits one.
 - [ ] Locks filled from §8.6 verbatim into scene specs; beauty rubric
       avg ≥8 / no axis <7 on the lineup (first-time-right-art).
 
+This cast gate is human QC. `cast.trait_hair_sheet_required` is `[declared, QC-enforced]`: no code
+reads it; the reviewer confirms every sheet and the lineup before start-frame approval, and a cast
+without them is refused at review, not by a script.
+
 ### 8.8 Bounded hill-climb contract (cast stage)
 Already present below (§ Bounded Hill-Climb Contract) — cast-specific
 binding: candidates = 3 cast lineups differing by hair/suit/silhouette
