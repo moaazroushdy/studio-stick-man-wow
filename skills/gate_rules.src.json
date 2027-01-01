@@ -1,5 +1,5 @@
 {
- "version": "2026-12-30.2",
+ "version": "2027-01-01.1",
  "note": "Authored threshold rules for gate.py. Edit here, then run skills/build_rules.py to regenerate skills/rules.json. gate.py refuses to run if a rule it needs is missing from rules.json.",
  "rules": [
   {
@@ -59,7 +59,7 @@
    "value": 32,
    "unit": "chars",
    "skill": "studio-standard",
-   "why": "House caption limit: use at most 32 characters per caption line."
+   "why": "House caption limit: at most 32 characters per caption line. Not measured on films: it is the house ceiling, and the longest on-screen line measured in our own films is 18 characters (3 films, 9 lines, 1 January 2027), so the ceiling constrains nothing we ship. The number stays and the honesty stays with it: a ceiling with no film behind it has to say so, or every other number in this file becomes suspect."
   },
   {
    "id": "gate.text_glyphs_covered",
