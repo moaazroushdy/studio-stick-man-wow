@@ -184,6 +184,9 @@ NEEDED = [
     "rig.head_neck_gap_px", "rig.foot_slide_px", "rig.register_gate",
     "rig.palette_preset_required", "rig.safe_zone_unified",
     "rig.midform_rehook_s", "rig.banned_primary_motion",
+    # The owner's two-second law for Closa (restored 1 Jan 2027). Required here so the
+    # check below cannot pass vacuously by finding no number to read.
+    "closa.max_still_s", "closa.motion_reset_s",
 ]
 MISSING = [i for i in NEEDED if i not in RULES]
 if MISSING:
@@ -553,6 +556,37 @@ def main():
     else:
         chk(f"no {T['gate.max_gap_s']}s window without a state change", max(gaps) <= T["gate.max_gap_s"],
             f"largest gap {max(gaps)}s between {ts[gaps.index(max(gaps))]}s and {ts[gaps.index(max(gaps)) + 1]}s")
+
+    # -- the owner's two-second law for Closa, restored 1 Jan 2027 --
+    # These two numbers are Moaz's own, not house defaults: his repo storytelling-explainer-video
+    # (19 Dec 2026) records "no still scene >2s" in its owner-feedback ledger and sets the largest gap
+    # between two events at <=2.0 in templates/event-ledger.md, and his voice note of 8 Dec 2026 says
+    # the same in his words. They were moved out of the threshold file on 1 Jan 2027 for having no
+    # reader, which was the wrong test: the reader was missing, not the rule. A film declares
+    # `channel: closa` in its plan and is asked both questions here. The still is measured on the
+    # encoded file; the reset reads the mg lane's own per-scene event gaps where that lane measured
+    # them, because the lane's measurement is the one its gate of record already uses.
+    channel = str((plan or {}).get("channel") or "").strip().lower()
+    if channel == "closa":
+        chk(f"no still picture over {T['closa.max_still_s']}s (the owner's Closa ceiling)",
+            v["longest_still_s"] <= T["closa.max_still_s"],
+            f'longest still {v["longest_still_s"]}s at {v["longest_still_at_s"]}s; the house ceiling is '
+            f'{T["gate.max_still_s"]}s, the Closa ceiling {T["closa.max_still_s"]}s')
+        worst_gap, gap_src = max(gaps), "the film's own change times"
+        mg_measure = os.path.splitext(a.mp4)[0] + ".mg.json"
+        if lane == "mg" and os.path.exists(mg_measure):
+            try:
+                _mgm = json.loads(open(mg_measure, encoding="utf-8").read())
+                _per_scene = {x["id"]: float(x["largest_event_gap_s"]) for x in _mgm["scenes"]}
+                worst_gap = max(_per_scene.values())
+                gap_src = "the mg lane's per-scene events " + ", ".join(
+                    f"{k}:{v2}" for k, v2 in _per_scene.items())
+            except Exception as e:  # a lane measure we cannot read is not a pass
+                chk("the Closa motion reset was measured", False,
+                    f"cannot read {mg_measure}: {e}")
+        chk(f"a visual event at least every {T['closa.motion_reset_s']}s (the owner's Closa reset)",
+            worst_gap <= T["closa.motion_reset_s"],
+            f"largest gap {worst_gap}s from {gap_src}; the house pacing line is {T['gate.max_gap_s']}s")
 
     chk("frame 0 is not an empty stage", ink0 >= T["gate.poster_ink_pct"],
         f"{ink0}% of the frame carries content at t=0")

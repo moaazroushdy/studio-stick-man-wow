@@ -71,12 +71,12 @@ The live page, at [moaazroushdy.github.io/shorts-studio](https://moaazroushdy.gi
 
 | | |
 |---|---|
-| rules in the library | 488 |
-| thresholds a film has to clear | 149 |
+| rules in the library | 494 |
+| thresholds a film has to clear | 155 |
 | lessons, each tied to the teardown that produced it | 339 |
 | skills | 178 |
-| library version | 2027-01-01.3 |
-| library content digest | `3f5e28749726` |
+| library version | 2027-01-01.4 |
+| library content digest | `60798341af15` |
 | gate on `out/film7_en.mp4` | 37 of 49 checks passed, **REFUSED** |
 | the check it fails | motion at parity with the source, grain-thresholded (ratio >= 1.0) |
 | the check it fails | first payoff lands early (plan-declared) |
@@ -323,7 +323,7 @@ Skill: `skills/roblox-story-system/SKILL.md` — channel brand kit + 4-niche for
 Skill: `skills/animated-story-studio/SKILL.md` + `skills/viral-stickman-shorts/SKILL.md` — Money Degree true-story Shorts systems (flat cel caricature / hand-drawn stickman in 3D world), 2-source fact check, narrator-only, Style/Cast/Place locks, ~2s shot rhythm. Pipeline: idea (true-story hunt + uniqueness) -> script (hook sentence 1, voice-timed beats) -> plan/look (locks word-for-word) -> render (shot <=3s, calm prompts) -> QC/gate (style-drift redo, lessons feed rules.json) -> publish (counted titles, pinned comment). Gate additions never lower existing rules.
 
 ## Closa Animation-Only (standing rule, added 2026-12-17)
-Skill: `skills/closa-animation-only/SKILL.md` — user order: ALL Closa Studio videos are animation. Character animation in every shot, motion reset ~2s, no static slides/talking-head-only/text-card-only, style lock per series, animation QC gate (muted-readable story, longest still <=2s, no style drift). Pipeline: idea/script (seeable animated beats) -> plan/look (style+cast locks) -> render (animated lanes only) -> QC/gate (`closa.animation_required`, `closa.max_still_s`, `closa.motion_reset_s` in `skills/gate_rules.src.json`) -> publish. Never lowers existing rules.
+Skill: `skills/closa-animation-only/SKILL.md` — user order: ALL Closa Studio videos are animation. Character animation in every shot, motion reset ~2s, no static slides/talking-head-only/text-card-only, style lock per series, animation QC gate (muted-readable story, longest still <=2s, no style drift). Pipeline: idea/script (seeable animated beats) -> plan/look (style+cast locks) -> render (animated lanes only) -> QC/gate (`closa.animation_required`, `closa.max_still_s`, `closa.motion_reset_s` in `skills/gate_rules.src.json`) -> publish. Never lowers existing rules. Since 1 Jan 2027 a Closa film declares `channel: closa` in its plan, and `gate.py` asks both numbers of the encoded file: longest still <= `closa.max_still_s`, measured, and a visual event at least every `closa.motion_reset_s`, read per scene where the mg lane measured it. Both numbers are the owner's own, recorded in his repo storytelling-explainer-video (owner-feedback ledger 2026-12-17 and templates/event-ledger.md), not house defaults.
 
 
 ## Closa Layers & Character Motion (2026-12-17)

@@ -60,7 +60,7 @@ Render (parallax, rigged motion, beat-synced) → QC gate → Publish.
 QC gate (all must pass):
 - [ ] Layer stack present; parallax on camera moves; no flat zoom-only
 - [ ] Character rig articulated; anticipation/follow-through visible
-- [ ] Motion lands on narration beats; reset ~2s; still <=3s
+- [ ] Motion lands on narration beats; reset ~2s; still <=2s
 - [ ] Professional drawing standard; silhouette readable at 168px
 - [ ] Closa gold/black fingerprint leads; accent <=10%
 - [ ] Story readable muted; storytelling skill named per stage

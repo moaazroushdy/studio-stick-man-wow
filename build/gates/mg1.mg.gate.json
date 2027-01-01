@@ -1,6 +1,6 @@
 {
  "file": "out/mg1.mp4",
- "spec": "/tmp/mg3/repo/build/specs/mg1.spec.json",
+ "spec": "/tmp/fresh/repo/build/specs/mg1.spec.json",
  "checks": [
   {
    "check": "no frame holds empty over 0.1s",

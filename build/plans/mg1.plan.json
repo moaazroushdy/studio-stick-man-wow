@@ -116,6 +116,7 @@
   }
  },
  "lane": "mg",
+ "channel": "closa",
  "reference": {
   "kind": "written_spec",
   "path": "build/specs/mg1.spec.json",
