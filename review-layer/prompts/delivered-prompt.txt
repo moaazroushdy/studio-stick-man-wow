@@ -25,7 +25,7 @@ Four checks, in this order:
    19.0 s of 47.466; a fixed film measures about 1%). Quote both when a hold is the finding.
    When a film returns with a fix to a held card, also check the text itself did not move:
    python3 /workspace/review-layer/ayah-static.py --video <file> --cues <cues json>
-   It measures the ayah text's own ink box across the declared window - centroid drift, size change, ink count -
+   It measures the ayah text's own ink box across the declared window - the ink's own edges (place and size), ink count -
    and exits 1 when the text moved, scaled or left the frame. Motion belongs in the background only (parent,
    29 Dec 10:51). It is not a gate on its own: it says the text held, not that the card is right.
    Its motion row is measured against the frame's own contrast (mean|diff| / max(std, 8.0) < 0.04, floor 2.0 s), not as an absolute difference, so exposure cannot move the verdict (parent, 29 Dec 10:41). The calibration table and the three controls are in the constant block under VERSION in the file.

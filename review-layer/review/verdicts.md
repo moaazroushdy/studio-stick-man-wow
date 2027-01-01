@@ -1007,3 +1007,109 @@ Gate of record now: **rebuilt-27**, md5 `b5fa51f2ea617effaeb93aeb1b09e94d`, 93,2
 **n18 and n20 both go back to the producer** with that condition: background motion or a cut, text untouched. n19 v2 stands as the example of the fix done right (1.1% still, text holds).
 
 **Ceiling set, 29 Dec 10:56.** `motion_still_share` is now a gated row at **10%** of the film (parent: a fixed film measures about 1%, so 10% of a 45 s film is a deliberate hold and more). n18 fails it by name at **40.4%** (19.0 s of 47.067) beside `motion_present` at 6.0 s; n20 v2 fails both at **46.3%** (22.0 s of 47.466) and 15.0 s; n19 v2 passes at 1.1%. Gate of record: rebuilt-27, md5 `c7c5a0d1980e67e589c711e582c1ced0`, 93,400 bytes.
+
+## 29 Dec 17:40 - n18 and n20 re-rendered: both pass
+
+| file | md5 | duration | gate | motion_still_share | motion_present | ayah text |
+| --- | --- | --- | --- | --- | --- | --- |
+| n18 `n18-fe97a601.mp4` | `91df816befdcf8159cca8c09ffefb57c` | 47.100 s | **PASS** (49 rows) | **0.0%** (0.0 s of 47.100) | 0.0 s run, floor 2.0 s | **PASS** box y449-535 x91-450, place 0.0 px, size 1 px, ink 1.9% |
+| n20 `n20-cf924f32.mp4` | `ccf013537cfc28dc0e955e39fe511ab3` | 47.500 s | **PASS** (49 rows) | **3.2%** (1.5 s of 47.500) | 0.5 s run at 27.5-28.0, floor 2.0 s | **PASS** box y449-535 x91-450, place 0.0 px, size 1 px, ink 4.2% |
+
+Cues: n18 declares 47.067 against a 47.100 file, n20 declares 47.466 against 47.500; `cues_duration_matches_file` and `cues_within_duration` both pass, and the ayah windows (25.233-40.642, 25.877-41.390) land on the card.
+
+The fix is the one that was asked for: the card holds while the picture behind it cuts. n20 cuts behind the card at 28.4 s - the text box is y449-535 x91-450 in all 30 measured frames, and the change is in the shot, not in the text.
+
+**ayah-static.py rewritten, md5 `7ed5857d018653665c7331d8416a8647`.** The first run of these two files reported the text leaving the frame at 28.377 s and 27.4 px of drift. Neither was true. A plain brightness mask took the first shot's sunset sky for ink, and a median taken over translucent text moves when the shot behind the card changes. The row now: white ink (dimmest channel, so a sunset is bright but not white) inside a caption band, the box from the most compact frame, then a second pass inside that box, place and size from the ink's own edges, the first 0.5 s of the window left out because that is the card arriving. Regression: n18 v4 `259e4336...` **PASS** 0.0 px, these two **PASS**; the superseded n20 v2 `cc9786ac...` reads 6 px of box growth at 31.4 s, which is that render's own card and is why it was redone.
+
+**Correction, 29 Dec 17:43 - L-4 does apply to these films.** My first note on this round said the house-look spec was "سر الإشراق only, so L-4 is not a rule for بصائر". That sentence was wrong and I withdraw it. The spec's own first line is "the house look of the سر الإشراق channel" and بصائر publishes on سر الإشراق, so the spec is exactly the rule that governs these films; the 26 Dec note excludes Closa, not بصائر. The consequence, by name: **n20 `ccf01353...` FAILS `L-4` at f1.png, mean luma 27.2% against a 25.0% ceiling** (the other sampled frames read 5.2% and 12.3%, film 14.9%, black 64.6%). n18 passes look-gate with no row named. So n20's gate PASS stands and its look row fails: the opening frame goes back to the producer, not the whole film.
+
+**What none of this measures.** `ayah-static` cannot read the text: it proves the white ink held its place and size, not that it is the right ayah or that it is legible at arm's length. `motion_present` and `motion_still_share` measure change between sampled frames, not whether the change is beautiful. The gate does not open the studio and does not look at covers; covers are judged from the delivered file before upload.
+
+## 29 Dec 23:30 - nightly check
+
+Published today, read from the public pages, not from the producer's report: **three** films, the floor met.
+
+| id | publish UTC | publish Cairo | title |
+| --- | --- | --- | --- |
+| `zK1bxyDDNnk` | 09:29:37 | 11:29 | القلق مش ضعف… الآية دي بتقولك تعمل إيه |
+| `uNdKhNwV8fc` | 14:58:58 | 16:58 | الجيش كله متجمّع عليهم… وردّهم كان جملة واحدة |
+| `Psmqx9A7Jf4` | 19:06:57 | 21:06 | بتقول «أنا مش قدها»؟ الجملة دي استقالة مش تواضع |
+
+All three answer on oembed (200), so each exists under the id the feed gives and is public. First comment on each carries `gadedhayatak.ai.studio` and reads the pinned badge itself: «تم تثبيته من قِبل @سرالإشراق». The link is a live redirect to `http://gadedhayatak.ai.studio/`, not plain text. maxres answers 200 on all three (80,081 / 87,216 / 71,272 bytes).
+
+Covers: **undetermined**. No cover file was delivered to this layer today, and a served maxres is not evidence of a cover's shape or design.
+
+Closa: no change across 17 films.
+
+Two `<updated>` moves on 28 Dec films (`sfQSJz8ehJA`, `wR_EIlClvrg`) with title, description and cover unchanged - metadata settling, noted, quiet.
+
+Two things this check does not establish: the page's `lengthSeconds` was read for `Psmqx9A7Jf4` only (44 s); the other two refused the player request, so their length is not verified here. And the three films are live, not judged - no delivered file arrived for them, and no film file means no verdict.
+
+## 30 Dec 05:30 - Closa watch, RSS down
+
+The Closa feed answered **503**, so the playlist was read in the browser instead (released after the read).
+
+Newest item in the uploads playlist is **scheduled, not published**: `BGu8XCRHL8s` «خلي غيرك يجيب», 0:20, upload stamped `2026-12-29T15:57:45-08:00` = **15:57:45 UTC / 17:57 Cairo**, scheduled **06:00 Cairo on 30 Dec** (parent, 30 Dec 05:31, read from the studio). The public page shows the badge **Private** and refuses comments - that is what a scheduled film looks like from outside, not a fault (parent, 30 Dec 05:31). Uploaded, not yet published: not counted, not judged, and no cover to check from a maxres. The re-check is after 06:00: is the page Public, and does maxres answer 200.
+
+The last Closa publish stands at `kIloQ9hudCM` «اللي بيسأل بيبيع واللي بيتكلم لأ», 29 Dec 04:00:34 UTC / 06:00 Cairo.
+
+What this does not establish: nothing about the film itself. A scheduled film's real state lives in the studio, not on the public page; this layer read the public face and the parent supplied the schedule.
+
+## 30 Dec 06:08 - the scheduled Closa film published
+
+`BGu8XCRHL8s` «خلي غيرك يجيب» is **public** now. The channel feed gives the publish stamp `2026-12-30T04:00:10+00:00` = **04:00:10 UTC / 06:00:10 Cairo**, ten seconds after the slot. oembed answers 200, maxres answers **200 with 127,774 bytes**, and the page carries neither a Private nor a Scheduled string. Length 0:21 in the playlist, 0:20 on the player.
+
+So the reading at 05:30 was the public face of a scheduled film, not a fault: it was Private because it had not published yet, and the studio held the schedule the whole time.
+
+Cover: **undetermined**. No cover file was delivered to this layer, and a maxres is not evidence of a cover's shape or design.
+
+## 30 Dec 23:30 - nightly check
+
+Published today on سر الإشراق, read from the public pages, not from the producer's report: **three**, the floor met.
+
+| id | publish UTC | publish Cairo | length | title |
+| --- | --- | --- | --- | --- |
+| `axtYP1Esh-0` | 09:26:19 | 11:26 | 0:48 | غلط فيك؟ الرد اللي بيكسبه |
+| `1OWlEU7l9pU` | 14:57:34 | 16:57 | 0:47 | قبل ما تعد، عدّ اللي عندك |
+| `8YF8yq_u1q0` | 19:01:57 | 21:01 | 0:47 | كل حاجة في إيدك مستعارة |
+
+All three answer on oembed (200). First comment on each carries `gadedhayatak.ai.studio` and is **pinned**: `1OWlEU7l9pU` and `8YF8yq_u1q0` carry the badge text «تم تثبيته من قِبل @سرالإشراق» in the comment payload; `axtYP1Esh-0` came back from the same call **without** the badge field, and the browser read its comments section as «Pinned by @سرالإشراق» - so all three are pinned, and the missing field was the fetch, not the film. The link is a live redirect to `http://gadedhayatak.ai.studio/` on all three, not plain text. maxres answers 200 at 67,624 / 97,503 / 86,720 bytes.
+
+Closa: one publish today, `BGu8XCRHL8s` at 04:00:10 UTC / 06:00:10 Cairo (recorded at 06:08). No change across the other 18.
+
+Covers: **undetermined** for all three. No cover file was delivered to this layer, and a served maxres is not evidence of a cover's shape or design. The look gate's L-4 and L-4b therefore have no film or cover of today's to measure here; the last measurable failure recorded is n20's frame-1 L-4 at 27.2% on the delivered film (29 Dec 17:43).
+
+Two things this check does not establish: whether the three films are good - they are live, not judged, because no film file arrived; and nothing about claims or monetisation, which is the lane's reading.
+
+## 31 Dec 23:30 - nightly check
+
+Published today on سر الإشراق, read from the public pages and the channel's own playlist, not from the producer's report: **four**, the floor met.
+
+| id | publish UTC | publish Cairo | length | title |
+| --- | --- | --- | --- | --- |
+| `2mM3h41imxI` | 09:26:31 | 11:26 | 0:46 | بتتعب سنين… وتوصل تلاقيه مش هو |
+| `-OI6CnFa6WY` | 14:00:30 | 16:00 | 0:58 | ليه الحذر الزايد بيخدع صاحبه؟ |
+| `FLkZU7w61vk` | 14:58:50 | 16:58 | 0:44 | مين بيحرس البيت وانت نايم؟ |
+| `h6lTr7BsOXw` | 19:10:27 | 21:10 | 0:41 | الكلمة اللي قلتها وانت مستعجل… حد بنى عليها |
+
+Publish test, read tonight in the browser: every one of the four watch pages carries **neither a Private nor a Scheduled badge**, and each plays. oembed answers 200 on all four, so each exists under the id the feed gives and is public. maxres answers 200 at 70,948 / 56,054 / 81,670 / 90,049 bytes. The player reports 0:45 / 0:57 / 0:43 / 0:40 against the playlist's 0:46 / 0:58 / 0:44 / 0:41 - the player rounds down by a second, and the two readings agree on all four.
+
+Comments (بصائر only): read in the browser at 22:57 tonight - the first comment on each of the four carries `gadedhayatak.ai.studio` and is **pinned**, badge «Pinned by @سرالإشراق». No comment was posted, edited, deleted or pinned by this layer.
+
+Covers: **undetermined** for all four. No cover file was delivered to this layer today, and a served maxres is not evidence of a cover's shape or design.
+
+Closa: no change across 18 films. Today's Closa publish stands at `BGu8XCRHL8s` «خلي غيرك يجيب», 04:00:10 UTC / 06:00:10 Cairo, recorded at 06:08.
+
+One observation, not a finding: the uploads playlist header says «1 unavailable video is hidden». No film of the 18 in the stored state disappeared, and nothing in the feed moved, so the hidden item is older than this state and was not identified here.
+
+Two things this check does not establish: whether the four films are good - they are live, not judged, because no film file arrived for any of them; and their exact length from the delivered file, which the playlist and the player can only approximate to the second. Nothing about claims or monetisation, which is the lane's reading.
+
+## 1 Jan 04:55 - the hookgate `first_text_s` correction: no recorded verdict of this layer rests on it
+
+The parent relayed on 1 Jan 04:50 that `hookgate.py` read text held on screen for more than 60% of the film as background, so `first_text_s` came back wrong (18.1 s on a film whose text is on screen from frame 0, where 0.1 s is right), fixed in `production-skills` at `20adc55` by cutting the caption band (0.15-0.85 of the length) out of the background mask. The instruction: any old report resting on that number is suspect and gets re-measured, and a film recorded FAIL on that item gets corrected.
+
+Checked, not assumed: **this layer never ran `hookgate.py` and never recorded `first_text_s`, an H1 row or a clause-2 verdict.** A search of the whole `/workspace/review-layer` tree (ledger, specs, gate builds, tools, evidence) returns no reference to `hookgate` and none to `first_text_s`; the ledger carries no `H1`. The tools this layer judges with are `look-gate.py`, `cover-hook.py`, `caption-shot.py`, `ayah-static.py` and `gate-rebuilt-25.py` (build rebuilt-27). Their text rows are `first_caption_resolves`, `first_caption_complete`, `first_caption_changes_early` and `closing_line`, and they read the film's own cues and drawn strings, not a background mask - so the mask fault cannot have moved any of them. `cover-hook.py` measures the hook's geometry and contrast on a delivered **cover image**; it has no time axis and no `first_text_s`.
+
+So there is no verdict to withdraw, no film to re-measure and no report to correct for this. If a producer's slot report ever quotes `first_text_s` to this layer, it is measured again with the fixed version before it is used.
+
+**Scope note from the same message, recorded:** the new opening-motion rule `motion_mean >= 2.0` (with `f0_motion >= 11`, 0/15 dead frames) comes from the silent-sticker corpus and **does not apply to سر الإشراق**; it would need to pass through `sir-al-ishraq-look` first. This layer therefore does not apply it. The motion rows that do gate a سر الإشراق film here stay as the parent set them on 29 Dec: `motion_present` against the 2.0 s floor and `motion_still_share` at 10% of the film, both from `gate-rebuilt-25.py` build rebuilt-27.
