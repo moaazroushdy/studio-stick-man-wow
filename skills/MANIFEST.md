@@ -6,9 +6,9 @@ Changelog: `skills/CHANGELOG.md`
 Roots: `skills/`, `docs/`, `agents/`, `tools/`, `workflows/`. A skill is any directory holding a `SKILL.md`, at any depth; a directory without one is not a skill.
 Every lesson inside carries its source video id and view count. A rule with no source is not a rule.
 
-Manifest generated 2027-01-01 08:58 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
+Manifest generated 2027-01-01 09:03 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
 
-**Library digest: `313c0cf1f1cbc35177d92cb043229c67c1ef445d42d8e29a65cd10e07ab87b4a`**
+**Library digest: `9d8309f6d7568376af7d140b6007ec06d05d8a6aef0186db4dc19501c3db7d4b`**
 
 Digest = sha256 over the sorted `<path> <sha256>` lines of the 438 files below. It changes whenever any file in the library changes. A gate verdict that cites a different digest was gated on a different library.
 
@@ -205,8 +205,8 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/build_rules.py | 160 | `4d3ace67916c49ef30678ca424e2bd47abc2ea7ab448edd21b6c4f8f7f8132c6` | 2026-12-23 14:28 |
 | skills/build_manifest.py | 200 | `a34fd28d419c49f470691d4c7b5b6df273e4279bdc7f93da82e94af4db70b053` | 2026-12-23 14:29 |
 | skills/library_roots.py | 50 | `b99a16d0ffeb613a3e921a776bee255f6e77a7fbc835677e1ac77d7e88dcc1d6` | 2026-12-23 14:46 |
-| skills/gate_rules.src.json | 1278 | `58b5638d702acb69e72f7a0e578baa1d8ec207c2b47c8906b538951441ed0239` | 2027-01-01 08:53 |
-| skills/rules.json | 6664 | `83a14f416ce82f993ba4f8e01d149f70fa60bf66b212ca0e02d80c30c9d298ee` | 2027-01-01 08:53 |
+| skills/gate_rules.src.json | 1220 | `407bc41cc36f891f95079f0f5e21d26f33b6e17ca0caac06bacd6d2d29cb9358` | 2027-01-01 08:58 |
+| skills/rules.json | 6604 | `97f265fe5dd014e4aca6fcdb858ab18da168bfa96e71977789e58f29e4958398` | 2027-01-01 08:58 |
 
 ## Every file, with its hash
 
@@ -424,7 +424,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/full-cartoon-film-rehook-system/references/rehook-taxonomy.md | 91 | 9481 | `883e733172cef7a0c885c1c6015d274ae3183b106c10be4fa0d472da99ee1b34` | 2026-12-21 05:47 |
 | skills/full-cartoon-film-rehook-system/references/templates-and-qc.md | 140 | 7845 | `0b1e6f209bf9c040199f99c58c1c769b6d2b0feeb7d1db22ad60c3086c01fadc` | 2026-12-21 05:47 |
 | skills/full-cartoon-film-rehook-system/references/worked-example-thoughts-city.md | 69 | 9177 | `399542be3d7353c2b247819fec9a0d8abe82f1f9f0211ca5d6010ec725ecc8f0` | 2026-12-21 05:47 |
-| skills/gate_rules.src.json | 1278 | 66787 | `58b5638d702acb69e72f7a0e578baa1d8ec207c2b47c8906b538951441ed0239` | 2027-01-01 08:53 |
+| skills/gate_rules.src.json | 1220 | 63861 | `407bc41cc36f891f95079f0f5e21d26f33b6e17ca0caac06bacd6d2d29cb9358` | 2027-01-01 08:58 |
 | skills/highlight-mining/SKILL.md | 144 | 13423 | `45dc0cfc3b92e95ec35f98a2c089d56d17c7bbe4b89065209e7326c109ccbc66` | 2026-12-20 10:49 |
 | skills/hollywood-camera-movement/SKILL.md | 207 | 12309 | `6bf3a3168f92ca44caed1c86659ca2a9ad8ce931379564f65cc2ad8799ce5333` | 2026-12-21 16:33 |
 | skills/hollywood-camera-movement/references/fake-3d-parallax.md | 59 | 3077 | `80c4e113e8db86fe34b8aae096d9ee2422f9c9059bf686e2a29e76e4d85e21dd` | 2026-12-21 12:28 |
@@ -530,7 +530,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/ricksclips-color-and-light/SKILL.md | 112 | 8424 | `ef45c6d0a8fdbf642149e2bae59e25c8657c4e20cf6e966b86cac51d7988a7ca` | 2026-12-20 15:06 |
 | skills/ricksclips-color-and-light/color-proof-before-after.png | - | 33753 | `6bffe3ff0b9093364e927a9447f2cd5c43d68006af1915f8ac0479c5a241654e` | 2026-12-20 15:07 |
 | skills/roblox-story-system/SKILL.md | 135 | 16752 | `3ad8c47e1259c1c99b97893c59108fa354b61f19f28397fbc6d1f60bdfebf925` | 2026-12-20 10:49 |
-| skills/rules.json | 6664 | 309082 | `83a14f416ce82f993ba4f8e01d149f70fa60bf66b212ca0e02d80c30c9d298ee` | 2027-01-01 08:53 |
+| skills/rules.json | 6604 | 306061 | `97f265fe5dd014e4aca6fcdb858ab18da168bfa96e71977789e58f29e4958398` | 2027-01-01 08:58 |
 | skills/safety-and-ethics/SKILL.md | 82 | 7105 | `9009f2df75891c655bfb3ce8980fd19852f9cd693be32b0d13f3fb2c4895845a` | 2026-12-20 10:49 |
 | skills/scene-composition/SKILL.md | 98 | 6231 | `3d89f14ff7f180065c97f64b2f4be161721c95592489f115db5be2612ef549f8` | 2026-12-20 10:49 |
 | skills/scene-composition/references/sources.md | 16 | 1468 | `70bcdf59f00e10ccd4c6e3db60857dd55f14ceeca3502ff080070954ca4e9099` | 2026-12-19 21:15 |

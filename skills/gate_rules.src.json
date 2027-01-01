@@ -1,5 +1,5 @@
 {
- "version": "2027-01-01.2",
+ "version": "2027-01-01.3",
  "note": "Authored threshold rules for gate.py. Edit here, then run skills/build_rules.py to regenerate skills/rules.json. gate.py refuses to run if a rule it needs is missing from rules.json.",
  "rules": [
   {
@@ -367,13 +367,6 @@
    "why": "A 6 px radius is the 12 px particle limit in the written Diamonds action-plane spec (build/specs/film_diamonds.SPEC.md); the Diamonds renderer uses that limit for its floor treatment. This is a film-specific design spec, not a measured perception threshold."
   },
   {
-   "id": "gate.max_vo_speed_ratio",
-   "value": 1.08,
-   "unit": "x",
-   "skill": "voice-and-captions-sync",
-   "why": "[house, unproven 2027-01-01: no check in either repo reads this rule, and none of our films carries a voice track (film7 declares voice: null), so it cannot refuse anything today.] Never speed up spoken voiceover past 1.08x to force fit a visual beat."
-  },
-  {
    "id": "gate.documentary_spec_reference",
    "value": true,
    "unit": "flag",
@@ -564,38 +557,11 @@
    "evidence_note": "standing user order"
   },
   {
-   "id": "closa.max_still_s",
-   "value": 2.0,
-   "unit": "s",
-   "skill": "closa-animation-only",
-   "why": "[house, unproven 2027-01-01: no check in either repo reads this rule, so it cannot refuse a film; mg1's longest still is 1.93 s, which would sit 0.07 s under it if it were wired.] Longest still shot allowed in a Closa animated video.",
-   "evidence": "[أمر مستخدم]",
-   "evidence_note": "standing user order"
-  },
-  {
-   "id": "closa.motion_reset_s",
-   "value": 2.0,
-   "unit": "s",
-   "skill": "closa-animation-only",
-   "why": "[house, unproven 2027-01-01: no check in either repo reads this rule, so it cannot refuse a film.] Animated motion/state reset at least every ~2 seconds in Closa videos.",
-   "evidence": "[أمر مستخدم]",
-   "evidence_note": "standing user order"
-  },
-  {
    "id": "character.beauty_rubric_min_avg",
    "value": 8,
    "unit": "rubric avg 0-10",
    "skill": "fine-arts-character-drawing",
    "why": "User conditional order 2026-12-17, condition met (v3 art Sami ~8.8 / Leila ~8.9): character sheet beauty rubric average must be >=8 before render/publish.",
-   "evidence": "[أمر مستخدم]",
-   "evidence_note": "standing user order, condition met 2026-12-17"
-  },
-  {
-   "id": "character.beauty_rubric_min_axis",
-   "value": 7,
-   "unit": "rubric axis 0-10",
-   "skill": "fine-arts-character-drawing",
-   "why": "[house, unproven 2027-01-01: a taste judgement, not a measurement: it is kept as a declared floor and no check reads it.] No beauty-rubric axis (appeal/anatomy/silhouette/expression/color/consistency) below 7; one weak axis fails the character-art QC gate.",
    "evidence": "[أمر مستخدم]",
    "evidence_note": "standing user order, condition met 2026-12-17"
   },
@@ -691,14 +657,6 @@
    "evidence": "[owner order 2026-12-21]"
   },
   {
-   "id": "cast.trait_hair_sheet_required",
-   "value": true,
-   "unit": "bool",
-   "skill": "character-design",
-   "why": "[house, unproven 2027-01-01: a taste judgement, not a measurement: it is kept as a declared requirement and no check reads it.] Per-character trait+hair+silhouette+suit sheet complete; no two share hair+suit or hair+silhouette.",
-   "evidence": "[owner order 2026-12-21]"
-  },
-  {
    "id": "rehook.max_gap_longform_s",
    "value": 45,
    "unit": "s",
@@ -712,22 +670,6 @@
    "unit": "bool",
    "skill": "cartoon-sound-layers",
    "why": "L1 dialogue/L2 foley/L3 cartoon SFX/L4 ambience declared; SFX+licence ledger complete; music only when owner orders.",
-   "evidence": "[owner order 2026-12-21]"
-  },
-  {
-   "id": "montage.sync_max_ms",
-   "value": 80,
-   "unit": "ms",
-   "skill": "professional-montage-editing",
-   "why": "[house, unproven 2027-01-01: no check in either repo reads this rule, so it cannot refuse a film.] Dialogue/SFX/caption sync within +/-80ms; cut on action/dialogue beat; EDL declares sound layers per cut.",
-   "evidence": "[owner order 2026-12-21]"
-  },
-  {
-   "id": "camera_move.declared_per_shot",
-   "value": 100,
-   "unit": "% shots",
-   "skill": "hollywood-camera-movement",
-   "why": "[house, unproven 2027-01-01: no check in either repo reads this rule, so it cannot refuse a film; mg1 declares a camera move on all six scenes.] Every shot declares camera block size/angle/lens/move/duration/easing/hold; missing = plan FAIL.",
    "evidence": "[owner order 2026-12-21]"
   },
   {
