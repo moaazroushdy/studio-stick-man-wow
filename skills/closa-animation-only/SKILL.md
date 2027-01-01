@@ -37,8 +37,10 @@ Where each one bites: rule 1 at queue intake, before a slot is assigned · rule 
 **What this does not change:** the thresholds in `skills/gate_rules.src.json` stay as they are (`closa.animation_required`, `closa.motion_reset_s`, `closa.max_still_s`). Rule 2's "not a static image" is enforced by the gates that already exist, not by a new number.
 
 ## Pipeline wiring
-- Idea/script: beats must be seeable animated actions (who moves, what
-  changes on screen every ~2s), declared in the plan.
+- Idea/script: one declared **sales move** in the spec's `sales_move` field before the first line is
+  written (someone asks / someone calls / a price said / a deal closed / a customer refuses / someone
+  buys - see `closa-episode-writing` rule 3), and beats must be seeable animated actions (who moves,
+  what changes on screen every ~2s), declared in the plan.
 - Plan/look: style lock + cast/place locks written before render.
 - Render: animated shots only (studio engine, Flow, Blender, or 2D/3D
   animation lanes); last-frame chaining where Flow is used.
