@@ -1,5 +1,5 @@
 {
- "version": "2027-01-01.1",
+ "version": "2027-01-01.2",
  "note": "Authored threshold rules for gate.py. Edit here, then run skills/build_rules.py to regenerate skills/rules.json. gate.py refuses to run if a rule it needs is missing from rules.json.",
  "rules": [
   {
@@ -259,7 +259,7 @@
    ],
    "unit": "deg/s",
    "skill": "movement-and-animation",
-   "why": "Rate the stone must turn at while rolling, in every 3 s sub-window of the rolling phase. Below 75 the eye reads a heavy drag, above 110 it reads a wheel spun by hand. Set by the user on 11 Dec."
+   "why": "[house, unproven 2027-01-01: film7's roll windows measured 28 to 109 deg/s and the gate passed it, so the 75 floor is not being applied as a refusal.] Rate the stone must turn at while rolling, in every 3 s sub-window of the rolling phase. Below 75 the eye reads a heavy drag, above 110 it reads a wheel spun by hand. Set by the user on 11 Dec."
   },
   {
    "id": "gate.stone_turns_min",
@@ -322,14 +322,14 @@
    "value": 45.0,
    "unit": "deg/3s",
    "skill": "movement-and-animation",
-   "why": "Every 3-second sliding window inside a rolling phase must visibly rotate (above 45 deg), so a prop cannot creep for five seconds and still pass a whole-roll total. From his studioV3 archive, 11 Dec."
+   "why": "[house, unproven 2027-01-01: film7's slowest roll window is 28 deg/s, about 84 deg over three seconds, over this 45 floor, so it refuses nothing we published.] Every 3-second sliding window inside a rolling phase must visibly rotate (above 45 deg), so a prop cannot creep for five seconds and still pass a whole-roll total. From his studioV3 archive, 11 Dec."
   },
   {
    "id": "gate.max_panel_still_s",
    "value": 2.0,
    "unit": "s",
    "skill": "edit-and-rhythm",
-   "why": "In continuous stacked-panel comparisons, neither panel may stall silently while the other moves. From his studioV3 archive, 11 Dec."
+   "why": "[house, unproven 2027-01-01: film7's two panels measured 0.0 s and 0.7 s of still against this 2.0 s ceiling, so it refuses nothing we published.] In continuous stacked-panel comparisons, neither panel may stall silently while the other moves. From his studioV3 archive, 11 Dec."
   },
   {
    "id": "gate.min_source_motion_ratio",
@@ -371,7 +371,7 @@
    "value": 1.08,
    "unit": "x",
    "skill": "voice-and-captions-sync",
-   "why": "Never speed up spoken voiceover past 1.08x to force fit a visual beat."
+   "why": "[house, unproven 2027-01-01: no check in either repo reads this rule, and none of our films carries a voice track (film7 declares voice: null), so it cannot refuse anything today.] Never speed up spoken voiceover past 1.08x to force fit a visual beat."
   },
   {
    "id": "gate.documentary_spec_reference",
@@ -568,7 +568,7 @@
    "value": 2.0,
    "unit": "s",
    "skill": "closa-animation-only",
-   "why": "Longest still shot allowed in a Closa animated video.",
+   "why": "[house, unproven 2027-01-01: no check in either repo reads this rule, so it cannot refuse a film; mg1's longest still is 1.93 s, which would sit 0.07 s under it if it were wired.] Longest still shot allowed in a Closa animated video.",
    "evidence": "[أمر مستخدم]",
    "evidence_note": "standing user order"
   },
@@ -577,7 +577,7 @@
    "value": 2.0,
    "unit": "s",
    "skill": "closa-animation-only",
-   "why": "Animated motion/state reset at least every ~2 seconds in Closa videos.",
+   "why": "[house, unproven 2027-01-01: no check in either repo reads this rule, so it cannot refuse a film.] Animated motion/state reset at least every ~2 seconds in Closa videos.",
    "evidence": "[أمر مستخدم]",
    "evidence_note": "standing user order"
   },
@@ -595,7 +595,7 @@
    "value": 7,
    "unit": "rubric axis 0-10",
    "skill": "fine-arts-character-drawing",
-   "why": "No beauty-rubric axis (appeal/anatomy/silhouette/expression/color/consistency) below 7; one weak axis fails the character-art QC gate.",
+   "why": "[house, unproven 2027-01-01: a taste judgement, not a measurement: it is kept as a declared floor and no check reads it.] No beauty-rubric axis (appeal/anatomy/silhouette/expression/color/consistency) below 7; one weak axis fails the character-art QC gate.",
    "evidence": "[أمر مستخدم]",
    "evidence_note": "standing user order, condition met 2026-12-17"
   },
@@ -695,7 +695,7 @@
    "value": true,
    "unit": "bool",
    "skill": "character-design",
-   "why": "Per-character trait+hair+silhouette+suit sheet complete; no two share hair+suit or hair+silhouette.",
+   "why": "[house, unproven 2027-01-01: a taste judgement, not a measurement: it is kept as a declared requirement and no check reads it.] Per-character trait+hair+silhouette+suit sheet complete; no two share hair+suit or hair+silhouette.",
    "evidence": "[owner order 2026-12-21]"
   },
   {
@@ -719,7 +719,7 @@
    "value": 80,
    "unit": "ms",
    "skill": "professional-montage-editing",
-   "why": "Dialogue/SFX/caption sync within +/-80ms; cut on action/dialogue beat; EDL declares sound layers per cut.",
+   "why": "[house, unproven 2027-01-01: no check in either repo reads this rule, so it cannot refuse a film.] Dialogue/SFX/caption sync within +/-80ms; cut on action/dialogue beat; EDL declares sound layers per cut.",
    "evidence": "[owner order 2026-12-21]"
   },
   {
@@ -727,7 +727,7 @@
    "value": 100,
    "unit": "% shots",
    "skill": "hollywood-camera-movement",
-   "why": "Every shot declares camera block size/angle/lens/move/duration/easing/hold; missing = plan FAIL.",
+   "why": "[house, unproven 2027-01-01: no check in either repo reads this rule, so it cannot refuse a film; mg1 declares a camera move on all six scenes.] Every shot declares camera block size/angle/lens/move/duration/easing/hold; missing = plan FAIL.",
    "evidence": "[owner order 2026-12-21]"
   },
   {
