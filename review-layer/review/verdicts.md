@@ -1113,3 +1113,23 @@ Checked, not assumed: **this layer never ran `hookgate.py` and never recorded `f
 So there is no verdict to withdraw, no film to re-measure and no report to correct for this. If a producer's slot report ever quotes `first_text_s` to this layer, it is measured again with the fixed version before it is used.
 
 **Scope note from the same message, recorded:** the new opening-motion rule `motion_mean >= 2.0` (with `f0_motion >= 11`, 0/15 dead frames) comes from the silent-sticker corpus and **does not apply to سر الإشراق**; it would need to pass through `sir-al-ishraq-look` first. This layer therefore does not apply it. The motion rows that do gate a سر الإشراق film here stay as the parent set them on 29 Dec: `motion_present` against the 2.0 s floor and `motion_still_share` at 10% of the film, both from `gate-rebuilt-25.py` build rebuilt-27.
+
+## 1 Jan 23:30 - nightly check
+
+Published today on سر الإشراق, read from the public pages, not from the producer's report: **three**, the floor met.
+
+| id | publish UTC | publish Cairo | length | title |
+| --- | --- | --- | --- | --- |
+| `si1jBAPf7LI` | 09:29:25 | 11:29 | 0:42 | المودة ولا الاستحمال؟ |
+| `_KolMaimxkQ` | 14:59:49 | 16:59 | 0:41 | قيمتك عند مين؟ |
+| `whdPUxIPHLs` | 18:52:24 | 20:52 | 0:41 | اللغو اللي بياخد وقتك |
+
+Publish test, read in the browser at 22:35: none of the three watch pages carries a **Private** or a **Scheduled** badge, the only badge on each is the AI label, and each plays - the player reported 42 / 41 / 41 s against the feed's same titles. All three appear in the channel feed as new entries with the stamps above.
+
+Comments (بصائر only): the first comment on each carries `gadedhayatak.ai.studio` and is **pinned** - «Pinned by @سرالإشراق» read in the browser on all three, not inferred from a comment payload. The comment fetch returned one thread per film tonight, so no zero-comment reading had to be worked around.
+
+Covers: **undetermined** for all three. No cover file was delivered to this layer today, and a served maxres is not evidence of a cover's shape or design. The producer and the studio hold the cover proofs.
+
+Closa: no change across 18 films, and no publish today - the newest Closa film is still `BGu8XCRHL8s` at 04:00:10 UTC / 06:00:10 Cairo on 30 Dec. The Closa RSS answered 503 on several of today's hourly checks and each one was read from the uploads playlist in the browser instead, released after the read.
+
+Two things this check does not establish: whether the three films are good - they are live, not judged, because no film file arrived for any of them; and nothing about claims or monetisation, which is the lane's reading.
